@@ -1,0 +1,590 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Unif}{\operatorname{Unif}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{Conditioned package coverage and Frankl's conjecture\\
+\large Sufficient criteria, quantitative extensions, and obstructions}
+\author{Research working note}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We combine canonical conditioning of independent generator selections with
+Finner's inequality and a lopsided local lemma. The resulting criterion permits
+unequal generator sizes, unequal incidence degrees, and overlapping generators.
+For generators of a common size $k$ with maximum point degree three, it proves
+Frankl's conclusion when pairwise intersections have size at most one and
+$k\ge14$, at most two and $k\ge33$, or at most three and $k\ge55$.
+In the first case, every degree-three point has frequency greater than $5/8$;
+for $k\ge15$ the bound improves to $23/32$. A nonuniform consequence covers
+generator sizes from 14 through 16 with pairwise intersection at most one.
+We also give an exact obstruction to an all-point extension without an
+intersection restriction, and an obstruction to making this local-lemma
+criterion universal. An appendix audits the entropy-coupling formulation and
+proves a transfer theorem for increasing laws.
+\textbf{The unrestricted Frankl conjecture is not proved.}
+\end{abstract}
+
+\section{Scope and provenance}
+
+Let $G_1,\dots,G_m$, with $m\ge1$, be distinct nonempty subsets of a finite set
+$V=\bigcup_iG_i$, and let
+\[
+ \F=\left\{\bigcup_{i\in S}G_i:S\subseteq[m]\right\}.
+\]
+Thus $\varnothing\in\F$. If a nontrivial union-closed family initially omits
+the empty set, an abundance witness after adjoining it remains a witness
+before it is adjoined. Write
+\[
+ I_v=\{i:v\in G_i\},\quad d_v=|I_v|,\quad
+ N(i)=\{j\ne i:G_j\cap G_i\ne\varnothing\}.
+\]
+Frequency always means frequency among \emph{distinct} unions.
+
+The canonical-selection model and the generator-intersection lopsided
+argument are already present in the Davis--Astra repository note
+\cite{davis}. That note proves, among other results, a $0.657$ all-point
+bound for linear $k$-uniform, degree-three generating systems when $k\ge15$.
+The present derivation adds fractional Finner weights, asymmetric parameters,
+nonuniform size bounds, and sharper numerical choices. The classical
+maximal-independent-set formulation is developed in \cite{bcst}.
+These are partial extensions of an existing method; no priority claim is made
+for the statements or constants below. The proofs are written out so their
+scope can be assessed independently.
+
+\section{Canonical conditioning and multiplicity}
+
+Let $B_1,\dots,B_m$ be independent Bernoulli$(1/2)$ variables, and set
+\[
+ U=\bigcup_{i:B_i=1}G_i,\qquad
+ E_i=\{B_i=0,\ G_i\subseteq U\},\qquad
+ \C=\bigcap_iE_i^c.
+\]
+\begin{lemma}[Exact uniformization]\label{lem:uniform}
+The conditional law of $U$ given $\C$ is uniform on $\F$.
+\end{lemma}
+\begin{proof}
+For $A\in\F$, define $J(A)=\{i:G_i\subseteq A\}$. The union of the
+generators indexed by $J(A)$ is exactly $A$. On $\C$, a selected generator
+is contained in $U$, and a generator contained in $U$ must be selected.
+Thus the sole selection producing $A$ and satisfying $\C$ is $J(A)$.
+Each selection has probability $2^{-m}$.
+\end{proof}
+
+Let $K(A)$ count the selections whose union is $A$. The unconditioned law
+is $q(A)=K(A)/2^m$, and for every function $f$ on $\F$,
+\begin{equation}\label{eq:fiber}
+ \E_{\Unif(\F)}f=
+ \frac{\E_q[f/K]}{\E_q[1/K]}.
+\end{equation}
+Moreover, $K(A)\le K(A')$ whenever $A\subseteq A'$: to a representation
+of $A$, add all indices in $J(A')\setminus J(A)$. This gives a representation
+of $A'$ and is injective, since the added indices lie outside $J(A)$.
+Consequently, unconditioned coverage inequalities do not automatically
+give inequalities under the uniform law on distinct unions.
+
+For example, $G_1=\{1\}$ and $G_2=\{1,2\}$ generate
+$\{\varnothing,\{1\},\{1,2\}\}$. Point 2 has unconditioned coverage
+$1/2$ but uniform distinct-union frequency $1/3$.
+
+\section{A general conditioning certificate}
+
+\begin{lemma}[Fractional coverage bound]\label{lem:finner}
+For a fixed $i$, suppose $\lambda_{i,v}\ge0$ for $v\in G_i$ satisfy
+\begin{equation}\label{eq:packing}
+ \sum_{v\in G_i\cap G_j}\lambda_{i,v}\le1\qquad(j\ne i).
+\end{equation}
+If all points of $G_i$ have degree at least two, then
+\begin{equation}\label{eq:pi}
+ p_i:=\Prob(E_i)\le \widehat p_i:=\frac12
+ \prod_{v\in G_i}\left(1-2^{-(d_v-1)}\right)^{\lambda_{i,v}}.
+\end{equation}
+If $G_i$ contains a degree-one point, then $p_i=0$, and we set
+$\widehat p_i=0$.
+\end{lemma}
+\begin{proof}
+Condition on $B_i=0$. For each $v\in G_i$, let $C_v$ be the indicator
+that some other incident generator was selected. Its expectation is
+$1-2^{-(d_v-1)}$. The bit $B_j$, $j\ne i$, is used precisely by the
+indicators indexed by $G_i\cap G_j$. Condition \eqref{eq:packing}
+is therefore the fractional-matching hypothesis of Finner's inequality
+\cite{finner,bennett}. Apply that inequality to the indicators with positive
+weights; zero weights simply omit conditions and can only enlarge the event.
+Multiply by $\Prob(B_i=0)=1/2$. A degree-one point cannot be covered if
+its sole generator is omitted.
+\end{proof}
+
+\begin{lemma}[Lopsided dependence]\label{lem:lop}
+For $S\subseteq[m]\setminus(N(i)\cup\{i\})$,
+\[
+ \Prob\left(E_i\mid\bigcap_{j\in S}E_j^c\right)\le p_i.
+\]
+\end{lemma}
+\begin{proof}
+Fix all bits outside $\{i\}\cup N(i)$. The simultaneous avoidance of
+the events indexed by $S$ is independent of $B_i$, because those generators
+are disjoint from $G_i$. As a function of the remaining bits indexed by
+$N(i)$, this avoidance event is decreasing: these bits can help cover a
+generator indexed by $S$, and none is that generator's own selection bit.
+Conditional on $B_i=0$, the event $E_i$ is increasing in those same bits.
+The negative-correlation form of Harris's inequality for an increasing and
+a decreasing function gives the result for each fixed outside configuration.
+The conditional probability of $E_i$ before imposing avoidance is $p_i$ and
+does not depend on that outside configuration. Averaging proves the claim.
+\end{proof}
+
+\begin{theorem}[Asymmetric conditional coverage]\label{thm:main}
+Suppose $a_i\in[0,1)$ satisfy
+\begin{equation}\label{eq:lll}
+ \widehat p_i\le a_i\prod_{j\in N(i)}(1-a_j),
+\end{equation}
+where any valid upper bounds on $p_i$ may replace $\widehat p_i$.
+For $v\in V$, put
+\[
+ T_v=\{i:(\{i\}\cup N(i))\cap I_v\ne\varnothing\}.
+\]
+Then
+\begin{equation}\label{eq:query}
+ \Prob_{\Unif(\F)}(v\notin U)
+ \le 2^{-d_v}\prod_{i\in T_v}(1-a_i)^{-1}.
+\end{equation}
+In particular, a right side at most $1/2$ supplies a Frankl witness.
+\end{theorem}
+\begin{proof}
+We first prove the usual conditional local-lemma bound
+\begin{equation}\label{eq:conditional}
+ \Prob\left(E_i\mid\bigcap_{j\in S}E_j^c\right)\le a_i
+ \qquad(i\notin S).
+\end{equation}
+All avoidance events have positive probability, since selecting every
+generator avoids every $E_i$. Induct on $|S|$. Split $S$ into nonneighbors
+$S_0$ and neighbors $S_1$ of $i$. Lemma~\ref{lem:lop} bounds the numerator
+after first conditioning on avoidance in $S_0$ by $p_i$. Expose avoidance
+in $S_1$ one event at a time. The induction hypothesis bounds the denominator
+from below by $\prod_{j\in S_1}(1-a_j)$. Thus the conditional probability
+is at most
+\[
+ \frac{p_i}{\prod_{j\in S_1}(1-a_j)}
+ \le a_i\prod_{j\in N(i)\setminus S_1}(1-a_j)\le a_i.
+\]
+If $S_1$ is empty, Lemma~\ref{lem:lop} gives the same bound directly.
+
+The absence event $A_v=\{B_i=0\text{ for all }i\in I_v\}$ has probability
+$2^{-d_v}$. Every bad event outside $T_v$ depends on bits outside $I_v$.
+Consequently $A_v$ is independent of their simultaneous avoidance.
+After conditioning on that avoidance, the probability of also avoiding
+the events in $T_v$ is at least $\prod_{i\in T_v}(1-a_i)$ by
+\eqref{eq:conditional}. Dividing gives \eqref{eq:query};
+Lemma~\ref{lem:uniform} identifies the desired uniform law.
+\end{proof}
+
+\begin{remark}[Optimization]
+For a generator with no degree-one point, maximizing
+\[
+ \sum_{v\in G_i}\lambda_{i,v}
+ \left[-\log\left(1-2^{-(d_v-1)}\right)\right]
+\]
+under \eqref{eq:packing} gives the strongest bound of the form
+\eqref{eq:pi}. This is a finite linear program. Its feasibility is not the
+missing universal theorem: the local-lemma and query inequalities still
+have to hold.
+\end{remark}
+
+\section{Explicit consequences}
+
+Assume $k\le |G_i|\le K$, every point has degree at most $\Delta$, and
+different generators meet in at most $s\ge1$ points. Setting
+$\lambda_{i,v}=1/s$ in Lemma~\ref{lem:finner} yields
+\begin{equation}\label{eq:uniformp}
+ p_i\le \frac12\left(1-2^{-(\Delta-1)}\right)^{k/s}.
+\end{equation}
+The relevant neighborhood bounds are
+\begin{equation}\label{eq:counts}
+ |N(i)|\le K(\Delta-1),\qquad
+ |T_v|\le d_v\bigl[1+(K-1)(\Delta-1)\bigr].
+\end{equation}
+For the second bound, count the $d_v$ incident generators once; every
+other generator in $T_v$ meets one of them at a point different from $v$.
+
+\begin{theorem}[Nonuniform maximum-degree-three criterion]\label{thm:nonuniform}
+Suppose $k\le |G_i|\le K$, all point degrees are at most three, and
+$|G_i\cap G_j|\le s$ for $i\ne j$. Set $a=23/(100K)$. If
+\begin{equation}\label{eq:criterion}
+ \frac12\left(\frac34\right)^{k/s}
+ \le \frac{23}{100K}\left(1-\frac{23}{100K}\right)^{2K},
+\end{equation}
+then $\F$ satisfies Frankl's conjecture. Every degree-three point is
+strictly abundant.
+\end{theorem}
+\begin{proof}
+If some point has degree three, \eqref{eq:uniformp}, \eqref{eq:counts},
+and \eqref{eq:criterion} validate the constant choice $a_i=a$.
+For each degree-three point the absence probability is at most
+\[
+ \frac18(1-a)^{-(6K-3)}.
+\]
+The elementary inequality $\log(1-a)\ge-a/(1-a)$ and direct algebra give
+\[
+ (6K-3)\frac{a}{1-a}<\frac{69}{50}.
+\]
+Also
+\[
+ \log4=4\operatorname{arctanh}(1/3)
+ >4\left(\frac13+\frac1{81}\right)
+ =\frac{112}{81}>\frac{69}{50}.
+\]
+Thus $(1-a)^{6K-3}>1/4$, proving strict abundance.
+
+If the actual maximum degree is two and a degree-two point exists, the
+same local-lemma parameters remain valid, since the neighborhoods are
+smaller. Now $|T_v|\le2K$, and Bernoulli's inequality gives
+\[
+ (1-a)^{2K}\ge1-2Ka=\frac{27}{50}.
+\]
+Its absence probability is at most $25/54<1/2$. If the maximum degree
+is one, the nonempty generators are pairwise disjoint and every point
+has frequency exactly $1/2$.
+\end{proof}
+
+\begin{corollary}[Uniform thresholds]\label{cor:thresholds}
+For $k$-uniform generators with maximum point degree at most three, each
+of the following hypotheses implies Frankl's conclusion:
+\[
+\begin{array}{c|ccc}
+ \text{maximum pairwise intersection }s&1&2&3\\\hline
+ \text{sufficient minimum }k&14&33&55
+\end{array}
+\]
+Every degree-three point is strictly abundant. No incidence-girth condition
+is imposed.
+\end{corollary}
+\begin{proof}
+At $(k,s)=(14,1),(33,2),(55,3)$, condition \eqref{eq:criterion} is
+verified in exact rational arithmetic by raising both sides to the integer
+power $s$:
+\begin{equation}\label{eq:rational}
+ 2^{-s}(3/4)^k\le
+ \left[\frac{23}{100k}
+       \left(1-\frac{23}{100k}\right)^{2k}\right]^s.
+\end{equation}
+The supplied verifier checks these three rational inequalities directly.
+For fixed $s$, rewrite the unsquared condition as
+\[
+ \frac{k}{2}(3/4)^{k/s}\le
+ \frac{23}{100}\left(1-\frac{23}{100k}\right)^{2k}.
+\]
+For the relevant $k$, the left side decreases, since
+$3(k+1)^s\le4k^s$. The right side increases: for any fixed $c>0$,
+$k\log(1-c/k)$ is increasing for $k>c$, as follows by differentiation
+from $\log(1-u)+u/(1-u)>0$ for $0<u<1$. The base checks therefore
+prove all larger integer $k$ as well.
+\end{proof}
+
+\begin{corollary}[A nonuniform instance]\label{cor:14to16}
+If all generator sizes belong to $\{14,15,16\}$, all point degrees are
+at most three, and distinct generators meet in at most one point, then
+Frankl's conclusion holds. Every degree-three point is strictly abundant.
+\end{corollary}
+\begin{proof}
+Use Theorem~\ref{thm:nonuniform} and the exact rational inequality
+\[
+ \frac12\left(\frac34\right)^{14}
+ \le\frac{23}{1600}\left(\frac{1577}{1600}\right)^{32}.
+\]
+\end{proof}
+
+\begin{corollary}[Stronger linear bounds]\label{cor:strong}
+Suppose the generators are $k$-uniform, their maximum point degree is
+at most three, and distinct generators intersect in at most one point.
+Every degree-three point has frequency
+\[
+ \begin{cases}
+ >5/8,&k\ge14,\\
+ >23/32,&k\ge15.
+ \end{cases}
+\]
+If every point has degree three, the bounds hold for every point.
+\end{corollary}
+\begin{proof}
+Use $a=c/k$. For $k\ge14$, choose $c=91/500$; the base local-lemma
+inequality is
+\[
+ \frac12\left(\frac34\right)^{14}
+ \le \frac{13}{1000}\left(\frac{987}{1000}\right)^{28}.
+\]
+For $k\ge15$, choose $c=2/15$; the base inequality is
+\[
+ \frac12\left(\frac34\right)^{15}
+ \le\frac{2}{225}\left(\frac{223}{225}\right)^{30}.
+\]
+Both are exact rational checks, and the preceding monotonicity argument
+proves the local-lemma condition for all larger $k$.
+Since $c<1/2$,
+\[
+ (6k-3)\frac{c/k}{1-c/k}<6c,
+\]
+so the absence probability is less than $e^{6c}/8$.
+For the first choice,
+\[
+ \log3=2\operatorname{arctanh}(1/2)
+ >2\left(\frac12+\frac{1}{24}+\frac{1}{160}\right)
+ =\frac{263}{240}>\frac{273}{250}=6c.
+\]
+Thus absence is less than $3/8$. For the second,
+$\log(9/4)=4\operatorname{arctanh}(1/5)>4/5=6c$, so absence is less
+than $9/32$.
+\end{proof}
+
+\section{Two exact obstructions}
+
+\subsection{Uniformity and regularity do not give all-point abundance}
+
+Consider the twelve triples on $[12]$:
+\[
+\begin{array}{lll}
+\{1,7,8\},&\{2,7,8\},&\{3,9,10\},\\
+\{4,7,8\},&\{5,9,10\},&\{6,9,10\},\\
+\{1,2,11\},&\{2,3,12\},&\{3,4,12\},\\
+\{4,5,12\},&\{5,6,11\},&\{1,6,11\}.
+\end{array}
+\]
+Each point lies in exactly three generators. Their distinct unions form a
+family of 258 members. The coordinate counts are
+\[
+ (153,155,155,155,155,153,178,178,178,178,128,134).
+\]
+In particular point 11 has frequency $64/129<1/2$. Points 7 through 10
+have frequency $89/129>1/2$, so this does not contradict Frankl.
+
+Here is an additional exact count decomposition. The pairs
+$P=\{7,8\}$ and $Q=\{9,10\}$ are twins. Classify each union by presence
+of $P,Q$ and of hubs $11,12$, in order $00,10,01,11$:
+\[
+\begin{array}{c|rrrr}
+(P,Q)\backslash(11,12)&00&10&01&11\\\hline
+00&1&6&6&16\\
+10&7&13&14&17\\
+01&7&13&14&17\\
+11&49&28&32&18
+\end{array}
+\]
+The column sums are $64,60,66,68$, and $60+68=128$ counts point 11.
+The verifier independently generates unions and scans all $4096$ masks,
+retaining exactly the masks $A$ satisfying
+$A=\bigcup_{G_i\subseteq A}G_i$. It obtains the same family both ways.
+The incidence graph has 4-cycles; no claim is made here about retaining
+linearity while dropping a stronger girth assumption.
+
+This obstruction persists at arbitrarily large generator sizes. Replace each
+original point by $t$ indistinguishable copies, and replace each generator by
+the union of the corresponding copy blocks. The distinct unions are in
+bijection with the original 258 unions, all point degrees remain three, and
+all generators now have size $3t$. Every copy of point 11 still has frequency
+$64/129$. In particular $t=5$ gives a 15-uniform example. Thus large size
+alone cannot replace the intersection restriction in an all-point theorem.
+
+\subsection{The one-event local-lemma criterion is not universal}
+
+Take all four three-element subsets of $[4]$ as generators. They generate
+six sets: the empty set, the four triples, and $[4]$. Every coordinate
+has frequency $2/3$.
+
+Nevertheless, each exact bad-event probability is $p_i=1/4$: conditional
+on omitting one triple, it is covered if at least two of the three other
+triples are selected, an event of probability $1/2$. The intersection graph
+is $K_4$. If local-lemma parameters existed, multiplying their four
+inequalities would give
+\[
+ (1/4)^4\le \prod_{i=1}^4 a_i(1-a_i)^3
+ \le(27/256)^4,
+\]
+which is impossible. The last inequality follows by maximizing
+$a(1-a)^3$ on $[0,1]$, where the maximum is attained at $a=1/4$.
+
+Thus merely optimizing the Finner weights or the individual parameters
+$a_i$ cannot make this certificate prove every instance. A universal proof
+needs additional treatment of dense overlap blocks or a different global
+comparison. Exact local block counting is compatible with the repository's
+boundary-certificate approach, but a universal assembly theorem has not
+been established here.
+
+\section{Verification and remaining task}
+
+Run \texttt{python3 verify\_frankl\_conditioned\_coverage.py}. It uses
+only the Python standard library and checks the rational base inequalities,
+the logarithmic comparison constants, the two independent enumerations of
+the twelve-point example, the four-triples obstruction, and the finite
+examples in the appendix. Decimal output is descriptive; all assertions
+underpinning the stated constants use exact rational or integer arithmetic.
+The continuation to infinitely many $k$ is the analytic monotonicity proof,
+not a numerical test.
+
+The remaining full-conjecture task is to control canonical conditioning
+in arbitrary generating systems while permitting the abundant coordinate
+to depend on the global structure. The results above provide a certified
+sparse-overlap case and identify two assumptions that cannot be silently
+extended. They do not supply the missing global inequality.
+
+\appendix
+\section{Entropy coupling: an exact characterization}
+
+Let $\mu$ be a strictly positive probability law on a finite union-closed
+support $\F$. Say that $\mu$ is increasing if
+$\mu(A)\le\mu(B)$ whenever $A\subseteq B$ in $\F$.
+
+\begin{proposition}\label{prop:entropy}
+There is a self-coupling $X,Y\sim\mu$ with
+$H(X\cup Y)>H(X)$ if and only if $\mu$ is not increasing.
+\end{proposition}
+\begin{proof}
+For $Z=X\cup Y$ with law $q$, the relative-entropy identity is
+\[
+ H(q)-H(\mu)=\E[\log\mu(X)-\log\mu(Z)]-D(q\Vert\mu).
+\]
+If $\mu$ is increasing, both terms on the right are nonpositive.
+Conversely, if $A\subsetneq B$ and $\mu(A)>\mu(B)$, start with the
+diagonal coupling. Replace $\varepsilon$ mass at each of $(A,A),(B,B)$
+by $\varepsilon$ mass at each of $(A,B),(B,A)$. The marginals stay
+unchanged, while the union law becomes
+$\mu-\varepsilon\delta_A+\varepsilon\delta_B$. Its entropy derivative
+at zero is $\log(\mu(A)/\mu(B))>0$.
+\end{proof}
+
+For the uniform law on $\F$, every self-coupling therefore satisfies
+\[
+ H(X\cup Y)-\log|\F|=-D(\mathcal L(X\cup Y)\Vert\Unif(\F))\le0.
+\]
+If the coupling is not diagonal, the inequality is strict. Equality would
+force $Z$ to have the same law as $X$; since $Z\supseteq X$, equal expected
+cardinalities imply $Z=X$ almost surely. The same argument with $Y$ then
+forces $X=Y$. This identity prevents a purported entropy proof from assuming
+an unconditional entropy increase on a union-closed uniform support.
+
+\section{Transfer from uniform families to increasing laws}
+
+\begin{theorem}[Constant-preserving transfer]\label{thm:transfer}
+Fix a real constant $c$. Every nontrivial finite union-closed family has a
+uniform marginal at least $c$ if and only if every strictly positive
+increasing law on such a support has a marginal at least $c$.
+\end{theorem}
+\begin{proof}
+Only the forward direction needs proof. Fix an increasing law $\mu$ and put
+\[
+ s=\sum_A\mu(A)\log\mu(A)=-H(\mu).
+\]
+On $r$ disjoint copies of the ground set define
+\[
+ \mathcal G_r=\left\{(A_1,\dots,A_r)\in\F^r:
+                  \sum_{j=1}^r\log\mu(A_j)\ge rs\right\}.
+\]
+These families are union-closed because coordinatewise union can only
+increase each summand. They are nontrivial: the tuple of top sets belongs
+to $\mathcal G_r$, since the increasing law has its maximum at the top set.
+A tuple of empirical law $\nu$ is feasible exactly
+when $\sum_A\nu(A)\log\mu(A)\ge-H(\mu)$. For such a law,
+\[
+ H(\nu)=-\sum_A\nu(A)\log\mu(A)-D(\nu\Vert\mu)
+ \le H(\mu)-D(\nu\Vert\mu).
+\]
+Hence $\mu$ is the unique entropy-maximizing feasible law.
+
+For completeness, feasible empirical laws approaching $\mu$ exist:
+round down $r\mu(A)$ for every $A$ except a maximizer of $\mu$, and
+put the remaining integer counts at that maximizer. The threshold is
+preserved, and the empirical law tends to $\mu$. The elementary type-class
+bounds place the number of tuples of a given type between
+$(r+1)^{-|\F|}e^{rH(\nu)}$ and $e^{rH(\nu)}$; there are at most
+$(r+1)^{|\F|}$ types. For types outside any fixed neighborhood of $\mu$,
+compactness gives a strictly positive lower bound on $D(\nu\Vert\mu)$.
+The preceding inequality and the feasible rounded types therefore imply
+concentration at $\mu$ under $\Unif(\mathcal G_r)$.
+
+Block permutation symmetry identifies the single-block law with the
+expected empirical law, so it tends to $\mu$. If all $\mu$ marginals
+were strictly below $c$, then for all sufficiently large $r$, every
+coordinate marginal of $\Unif(\mathcal G_r)$ would also be below $c$,
+contradicting the assumed uniform-family bound.
+\end{proof}
+
+Combining this theorem with Proposition~\ref{prop:entropy} shows that
+Frankl is equivalent to the assertion that every positive law on a
+nontrivial union-closed support with all coordinate marginals below $1/2$ has an
+entropy-increasing union self-coupling. This is an equivalent reformulation,
+not a proved intermediate step toward the conjecture.
+
+\subsection{Why level-by-level witnesses cannot simply be averaged}
+
+For
+\[
+ \F=\{\varnothing,12,34,134,234,1234\},
+\]
+every nonempty relative upper subfamily has a coordinate of frequency at
+least $2/3$. Yet the increasing law assigning weights
+$(1,2,1,1,1,2)/8$ in this displayed order has every marginal equal to $5/8$.
+It is
+\[
+ \frac34\Unif(\F)+\frac14\Unif\{12,1234\}.
+\]
+Thus the abundant coordinate can change between upper levels.
+The bound $5/8$ for increasing laws on this fixed family is sharp: use
+coordinate weights $(1,1,3,3)/8$. Their set scores are
+$0,1/4,3/4,7/8,7/8,1$. Every nonempty upper subfamily has average score
+at least $5/8$: one containing the empty set is all of $\F$; one containing
+$12$ must contain $1234$; all other nonempty possibilities consist of
+sets whose scores are at least $3/4$.
+
+More generally, finite minimax and the layer-cake decomposition of increasing
+laws give
+\[
+ \min_{\mu\text{ increasing}}\max_v\Prob_\mu(v\in A)
+ =\max_{a\in\Delta(V)}\min_{\mathcal U}
+  \frac1{|\mathcal U|}\sum_{A\in\mathcal U}\sum_{v\in A}a_v,
+\]
+where $\mathcal U$ runs over nonempty relative upper subfamilies, and the
+minimum allows zero masses (strictly positive laws have the same infimum).
+Frankl is therefore equivalent, universally over $\F$, to finding weights
+$a_v\ge0$, $\sum_va_v=1$, such that
+\[
+ \sum_{A\in\mathcal U}\left(2\sum_{v\in A}a_v-1\right)\ge0
+ \quad\text{for every nonempty relative upper subfamily }\mathcal U.
+\]
+This records the remaining global weighted certificate without asserting
+its existence.
+
+\begin{thebibliography}{9}
+\bibitem{davis} Cinna Davis and GPT-6.2 Astra,
+\emph{Point frequencies for generators with large incidence girth},
+unrefereed repository note, accessed 24 November 2026.
+\href{https://github.com/1337isnot1337/solved-conjectures/blob/main/results/frankl-generator-families/HIGH-GIRTH.md}{Repository note and proof}.
+\bibitem{finner} Helmut Finner,
+\emph{A generalization of H\"older's inequality and some probability inequalities},
+Annals of Probability \textbf{20} (1992), 1893--1901.
+\url{https://doi.org/10.1214/aop/1176989534}.
+\bibitem{bennett} Jonathan Bennett and Terence Tao,
+\emph{Adjoint Brascamp--Lieb inequalities}, Proceedings of the London
+Mathematical Society (2024), Remark 2.3.
+\url{https://doi.org/10.1112/plms.12633}.
+\bibitem{zhao} Yufei Zhao,
+\emph{Probabilistic Methods in Combinatorics}, MIT 18.226 lecture notes,
+Fall 2022, Section 6.5 (lopsided local lemma).
+\href{https://ocw.mit.edu/courses/18-226-probabilistic-methods-in-combinatorics-fall-2022/mit18_226_f22_lec10-14.pdf}{Lecture notes, Section 6.5}.
+\bibitem{bcst} Henning Bruhn, Pierre Charbit, Oliver Schaudt, and Jan Arne Telle,
+\emph{The graph formulation of the union-closed sets conjecture},
+arXiv:1212.4175v2 (2013).
+\url{https://arxiv.org/abs/1212.4175}.
+\end{thebibliography}
+\end{document}

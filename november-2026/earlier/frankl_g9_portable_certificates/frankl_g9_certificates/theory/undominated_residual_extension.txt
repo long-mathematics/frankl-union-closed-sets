@@ -1,0 +1,273 @@
+AN EXTENSION TO ALL UNDOMINATED COORDINATES
+Proof for independent audit, 24 November 2026
+
+This is an independently audited extension of equality_exclusion_proof.txt.
+It is intended to
+produce additional exact cuts for the next possible shell M=55,n=13;
+it does not exclude that shell or prove Frankl.
+
+Hypotheses and notation are as in that file: F is a separating, globally
+member-minimum counterexample, M=2k+1, C={x:d_x=k}, Z_x is the maximal
+x-avoiding member, K={T} union {Z_x}, and R=F\K. Put t=k-n. The proved
+crown/residual statements are
+
+    |R_x|=t for x in C,
+    |R_x|<=t-1 for x outside C,
+    t>=n-1>=2,
+    every irreducible lies in R and omits at least two coordinates of C.
+
+Let U be the set of UNDOMINATED coordinates, meaning that x is in U if
+there is no distinct y such that every x-containing member contains y.
+Equivalently, the nonempty incidence column of x is maximal under inclusion.
+All critical coordinates belong to U. Every coordinate outside U is
+dominated by a coordinate in U, by following a strictly increasing chain
+of column inclusions.
+
+1. BASIC U-PROPERTIES
+
+(i) Every Z_x contains U\{x}. In particular, every u in U has crown
+degree n and residual degree d_u-n. If u,v are distinct points of U,
+their common crown count is n-1.
+
+(ii) Distinct residual columns R_u,R_v for u,v in U are incomparable.
+If R_u were contained in R_v, every irreducible containing u would contain
+v. Taking unions would give full-column inclusion, contradicting u in U.
+
+(iii) Each R_u has at least two rows. It is nonempty because some
+irreducible contains u. If it had just one row G, that G would be the
+unique u-containing irreducible. Every member containing u would then
+contain every point of G. Undominatedness forces G={u}, but a union-closed
+family containing a singleton satisfies Frankl.
+
+(iv) If every u-containing irreducible contains a point v, then v=u.
+This follows immediately from undominatedness after taking unions. This
+is the rigidity property that replaces equal critical degrees in the
+critical-graph proof.
+
+2. THE RESIDUAL DISJOINTNESS GRAPH ON U
+
+Define P_U on vertex set U by uv an edge iff R_u and R_v are disjoint.
+Each residual row has an independent U-trace. The following facts hold:
+
+  * P_U has no triangle.
+  * P_U has no universal vertex.
+  * For every path x-y-z with x!=z, {y,z} covers all edges of P_U.
+  * Consequently P_U is either a matching plus isolated vertices, or one
+    star plus isolated vertices.
+
+Proof of the triangle fact: if x,y,z form a triangle, A in R_x and any
+y-containing irreducible G have union containing x,y but not z. This
+must equal Z_z, the unique crown row omitting z. Any variation of a
+coordinate v across R_x forces it into every y-containing irreducible,
+contradicting (iv); the coordinates x,y,z themselves are fixed in R_x.
+Thus R_x would have one row, contradicting (iii).
+
+For a universal vertex x, every R_x row has U-trace {x}. A y-containing
+irreducible G omits x and at least one further U-coordinate, because it
+omits at least two critical coordinates (and C is contained in U). Its
+union with an R_x row must therefore be one fixed crown member Z_z,
+independently of the choice of row in R_x. The same variation argument
+again contradicts (iii). If G omits two further U-coordinates, its union
+could not be crown at all, which is already a contradiction.
+
+For the path fact, use (ii) to choose A in R_x\R_z. Every y-containing
+irreducible G omits x,z, so A union G=Z_z. Every point of Z_z\A must
+belong to all such G and hence equals y by (iv). Therefore Z_z=A union
+{y}; the residual row A has U-trace U\{y,z}, proving the vertex-cover
+claim. If y has two neighbors z,w, both {y,z} and {y,w} cover all edges.
+An edge not incident to y would have to be zw, forbidden by the triangle
+fact. Thus all edges are incident with y. This proves the shape statement.
+
+3. P_U HAS AN ISOLATED VERTEX
+
+Suppose not. The shape statement and the no-universal-vertex fact make
+P_U a perfect matching, with |U|=2r, r>=2. Let Gamma be the distinct
+nonempty U-traces of irreducibles. They are independent partial
+transversals and separate every ordered pair of U-coordinates, by (iv).
+
+If two Gamma traces have a union containing an edge, their actual union
+is crown. It cannot contain all critical coordinates, by the irreducible
+pair-deletion lemma. Hence its U-trace is U\{z} for a critical z, and
+has size2r-1. This is the same pair-trace rule used in the critical proof.
+
+For r=2, pairwise-intersecting pair traces form a star in K2,2; generating
+the crown that omits its center forces two adjacent singleton traces,
+impossible. For r>=3, each nonempty trace has size r-1 or r: union it
+with a trace containing the partner of one of its points. An (r-1)-trace
+A is impossible, because any generator containing any point of its
+partner set A* must be a full trace disjoint from A and hence contain
+every point of A*. As |A*|>=2, this contradicts (iv).
+
+Thus all traces are full transversals. They are pairwise at Hamming
+distance r-1. Ordered separation requires all four binary patterns on
+two matching pairs, hence at least four words. The four-word distance
+sum gives6(r-1)<=4r, hence r<=3. Therefore r=3 and Gamma consists of the
+four parity words, exactly as in the critical proof.
+
+Every residual U-trace is empty or one of these four words. Consider
+one word group. If it contained two distinct rows A_0,A_1, some
+coordinate v outside U would vary between them. Union with ANY row in
+ANY other word group gives a fixed crown row (their U-traces join to
+one coatom), so v belongs to every row in the other three groups.
+
+The chosen word is the trace of an irreducible, so it omits a critical
+coordinate c. All t residual occurrences of c are in the other groups.
+Therefore |R_v|>=t. But v is outside U, hence noncritical, and has
+|R_v|<=t-1. This is a contradiction. Every word group consequently has
+at most one row. A critical coordinate occurs in two of the four word
+groups, so t<=2. Yet |U|=6<=n and t>=n-1 give t>=5, another contradiction.
+
+Thus P_U has an isolated vertex u. Notice that no equalities between
+the four word-group sizes were needed in this extension.
+
+4. LOCATION OF THE ISOLATED VERTEX AND THE NEXT-SHELL CUT
+
+For every other v in U, residual intersection R_u intersect R_v is
+nonempty. Since their common crown count is n-1, the degree of v in
+the u-avoiding section is
+
+    d_v-(n-1)-|R_u intersect R_v| <= d_v-n <= k-n=t.
+
+Every dominated coordinate has no larger degree than one of its
+undominated dominators in the same section. Therefore ALL coordinates
+of the u-avoiding section have degree at most t. Minimum member count
+gives
+
+    M-d_u = k+1+(k-d_u) <= 2t,
+    k-d_u <= k-2n-1.                                         (A)
+
+At the first possible shell M=4n+3, k=2n+1 and t=n+1. Inequality (A)
+forces u to be critical. Its avoiding section has2n+2 rows and maximum
+frequency exactly n+1=t. Choose an abundant coordinate v in U: any
+dominated abundant coordinate can be replaced by an undominated
+dominator. Equality in the preceding degree bound forces
+
+    d_v=k,             |R_u intersect R_v|=1.                (B)
+
+Thus every globally smallest counterexample with M=4n+3 has a critical
+coordinate u whose residual column meets EVERY undominated residual
+column, and some other critical v with residual intersection exactly1.
+
+For M=55,n=13 this means:
+
+    k=27, t=14, |R|=41;
+    u,v are critical;
+    |R_u|=|R_v|=14 and |R_u intersect R_v|=1;
+    their full codegree is (n-1)+1=13;
+    R_u meets every undominated residual column;
+    every undominated noncritical coordinate occurs at most13 times
+    in the u-avoiding section;
+    that section has28 rows and maximum frequency14.
+
+This is an exact structural cut for the next shell. No assertion is
+made that an exactly-half union-closed section must be a Boolean family;
+that would import an unproved classification.
+
+5. A SIMPLER REFINEMENT: THE U-ISOLATE CAN ALWAYS BE CRITICAL
+
+The incidence-recursion audit gives the following additional lemma.
+
+Every noncritical undominated point u is an endpoint of EVERY edge of P_U.
+Indeed, suppose vw is an edge and u is different from v,w. The crown Z_u
+contains v,w, so choose irreducibles G,H contained in Z_u and containing
+v,w respectively. They are distinct, since a residual row cannot contain
+both endpoints of an edge. Their union is not residual, so is crown. It
+omits u, and u is undominated; hence their union must be Z_u. But u is
+noncritical, so Z_u contains ALL critical coordinates, contradicting the
+irreducible pair-deletion condition.
+
+Consequently:
+
+  * If U\C has at least three points, P_U is edgeless.
+  * If U\C has two points, their mutual edge is the only possible edge.
+  * If U\C has one point, every edge is incident with that point.
+  * If U\C is empty, P_U is the original critical graph.
+
+In the first two cases every critical point is a P_U-isolate. In the third,
+the no-universal-vertex result guarantees that some critical point is not
+adjacent to the sole noncritical vertex, and hence is isolated. In the last,
+the original critical-isolate theorem applies. Therefore:
+
+  IN EVERY GLOBALLY MEMBER-MINIMUM SEPARATING COUNTEREXAMPLE, SOME CRITICAL
+  RESIDUAL COLUMN MEETS EVERY OTHER UNDOMINATED RESIDUAL COLUMN.
+
+This stronger conclusion does not require M=4n+3. That shell is needed only
+to force the residual intersection-one partner in (B).
+
+6. DIRECT GENERATOR-TYPE ENCODING
+
+If G_1,...,G_g are the actual irreducible generators, let
+T_x={i:x in G_i}. The full coordinate-column implication x=>y is equivalent
+to T_x being a subset of T_y. One direction follows by taking unions; the
+other is witnessed by any single generator in T_x\T_y. Thus U consists
+exactly of the inclusion-maximal selected generator-incidence types.
+
+For u,v in U, their full codegree is (n-1)+|R_u intersect R_v|. At the
+next shell M=4n+3, the structural cut therefore says:
+
+  some maximal type u has degree2n+1 and codegree at least n with every
+  other maximal type, and some other maximal type v has degree2n+1 and
+  codegree exactly n with u.
+
+The joint membership counts for this pair are
+
+    (neither, u only, v only, both) = (n+1,n+1,n+1,n).
+
+At M=55,n=13 this is (14,14,14,13). Endpoint orientation matters if a
+solver separately fixes the ranks of the two types: it is u that must
+satisfy the overlap inequality against every maximal type.
+
+7. CONSOLIDATED FIRST-SHELL RESTRICTIONS ON MAXIMAL TYPES
+
+Assume M=4n+3, so k=2n+1 and t=n+1. For ANY u in U, not necessarily a
+P_U-isolate, every other undominated v has frequency
+
+    t+1-delta_v-|R_u intersect R_v| <= t+1
+
+in the u-avoiding section, where delta_v=k-d_v. Dominated coordinates are
+bounded by undominated dominators. The section has2t+delta_u members, so
+minimum member count implies
+
+    ceil((2t+delta_u)/2)<=t+1,
+    delta_u<=2.                                               (C)
+
+If u is noncritical, delta_u is1 or2 and the section needs an undominated
+coordinate v of degree at least t+1. The displayed exact formula forces
+delta_v=0 and R_u intersect R_v empty. Thus u has a CRITICAL neighbor in
+P_U. Any second noncritical undominated point would have to be an endpoint
+of this edge by section5, impossible. Consequently
+
+    U=C, or U=C union {u_0},
+    where d_{u_0} is k-1 or k-2.                              (D)
+
+In the second case P_U is a nonempty star centered at u_0, and is not
+spanning: at least one critical point is isolated. In the first case P_U
+is the critical graph, with the matching-or-star shape and an isolate.
+
+Assuming additionally minimum support after M (or a verified Frankl theorem
+for every smaller-support projection), the coordinate-deletion invariants
+give a separate useful fact: strict full-column domination forces a degree
+gap of at least3. Therefore every
+coordinate outside U has degree at most k-3. At M=55,n=13 this reads:
+
+  * Every inclusion-maximal selected generator type has degree25,26,or27.
+  * All but at most one maximal type have degree27.
+  * Every nonmaximal selected type has degree at most24.
+  * If the exceptional maximal type exists, it has degree25or26 and a
+    critical maximal neighbor of full codegree12.
+  * Every disjoint-residual edge involves the exceptional type.
+  * At least one critical maximal type has full codegree at least13
+    with every other maximal type, and has codegree exactly13 with a
+    second critical maximal type.
+
+The separately proved dominated-residual-gap lemma (see
+round4/incidence_solver/DOMINATED_RESIDUAL_GAP.md) sharpens the residual
+counts: a dominated noncritical coordinate has residual degree at most
+t-2. Thus at55,13 the residual column degrees are14 on C, at most one
+column can have degree13 (it must be the unique exceptional maximal
+type of full degree26), and every remaining noncritical column has
+residual degree at most12. Both the degree-gap cut and this extra projection
+lemma use lexicographic minimum(M,n), or independently verified smaller-
+support cases; the earlier U-graph conclusions require only global minimum
+M and separation. At n=13 the established at-most12-coordinate result
+supplies the smaller-support premise as well.

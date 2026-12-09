@@ -1,0 +1,40 @@
+{
+  "all_hashes_checked": true,
+  "checks": [
+    {
+      "case": "full55",
+      "format": "GRAT",
+      "verified": true
+    },
+    {
+      "case": "q6_m28",
+      "format": "DRAT",
+      "verified": true
+    },
+    {
+      "case": "q6_m29",
+      "format": "DRAT",
+      "verified": true
+    },
+    {
+      "case": "q6_m30",
+      "format": "DRAT",
+      "verified": true
+    },
+    {
+      "case": "q7_m28",
+      "format": "DRAT",
+      "verified": true
+    },
+    {
+      "case": "q7_m29",
+      "format": "DRAT",
+      "verified": true
+    },
+    {
+      "case": "q7_m30",
+      "format": "DRAT",
+      "verified": true
+    }
+  ]
+}

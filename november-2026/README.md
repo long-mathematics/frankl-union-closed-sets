@@ -18,3 +18,5 @@ python3 verify_full55_grat_portable.py
 ```
 
 The portable verifier requires Python 3.11 or newer, MLton, and a C compiler. It checks input hashes, rebuilds the GRAT and DRAT checkers, verifies the main UNSAT certificate, and checks all six prerequisite certificates. Use the full release archives for execution. The packages directory exposes source and proof notes for browsing.
+
+[Conditioned coverage, dense-block transfer and early generator certificate sources](earlier). The two original generator archives are included in the certificate release.

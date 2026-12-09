@@ -1,0 +1,310 @@
+A STRICTER MINIMUM-COUNTEREXAMPLE BOUND VIA CRITICAL RESIDUAL COLUMNS
+Self-contained proof, independently audited within this session -- 24 November 2026
+
+CLAIM. If F is a separating union-closed counterexample of globally minimum
+member count M, on a ground set T of size n, then
+
+                         M >= 4n+3.
+
+This strengthens the classical M>=4n-1 bound. It is NOT a proof of Frankl's
+conjecture. No novelty claim is made. All mathematical steps are written below
+so that the argument can be audited independently of any SAT output. The proof
+uses no graph-search classification and no solver result. Audit within this
+session does not constitute external peer review.
+
+MINIMALITY. Minimum member count means minimum over all counterexamples on
+all finite ground sets, not just over one symmetry class or one support size.
+Separation can be obtained by identifying equal coordinate columns, without
+changing M or any remaining degree. One may also minimize support after M.
+The proof below does not require the empty set to belong to F. If desired,
+one may arrange this at the same M by replacing an inclusion-minimal nonempty
+member by empty; this decreases degrees and preserves union closure.
+
+NOTATION. d_x denotes the number of members containing x. An irreducible is a
+nonempty member not expressible as a union of two proper members. Let J be the
+collection of irreducibles. Every member is a union of irreducibles (and empty,
+if present, is the empty union). We write
+
+    M=2k+1,       C={x:d_x=k},
+    Z_x=union {A in F:x notin A},
+    K={T} union {Z_x:x in T},       R=F\K,
+    R_x={A in R:x in A}.
+
+The symbol K here is the crown, not a generator index set.
+
+LEMMA 1. M is odd; C is nonempty; every pair of distinct irreducibles omits
+a common critical coordinate; every irreducible omits at least two critical
+coordinates. In particular |C|>=3.
+
+Proof. Deleting an irreducible preserves union closure. If M were even, every
+degree would be at most M/2-1, and deleting an inclusion-minimal member would
+leave a smaller counterexample. A nontrivial counterexample has more than two
+members, so this deletion is nontrivial. Thus M=2k+1. If every degree were at
+most k-1, the same deletion would contradict minimality, so C is nonempty.
+
+Deleting one irreducible G leaves 2k members; an abundant coordinate in that
+family must be a critical coordinate omitted by G. Thus the top is not
+irreducible. Any collection of irreducibles can be deleted simultaneously,
+since no union of remaining members can equal a deleted irreducible. The top
+remains, so the remainder is nontrivial. Deleting two distinct irreducibles
+G,H leaves 2k-1 members; an abundant coordinate must have original degree k
+and occur in neither G nor H. If one irreducible omitted just one critical
+coordinate x, choosing another irreducible containing x would contradict this
+pair-deletion conclusion. Each critical coordinate belongs to an irreducible,
+so at least three critical coordinates are needed.                         QED
+
+LEMMA 2. The n+1 crown members are distinct and nonempty. Every irreducible
+lies in R. Moreover
+
+    |R|=2k-n,
+    |R_x|=k-n        for x in C,
+    |R_x|<=k-n-1     for x notin C.                           (1)
+
+Proof. A critical coordinate cannot be dominated by a noncritical coordinate,
+where a dominates b if every b-containing member contains a. Nor can one
+critical coordinate dominate another: their degrees are equal, and separation
+forbids equal columns. Therefore Z_a contains all of C when a is noncritical,
+and contains C\{a} when a is critical. The x-avoiding subfamily is nonempty
+because x is rare; its union Z_x belongs to F. Each Z_x is nonempty because
+it contains at least two critical points. The rows Z_x are pairwise distinct:
+a member separating x,y shows that one of these points belongs to one of
+Z_x,Z_y and not the other. None is T. Each crown row omits at most one critical
+point, so Lemma 1 shows that no crown row is irreducible.
+
+Every critical x occurs in exactly n crown rows, giving |R_x|=k-n. For a
+noncritical a, follow a chain of strict dominators to an undominated u. If b
+strictly dominates a, some member contains b but not a; writing it as a union
+of irreducibles gives an irreducible containing b but not a. This row lies in
+R, so |R_b|>|R_a|. An undominated u occurs in every Z_x with x!=u and in T,
+thus in n crown rows. If a was undominated, |R_a|=d_a-n<=k-n-1. Otherwise,
+strict increase along the domination chain gives |R_a|<|R_u|=d_u-n<=k-n.
+This proves (1).                                                          QED
+
+LEMMA 3. M>=4n-1. Put t=k-n. Then t>=n-1>=2. Define the graph P on C by
+
+    xy an edge iff R_x intersect R_y is empty.
+
+Every critical residual column has size t. Every noncritical residual column
+has size at most t-1. Residual rows, including irreducibles, have independent
+critical traces in P.
+
+Proof. For c in C, the c-avoiding family has k+1 members. Every crown row
+other than Z_c contains c, so this family lies in R union {Z_c}. By (1), each
+of its coordinate degrees is at most k-n+1. Minimum M implies it has an
+abundant coordinate. Hence ceil((k+1)/2)<=k-n+1, giving k>=2n-1.
+Since |C|>=3, n>=3 and t>=n-1>=2. The remaining assertions are (1) and the
+definition of P.                                                          QED
+
+STRUCTURAL TARGET. We will prove that P HAS AN ISOLATED VERTEX, for every
+minimum-member separating counterexample, regardless of whether M is near
+4n. This will give the claimed sharper numerical bound at the end.
+
+For a contradiction, ASSUME P has no isolated vertices. Put c=|C|. The next
+lemmas derive a contradiction using only t>=n-1, the residual bounds, and
+minimum-counterexample irreducibility properties.
+
+FACT A. Distinct critical coordinates have distinct residual columns R_x.
+Otherwise their incidences in all irreducibles would be identical, because
+J is contained in R, and taking unions would make their full columns
+identical, contrary to separation. Their residual columns all have size t.
+
+FACT B. A crown row containing critical x,y and omitting a third critical z
+must be Z_z. Every other crown row contains z, except Z_x or Z_y, which
+respectively omit x or y. More generally, the unique crown row with critical
+trace C\{z} is Z_z.
+
+FACT C. If an irreducible trace G intersect C and another irreducible trace
+H intersect C have a union containing an edge of P, then their union is
+exactly C\{z} for some z. Their actual union is not residual, so it is a
+crown row; Lemma 1 prohibits its containing all of C. Empty critical traces
+may be ignored in this statement.
+
+The next three lemmas do not require the standing no-isolated-vertex
+assumption; their proofs apply to the actual critical graph in any minimum
+counterexample.
+
+LEMMA 4. P has no triangle.
+
+Proof. Suppose x,y,z form a triangle. For every A in R_x and every
+y-containing irreducible G, A union G contains x,y and omits z. By Fact B
+it equals Z_z. If a coordinate u varies among rows of R_x, choose A_0
+containing u and A_1 omitting u. The identities A_0 union G=Z_z=A_1 union G
+force u into every y-containing irreducible. Consequently every member
+containing y contains u. The varying coordinate is not y. Since y is
+critical, this either contradicts d_u<d_y or makes the two equal-degree
+columns identical. Thus no coordinate varies, so all rows of R_x coincide,
+contrary to |R_x|=t>=2.                                                    QED
+
+LEMMA 5. P has no universal vertex.
+
+Proof. If x is universal, every row of R_x has critical trace {x}. Fix
+y in C\{x}. Any y-containing irreducible G omits x and at least one other
+critical coordinate. For any A in R_x, A union G contains an edge of P,
+so is a crown row. It still omits a critical coordinate; its critical
+trace, and hence its particular crown row Z_z, is determined by G alone,
+independently of A. If u varied among R_x rows, the same two-row argument
+as in Lemma 4 would force u into every y-containing irreducible. Here u
+is necessarily noncritical, contradicting d_u<d_y. Again |R_x|>=2 gives
+the required contradiction.                                               QED
+
+LEMMA 6 (PATH LEMMA). If x-y-z is a path in P with x!=z, then {y,z} is a
+vertex cover of P.
+
+Proof. Fact A and equal residual sizes give A in R_x\R_z. Such A contains
+x and omits y,z. Every y-containing irreducible G omits x,z. Thus A union G
+contains x,y and omits z, and equals Z_z by Fact B. Every point
+u in Z_z\A consequently lies in every y-containing irreducible, hence in
+every y-containing member. Critical maximality and separation force u=y:
+any other u would either have degree smaller than d_y or have an identical
+column. Conversely y is indeed in Z_z\A. Therefore
+
+                         Z_z=A union {y}.
+
+It follows that A has critical trace C\{y,z}. As a residual row, this
+trace is independent in P, proving that {y,z} covers every edge.            QED
+
+LEMMA 7. P is a perfect matching.
+
+Proof. It has no isolated vertices by the standing contradiction assumption. If a vertex y had two
+neighbors z,w, Lemma 6 would make both {y,z} and {y,w} vertex covers.
+Any edge not incident with y would then have to be zw. That edge is
+forbidden by Lemma 4. Hence all edges are incident with y; no isolated
+vertices then makes y universal, contrary to Lemma 5. Thus every degree
+is exactly one.                                                           QED
+
+Write c=2r and label the matched pairs {a_i,b_i}, i=1,...,r. By Lemma 1,
+c>=3, so r>=2. Let Gamma be the set of DISTINCT NONEMPTY critical traces
+of irreducibles. Every Gamma member is a partial transversal of the
+matching. Gamma covers C. Also for each ordered pair of distinct critical
+points x,y, some Gamma member contains x but not y: otherwise x would
+imply y globally, contradicting critical equality and separation.
+
+LEMMA 8. If r=2, no such Gamma exists.
+
+Proof. Its members are singletons or independent pairs. Its pair traces
+are among a_1a_2, a_1b_2, b_1a_2, b_1b_2. Any two pair traces intersect,
+since disjoint pairs cover C, prohibited by Lemma 1. Pairwise-intersecting
+edges in this K_{2,2} share a common vertex v. To generate Z_v, no such
+pair trace is usable, so singleton traces must cover C\{v}. They include
+both endpoints of the other matching edge. Their union is neither an
+independent trace nor a critical coatom, contradicting Fact C. If no pair
+traces exist, all four singleton traces are already needed and give the
+same contradiction.                                                       QED
+
+LEMMA 9. For r>=3, every Gamma member is a FULL transversal, of size r.
+
+Proof. Given nonempty A in Gamma, choose x in A and another Gamma member
+B containing x's matching partner. Fact C gives |A union B|=2r-1. Since
+both traces have size at most r, every nonempty trace has size r-1 or r.
+
+Suppose A has size r-1. Let A* consist of the matching partners of the
+r-1 points of A. Any Gamma trace B containing any x in A* has a union with
+A that contains an edge. Fact C gives |A union B|=2r-1. Since |A|=r-1
+and |B|<=r, B must be full and disjoint from A. It therefore contains
+EVERY point of A*. Thus, for any two points x,y in A*, an irreducible
+contains x if and only if it contains y. Taking unions makes their full
+coordinate columns identical, contrary to separation. Here |A*|=r-1>=2,
+so there are indeed two distinct points to compare.                         QED
+
+LEMMA 10. The only remaining possibility is r=3 and Gamma consists of the
+four words of one parity in the three-dimensional binary cube.
+
+Proof. Encode a full transversal by its r binary choices. For two distinct
+Gamma words, their union contains an edge; Fact C says it omits exactly
+one critical coordinate. Thus the words agree in exactly one position,
+and their Hamming distance is r-1.
+
+There are at least four distinct words. Indeed, for any two matched pairs,
+all four binary patterns must occur: omission of any pattern would give
+an implication between two critical coordinates in different pairs.
+For any four words, the sum of their six pairwise Hamming distances is
+6(r-1). Each position contributes at most four to this sum, so
+
+                         6(r-1)<=4r,
+
+giving r<=3. Lemma 8 has excluded r=2, so r=3. Distance two means all words
+have the same parity. There are exactly four words of either parity in
+{0,1}^3, and at least four words were required.                              QED
+
+LEMMA 11. The remaining four-trace possibility cannot lift to an actual
+family F.
+
+Proof. Any residual row is a union of irreducibles. If its critical trace
+contained two distinct Gamma words, it would contain an edge and could
+not be residual. Thus every residual critical trace is empty or one of
+the four Gamma words. Let w_1,...,w_4 be the respective nonempty group sizes.
+In the four parity words, the six critical coordinates occur in the six
+different unordered pairs of words. Every critical residual column has
+size t=k-n. Hence all six pair sums w_i+w_j equal t, giving
+
+                         w_1=...=w_4=t/2.
+
+If t is odd, this is already impossible by integrality. If t is even,
+c=6<=n and t>=n-1 imply t>=5, hence t>=6. Thus each group has at least
+three distinct rows.
+
+Choose two distinct rows A_0,A_1 in one group. They have the same critical
+trace, so a coordinate u in their symmetric difference is noncritical;
+say u belongs to A_0 but not A_1. For every row B in any of the other three
+groups, both A_0 union B and A_1 union B have the same critical coatom
+trace. They therefore equal the same crown row Z_z. This forces u into
+every such B. Thus
+
+    |R_u| >= 3t/2 > t-1,
+
+contrary to the noncritical residual bound (1).                             QED
+
+STRUCTURAL CONCLUSION. The assumption that P has no isolated vertices is
+impossible. Thus some critical coordinate x satisfies
+
+    R_x intersect R_y is nonempty for every other critical y.              (2)
+
+Equivalently, some critical residual column meets every other critical
+residual column. Also, Lemmas 4 and 6 show that P is either a matching plus
+isolated vertices, or a single star plus isolated vertices. It cannot be
+a perfect matching or a star spanning all critical vertices.
+
+FINAL NUMERICAL BOUND. Use the x in (2). Its avoiding section has k+1
+members. For critical y!=x, its residual contribution to that section is
+at most t-1, and Z_x adds one, giving a total at most t. Noncritical
+coordinates have at most t-1 residual occurrences and at most one crown
+occurrence, again at most t. The x-coordinate is absent. Therefore every
+coordinate in this smaller nontrivial union-closed family occurs at most
+t=k-n times. By minimum M,
+
+    ceil((k+1)/2) <= k-n,
+    k>=2n+1,
+    M=2k+1>=4n+3.
+
+This excludes both M=4n-1 and M=4n+1. No computer enumeration is used.
+
+ALTERNATIVE CHECK OF THE FINAL CODE STEP. Once all Gamma words are full,
+give each word weight proportional to its residual group size. All r binary
+coordinates are balanced, because the corresponding two critical degrees
+both equal t. With sign vectors v_i in {+1,-1}^r and weights p_i, the weighted
+mean is zero and v_i dot v_j=2-r for i!=j. Taking the inner product with v_i
+gives p_i=(r-2)/(2r-2). The word count must be 2+2/(r-2), leaving r=3 with
+four words, or r=4 with three words. The latter cannot have all three pair
+distances odd. This independently confirms the four-word argument.
+
+SCOPE. Combining this theorem with the established support threshold n>=13
+excludes any counterexample with at most 54 members: if such a counterexample
+existed, a globally member-minimum one would contradict the theorem. The first
+remaining member-minimal shell is M=55,n=13. It does not exclude that shell or
+larger families, and it does not resolve Frankl's conjecture. Recent literature
+has separately claimed the at-most-54 numerical range by computer-assisted
+methods, so this file makes no claim of numerical novelty.
+
+NEXT-SHELL CAUTION. At M=55,n=13, k=27 and t=14. The crown has14 rows;
+the residual has41 rows, critical degrees14, and noncritical degrees at most13.
+There are at least3 critical coordinates, NOT an unconditional lower bound of
+5 or7: those intermediate restrictions above were derived under the now-
+contradicted no-isolated-vertex assumption. The safe next-shell graph cuts are
+the structural conclusion (2), triangle-freeness, and the star-or-matching
+shape with isolated vertices. A smallest nonempty member has size3 or4 in the
+empty-normalized representation: R has41 rows, at least40 of them nonempty,
+while its13 column degrees are at most14. Minimum nonempty size5 would force
+at least200 residual incidences, exceeding13*14=182. The elementary count
+in this file gives6<=|J|<=40. Separate dual-generator arguments in this
+session improve the lower bound to9, and force minimum nonempty size3 when
+|J|=9; those extra arguments are not dependencies of the theorem proved here.
