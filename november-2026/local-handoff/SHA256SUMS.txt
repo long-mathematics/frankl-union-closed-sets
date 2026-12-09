@@ -1,0 +1,2 @@
+86071c70bdf085f5075f24e2ed454746dc7d406e50802f0b880486aa00ebf42b  frankl-local-handoff.tar.zst
+e999afdc40fe467cc73ad76937ecf2aaaf0134482fa8c8198b7dd8d8e7271ac9  frankl-local-campaign-sources.tar.zst
