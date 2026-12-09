@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-04",
+  "python_version": "3.12.16",
+  "universal_above_0_4_proved": false,
+  "concrete_target": "c_UC >= 4001/10000",
+  "verification_status": "All listed verifiers were run successfully by the primary agent in this session.",
+  "latent_pool": {
+    "exact_arithmetic": true,
+    "occupancy_states": 9625,
+    "n35_full_entropy_gain_interval": [
+      "1.97989528050634344",
+      "1.97989528050634345"
+    ],
+    "n35_sequential_gain_lower": "0.8117185",
+    "non_gram_eigenvalue": "-845/63558",
+    "local_normalized_covariance": "13/24",
+    "global_control": "1/2",
+    "p_0_42_n3550_sequential_gain_lower": "9.74067367",
+    "p_0_42_n3550_independent_loss_lower_all_parent_counts_ge2": "139.76526000",
+    "test_layers_are_union_closed": false
+  },
+  "isotonic": {
+    "exact_transport_certificates": 13120,
+    "strict_local_gain_lower_nats": "0.0459"
+  },
+  "pair_reserve": {
+    "exact_rational_checks": 7056,
+    "high_precision_entropy_checks": 984,
+    "mixture_checks": 40,
+    "precision_digits": 90,
+    "mpmath_version": "1.3.0"
+  },
+  "earlier_certificate_refinement": {
+    "frequency_cap": "9627289/25000000",
+    "decimal": "0.38509156",
+    "high_node_majorants": 28426,
+    "middle_node_majorants": 233,
+    "new_arithmetic_exact": true,
+    "underlying_published_certificate_assumed": true,
+    "new_lean_formalization": false
+  }
+}

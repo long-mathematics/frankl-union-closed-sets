@@ -1,0 +1,4 @@
+# Optional numerical diagnostics for capacity duality.
+numpy
+scipy
+

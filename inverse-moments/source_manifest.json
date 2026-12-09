@@ -1,0 +1,42 @@
+{
+  "retrieval_date": "2026-12-04",
+  "sources": [
+    {
+      "author": "Carlo Pagano",
+      "title": "The average 5-torsion in class groups of imaginary quadratic fields",
+      "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/average_5_torsion.pdf",
+      "sections_used": [
+        "1.1",
+        "1.2",
+        "Theorem C.31",
+        "Proposition C.34"
+      ],
+      "inspected_pdf_sha256": "766b23298f7ff32fe18f603384f8cd30033207bc286e1d7cbdb53d11e0f312b3",
+      "inspected_pdf_bytes": 1900324
+    },
+    {
+      "author": "Carlo Pagano",
+      "title": "The second moment of 3-torsion in class groups of imaginary quadratic fields",
+      "url": "https://github.com/google-deepmind/superhuman/blob/main/cohen_lenstra/second_moment_3_torsion.pdf",
+      "sections_used": [
+        "1.2",
+        "Lemma 2.5"
+      ],
+      "inspected_pdf_sha256": "00d9bf0014513479d8c938495f937d2e114adffd74a9cc6f0fc4cb847b8c642c",
+      "inspected_pdf_bytes": 973501
+    },
+    {
+      "author": "Abdulaziz E. Alsalem",
+      "title": "A Proof of the Inverse and Strong Littlewood Conjectures",
+      "url": "https://arxiv.org/pdf/2612.03970v1",
+      "sections_used": [
+        "Definition 2.1",
+        "Proposition 2.3",
+        "Theorem 3.1",
+        "Theorem 3.15",
+        "Corollary 3.17",
+        "Corollary 4.6"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-04",
+  "claim": "No universal union-closed frequency bound above 0.4 has been proved in this work.",
+  "checks": [
+    {
+      "script": "tensor_capacity/verify_tensor_capacity.py",
+      "exit_code": 0,
+      "output": "Exact zeta-character checks passed on 121 nonempty union-closed supports in 2^[3].\nExact scalar certificates passed.\n  endpoint gain interval: 0.008064130757086929 0.008064130757086929\n  surplus over .01 log(2) > 0.001132658951487476\nExact uniform-layer certificate passed: n=100,r=40,union size=54.\n  rigorous enclosing decimal interval: 0.632278995537 0.632278995538\nExact uniform-layer certificate passed: n=10000,r=4001,union size=5400.\n  rigorous enclosing decimal interval: 80.231849092089 80.231849092090\nIndependent numerical primal/dual diagnostics passed:\n  two-point cube log capacity= 0.7214357028936386 gain= -0.03819734348893189 duality residual= 0.0\n  four-point cube log capacity= 1.4428714057872774 gain= -0.07639468697786422 duality residual= 6.661338147750939e-16\n  four-point chain log capacity= 1.4569724202407341 gain= -0.06088357107906606 duality residual= 5.10702591327572e-15\n  cube product identity checked independently.\n"
+    },
+    {
+      "script": "tensor/verify_boolean_consistency.py",
+      "exit_code": 0,
+      "output": "PASS: exact Boolean and triangle consistency checks.\nPSD pair specification forces negative atom sum: -2/25\nSharp corrected pair intersection at p=.4: 1/15\nInteger vertex checks: 894\nFull triangle moments / reconstructed atoms per law: (512, 512) (512, 512)\nConditional average triple: 7/32 ; incorrect product of averages: 1/8\nExact monogamy entropy identity and XOR source-dependence example: PASS\nNo exclusion of the published witness or universal>.4 theorem is claimed.\n"
+    },
+    {
+      "script": "kernel_strengthening/verify_tensor_consistency.py",
+      "exit_code": 0,
+      "output": "PASS: exact tensor-control and marked-moment checks.\nFive-history law passes global correlation control rho=0.53.\nHorn pairing = -1/75 : law is not completely positive.\n25-history product law passes the same rho=0.53 cap.\nFive candidate absence means are all 0.6; covariance is PSD.\nTheir common-latent Horn cut fails by 1/300 in the rate moment form.\nThree-signal literal matrix is PSD and entrywise nonnegative;\nthe exact Boolean atomic cut is violated by 2/25 .\nSpecific uniform lift: 25 sets, all 625 pairwise unions verified;\nboth visible frequencies=0.4, but a private-bit frequency=24/25.\nNo universal union-closed frequency improvement is asserted.\n"
+    }
+  ],
+  "numerical_diagnostics": "SciPy primal/dual optimizations are diagnostic; scalar and layer margins and Boolean/PSD witnesses use exact rational arithmetic."
+}
+

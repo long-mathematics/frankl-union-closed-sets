@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-04",
+  "status": "Auxiliary theorems and explicit certificates verified; universal bound above 0.4 remains unproved.",
+  "checks": [
+    {
+      "name": "centered_surprisal_and_adaptive_coupling",
+      "script": "kernel_strengthening/verify_cohen_lenstra_bridge.py",
+      "result": {
+        "chunk_id": "c38aba",
+        "wall_time_seconds": 0.000052051,
+        "exit_code": 0,
+        "original_token_count": 179,
+        "output": "Exact centering, rectangular contrast, and PSD marginal-energy checks: PASS\nExact negative surprisal-kernel witness and parity obstruction: PASS\nJeffreys trace and full-cube linear positivity bottleneck: PASS\nExact rational scalar certificate: 0.00179 < gain < 0.00180 nats\nIts covariance parameter is exactly 5071999/24001999 (less than 1/2)\nFloating-point diagnostic trace (not the exact certificate):\n  step  0: P11=0.160080010000, penalized gain=-0.019703067084\n  step  1: P11=0.190348197344, penalized gain=-0.005030221800\n  step  2: P11=0.210808790828, penalized gain=+0.001798255557\n  step  5: P11=0.240653161970, penalized gain=+0.007319952550\n  step 20: P11=0.256643977715, penalized gain=+0.008099635084\n"
+      }
+    },
+    {
+      "name": "positive_marginal_repair",
+      "script": "coupling_repair/verify_positive_repair.py",
+      "result": {
+        "chunk_id": "16c21d",
+        "wall_time_seconds": 0.362260248,
+        "exit_code": 0,
+        "original_token_count": 124,
+        "output": "Exact positive/PSD/rank repair checks passed, including zero rows.\nExact .4001 repair witness passed.\n  fixed-reference proposal objective: [0.008082545094, 0.008082545095]\n  repair loss: [0.002572929853, 0.002572929854]\n  certified lower bound: [0.005509615241, 0.005509615242]\n  actual repaired gain: [0.008064625939, 0.008064625940]\nExact delta=.002, beta<=.0001 criterion passed for N>=2; margin > 9.640894890334833e-06\nExact Hall-defect and rare-class correlation obstruction checks passed.\n"
+      }
+    },
+    {
+      "name": "posterior_quantization_and_inverse_transfer",
+      "script": "littlewood/verify_inverse_transport.py",
+      "result": {
+        "chunk_id": "c32825",
+        "wall_time_seconds": 1.39964154,
+        "exit_code": 0,
+        "original_token_count": 145,
+        "output": "PASS: exact posterior, channel, and inverse-transfer checks.\nUniform-family reveal-order energy identities: 1530\nSharp posterior variance at p=.4: 1/25\nForced information at p=.4: 0.11849392256130019 0.11849392256130019\nTransported global correlation control: 1/6\nCP rank before/after transport: 5 5\nTransport input/output TV: 1/10 73/540\nModel penalized gain enclosure: 80.23184909208975 80.23184909208975\n1/400-TV penalty upper: 69.35216598806261\nCertified robustness margin: 10.879683104027128\nThe OR-compatible inverse classification and universal>.4 bound remain unproved.\n"
+      }
+    }
+  ],
+  "interpretation": "General theorems are supported by written proofs. Exact finite arithmetic checks support identities and explicit examples. The adaptive iterate trace is floating point and is not an exact certificate. A separate rational coupling is certified exactly."
+}
