@@ -1,0 +1,8 @@
+PRIMARY PREREQUISITE CHECK
+The published paper by Bojan Vuckovic and Miodrag Zivkovic, The 12-Element
+Case of Frankl's Conjecture (2017), states and proves the result for support
+at most12. Its Theorem2 treats exact12; the following argument extends to
+smaller supports. This confirms the scope of the recorded external theorem.
+Its computational proof was not independently rerun here.
+Source: https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf
+The locally downloaded PDF hash and access time are in source_record.json.

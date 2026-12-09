@@ -1,0 +1,51 @@
+AN EIGHT-POINT MINIMUM-SIZE INVARIANT
+24 November 2026, America/New_York
+
+Theorem. Let F be a nontrivial normalized union-closed family on at most
+eight active points. Suppose every nonempty member has size at least four
+and every point has frequency at most D. Write M=|F|. Then
+
+                         21M <= 40D+4.                         (1)
+
+This is a direct counting proof. It does not use minimality, a generator
+count, a solver, or a pending full55 result. If the support is smaller than
+eight, duplicate existing incidence columns to reach eight. This preserves
+member count, union closure and the frequency cap, and can only increase
+set sizes. Thus it suffices to consider full support V of size eight.
+
+Suppose first that a four-element set A belongs to F. Let N4 be the number
+of sets of size four, let p be the number of proper sets of size five,
+six or seven, and put
+
+ E = sum_{B in F, 0<|B|<8} (|B|-4).
+
+Every summand is nonnegative. The empty and top members give
+  M=N4+p+2,   p<=E,   sum_x d_x =4M+E <=8D.          (2)
+
+Count the four-element sets B by their union C=A union B, which must be
+an actual family member. C=A has just one such B; C=V has at most one,
+namely V\A. If C is proper and |C|=4+j, then j=1,2,3 and B\A=C\A.
+The number of possible B is at most binomial(4,j), namely4,6,4, each at
+most4j. Summing over these actual proper C gives
+  N4 <= 2+4E.
+Consequently M<=4+5E by (2), and substituting E<=8D-4M gives (1).
+
+If no four-element set exists, every proper nonempty member has size at
+least five. Hence5(M-2)+8<=8D, or5M<=8D+2. Since M>=2, multiplying
+this inequality by five gives21M<=40D+4 as well.
+
+The family{empty,{1,2,3,4},{5,6,7,8},V} has M4,D2 and attains equality.
+This example establishes equality is possible; no claim that the entire
+affine tradeoff is optimal for every D is made.
+
+Consequence: M29,D15 is impossible with this minimum-size condition,
+because609>604. The same argument excludes M30,D15 and M28,D14.
+Thus the isolated29-member M57 section, already known to need at least
+eight active points, has minimum nonempty size exactly three if its
+support is exactly eight. This does not exclude that remaining case.
+
+EightPointMinimumFourArithmetic.lean checks the algebra and the stated
+numerical exclusions. replay_eight_point_bound.py independently enumerates
+all4900 ordered pairs of four-subsets to check every union-fibre count,
+and directly checks generated example families and the equality attainer.
+These checks support the proof; the full counting argument is written here.

@@ -1,0 +1,774 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{microtype,enumitem}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal J}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\Ucal}{\mathcal U}
+\newcommand{\up}{\mathord\uparrow}
+\title{Invariants and exact searches for Frankl's conjecture\\
+\large A stronger minimum-counterexample bound and a compressed search}
+\author{Research working note}
+\date{24 November 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We derive the bound $M\ge4n+3$ for a separating counterexample to
+Frankl's conjecture having the globally minimum number $M$ of members,
+where $n$ is its support size. The proof is independent of SAT: it uses
+irreducible deletion, a distinguished collection of $n+1$ members, and a
+rigidity argument for a graph of disjoint residual incidence columns.
+We then derive additional constraints at $M=4n+3$ and an incidence-type
+representation that turns a search over set families into a finite Boolean
+problem. A maximal-filter counting inequality excludes eight irreducible
+generators and restricts the first nine-generator search to 129 possible
+point types. Independent DRAT checking confirms two earlier eight-generator
+UNSAT computations. The unrestricted conjecture remains unresolved, and no
+counterexample has been found. The proofs were cross-checked within this
+research session; this is a working note, not a claim of external peer
+review or priority.
+\end{abstract}
+
+\section{Scope, minimality, and the resulting search boundary}
+
+A finite family $\F\subseteq2^V$ is union-closed if $A\cup B\in\F$
+for every $A,B\in\F$. We require $V=\bigcup\F\ne\varnothing$.
+Write $d_x=|\{A\in\F:x\in A\}|$. A counterexample has
+$d_x<|\F|/2$ for every $x\in V$. The family is separating if distinct
+points have distinct incidence columns.
+
+Unless explicitly strengthened, minimality below means that $M=|\F|$
+is minimum over \emph{all} counterexamples on \emph{all} finite supports.
+Identical columns may be identified without changing $M$ or the retained
+frequencies, so a minimum counterexample can be taken separating.
+This is stronger than minimum size within a symmetry class or within a
+fixed support. The distinction is essential when applying Frankl to a
+smaller avoiding section.
+
+The classical minimum-counterexample bound is $M\ge4n-1$; Hu gives a
+short proof of the result attributed to Lo Faro and Roberts--Simpson
+\cite{hu}. We rederive that bound as an intermediate lemma and then prove
+$M\ge4n+3$. The established verification for $n\le12$ \cite{vz} gives
+the following consequence:
+\[
+ \text{a minimum counterexample must have } M\ge55;
+ \qquad M=55\Longrightarrow n=13.
+\]
+An October 2026 preprint by Bhattacharjee and Bhattacharya already reports
+the numerical range $M\le54$ through separately checked SAT computations
+\cite{bb}. Consequently we make no claim that this numerical range is
+new. The result developed here is a general, solver-independent
+minimum-counterexample inequality.
+
+For the later exact search we also minimize $n$ after $M$, and arrange
+$\varnothing\in\F$. If the empty set is absent, replacing an
+inclusion-minimal nonempty member by $\varnothing$ preserves closure,
+preserves $M$, and weakly decreases every frequency. We can then separate
+columns again. The main theorem in Sections 2--4 does not need this
+additional normalization.
+
+\section{Deletion and residual incidence bounds}
+
+An irreducible is a nonempty member not expressible as the union of two
+proper members. Let $\J$ denote the irreducibles. Every nonempty member is
+a union of irreducibles, by induction on inclusion. Deleting any collection
+of irreducibles preserves union closure.
+
+\begin{lemma}\label{lem:critical}
+For a separating minimum counterexample, $M=2k+1$ is odd. The set
+$C=\{x:d_x=k\}$ of critical points is nonempty. Any two distinct
+irreducibles omit a common critical point, and every irreducible omits
+at least two critical points. In particular $|C|\ge3$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+If $M$ were even, deleting an inclusion-minimal member would leave a
+smaller nontrivial union-closed family with every frequency at most
+$M/2-1$, still strictly below half its new size. The same argument shows
+that, when $M=2k+1$, some frequency equals $k$.
+
+Deleting one irreducible leaves $2k$ members. Its abundant point must
+have had degree $k$ and must be absent from the deleted member.
+In particular the top member is not irreducible. It remains present
+when any collection of irreducibles is deleted. Deleting two distinct
+irreducibles leaves $2k-1$ members, so an abundant point again had
+degree $k$ and belonged to neither deleted member.
+
+If an irreducible omitted just one critical point $x$, choose a different
+irreducible containing $x$. This contradicts the two-deletion conclusion.
+Every critical point occurs in an irreducible, so at least three critical
+points are necessary.
+\end{proof}
+
+Define the maximal avoiding members and the distinguished collection
+\[
+ Z_x=\bigcup\{A\in\F:x\notin A\},\qquad
+ \K=\{V\}\cup\{Z_x:x\in V\},\qquad \R=\F\setminus\K.
+\]
+For a coordinate $x$, write $\R_x=\{A\in\R:x\in A\}$.
+We call $\K$ the crown only to abbreviate this explicit definition;
+$\R$ need not be union-closed.
+
+Say that $b$ dominates $a$ if every member containing $a$ contains $b$.
+Strict domination means $a\ne b$. Separation makes strict domination
+a strict partial order on incidence columns.
+
+\begin{lemma}\label{lem:residual}
+The crown has $n+1$ distinct nonempty members and contains no irreducible.
+Writing $t=k-n$, we have
+\[
+ |\R|=2k-n,\qquad |\R_x|=t\quad(x\in C),\qquad
+ |\R_x|\le t-1\quad(x\notin C).
+\]
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+A critical point has maximum degree, so separation prevents it from
+being dominated by any distinct point. Therefore $Z_a$ contains
+$C\setminus\{a\}$ when $a\in C$, and contains all of $C$ otherwise.
+The avoiding section is nonempty and its union is in $\F$.
+Every $Z_a$ contains at least two critical points. Separation shows that
+$Z_a\ne Z_b$ for $a\ne b$, and $Z_a\ne V$.
+Each crown member omits at most one critical point, so Lemma
+\ref{lem:critical} excludes all irreducibles from the crown.
+Every critical point occurs in exactly $n$ crown members.
+
+For a noncritical $a$, follow strict dominators to an undominated point
+$u$. If $b$ strictly dominates $a$, a member containing $b$ but not $a$
+contains an irreducible with the same property. That irreducible lies in
+$\R$, so $\R_a\subsetneq\R_b$. An undominated $u$ occurs in $V$
+and every $Z_x$ with $x\ne u$, hence in exactly $n$ crown members.
+If $a$ itself is undominated, $|\R_a|=d_a-n\le k-n-1$.
+Otherwise strict increase along the domination chain gives
+$|\R_a|<|\R_u|=d_u-n\le k-n$.
+\end{proof}
+
+\begin{lemma}\label{lem:baseline}
+$k\ge2n-1$, so $M\ge4n-1$ and $t\ge n-1\ge2$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+For $c\in C$, the $c$-avoiding section has $k+1$ members and exactly
+one crown member, $Z_c$. By Lemma \ref{lem:residual}, every coordinate
+occurs in that section at most $t+1$ times. The section is nontrivial
+because $Z_c$ contains at least two critical points. Minimum $M$ gives
+\[
+ \left\lceil\frac{k+1}{2}\right\rceil\le k-n+1,
+\]
+which implies $k\ge2n-1$. Finally $n\ge|C|\ge3$.
+\end{proof}
+
+\section{A critical residual column meeting all the others}
+
+Define a graph $P$ on $C$ by
+\[
+ xy\in E(P)\quad\Longleftrightarrow\quad
+ \R_x\cap\R_y=\varnothing.
+\]
+Every residual member has an independent critical trace. Distinct
+critical residual columns are distinct: otherwise all irreducibles,
+and hence all their unions, would identify the two coordinates. They
+all have size $t$.
+
+The following rigidity observation will be used repeatedly. If every
+$y$-containing irreducible contains $u$, then every $y$-containing
+member contains $u$. For critical $y$, maximal degree and separation
+force $u=y$. Also, a crown row omitting a specified critical point $z$
+is necessarily $Z_z$.
+
+\begin{lemma}\label{lem:graph}
+$P$ has no triangle and no universal vertex. If $x-y-z$ is a path with
+$x\ne z$, then $\{y,z\}$ is a vertex cover of $P$.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Suppose $x,y,z$ form a triangle. For any $A\in\R_x$ and any
+$y$-containing irreducible $G$, the union $A\cup G$ contains $x,y$
+and omits $z$. It is not residual, and hence equals $Z_z$.
+If a coordinate $u$ varied across $\R_x$, the identities
+$A\cup G=Z_z$ would force $u$ into every $y$-containing irreducible.
+Here $u\ne y$, contradicting rigidity. Thus all rows of $\R_x$
+would coincide, contrary to $t\ge2$.
+
+If $x$ is universal, every $\R_x$ row has critical trace $\{x\}$.
+Fix $y\ne x$. A $y$-containing irreducible $G$ omits $x$ and at least
+one other critical point. For every $A\in\R_x$, $A\cup G$ is a
+crown row whose proper critical trace is fixed by $G$, independently
+of $A$. It is therefore one fixed $Z_z$. Variation across $\R_x$
+again contradicts rigidity.
+
+For the path claim, distinct equal-size columns give
+$A\in\R_x\setminus\R_z$. Both $A$ and every $y$-containing
+irreducible omit $z$, so $A\cup G=Z_z$. Every point of $Z_z\setminus A$
+therefore belongs to all such irreducibles. Rigidity gives
+$Z_z=A\cup\{y\}$. Thus the residual row $A$ has critical trace
+$C\setminus\{y,z\}$, which is independent. This proves the
+vertex-cover assertion.
+\end{proof}
+
+\begin{theorem}\label{thm:isolate}
+The graph $P$ has an isolated vertex. Equivalently, some critical
+residual column meets every other critical residual column.
+\end{theorem}
+\nopagebreak[4]
+\begin{proof}
+Suppose $P$ has no isolates. If a vertex $y$ has two neighbors $z,w$,
+both $\{y,z\}$ and $\{y,w\}$ cover every edge. An edge not incident
+with $y$ would then be $zw$, forbidden by triangle-freeness. Thus $y$
+would be universal, also impossible. Consequently $P$ is a perfect
+matching. Write $|C|=2r$, with matched pairs $\{a_i,b_i\}$.
+Since $|C|\ge3$, $r\ge2$.
+
+Let $\Gamma$ be the distinct nonempty critical traces of irreducibles.
+They are partial transversals of the matching. They separate every
+ordered pair of critical points; an absent separation would give a
+forbidden implication. If two such traces have a union containing a
+matching edge, their actual union is a crown member. Pair deletion
+prevents this union from covering $C$, so its critical trace is
+exactly $C\setminus\{z\}$ for some $z$.
+
+First exclude $r=2$. The two-point traces are edges of $K_{2,2}$.
+They pairwise intersect, since disjoint traces would cover $C$.
+Pairwise-intersecting edges of $K_{2,2}$ share a vertex $v$.
+To generate $Z_v$, only singleton traces can be used; these must
+include both endpoints of the other matching edge. Their union
+contains an edge but has size two rather than the required three.
+If no two-point traces exist, the same contradiction follows directly.
+
+Now let $r\ge3$. A nonempty trace $A$ can be united with a trace
+containing the partner of one of its points. Their union has size
+$2r-1$, so $|A|\ge r-1$. Suppose $|A|=r-1$, and let $A^*$ be the
+partners of its points. Every trace containing any point of $A^*$
+must have size $r$ and be disjoint from $A$, hence must contain all
+of $A^*$. Since $|A^*|\ge2$, two distinct critical coordinates then
+have identical irreducible incidences, a contradiction. Thus every
+trace is a full transversal.
+
+Encode these transversals as binary words of length $r$. Two distinct
+words agree in exactly one position, because their union omits exactly
+one critical point. Their Hamming distance is $r-1$. Ordered separation
+requires all four patterns on any two positions, so there are at least
+four words. For four words the sum of the six pairwise distances is
+$6(r-1)$, while each position contributes at most four. Hence
+$6(r-1)\le4r$, giving $r\le3$. We are left with $r=3$ and exactly
+the four words of one parity in the three-dimensional cube.
+
+Every residual critical trace is now either empty or one of those four
+words: a union containing two different words contains a matching edge.
+Let their four group sizes be $w_1,\ldots,w_4$. The six critical
+coordinates occur in the six different pairs of groups. Since every
+critical residual column has size $t$, all six pair sums equal $t$,
+so every $w_i=t/2$. If $t$ is odd this is impossible. If $t$ is even,
+$n\ge6$ and $t\ge n-1$ imply $t\ge6$.
+
+Take two distinct rows in one group. A coordinate $u$ on which they
+differ is noncritical. Union with any row of any other group produces
+the same crown member for both choices. Thus $u$ occurs in every row
+of all three other groups, giving
+\[
+ |\R_u|\ge\frac{3t}{2}>t-1,
+\]
+contrary to Lemma \ref{lem:residual}. This excludes the last possibility.
+\end{proof}
+
+\section{The stronger bound and its first remaining case}
+
+\begin{theorem}\label{thm:main}
+A separating counterexample of globally minimum member count satisfies
+\[
+ \boxed{M\ge4n+3.}
+\]
+\end{theorem}
+\nopagebreak[4]
+\begin{proof}
+Choose an isolated critical vertex $x$ from Theorem \ref{thm:isolate}.
+In its avoiding section, a different critical coordinate loses at least
+one residual occurrence and gains exactly one crown occurrence, so has
+degree at most $t$. A noncritical point has at most $t-1$ residual
+occurrences and at most one crown occurrence, again at most $t$.
+Minimum $M$ therefore gives
+\[
+ \left\lceil\frac{k+1}{2}\right\rceil\le t=k-n,
+ \qquad k\ge2n+1,
+\]
+which proves the assertion.
+\end{proof}
+
+Let $\Ucal$ be the undominated coordinates, namely the points whose
+incidence columns are maximal under inclusion. All critical points
+are in $\Ucal$. Distinct points of $\Ucal$ occur together in exactly
+$n-1$ crown rows. Every other coordinate is dominated by one in
+$\Ucal$.
+
+\begin{lemma}\label{lem:maxedge}
+In the residual disjointness graph on $\Ucal$, every noncritical
+vertex is an endpoint of every edge. Some critical vertex is isolated
+in this larger graph.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+Suppose $uv$ is an edge and a noncritical $w\in\Ucal$ differs from
+both endpoints. The crown row $Z_w$ contains $u,v$. Choose irreducibles
+$G,H\subseteq Z_w$ containing $u,v$, respectively. They are distinct,
+and their union is nonresidual. The unique crown row omitting $w$ is
+$Z_w$, so $G\cup H=Z_w$. But $Z_w$ contains all critical points,
+contradicting pair deletion.
+
+If there are at least three noncritical undominated points there are
+no edges. If there are two, only their mutual edge is possible.
+In both cases every critical point is isolated. If there is exactly
+one, say $w$, all edges are incident with it. An irreducible containing
+$w$ ensures $\R_w\ne\varnothing$. It cannot be adjacent
+to every critical point: then a residual row containing $w$ has no
+critical point, and its union with a critical-containing irreducible
+would contain an edge while still omitting at least two critical
+points. Such a union is neither residual nor crown. Thus some
+critical point is isolated. If there are no noncritical undominated
+points, use Theorem \ref{thm:isolate}.
+\end{proof}
+
+\begin{proposition}\label{prop:first}
+Suppose $M=4n+3$. There is a critical $x$ meeting every other
+undominated residual column, and a critical $y$ with
+$|\R_x\cap\R_y|=1$. There is at most one noncritical undominated
+point, and its degree, if it exists, is $2n$ or $2n-1$.
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+Here $k=2n+1$ and $t=n+1$. Choose $x$ as in Lemma
+\ref{lem:maxedge}. All degrees in its avoiding section are at most
+$t$: for another undominated $y$ the exact count is
+\[
+ d_y-(n-1)-|\R_x\cap\R_y|\le d_y-n\le t,
+\]
+and dominated points are bounded by their undominated dominators.
+The section has $2n+2=2t$ members, so equality is attained by an
+undominated coordinate. Equality forces it to be critical and its
+residual intersection with $x$ to have size one.
+
+For any $u\in\Ucal$, put $\delta_u=k-d_u$. Its avoiding section
+has $k+1+\delta_u=2t+\delta_u$ members and every degree at most
+$t+1$. Minimality gives $\delta_u\le2$. If $u$ is noncritical,
+an abundant undominated coordinate $v$ must attain $t+1$ in that
+section. The exact count
+\[
+ t+1-\delta_v-|\R_u\cap\R_v|
+\]
+then forces $v$ critical and $\R_u\cap\R_v=\varnothing$.
+Lemma \ref{lem:maxedge} prevents a second noncritical undominated
+point, since it would not be an endpoint of this edge.
+\end{proof}
+
+At $M=55,n=13$ the crown has 14 rows, the residual has 41 rows,
+critical residual degrees are 14, and other residual degrees are at
+most 13. The distinguished pair has full joint counts
+\[
+ (\text{neither},\ x\text{ only},\ y\text{ only},\ \text{both})
+   =(14,14,14,13).
+\]
+A nonempty member has size at least three: a singleton gives an
+injection from avoiding to containing members, while a two-point
+member $\{a,b\}$ gives $|\F_{11}|\ge|\F_{00}|$ and hence
+$d_a+d_b\ge M$. The minimum nonempty size here is at most four,
+since at least 40 nonempty residual rows of size five would require
+200 incidences, exceeding $13\cdot14=182$.
+
+\section{Exact dual representation and generator bounds}
+
+For the normalized search let $G_1,\ldots,G_g$ be the actual
+irreducibles and $\varnothing\in\F$. A point $x$ has type
+\[
+ T_x=\{i\in[g]:x\in G_i\}.
+\]
+Separation makes these $n$ nonempty types distinct. Let $\Hcal$ be
+the selected types, and let $\D$ be their union closure, including
+the empty union. For $U\in\D$ set
+\[
+ A_U=\{T\in\Hcal:T\not\subseteq U\}.
+\]
+These are precisely the distinct members of $\F$. To check this,
+write $c(W)$ for the union of all selected types contained in $W$.
+The union of generators with indices in $S$ is $A_{c([g]\setminus S)}$;
+conversely $A_U$ is the union of generators outside $U$.
+Distinct $U,V\in\D$ are distinguished by a selected type contained
+in one but not the other. Consequently
+\[
+ |\D|=M,\qquad d(T)=M-|\up T|,
+ \qquad \up T=\{U\in\D:T\subseteq U\}.
+\]
+Original implication between two point columns is exactly inclusion
+between their types. Undominated points are the maximal selected types.
+Under secondary support minimality every selected type is irreducible
+in $\D$: otherwise deleting that type leaves $\D$ unchanged and
+deletes an original coordinate injectively, producing a smaller support.
+
+\begin{proposition}\label{prop:typebound}
+Let $h=\max_{T\in\Hcal}|T|$, let $s$ be the minimum nonempty
+original member size, and put $\ell=\lceil\log_2 n\rceil$.
+For distinct maximal selected types $T,R$,
+\[
+ |T\cup R|\le g-\ell.
+\]
+Moreover
+\[
+ s(g-h)\le(n-1)(g-\ell-h),
+ \qquad
+ g-h\ge\left\lceil\frac{(n-1)\ell}{n-1-s}\right\rceil
+ \quad(n-1>s).
+\]
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+Every selected type has principal-filter size at least $k+1$.
+The other $n-2$ selected types and the empty member lie outside both
+filters of two distinct maximal types. Therefore
+\[
+ |\up T\cap\up R|
+ \ge2(k+1)-\bigl(M-(n-1)\bigr)=n.
+\]
+There are at most $2^{g-|T\cup R|}$ subsets of $[g]$ containing
+$T\cup R$, proving the first inequality. A unique maximal selected
+type would be $[g]$ and have filter size one, impossible.
+
+Fix a type $T_0$ of size $h$. Each other selected type is contained
+in a maximal type and thus has at most $g-\ell-h$ indices outside
+$T_0$. Each of the $g-h$ outside generator indices occurs in at least
+$s$ selected types. Counting those incidences gives the displayed
+inequality and its rearrangement.
+\end{proof}
+
+Knill proves Frankl for families admitting a generating family of
+maximum point incidence at most two \cite{knill}; hence a counterexample
+has $h\ge3$. Also
+\[
+ M-d(T)\le2^{g-|T|},\qquad
+ h\le g-\lceil\log_2(k+1)\rceil.
+\]
+Together with $M\ge4n+3$ and $n\ge13$, these imply $g\ge9$ for
+a normalized minimum counterexample. Indeed if $g\le8$, then $h\ge3$
+forces $M\le63$, hence $13\le n\le15$. The bound in Proposition
+\ref{prop:typebound}, using $s\ge3$, gives $g-h\ge6$ in each of
+these three cases, so $h\le2$, a contradiction.
+
+At $M=55,n=13,g=9$, the same inequality gives $h\le3$, and Knill
+forces $h=3$. Thus there are only
+\[
+ \binom91+\binom92+\binom93=129
+\]
+possible point types. We select 13 of them.
+
+\begin{proposition}\label{prop:size3}
+In the nine-generator case just described, some generator has size three.
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+If every generator had size at least four, the incidence inequality
+for any selected triple $T_0$ would read
+$4(9-3)\le12(9-4-3)$, with equality on both sides.
+Every other selected type would have exactly two indices outside
+$T_0$. Thus any two selected triples meet in exactly one index.
+If there are $r$ triples, total incidence is at most $26+r$ but at
+least 36, so $r\ge10$. Their incidence vectors have Gram matrix
+$2I_r+J_r$, of rank $r$, but lie in dimension nine. This is impossible.
+\end{proof}
+
+\section{Further exact reductions for the nine-generator case}
+
+The following reductions use secondary support minimality, in addition
+to minimum $M$. They are useful because they sharply restrict the
+maximal selected types before any frequency clauses are solved.
+
+\begin{lemma}\label{lem:edges}
+Every coordinate of a minimum-$(M,n)$ counterexample has at least three
+internal Boolean-cube edges. A strict domination of one coordinate by
+another increases its full frequency by at least three.
+\end{lemma}
+\nopagebreak[4]
+\begin{proof}
+For a coordinate $v$, let
+$P_v=\{S\in\F:v\notin S,\ S\cup\{v\}\in\F\}$,
+$e_v=|P_v|$, and $e_{vx}=|\{S\in P_v:x\in S\}|$.
+Deleting $v$ and identifying duplicate rows leaves $M-e_v$ members,
+with $x$-frequency $d_x-e_{vx}$. An injective projection would violate
+minimum support, so $e_v>0$. Minimum $M$ then supplies $x\ne v$ with
+\[
+ e_v-2e_{vx}\ge \Delta_x:=M-2d_x\ge1.
+\]
+We claim $e_{vx}>0$. Otherwise the union $L$ of $P_v$ omits $x$.
+It is itself in $P_v$. An $x$-containing member avoiding $v$ could
+be united with $L$ to produce an $x$-containing member of $P_v$,
+impossible. Thus $x$ implies $v$. Every one of the $e_v$ paired
+upper rows contains $v$ but not $x$, so
+$d_v-d_x\ge e_v$, and
+$\Delta_x=\Delta_v+2(d_v-d_x)>e_v$, another contradiction.
+Hence $e_v\ge\Delta_x+2\ge3$.
+
+If $a\ne b$ and $a$ implies $b$, every paired $b$-upper row omits $a$: the lower
+row omits $b$, and the two rows differ only at $b$. Thus
+$d_b-d_a\ge e_b\ge3$.
+\end{proof}
+
+In the first case $M=55,n=13$, this means that maximal selected types
+have filter size 28, 29, or 30, with at most one noncritical maximal
+type, while every nonmaximal selected type has filter size at least 31.
+
+\begin{proposition}\label{prop:seven}
+At $M=55,n=13,g=9$, there are at least seven maximal selected types
+and at least six critical types.
+\end{proposition}
+\nopagebreak[4]
+\begin{proof}
+Write $m$ for the number of maximal types and $a$ for the number of
+those having size three. The others have size two: a maximal singleton
+would give a singleton original generator. Maximal triples pairwise
+intersect, by Proposition \ref{prop:typebound}. Every generator index
+belongs to at most $m-2$ maximal types, since all but at most one of
+them are critical and each irreducible omits at least two critical points.
+
+Call an index private if it occurs in exactly one maximal type $T$.
+Because $T$ is irreducible in $\D$, choose $w\in T$ absent from every
+proper selected subtype of $T$. A private index cannot equal $w$:
+it would occur in only the selected type $T$, giving an original
+singleton generator. A maximal pair cannot have a private index,
+since an index in it can occur in at most the pair and its singleton.
+
+For a maximal triple, a private index $v\ne w$ forces the selected
+types $\{v\}$ and $T\setminus\{w\}$, to attain original generator
+size at least three. A second private index would force the other
+singleton in that selected pair, making the pair reducible.
+Thus each maximal triple has at most one private index, and every
+private index costs two distinct nonmaximal selected types. If their
+number is $p$, then
+\[
+ p\le a,\qquad 2p\le13-m.\tag{*}
+\]
+
+If $m\le4$, each of the nine indices has maximal-type multiplicity
+at most two. Thus total maximal incidence is $18-p\le3m$, whereas
+$p\le m$. This forces $m\ge5$.
+
+For $m=5$, let $p,q,r$ count indices of multiplicities one, two,
+and three. Total maximal incidence is $10+a$, so
+\[
+ p=8-a+r,\qquad q+2r=1+a,\qquad p\le\min(a,4).
+\]
+Values $a\le3$ are impossible. If $a=4$, these equations give
+$r=0,q=5$, providing at most five pair intersections for four
+pairwise-intersecting triples, which need six. If $a=5$, then
+$r\le1$ and the total pair-intersection count is
+$q+3r=6+r\le7<10$.
+
+For $m=6$, let $p,q,r,s$ count multiplicities one through four.
+Then
+\[
+ p=6-a+r+2s\le\min(a,3),\qquad
+ q+2r+3s=3+a.
+\]
+The total intersection count between maximal types, counted with
+multiplicity, is $D=q+3r+6s=3+a+r+3s$. At least $\binom a2$ of
+these must be triple--triple intersections. We check the possibilities.
+\begin{itemize}[leftmargin=*,itemsep=3pt]
+\item $a\le2$ gives $p\ge4$, impossible.
+\item $a=3$ forces $p=3,q=6,r=s=0$. Each triple has one private
+index; the three required triple intersections consume all their
+shared incidences. The other three double indices support the three
+maximal pairs, forming a separate triangle. Each of those indices
+needs its singleton selected to reach original generator size three.
+These three singleton types are additional to the six nonmaximal
+types forced by the private indices, but only seven slots are available.
+\item $a=4$ gives $s=0,r\le1$. If $r=0$, the triples have ten shared
+incidences but need twelve to realize their six pair intersections.
+If $r=1$, they have nine shared incidences. These must be the common
+index of three triples and three double indices joining the fourth
+triple to each of them. The remaining two double indices belong to
+both maximal pairs, making those pairs identical.
+\item $a=5$ gives $r+2s\le2$. Enough intersection capacity exists
+only for $(r,s)=(2,0)$ or $(0,1)$, giving $D=10$ or 11. The sole
+maximal pair has two nonprivate indices, consuming at least two
+intersection incidences that are not triple--triple. Fewer than ten
+remain.
+\item $a=6$ gives $r+2s\le3$, so $D=9+r+3s\le13<15$.
+\end{itemize}
+Thus $m\ge7$. At most one maximal type is noncritical, so $|C|\ge6$.
+\end{proof}
+
+\section{Encoding, certificates, and the remaining work}
+
+The SAT encoding uses selectors $X_T$ for point types and $Y_U$ for
+members of $\D$, for $U\subseteq[g]$. Exact generation is expressed by
+\[
+ Y_U\ \Longleftrightarrow\
+ \bigwedge_{i\in U}\ \bigvee_{\substack{T\subseteq U\\i\in T}}X_T.
+\]
+This equivalence, including both directions, is essential. We require
+$\sum X_T=13$, $\sum Y_U=55$, and filter size at least 28 for each
+selected type. Additional clauses implement proved minimality
+invariants and valid permutation symmetries. Every SAT assignment is
+replayed directly by constructing the family and checking every pairwise
+union and every frequency. UNSAT certificates are checked against the
+actual saved CNF by a separate program.
+
+A critical type cannot be a singleton. If $T=\{i\}$ is critical,
+adding $i$ injects the $k$ dual members avoiding $i$ into its $k+1$
+containing members. Every other irreducible selected type containing
+$i$ must be one of the single unpaired members; otherwise it is a union
+of $\{i\}$ and a proper member. Thus $G_i$ would have at most two
+points. Therefore the distinguished critical pair from Proposition
+\ref{prop:first}, in the nine-generator search, has one of six shapes:
+\[
+ (|T|,|R|,|T\cap R|)
+ \in\{(2,2,0),(2,2,1),(2,3,0),(2,3,1),(3,3,1),(3,3,2)\}.
+\]
+The pair has $|\up T|=|\up R|=28$ and
+$|\up(T\cup R)|=14$. Its two-filter complement has exactly 13
+members: the eleven other selected types, the empty member, and one
+additional member. This is a further exact description of the case
+being searched, rather than an assumption about generic set families.
+
+The two eight-generator runs returned UNSAT: the $M=51$ instance in
+82.44 seconds and the $M=55$ instance in 39.73 seconds. Both original
+DRAT certificates were independently verified by \texttt{drat-trim}.
+These computations are superseded mathematically by Proposition
+\ref{prop:typebound}, but remain useful independently checked
+regression cases. The unrestricted $M=55,n=13,g=9$ run reached its
+180-second deadline and returned UNKNOWN.
+
+The distinguished-pair split gave the following results. Every listed
+UNSAT certificate, including its compact trimmed version, was
+independently checked against the exact saved CNF. The two UNKNOWN
+cases used the stronger $|C|\ge6$, $|\Ucal|\ge7$ constraints.
+\begin{center}
+\begin{tabular}{ccccl}
+\toprule
+$|T|$ & $|R|$ & $|T\cap R|$ & Solver seconds & Status\\
+\midrule
+2 & 2 & 0 & 90-second limit & UNKNOWN\\
+2 & 2 & 1 & 90-second limit & UNKNOWN\\
+2 & 3 & 0 & 33.76 & Checked UNSAT\\
+2 & 3 & 1 & 25.37 & Checked UNSAT\\
+3 & 3 & 1 & 25.57 & Checked UNSAT\\
+3 & 3 & 2 & 21.29 & Checked UNSAT\\
+\bottomrule
+\end{tabular}
+\end{center}
+The exact source snapshots and manifests retain the cut profile of
+each run: the four UNSAT runs used the proved lower bounds of either
+four critical/five maximal types or six critical/seven maximal types.
+A separate review checked the frozen encoder's equivalences, private
+witness constraints, and permutation symmetries.
+
+The resulting conditional conclusion is precise: if a minimum
+counterexample exists at $M=55,n=13,g=9$, every critical pair with
+residual intersection one has two incidence types of size two.
+In particular, the critical isolated endpoint supplied by the
+structural theorem lies in exactly two irreducible generators.
+The two remaining patterns have representatives
+$\{1,2\},\{3,4\}$ and $\{1,2\},\{1,3\}$.
+The nine-generator case is not excluded.
+
+\subsection*{A direct model without a generator restriction}
+
+There is also a substantially smaller encoding of the entire normalized
+$55$-member case. Use the critical pair $x,y$ from Proposition
+\ref{prop:first} and put $W=V\setminus\{x,y\}$, of size 11. Take
+complements of all family members. The four blocks, indexed by the
+absence bits of $x,y$, have sizes
+\[
+ (|\mathcal L|,|\mathcal R'|,|\mathcal S|,|\mathcal T|)
+       =(13,14,14,14).
+\]
+Here the blocks have absence bits $00,01,10,11$, respectively, and
+their displayed members are their traces on $W$.
+
+Order $W$ by coordinate implication. The $\mathcal L$ block is
+exactly the empty set, the eleven principal downsets of this order,
+and one further downset $Q$. These thirteen traces are distinct.
+The reason is that the complements of the eleven crown rows $Z_z$
+for $z\in W$ are precisely those principal downsets, the top family
+member contributes the empty complement, and the residual common
+row contributes $Q$. Every trace in all four blocks is a downset.
+Any finite implication order can be naturally labelled by a linear
+extension, so imposing that labelling is a valid symmetry reduction.
+
+All intersections are imposed exactly. Intersecting any block with
+$\mathcal L$ lands in $\mathcal L$; each other block is internally
+intersection-closed; and the three remaining rules are
+\[
+ \mathcal R'\cap\mathcal S\to\mathcal L,\qquad
+ \mathcal R'\cap\mathcal T\to\mathcal R',\qquad
+ \mathcal S\cap\mathcal T\to\mathcal S.
+\]
+Each arrow means that every intersection of one member of each input
+block belongs to the output block. Additional clauses impose the
+exact row counts, distinctness, empty original member, minimum
+nonempty size three, and all original coordinate frequencies at most
+27. Thus a SAT assignment decodes to an actual counterexample;
+every normalized minimum counterexample of size 55 has such a model.
+No bound on $g$ is used.
+
+The base encoding has 32,444 variables and 475,363 clauses and reached
+its 90-second wall deadline with status UNKNOWN. Four small checks,
+including a positive 16-member Boolean family and a closure-specific
+negative case, passed; a separate audit checked the completeness of
+the normal form and the encoder.
+% FULL55_STATUS_BEGIN
+The frequency-band version has 50,010 variables and 510,570 clauses.
+It also returned UNKNOWN at its 90-second deadline. Thus neither
+direct run excludes the 55-member case, and neither produced a
+counterexample. The exact CNFs, variable maps, source, audits, and
+statuses are preserved for longer local runs.
+% FULL55_STATUS_END
+
+
+
+The general nine-generator problem is only the first generator count.
+With the empty set normalization, there can be as many as
+$M-n-2=40$ irreducibles at $M=55,n=13$, because all 14 nonempty crown
+rows are reducible. Excluding any fixed number of cases does not bound
+the size of an arbitrary counterexample. A full proof still needs a
+structural argument valid beyond all finite search thresholds, or a
+complete reduction to finitely many cases. No such reduction has been
+obtained here.
+
+\section*{Verification and provenance}
+
+The mathematical argument was checked independently by three parallel
+reasoning threads in this session, with the global minimum-member
+hypothesis distinguished from support minimality throughout. This is
+not formal verification in a proof assistant. The archive contains
+the complete working derivations, encoder source snapshots, exact
+search statuses, independent graph checks, CNF files, compressed DRAT
+certificates for the two checked eight-generator cases, and proof-check
+logs with hashes and checker revision. A timeout or terminated process
+is never reported as an exclusion.
+
+\begin{thebibliography}{9}
+\bibitem{hu} Y. Hu, \emph{On the union-closed sets conjecture},
+arXiv:1706.06167; Discrete Mathematics 346 (2023), 113430.
+\url{https://arxiv.org/abs/1706.06167}.
+\bibitem{vz} B. Vu\v ckovi\'c and M. \v Zivkovi\'c,
+\emph{The 12-element case of Frankl's conjecture},
+IPSI Transactions on Internet Research 13(1) (2017).
+\url{https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf}.
+\bibitem{knill} E. Knill, \emph{Graph Generated Union-closed Families
+of Sets}, arXiv:math/9409215.
+\url{https://arxiv.org/abs/math/9409215}.
+\bibitem{bb} D. Bhattacharjee and U. Bhattacharya,
+\emph{Attaining the entropy limit for union-closed families},
+preprint and verification archive, version 1.2.1, 25 October 2026.
+\url{https://doi.org/10.5281/zenodo.23645724}.
+The numerical small-family result is cited as a reported preprint result;
+its external certificates were not rerun in this session.
+\end{thebibliography}
+\end{document}

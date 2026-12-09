@@ -1,0 +1,114 @@
+FULL55 PROOF SCOPE AND DEPENDENCY AUDIT
+24 November2026 (America/New_York)
+
+The CaDiCaL run full55_ordered_cadical_7200 reported UNSAT after6723 seconds.
+Its input SHA-256 is
+79f68db0ee36f9c90061b41eb9d8525ad72113c0279a92915d77b75c455047b2.
+The raw proof is3153747309 bytes. This note does not accept that outcome
+until an independent certificate against this exact CNF is accepted.
+For the original DRAT route, require successful raw AND trimmed checks.
+A separate GRAT route requires the extracted-ML gratchk implementation
+to validate both generated GRAT files against this CNF; conversion alone
+is not verification. full55_acceptance.py records the accepted format.
+
+MATHEMATICAL SCOPE
+
+Choose a globally member-minimum counterexample, then minimize its support,
+and normalize it to contain empty. The frozen working proof gives odd M
+and M>=4n+3. With the recorded12-point theorem, a minimum counterexample
+of size at most56 would have M55,n13. The full55 model is a necessary
+normal form for that case. It does not assume all arbitrary55-member
+families satisfy the same additional minimality constraints.
+
+The model does not fix the generator count. It includes the previously
+proved LOWER bound g>=11; all higher counts remain represented. The new
+g11 critical-pair certificates and the new maximal9 census are NOT premises
+of this CaDiCaL input. In particular there is no circular dependence on
+the current full55 result.
+
+DEPENDENCY CHAIN AND AUDIT
+
+1. Frozen exact complement-block representation. The distinguished critical
+pair has original counts(neither,x-only,y-only,both)=(14,14,14,13).
+The both-containing block has the12 appropriate crown rows and the one
+common residual member. Complementation makes closure intersection closure.
+Every required intersection has a matching actual row; sorting removes
+row permutations. The ordinary implication poset can be naturally labelled.
+See round4/full55_solver/ENCODING.md and AUDIT.md, including the recorded
+independent source audit and four known positive/negative sanity cases.
+All four were rerun here, with exact CNFs, models and independently checked
+proofs additionally saved in full55_sanity_certified/.
+
+2. The distinguished x can be chosen to meet every undominated residual
+column. Its28-member avoiding section has every frequency at most14.
+This assertion concerns the chosen x only; it is not imposed on all
+critical points. The added clauses cover the actual S,T complement rows.
+
+3. Every coordinate has at least three internal single-coordinate edges.
+The frozen projection lemma gives M'=M-c_x and d'_y=d_y-c_xy. Support
+minimality excludes c_x=0; member minimality and the canonical maximal
+edge show c_x>=3. The explicit encoding requires three distinct real row
+pairs, with exact equality on the other coordinates. Its Boolean-family
+positive and pinned-family negative tests are retained in campaign1.
+
+4. A strict domination gap is at least three. If x dominates y, all upper
+x-edge endpoints contain x but not y, so d_x-d_y>=c_x>=3. Thus every
+dominated point has degree<=24. The first-shell theorem puts every
+undominated point at degree25,26,or27 and allows at most one noncritical
+undominated point. Actual domination, including implication to the special
+pair, is encoded in both directions. These are not g9-only maximal-type
+or critical-count cuts.
+
+5. The unique common residual original member A has size at least4.
+For |A|=3 its complement Q has size n-3, is a nonprincipal ideal in the
+ordinary poset, and only Q and the full complement contain Q. Let H be
+the maximal elements of Q. Intersections with Q force every row's trace
+on H to be empty, singleton, or H. Complement frequencies force |H|=2
+and at most one empty trace. An internal edge in a coordinate of H then
+has at most two possible endpoints, contradicting c_x>=3. The full proof
+is campaign1 structural section7.
+
+6. A has size at least6 OR is reducible. If irreducible, it omits two
+critical points c,d. Every original member avoiding both lies below A,
+because its complement intersects Q in a row containing c,d; no ordinary
+principal ideal contains two undominated critical points. Hence the ideal
+below A has size1+d_cd>=13. The union of proper members below an
+irreducible A has size at most|A|-1; excluding singleton and doubleton
+members gives at most7 members in the ideal when |A|<=5. Contradiction.
+The encoding alternatively selects two distinct proper actual members
+whose union is A. Every reducible finite member admits such a pair.
+
+7. At least eleven actual generators. The earlier complete section proofs
+exclude q6 and q7 for a largest maximal incidence type. For q6 they use
+singleton/pair types, for q7 types of size<=3 and at most12 selected types;
+the possible section sizes are28,29,30 with frequency cap15. Every proof
+was checked independently. Thus h<=g-8; minimum generator size3 gives
+3g<=13(g-8), hence g>=11. The earlier portable section certificate bundle
+contains this complete finite prerequisite and its independent rebuilds.
+The full55 tag encoding uses witnesses that the union of proper members
+below a row omits a point of it. Tags may be set only for actual
+irreducibles; requiring eleven tags is exactly a necessary lower bound.
+
+8. Ordinary frequencies are sorted in nondecreasing order. Strict
+implication gives strictly increasing frequency, so this is a valid
+linear extension of the same natural poset order. No fixed generator,
+selected triple, or unrelated degree permutation orbit is imposed.
+
+The entire source chain was additionally rebuilt by
+rebuild_full55_from_sources.py: CNF, parameters, and mapping all match byte
+for byte. full55_rebuild/rebuild_verification.json records every source hash.
+
+The parent model was rebuilt byte-for-byte by build_common_row_cut.py
+before any new cut was added; its rebuilt_parent.cnf has the input hash
+above. The inherited model/source hashes were also checked against the
+completed campaign2 evidence manifest. All116 frozen hashes were rechecked.
+
+CONSEQUENCE IF THE CERTIFICATE PASSES
+
+Together with the audited necessary reductions, a checked refutation
+excludes the normalized member-minimum M55,n13 case. The next possible
+minimum member count is57 (minimum counterexamples have odd cardinality),
+again on13 points by M>=4n+3 and the12-point theorem. This does NOT resolve
+Frankl's conjecture. No M55-specific generator bound or frequency-band
+cut may be transferred to M57 without a new proof. No numerical novelty
+or external peer-review claim is made.

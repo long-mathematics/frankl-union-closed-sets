@@ -7,3 +7,5 @@ The December 2026 research archive contains three investigations of entropy meth
 3. [Inverse moments and marginal repair](inverse-moments/README.md)
 
 The original conjecture remains open in these drafts. The notes distinguish finite checks from proposed extensions.
+
+[November 2026 manuscripts, structural reductions and checked certificates](november-2026/README.md)

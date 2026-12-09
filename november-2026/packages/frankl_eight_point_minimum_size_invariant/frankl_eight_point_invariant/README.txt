@@ -1,0 +1,1 @@
+Read EIGHT_POINT_MINIMUM_FOUR_BOUND.txt. Run python3 replay_eight_point_bound.py and, optionally, lean EightPointMinimumFourArithmetic.lean (recorded Lean4.36.0). No solver is needed. The Python examples are sanity checks, not exhaustive coverage of all families. The general result is the written counting proof; Lean checks its arithmetic.

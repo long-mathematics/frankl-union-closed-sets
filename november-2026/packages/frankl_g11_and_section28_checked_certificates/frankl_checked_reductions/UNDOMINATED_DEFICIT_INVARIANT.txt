@@ -1,0 +1,72 @@
+AN UNDOMINATED-DEFICIT INVARIANT BEYOND THE FIRST SHELL
+24 November 2026, America/New_York
+
+Scope: a separating, globally member-minimum Frankl counterexample, with
+M=2k+1 members on n active points. This proof uses the crown/residual and
+undominated-disjointness lemmas in the frozen research note. It does not
+use any full55 solver result, support minimality, or a fixed generator count.
+
+Let U be the undominated points, C the critical points, d_u the frequency,
+delta_u=k-d_u, and r_uv=|R_u intersect R_v| for distinct u,v in U. Put
+s=k-2n-1>=0, as supplied by the general M>=4n+3 theorem.
+
+For every u in U, there is a different v in U satisfying
+
+             delta_u + 2 delta_v + 2 r_uv <= s+2.              (1)
+
+Proof. The u-avoiding section has k+1+delta_u members. It is nontrivial:
+its top Z_u contains at least two critical points. Its member count is
+smaller than M, so it has an abundant point. Replace that point by an
+undominated dominator v. The replacement remains abundant, and v is not
+u, because u has zero frequency in this section. Exactly n-1 crown rows
+contain both u and v. Thus v has section frequency
+
+       d_v-(n-1)-r_uv = k-n+1-delta_v-r_uv.
+
+The abundance inequality k+1+delta_u <=
+2(k-n+1-delta_v-r_uv) rearranges to (1).
+
+Consequences valid for arbitrary M in this scope:
+
+1. All terms except delta_u in (1) are nonnegative, so delta_u<=s+2,
+   equivalently EVERY undominated frequency is at least 2n-1.
+
+2. If there are at least two noncritical undominated points, then for
+   every noncritical u and its witness v, delta_v+r_uv>=1. Indeed, if
+   v is noncritical, delta_v>=1. If v is critical and r_uv=0, the edge uv
+   in the residual-disjointness graph would omit the other noncritical
+   undominated point, contrary to the frozen lemma that every noncritical
+   undominated point is an endpoint of every such edge. Therefore (1)
+   yields delta_u<=s, or d_u>=2n+1.
+
+   In particular, a point of undominated degree 2n-1 or 2n is the ONLY
+   noncritical undominated point. Every other undominated point is critical.
+
+3. At M55,n13, s=0. Two noncritical undominated points would each have
+   delta<=0, impossible. This independently recovers the first-shell
+   restriction from the general deficit inequality.
+
+4. At M57,n13, s=1. Either there is at most one noncritical undominated
+   point (of degree25,26,or27), or all noncritical undominated points
+   have degree27. If there are at least three, the disjointness graph has
+   no edges. Every degree27 undominated u then has a critical witness v
+   with r_uv=1: a noncritical witness would give delta_v+r_uv>=2,
+   while (1) requires delta_v+r_uv<=1.
+
+   With secondary support minimality, the independently proved internal
+   edge bound gives every strict domination gap at least3. Hence dominated
+   frequencies are at most25. Thus any degree26 point is undominated;
+   it is unique and excludes every degree27 point. This is a valid M57
+   frequency restriction. Several degree27 points are still permitted.
+
+5. More generally, (1) is a necessary finite witness condition on the
+   whole undominated incidence system, stronger than recording only a
+   frequency band. It can be imposed with existential witness choices,
+   provided r_uv is the exact residual codegree. No chosen witness is
+   assumed common to all u.
+
+The mathematical argument above is independent of the pending full55
+certificate. M57 is only the next candidate if that certificate passes.
+UndominatedDeficitArithmetic.lean checks the integer rearrangements and
+the two lower-frequency implications. It does not formalize the set-family
+reduction or the graph lemma; those remain mathematical self-audits.

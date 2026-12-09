@@ -1,0 +1,246 @@
+FRANKL LOCAL CONTINUATION — STRUCTURAL REDUCTIONS
+24 November 2026
+
+Scope and status
+----------------
+F is a separating counterexample with globally minimum member count M,
+then minimum support n, normalized to contain the empty member. The
+handoff's working theorem M >= 4n+3 and the 12-point theorem reduce M=55
+to n=13. These hypotheses must not be transferred to arbitrary families.
+The existing mathematical reduction remains a working proof, not a
+proof-assistant formalization or an external peer-review claim.
+
+The new search records are separate from the frozen handoff. In particular,
+the old RESEARCH_STATUS.json describes the starting checkpoint. Local
+statuses and independently checked results belong in this campaign's
+manifest and the new runs/LATEST.json pointer.
+
+1. A cheap generator-independent avoiding-section constraint
+----------------------------------------------------------
+Choose the critical endpoint x whose residual column meets every other
+undominated residual column, as in the handoff's undominated-column theorem.
+At M=55,n=13, every undominated u != x has
+
+  d_{F avoiding x}(u) = d_F(u) - 12 - |R_x intersect R_u| <= 14.
+
+Every dominated coordinate is bounded in this section by an undominated
+dominator; if that dominator is x, its avoiding-section degree is zero.
+Thus EVERY coordinate has degree at most 14 in this 28-member section.
+This assertion is already a consequence of the handoff's proof, but was
+not included in either frozen full55 CNF.
+
+In the full55 complement convention, S and T are the x-absent blocks.
+For each ordinary coordinate i, impose
+
+  sum(complement row bit i over S and T) >= 14.
+
+There is no extra generator hypothesis. The pair can be oriented so that
+x is the promised isolated endpoint before applying the existing natural
+labeling on W. This is not an assumption that both endpoints are isolated.
+The additional clauses number 3,993 in the current encoding.
+
+2. Three internal coordinate edges
+---------------------------------
+The existing coordinate-deletion lemma in the research note proves e_v>=3
+for every coordinate v under secondary support minimality. Here e_v counts
+unordered family pairs differing exactly in coordinate v. Complementation
+preserves this count. For every eligible unordered row pair and coordinate,
+the new encoder provides a witness implying equality in all other bits and
+inequality in that bit, then requires at least three such witnesses.
+Each witness names a distinct actual unordered pair, so this lower bound
+is sound without requiring the reverse implications for witnesses.
+
+These clauses do not assert an equality-family classification. The added
+clause count is 100,952. The strengthened full55 CNF retains the full
+generator-independent scope with the recorded minimality hypotheses.
+
+The added edge encoding was checked on the full four-coordinate Boolean
+family (8 edges per coordinate, SAT with independent family replay), and
+on the pinned ten-member family from the handoff (fails the three-edge
+condition, with independently verified UNSAT proof). These are encoding
+checks, not proofs about unknown Frankl families.
+
+A further generator-independent variant ties the frequency band to the
+ACTUAL full-coordinate implication order. For an ordinary coordinate z,
+the implications z=>x and z=>y are respectively equivalent to all its
+complement bits in S+T and R+T being one. Its other strict dominators are
+exactly the outgoing relations in the naturally labeled W-poset. The
+encoder defines these two conjunctions and their disjunction with the
+outgoing W relations in BOTH directions. If z is dominated it requires
+d_z<=24; otherwise it requires d_z>=25 (and the base already gives <=27).
+The former follows from the proved strict-domination gap of at least
+three; the latter follows from the first-shell theorem on noncritical
+undominated points. The older frequency-band flag alone did not link
+these counts to actual domination. No g9-specific cut is used here.
+
+3. A critical overlap-one pair shares at most one actual generator
+---------------------------------------------------------------
+Let x,y be critical points with |R_x intersect R_y|=1, and let T_x,T_y
+be their incidence types among DISTINCT ACTUAL IRREDUCIBLES of F.
+Every irreducible lies outside the crown, by the handoff's deletion lemma.
+Each irreducible containing x and y is therefore a member of the singleton
+R_x intersect R_y. Consequently
+
+  |T_x intersect T_y| <= 1.
+
+If equality holds, the unique common residual row is itself irreducible.
+If the types are disjoint, no irreducible contains both coordinates.
+The statement does not apply unchanged to redundant lists of generators.
+
+This directly explains the old g9 (3,3,2) exclusion without a SAT solver.
+It also removes many possible critical-pair shapes for larger g.
+
+4. A union-closed family missing exactly two subsets of a cube
+-----------------------------------------------------------
+Let E be union-closed on an r-element set, r>=3, contain the empty and
+full sets, and have 2^r-2 members. Its two omitted subsets are either
+
+  (a) two different singletons; or
+  (b) a singleton {a} and a two-element set {a,b} containing it.
+
+Proof. Suppose an omitted set B has size b>=3. The nonempty proper
+subsets of B split into 2^(b-1)-1 complementary pairs, each with union B.
+Every pair must have an omitted endpoint. But at most one omitted set
+besides B exists, and it belongs to at most one such pair. This is
+impossible. Thus every omitted set has size one or two. If {a,b} is
+omitted, at least one of {a},{b} is omitted. Two omitted two-element
+sets without a missing singleton are impossible. This gives exactly
+(a) and (b), and deleting either pattern indeed preserves union closure.
+
+For a critical pair T,R in the M55 dual representation, let S=T union R.
+The filter of S has exactly 14 members. If |S|=g-4, removing S from these
+members gives a union-closed family of 14 subsets of four outside indices,
+including empty and full. The lemma applies. Permutations of those four
+outside indices fix the canonical pair T,R, so the two patterns are an
+exhaustive TWO-ORBIT partition, not a heuristic selection.
+
+A standard-library exhaustive check enumerated all possible two omitted
+nonempty proper subsets in dimensions 3,4,5,6. It agreed with the lemma
+in all 15+91+435+1891=2432 cases. The corresponding counts of valid
+omission pairs were 9,18,30,45.
+
+5. Exhaustive critical-pair shapes at g=10
+----------------------------------------
+The existing incidence counting bound gives maximum type size h<=g-6=4.
+Critical singleton types are impossible under the existing essential-type
+argument. Therefore both critical types have sizes between two and four.
+Their intersection has size at most one, by Section 3. Their 14-member
+common dual filter fits within 2^(10-|T union R|) subsets, so their union
+has size at most six. Up to relabeling and exchanging the pair, the full
+list is
+
+  (2,2,0), (2,2,1), (2,3,0), (2,3,1), (2,4,0), (2,4,1),
+  (3,3,0), (3,3,1), (3,4,1).
+
+The triple records (first size, second size, intersection size) classify
+two-set permutation orbits completely. Exhaustive enumeration of labeled
+types on ten indices gives exactly these nine shapes (32,700 admissible
+labeled unordered pairs). This proves coverage, not unsatisfiability.
+
+The shapes (2,4,0), (3,3,0), (3,4,1) have union size six and each splits
+into the two dense-filter orbits from Section 4. Thus the nine-shape list
+can be refined to twelve exhaustive branches. No general g10 exclusion
+is asserted merely from this partition.
+
+The initial local g10 experiment uses only (2,4,0), with canonical type
+masks 3 and 60, union mask 63. The two possible omitted dual supersets
+are {127,191} and {127,255}. All other 14 supersets of 63 are required.
+These two branches exhaust ONLY that critical-pair shape. The run uses
+three critical points, no seven-maximal/six-critical g9 cut, no fixed
+selected triple, and no assertion that a generator of size exactly three
+exists. It does require minimum nonempty member size at least three.
+The same two-orbit construction was subsequently instantiated for (3,3,0)
+using canonical types 7 and 56, again with union mask 63. Solver outcomes
+and verification status are recorded separately; the algebraic partition
+alone supplies no exclusion.
+
+6. Incremental closure experiment
+--------------------------------
+The incremental full55 experiment starts with all non-closure clauses of
+the strengthened CNF and the 66 within-L closure-pair groups. Each relaxed
+SAT assignment is decoded and every actual row intersection is checked.
+Every violated pair adds its entire original closure-clause group. Thus
+all added clauses belong to the preserved strengthened source CNF.
+
+A relaxed SAT assignment with missing intersections is a rejected search
+candidate, not a union-closed family or a Frankl counterexample. Models,
+CNFs for each stage, and the violation list are retained. An UNSAT proof
+would need independent checking against the actual final stage CNF; the
+final CNF is a subset of the necessary strengthened CNF, so a checked
+refutation would suffice. A timeout or error excludes nothing.
+
+7. New first-shell bounds on the unique common residual member
+-------------------------------------------------------------
+Let M=4n+3, and choose the distinguished critical pair x,y with unique
+common residual member A. Put Q=V\A, an ideal on W=V\{x,y}. The common
+complement block L consists of empty, the principal ideals D(w), and Q.
+All these are distinct. In particular Q is a nonprincipal ideal, so it
+has at least two maximal elements, denoted H. For EVERY complement row B,
+intersection closure gives B intersect Q in L. A principal ideal contained
+in Q contains at most one maximal element of Q. Consequently B's trace
+on H is empty, a singleton, or all of H. Also B contains H if and only
+if B contains Q, because B is an ideal and Q is the union of D(h), h in H.
+
+THEOREM: |A| >= 4.
+
+Proof. Suppose |A|=3, so |Q|=n-3. Because every nonempty original member
+has size at least three, every complement other than V has size at most
+n-3. Thus exactly TWO complement rows contain Q: Q itself and V.
+Each point belongs to at least M-(2n+1)=2n+2 complement rows. Hence each
+h in H has at least 2n singleton-trace rows. If |H|>=3, there would be
+at least 2+6n > 4n+3 rows. Therefore H={u,v}. Its two singleton-trace
+classes each have at least 2n rows, leaving at most one empty-trace row.
+
+Any internal Boolean edge in coordinate u either joins an empty H-trace
+row to a {u}-trace row, or joins a {v}-trace row to an H-trace row. The
+first kind has at most one edge. Of the two H-trace rows, V cannot be
+an endpoint of an internal edge: its neighbor would complement an
+original singleton, forbidden here. Only Q can support the second kind,
+so e_u<=2. This contradicts the proved e_u>=3 projection lemma.
+
+For full55, the theorem is precisely |Q|<=9, equivalently the unique
+common residual original row has size at least four. It imposes no
+generator restriction. A separate variant adds this cheap cardinality
+cut; the preceding variants remain preserved unchanged.
+
+THEOREM: If A is irreducible, then
+
+  n <= 2^(|A|-1) - (|A|-1) - binom(|A|-1,2) + 1.
+
+In particular |A|>=6 when n=13.
+
+Proof. An irreducible omits two critical points c,d. Since x,y belong to
+A, both c,d are ordinary points in Q. They are undominated, so no principal
+ideal D(w) contains both. For any complement row B containing c,d, the
+intersection B intersect Q contains both and belongs to L, hence must
+equal Q. Equivalently, EVERY original member avoiding both c,d is a
+subset of A. The reverse implication is immediate. Thus
+
+  |{F in the family: F subset A}|
+    = M-d_c-d_d+d_{cd} = 1+d_{cd} >= n,
+
+because c,d occur together in the n-1 common crown members. On the other
+hand, the union U of ALL proper family members below irreducible A is
+properly contained in A. All those members lie in U, where |U|<=|A|-1,
+and none has size one or two. Including A itself gives the upper bound
+displayed above. If |A|<=5, the bound is at most 16-4-6+1=7<13. This
+proves |A|>=6 for full55.
+
+By Section 3, if the two critical incidence types share one generator,
+that actual generator IS A. Therefore future overlap-one generator-type
+instances may require the shared generator to contain at least six
+original points. This is not a claim that every generator has size six.
+
+Both proofs are deductions from the recorded first-shell normal form and
+minimality lemmas. They were checked here by tracing the full complement
+blocks and the actual irreducibles; no independent agent audit or formal
+proof-assistant verification is claimed.
+
+Provenance
+----------
+The new algebraic observations and their encoding were checked in this
+continuation; they have not received a separate agent's mathematical audit.
+Certificate checking uses the standalone drat-trim checker, independently
+of the SAT engine. No assertion of full Frankl resolution is made.
+See reduction_checks/results.json for finite validation and the campaign
+manifests for all substantive solver statuses.

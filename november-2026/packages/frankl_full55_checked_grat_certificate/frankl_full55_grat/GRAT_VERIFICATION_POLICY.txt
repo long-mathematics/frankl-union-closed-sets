@@ -1,0 +1,32 @@
+GRAT VERIFICATION POLICY AND PROVENANCE
+24 November2026, America/New_York
+
+The original DRAT checker runs remain preserved. To address their long
+runtime, a separate GRAT pipeline is built locally from upstream IsaFoL
+revision1475076cea603c64d3dfe70c91014a5264e0479b. No commercial optimizer,
+runtime library, license, or existing Python environment was modified.
+The available GCC and MLton compilers were sufficient. Build commands,
+source revision, binary hashes, benchmark logs and memory are recorded.
+
+Source: https://github.com/IsaFoL/IsaFoL/tree/master/GRAT
+Method: https://satcompetition.github.io/2025/downloads/checkers/grat.pdf
+
+GRATgen is an untrusted converter. Its success never establishes UNSAT.
+The separately compiled extracted Standard ML GRATchk must check the exact
+saved CNF together with both generated GRAT files and print VERIFIED UNSAT.
+Both output files are then hashed. This is an independently checked
+certificate even if a different DRAT traversal is still running. We do not
+pretend that a pending DRAT check has completed or change its original flags.
+
+The upstream checker development is verified in Isabelle/HOL. This session
+compiles the existing extracted ML code; it does not rerun the Isabelle
+proofs/code generator. Its trusted components include that upstream chain,
+MLton/runtime, the command-line wrapper, parser, and execution hardware.
+The set-family reduction to CNF remains the separately documented mathematical
+self-audit and exact encoder rebuild, not a fully formalized theorem here.
+
+Sanity checks verify a known nontrivial UNSAT instance using1 and4 converter
+threads. The checker accepts a correct SAT assignment, rejects its opposite,
+and rejects applying the unrelated UNSAT certificate to a satisfiable CNF.
+The exit code alone is insufficient: GRATchk may exit0 on a rejected input,
+so run_grat.py additionally requires the explicit VERIFIED UNSAT message.

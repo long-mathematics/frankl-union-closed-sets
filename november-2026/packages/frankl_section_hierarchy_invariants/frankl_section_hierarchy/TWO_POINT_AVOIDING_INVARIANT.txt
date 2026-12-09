@@ -1,0 +1,62 @@
+TWO-POINT AVOIDING SECTIONS AND RESIDUAL TRIPLE INTERSECTIONS
+24 November 2026, America/New_York
+
+Scope: a separating globally member-minimum counterexample with M=2k+1
+members on n active points. This uses the frozen crown/residual construction,
+but neither a fixed generator count nor the pending full55 certificate.
+Write U for the undominated points, delta_u=k-d_u, and r_J for the number
+of residual members containing every point of J. All counts are integers.
+
+For EVERY distinct pair u,v in U, some w in U\{u,v} satisfies
+
+ delta_u+delta_v+2 delta_w+r_uv
+       +2(r_uw+r_vw-r_uvw) <= 2k-3n.                   (P)
+
+Proof. The family F_uv of members avoiding both u and v is union-closed.
+An undominated u occurs in every crown row except Z_u. Consequently a
+pair of undominated points occurs in exactly n-1 crown rows, and a triple
+in exactly n-2. Inclusion-exclusion gives
+
+ |F_uv| = M-d_u-d_v+d_uv = n+delta_u+delta_v+r_uv.
+
+For the relevant n>=13 this is at least13, so F_uv is nontrivial. It is a
+proper subfamily because u is active. Member minimality therefore gives
+an abundant point. Replacing it by an undominated dominator preserves
+abundance. That dominator w cannot be u or v: both have zero frequency in
+F_uv, whereas an abundant point has positive frequency. Exactly
+
+ d_w(F_uv) = d_w-d_uw-d_vw+d_uvw
+           = k-n-delta_w-r_uw-r_vw+r_uvw
+
+members of the section contain w. Substituting this into
+2 d_w(F_uv)>=|F_uv| gives (P).
+
+The overlap r_uw+r_vw-r_uvw counts R_w intersect (R_u union R_v), so it
+is nonnegative. The inequality has a concrete existential witness for
+each pair; a single common w is NOT assumed for every pair.
+
+SPECIALIZATION TO THE DISTINGUISHED CRITICAL PAIR
+
+For critical x,y with r_xy=1, some third undominated w satisfies
+
+ delta_w + |R_w intersect (R_x union R_y)|
+                      <= floor((2k-3n-1)/2).
+
+At M55,n13 this upper bound is7, and the section has14 members.
+At M57,n13 it is8, and the section has14 members again. These statements
+include the exact triple-intersection contribution; replacing it by zero
+would be an unjustified strengthening.
+
+HEREDITARY VERSION
+
+For any nonempty set J of coordinates, the J-avoiding section is proper
+and union-closed. Whenever it is nontrivial, it must have an abundant point
+outside J, which may be chosen undominated. This gives a hierarchy of
+necessary section conditions. Empty-only sections must be exempted.
+The current all-sections full55 run imposes singleton J only. It does not
+silently contain these new pair or larger-J conditions.
+
+TwoPointAvoidingArithmetic.lean checks the integer inclusion-exclusion
+rearrangement and both numerical specializations. It does not formalize
+the crown construction, minimality, or the existence of the abundant
+point. Those are the written set-theoretic argument above.

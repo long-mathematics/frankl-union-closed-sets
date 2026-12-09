@@ -1,0 +1,66 @@
+AUDIT OF THE AVOIDING-SECTION REDUCTION
+24 November 2026
+
+This is a source/mathematical self-audit plus independent certificate replay;
+it is not a separate researcher's endorsement or a proof-assistant result.
+
+1. Scope: global member minimality, secondary support minimality, separation,
+empty-set normalization, M55,n13. Every actual generator has size>=3.
+
+2. Original/dual reversal: selected point types T are subsets of the actual
+irreducible-generator index set. Original absence of point T corresponds to
+T subset U in D. Thus up_D(T) indexes the avoiding section, not the containing
+section. Its cardinality is55-d_T. There is no complement sign reversal in
+the filter bound: the count of occurrences of point R in that section is
+m - |{U in D:U contains T union R}|.
+
+3. Why at most15: a maximal type gives an undominated point x, which occurs
+in V and in every Z_y except Z_x. So exactly one crown member avoids x.
+Every coordinate occurs in at most14 residual members, hence in at most15
+members of that section. At most one undominated point is noncritical,
+and its degree is at least25; all maximal degrees are25..27. This is why
+exactly the three sizes28,29,30 must be refuted.
+
+4. Projection identity: T belongs to D. Every union of projected H-types
+is a projection of some U in D; adjoining T gives an element of up_D(T).
+Conversely projecting an element of up_D(T) is such a union. The projection
+is injective on up_D(T), because T is fixed. Thus the cardinality is exactly
+m, with no collapsing of original members beyond this bijection.
+
+5. Projection degree: take a selected R and a maximal S containing it.
+If S=T then R projects to empty. Otherwise |T union S|<=g-4 by the existing
+maximal-filter intersection bound. For |T|=g-q, this gives |R\T|<=q-4.
+All q remaining indices occur in some projection because the original
+selected types cover every actual generator index. The projection of T
+itself is empty, leaving at most twelve distinct nonempty chosen types.
+No assertion that those twelve types are irreducible is made or needed.
+
+6. Encoding equivalence: for each U, a bit is covered iff some selected P
+contained in U contains that bit. A nonempty U is generated iff all its bits
+are covered; the union of those witnesses is U. These equivalences are
+encoded in both directions. Empty U is explicitly generated. Sum(Y)=m is
+an equality. Every chosen P gets a conditional lower filter bound m-15.
+The chosen list is permitted to be redundant. The seven-index instances
+only add the necessary sum(X)<=12 restriction. All chosen types are nonempty.
+
+7. Coverage: the original incidence bound gives q>=6. The three q6 proofs
+exclude its only possible section sizes. The three q7 proofs do likewise.
+Thus every maximal type obeys |T|<=g-8, and so does every selected type.
+Double-counting gives3g<=sum|T_x|<=13(g-8), hence10g>=104 andg>=11.
+No external maximum-generator-degree theorem is needed. This is an exclusion
+of all generator counts through ten in the normalized M55 shell. There is
+no need to assume which endpoint of a critical pair is isolated.
+
+8. Independent checks: all six CNFs have raw and trimmed DRAT verification.
+The q6 calculation is also reproduced by two independent enumeration methods.
+The q7 certificates are replayed from a portable bundle using a freshly
+compiled standalone checker; see its manifest and replay result. SAT sanity
+variants relax the frequency bound and reconstruct actual union-closed
+families using integer unions and all pairwise closure checks. They are
+ordinary abundant-point families, not counterexamples.
+
+9. Limits: the six-index enumeration alone does not prove q7. A solver
+status without a successful checker result is not accepted. The q8 searches
+are exploratory and UNKNOWN excludes nothing. None of these results excludes
+the entire generator-independent55-member case. The final campaign status
+must distinguish the proved conditional g>=11 bound from ongoing full55 work.

@@ -1,0 +1,48 @@
+A DIRECT q>=6 PREREQUISITE FOR THE FULL55 CERTIFICATE
+24 November 2026, America/New_York
+
+This replaces reliance on the earlier incidence-counting bound in the
+section reduction. It uses only the already recorded M55,n13 minimality
+properties, and does not use a fixed generator count or the g11 exclusion.
+
+Let G_1,...,G_g be the actual irreducibles, let T_x={i:x in G_i}, and
+let D be the union closure of the selected point types. Original members
+are in bijection with D; absence of x is equivalent to containment of
+T_x in the corresponding dual member. Maximal selected types correspond
+to undominated points.
+
+For distinct undominated u,v, write delta_u=27-d_u and r_uv for their
+residual codegree. Their full codegree is12+r_uv, so the joint avoiding
+section has
+ 55-d_u-d_v+d_uv =13+delta_u+delta_v+r_uv >=13
+members. The same section is the dual filter above T_u union T_v, whose
+size is at most2^(g-|T_u union T_v|). Therefore
+ |T_u union T_v|<=g-4.                                  (2)
+
+Fix ANY maximal selected type T, and put q=g-|T|. Its avoiding section
+has m=28,29,or30 members, since undominated degrees are25,26,or27.
+Its dual projection E is the union closure of the nonempty R\T for the
+selected point types R. Every selected R lies under a maximal type S.
+If S=T its projection is empty; otherwise (2) gives
+ |R\T|<=|S\T|<=q-4.
+The projections cover every one of the q remaining indices. Their union
+closure has exactly m members: adjoining T gives the inverse bijection
+from E to the dual filter above T.
+
+If q<=4, then m<=2^q<=16, impossible. If q=5, all nonempty projections
+are singletons. Covering all five indices forces all five singletons,
+whose union closure is the full32-member Boolean family. This also
+contradicts m in{28,29,30}. Hence q>=6 for EVERY maximal selected type.
+
+Every coordinate occurs at most15 times in the avoiding section: there
+is exactly one avoiding crown row and each residual coordinate occurs
+at most14 times. There are at most12 nonempty specified projected types.
+Thus the six independently checked q6/q7 section certificates apply
+exactly as recorded, yielding q>=8 for every maximal type. All selected
+types then have size<=g-8. Minimum actual generator size3 gives
+ 3g<=sum_x |T_x|<=13(g-8), hence g>=11.
+
+This is a written mathematical reduction, not a claim that the complete
+duality construction is formalized. The exact duality and finite encoding
+are included in the other dependency documents. The simplification adds
+no new computational certificate or hypothesis.

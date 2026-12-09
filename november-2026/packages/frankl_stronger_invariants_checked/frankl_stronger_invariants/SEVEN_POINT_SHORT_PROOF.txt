@@ -1,0 +1,79 @@
+A SHORT SYMMETRIC CERTIFICATE FOR SEVEN-POINT FAMILIES
+24 November 2026, America/New_York
+
+Theorem. Let F be a nontrivial union-closed family containing empty, on at
+most seven active points, with every nonempty member having size at least3.
+Write M=|F| and D=max_x d_x. Then
+
+                         37 M <= 73 D + 2.                    (1)
+
+Consequently, if D<=M/2, then M<=4. The bound4 is attained by
+{empty,A,B,A union B}, where A,B are disjoint blocks of sizes3 and4.
+The empty-only family also satisfies M<=4, but is excluded from (1).
+
+Proof for exactly seven active points with a triple.
+Fix a triple A in F and write B=V\A, |B|=4. For each subset S of size at
+least3, and S=empty, put x_S=1 if S belongs to F and0 otherwise.
+Here x_empty=x_A=x_V=1. Set a=|S intersect A|, b=|S intersect B|.
+
+Take the following positive weighted sum of valid inequalities:
+
+  * For each i in A, weight16 on 2d_i-M <= 2D-M.
+  * For each i in B, weight25/4 on 2d_i-M <= 2D-M.
+  * Since A is a member, closure gives x_S-x_(A union S)<=0.
+    Use weight73/2 for the four S of type(a,b)=(0,3);
+        weight47/3 for the eighteen S of type(1,2);
+        weight9/2 for the twelve S of type(1,3).
+  * For all eighteen S of type(1,2), use weight4/3 on
+             x_S+x_B-x_(S union B)<=1.
+    This last inequality is valid whether or not B belongs to F.
+
+The total right side is 73(2D-M)+24. The coefficient of each x_S on the
+left depends only on (a,b), as follows:
+
+       (a,b)    coefficient          (a,b)    coefficient
+       (0,0)       -73               (2,1)        7/2
+       (0,3)         1               (2,2)         16
+       (0,4)         1               (2,3)       57/2
+       (1,2)         1               (2,4)         41
+       (1,3)         1               (3,0)         23
+       (1,4)         1               (3,1)       71/2
+                                     (3,2)          1
+                                     (3,3)       21/2
+                                     (3,4)         73
+
+Every nonempty coefficient is at least1. Relative to M=sum_S x_S, the
+known empty, anchor, and top variables contribute corrections -74,+22,+72.
+Thus the left side is at least M+20. Hence
+        M+20 <= 73(2D-M)+24,
+which is exactly (1). This argument needs no floating-point assertion,
+integer-program optimality, or assumption about other half-frequency families.
+
+If there is no triple, incidence counting, including the seven-point top,
+gives 4M-1<=7D. Therefore
+  37M <= (259D+37)/4 <=73D+2,
+where the last inequality uses D>=1. This covers the no-triple case.
+
+For fewer than seven active points, duplicate existing point columns until
+there are seven. The map on members is injective, preserves unions, M and D,
+and cannot decrease a member's size. The resulting family is covered by one
+of the two cases just proved. Nontriviality ensures there is a column to
+duplicate. This proves (1) on the stated scope.
+
+Under D<=M/2, (1) gives M<=4. Normalized three-member families have the form
+{empty,A,V} and any point of A has frequency2>3/2. A normalized four-member
+family with all frequencies<=2 has its two proper nonempty members disjoint
+and with union V. Thus, on at most seven active points, the nontrivial
+possibilities are the two-member case and the two-disjoint-block four-member
+case, subject to minimum block size3. No classification for larger supports
+is asserted.
+
+Verification. verify_seven_point_short_proof.py reconstructs every coefficient
+using only integer set unions and standard-library rational arithmetic. It
+does not read a solver output or the earlier51-row certificate. All100 set
+variables and all inequality signs are checked. The simplified weights were
+obtained by symmetrizing and reducing the earlier exact LP certificate.
+
+The older inequality94M<=172D+125 remains useful: it excludes(29,15), whereas
+(1) alone does not. These are complementary valid invariants, not a claim
+that one dominates the other throughout the parameter range.

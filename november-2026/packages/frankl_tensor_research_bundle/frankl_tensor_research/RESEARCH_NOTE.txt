@@ -1,0 +1,307 @@
+FRANKL'S CONJECTURE: TENSOR GEOMETRY, RETRACTIONS, AND THE EXISTING SEARCH
+Research checkpoint, 25 November 2026
+
+STATUS: UNRESOLVED. No proof of Frankl's conjecture and no counterexample
+to it has been obtained. The statements proved below concern particular
+tensor encodings and a sufficient special case. The general retraction
+statement in paragraph 7 is an unproved research target. Finite searches
+do not establish it in general. No priority claim is made.
+
+1. Target and inherited results
+
+Let F be a finite union-closed family with nonempty support V, M=|F|,
+and d_x=|{A in F:x in A}|. Frankl asks whether some 2d_x >= M.
+For a contradiction argument we may assume empty belongs to F: adding
+empty to a strict counterexample preserves all strict inequalities.
+
+The earlier local project contains a working proof of M>=4n+3 for a
+separating counterexample of globally minimum member count. Its latest
+checkpoint records independently checked certificates excluding the
+normalized M55,n13 case, conditional on the recorded mathematical
+reductions. The next possible minimum is M57,n13. The original frozen
+handoff predates that certificate; runs/LATEST.json identifies the newer
+checkpoint. These different versions must not be conflated.
+
+Today all 116 frozen-file hashes were rechecked. The multi-gigabyte
+full55 certificate was not replayed again. The entire prior mathematical
+reduction is not proof-assistant formalized, and no new external review
+is asserted here. The new algebraic arguments below do not depend on
+the numerical full55 exclusion.
+
+2. The unmarked union tensor has no frequency information
+
+Over any field k, form the algebra k[F] with basis e_A, A in F, and
+e_A e_B = e_(A union B). For C in F define
+
+    chi_C(e_A) = 1 if A is a subset of C, and 0 otherwise.
+
+Each chi_C is multiplicative, since A union B is a subset of C exactly
+when both A and B are subsets of C. The map
+
+    Z : k[F] -> k^F,    Z(v) = (chi_C(v))_(C in F)
+
+is invertible. In a linear extension of inclusion its matrix is triangular
+with diagonal entries one. Thus Z is an algebra isomorphism over EVERY
+field, including positive characteristic. This is the familiar splitting
+of a finite semilattice algebra; it is not claimed as a new theorem.
+
+It follows that the multiplication tensor
+
+    T_F = sum_(A,B in F) e_A^* tensor e_B^* tensor e_(A union B)
+
+is locally invertibly equivalent to the M-term diagonal tensor Delta_M.
+The same argument applies to multiplication with any fixed number of
+inputs. Consequently every normalized Strassen spectral point gives
+F_spectral(T_F)=M. A Euclidean price, if supplied by the new paper, is
+
+    H(T_F;S) = W(S) log_2 M.
+
+Changing the site placement or taking powers of this unmarked tensor
+does not recover element frequencies. This is an obstruction to this
+specific encoding, not a no-go theorem for tensor methods generally.
+
+Even a standalone copied coordinate label loses its orientation. For
+distinct sites u,v,z, the tensor
+
+    C_x = sum_(A in F) e_A tensor e_A tensor e_(1[x in A])
+
+is the direct sum of two two-party diagonals, of sizes a=M-d_x and d_x.
+Writing D=W({u,v,z}) and theta=||u-v||/D, its Euclidean price is
+
+    D log_2(a^theta + d_x^theta).
+
+This is unchanged when a and d_x are exchanged, as is also immediate
+from the invertible operation swapping the two basis vectors at z.
+For example, in the chain empty,{a},{a,b},{a,b,c}, the labels a and c
+have frequencies 3/4 and 1/4 but their standalone copied-label tensors
+have identical spectral prices at every fixed placement.
+
+3. An exact tensor construction retaining an avoiding section
+
+Fix an active coordinate x, and let
+
+    G = {A in F : x not in A},
+    Z_x = union of the members of G.
+
+Since empty belongs to F, G is nonempty and union closure gives Z_x in F.
+The earlier principal-ideal identity is
+
+    G = {A in F : A is a subset of Z_x}.
+
+For B in F, define its retraction into G by
+
+    pi_x(B) = union {A in G : A is a subset of B}.
+
+This is a member of G, is a subset of B, and fixes every member of G.
+Put m_C = |{B in F : pi_x(B)=C}| for C in G. Then m_C>=1 and sum m_C=M.
+
+Consider multiplication with its first input restricted to k[G]:
+
+    alpha_x : k[G] tensor k[F] -> k[F].
+
+After the two zeta changes of basis, its tensor is exactly
+
+    direct_sum_(C in G) Delta_{v,w}(m_C),
+
+where the first party carries a distinct one-dimensional label for each
+block, and the second and third parties share the m_C-dimensional index.
+
+Proof. A character chi_B of k[F], restricted to k[G], is the character
+indexed by pi_x(B), because for A in G,
+
+    A subset B  iff  A subset pi_x(B).
+
+If f_C and g_B are the primitive idempotent bases of the two algebras,
+then alpha_x(f_C,g_B) is g_B when pi_x(B)=C and zero otherwise. Grouping
+the B labels by their pi_x value gives precisely the displayed blocks.
+This algebraic decomposition is unconditional and works over every field.
+
+4. The Euclidean evaluation is a Renyi entropy formula
+
+Assume the Euclidean-price theorem as stated in the 24 November release.
+Place alpha_x at three distinct sites u,v,w, with u carrying the k[G]
+input. Let D=W({u,v,w}) and theta=||v-w||/D, so 0<theta<=1. Additivity
+of the spectral point on direct sums and the wire formula give
+
+    H(alpha_x) = D log_2 sum_(C in G) m_C^theta.                 (1)
+
+Writing p_C=m_C/M and, for theta<1,
+
+    H_theta(p) = log_2(sum p_C^theta)/(1-theta),
+
+equation (1) is equivalently
+
+    H(alpha_x) = ||v-w|| log_2 M
+                 + (D-||v-w||) H_theta(p).
+
+Thus this application of the geometry produces the Renyi entropy of
+the retraction-fibre distribution. It gives a precise connection with
+the earlier principal-ideal work and the probability approach.
+
+However, alpha_x is a restriction of T_F. The resulting comparison is
+
+    sum m_C^theta <= M.
+
+This is automatic: each integer m_C>=1 satisfies m_C^theta<=m_C.
+It does not distinguish d_x<M/2 from d_x>=M/2. Moreover, (1) sees the
+multiset of fibre sizes, not which coordinates lie in each C. The latter
+incidence data are necessary for weighted abundance.
+
+5. The proposed increasing-weight shortcut is false
+
+Take the explicit union-closed family
+
+    F = {empty, {a}, {a,b}, {b,c}, {a,b,c}},    x=c.
+
+Here c is rare: d_c=2, M=5. The avoiding section is
+
+    G = {empty, {a}, {a,b}}.
+
+Its three retraction fibres are
+
+    empty : empty, {b,c}          (weight 2)
+    {a}   : {a}                   (weight 1)
+    {a,b} : {a,b}, {a,b,c}         (weight 2).
+
+Thus the weights decrease along empty subset {a}. In particular they
+are not inclusion-increasing. This blocks a direct use of the earlier
+nested-cube weighted lift, whose increasing-weight hypothesis is essential.
+It is NOT a counterexample to Frankl: a appears in three of the five sets.
+It is also NOT a counterexample to paragraph 7: its retracted a-frequency
+is three of five.
+
+6. A sufficient special case has a short proof
+
+Suppose x is rare and all nonempty members of G have a common element y.
+Let a=|G|=M-d_x>M/2. The a-1 nonempty members of G are fixed by pi_x
+and contain y. The top member V of F is outside G and retracts to Z_x,
+which also contains y. These are a distinct members of F whose images
+contain y. Hence
+
+    |{B in F : y in pi_x(B)}| >= a > M/2,
+
+and y is abundant in F because pi_x(B) is a subset of B.
+
+In particular the argument works when G is a chain. It also works when
+all minimal nonempty members of G share a nonempty core. A sunflower
+subfamily alone does not establish that all minimal members share that
+core. No novelty is claimed for this elementary sufficient condition.
+
+7. A precise sufficient statement that remains unproved
+
+Candidate statement: for every finite normalized union-closed F and every
+active x with d_x<M/2, there exists y in the support of G such that
+
+    sum_(C in G, y in C) m_C >= M/2.                            (R)
+
+If (R) were proved, it would prove Frankl. Indeed, in a hypothetical
+strict counterexample every active x is rare. G then has more than M/2
+members and contains a nonempty set. The y supplied by (R) satisfies
+
+    d_y >= |{B:y in pi_x(B)}| >= M/2,
+
+a contradiction. This establishes sufficiency, not an equivalence and
+not the truth of (R). It may be strictly stronger than Frankl.
+
+In operator notation set K=diag(m_C) and P_y=diag(1[y in C]). The missing
+statement is max_y Tr(K P_y)>=Tr(K)/2. The unmarked prices in (1) give
+Tr(K^theta), which does not by itself control these mixed traces.
+
+There is an exact tensor version of the missing step. Restrict alpha_x's
+first idempotent input to the C labels containing y. At collinear sites
+with u between v and w, theta=1, and the resulting tensor has price
+||v-w|| log_2 Tr(K P_y). Statement (R) asks for some such restriction
+whose price is at least H(alpha_x)-||v-w||. Ordinary monotonicity only
+supplies the upper inequality. No proof of this required lower bound
+has been found.
+
+The general obstruction could also be addressed using a different marked
+tensor or an argument outside this retraction route. Failure to prove (R)
+does not show that the new framework cannot help Frankl.
+
+8. Finite checks and exploration
+
+The standard-library Python checker exhaustively examined all 2,480
+union-closed families on four labelled points containing empty. It checked
+the integer zeta inverses, multiplicativity, character restriction,
+principal-ideal/retraction identities, and the uniform-union transition
+eigenvalue identity, for 9,676 active-coordinate actions. All checks passed.
+
+A separate C++ Next-Closure enumerator tested (R) on all normalized
+families on up to five labelled points, allowing inactive coordinates:
+
+    ground points   families       rare-coordinate retractions
+          4             2,480                  2,580
+          5         1,385,552              1,357,885.
+
+No failure of (R) was found. On four points the EXACT family list from the
+C++ enumerator was compared with independent Python brute force, with no
+duplicates or omissions. The five-point coverage relies on the documented
+Next-Closure enumeration, not a proof-assistant certificate.
+
+A deterministic-seed, time-bounded exploratory search generated 382,060
+families on 5--10 points and examined 667,649 rare-coordinate retractions.
+It found no failure of (R). Repeated families can occur in this search;
+these counts are presentations tested, not distinct-family counts.
+This is evidence for investigation only and proves no unrestricted bound.
+
+9. The next finite case remains unresolved
+
+A fresh M57,n13 necessary model used the recorded second-shell complement
+blocks (L,R,S,T)=(13,15,15,14), frequency cap 28, minimum nonempty size 3,
+at least three critical coordinates, exact intersection closure, ordinary
+frequency ordering, and abundance in every nontrivial proper principal
+ideal. The last condition follows from global minimum-member minimality.
+
+No M55-only frequency band, generator lower bound, or section-support cut
+was transferred. The instance has 193,772 variables and 1,198,161 clauses.
+SHA-256 of the exact CNF:
+    b5dc2ad9a056518647ad3762bf42b8384787ab01ddc2bb8f4342753fd5d499a2
+
+Three fresh asymmetric encoding sanity cases passed. The positive family
+was independently checked by direct set operations and proper-ideal counts.
+Both negative sanity cases had independently checked original and trimmed
+DRAT proofs. These are checks of the encoding, not of the real M57 case.
+
+CaDiCaL 1.9.5 returned UNKNOWN after its 300-second limit (300.23 seconds
+wall time). There is no model or completed proof for M57. Its saved partial
+proof trace is not an UNSAT certificate. The numerical frontier is unchanged.
+
+10. Sources and reproducibility
+
+OpenAI, Euclidean geometry in the asymptotic spectrum of tensors,
+24 November 2026, especially the introduction and price calculus:
+https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf
+
+OpenAI, An exponential bound for sunflowers, 24 November 2026,
+especially the independent/shared-label comparison:
+https://github.com/openai/math/blob/main/preprints/An-exponential-bound-for-sunflowers-November-24-2026/paper.pdf
+
+The release's stated Lean scope:
+https://github.com/openai/math/blob/main/lean/docs/379.md
+Neither the full Euclidean proof nor its Lean development was independently
+validated in this work. Paragraph 4's Euclidean evaluation is conditional
+on that input; paragraphs 2, 3, 5, 6 and the sufficiency implication in 7
+have self-contained algebraic/combinatorial proofs independent of it.
+
+For the classical semilattice-algebra fact, see Almeida, Margolis,
+Steinberg and Volkov, Representation theory of finite semigroups,
+semigroup radicals and formal language theory:
+https://u.cs.biu.ac.il/~margolis/papers/Representation%20theory%20of%20finite%20semigroups%2C%20semigroups%20radicals%20and%20formal%20language%20theory.pdf
+
+Earlier local sources read:
+/home/clong/frankl_local_handoff/AGENTS.md
+/home/clong/frankl_local_handoff/research/frankl_invariants_and_exact_searches.tex
+/home/clong/frankl_local_handoff/research/prior_round3/frankl_exact_lifts_and_cyclic_certificates.tex
+/home/clong/frankl_local_handoff/runs/local_campaign3_20261124/STRUCTURAL_PROGRESS.txt
+/home/clong/frankl_local_handoff/runs/local_campaign3_20261124/FULL55_CONDITIONAL_PROOF_AUDIT.txt
+/home/clong/frankl_local_handoff/runs/LATEST.json
+
+The companion archive contains the finite-check sources/results, exact
+M57 CNF and source snapshots, small sanity certificates, prior mathematical
+dependency notes, and a reproduction guide. The large old full55 evidence
+and the incomplete new solver trace remain in their local research folders.
+
+There is still a missing general theorem. Neither the sunflower result,
+the tensor price formula, the surviving candidate (R), nor an UNKNOWN
+finite search closes that gap.

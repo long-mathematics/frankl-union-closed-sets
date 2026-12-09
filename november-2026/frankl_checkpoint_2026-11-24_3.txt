@@ -1,0 +1,134 @@
+FRANKL RESEARCH CHECKPOINT 3
+24 November 2026, America/New_York; finalized 2026-11-25T02:21:15.981932+00:00
+
+MAIN RESULT AND ITS SCOPE
+The generator-independent full55 CNF has a checked refutation. CaDiCaL
+reported UNSAT after 6,723.000 seconds. A separate GRATchk implementation
+validated the converted certificate against the exact saved CNF, and a
+freshly compiled checker replayed the portable copy successfully. All six
+finite section prerequisites also passed fresh portable verification.
+
+CNF SHA-256:
+79f68db0ee36f9c90061b41eb9d8525ad72113c0279a92915d77b75c455047b2
+108,470 variables; 775,590 clauses. The complete original 3,153,747,309-byte
+DRAT proof remains in the local campaign along with the GRAT certificate.
+
+Under the recorded mathematical reductions, this excludes the globally
+member-minimum, secondarily support-minimum, separating, empty-normalized
+M = 55, n = 13 case. This model permits all generator counts above the earlier
+checked lower bound g>=11. The new g11 exclusion is NOT its premise.
+
+Combined with the working M>=4n+3 reduction, odd minimum member count,
+and the published at-most-12-point theorem, the next candidate minimum is
+M = 57, n = 13. This is an internally audited computational research result;
+the full mathematical reduction is not externally peer reviewed or
+formalized in a proof assistant. Frankl's conjecture remains OPEN.
+No genuine counterexample was found; no numerical novelty is claimed.
+The external support theorem is Vuckovic--Zivkovic (2017), Theorem 2 and
+its extension to at most 12 points:
+https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf
+Its theorem statement was checked in the primary source; the external
+computational proof was not rerun in this campaign.
+
+PARALLEL RESULTS
+The complete g11 critical-pair partition was independently excluded under
+the same M55 minimality assumptions: the overlapping case analytically,
+and all three disjoint cases by raw and trimmed checked proofs. Their
+portable certificates were checked again with a fresh upstream C checker.
+Before the general full55 refutation, this gave the necessary g>=12 bound.
+
+The complete nine-maximal-type boundary was excluded by32 checked cases,
+with exact source/CNF rebuilds and an independent reconstruction of all 184
+small-type graph orbits. Thus g11 would require at least 10 maximal types.
+The isolated 28-member section requires at least 9 active points under the
+stated minimality/deletion restrictions. At exactly 9 active points its
+minimum nonempty member size must be 3. This is a conditional section
+reduction, not a classification of arbitrary equality families.
+
+The two-hour alternative full55 and generic28-member section searches
+both ended UNKNOWN. The 30-minute stronger full55 run and the 15-minute
+singleton-section-abundance run also ended UNKNOWN. These individual
+outcomes remain UNKNOWN; the later independent refutation does not
+rewrite timeouts as successful proofs.
+
+STRONGER INVARIANTS
+1. On at most 7 active points, a normalized union-closed family with every
+   nonempty member of size>=3 and every frequency<=half has at most 4
+   members. This is sharp. A short exact symmetric proof gives
+   37M<=73D+2 for nontrivial such families, where D is a frequency cap.
+   A complementary exact certificate gives94M<=172D+125 and excludes
+   the 29-member, cap-15 parameters needed in the next shell.
+2. For every undominated u, some distinct undominated v satisfies
+   delta_u+2delta_v+2r_uv<=k-2n+1. Hence every undominated degree is
+   at least2n-1; with multiple noncritical undominated points, each
+   noncritical degree is at least2n+1.
+3. For each pair of undominated u,v, some third undominated w satisfies
+   delta_u+delta_v+2delta_w+r_uv+2(r_uw+r_vw-r_uvw)<=2k-3n.
+   This retains exact triple intersections. For the distinguished
+   critical pair, the residual-union-overlap bound is 7 at M55 and 8 at M57.
+4. Every nontrivial proper principal ideal must have an abundant point.
+   Checking these at most M-1 actual-row families enforces the entire
+   hierarchy of avoiding-section conditions. Lean proves the finite
+   set-family identity behind this compression. The new CNF cut passed
+   independently checked positive and negative sanity instances.
+5. At M = 57, n = 13, if at least two undominated points are noncritical, then
+   all such points have degree 27; the old checked section certificates
+   imply g>=11 and at least 8 generators avoiding every point. This is
+   conditional: it does not transfer the M55 g>=12 bound to M57.
+6. On at most 8 active points with minimum nonempty size>=4, the direct
+   counting bound 21M<=40D+4 excludes M = 29, D = 15. Consequently an eight-point
+   isolated M57 section must have minimum nonempty size exactly 3. This
+   proof uses no solver; union counts and arithmetic were checked separately.
+
+Here delta_u=k-d_u and r_J counts residual members containing J.
+The detailed statements, premises and proofs are in structural_reductions_3.txt.
+Lean checks the stated arithmetic and the section/principal-ideal identity;
+it does not certify the entire Frankl argument or the SAT reduction.
+
+ENVIRONMENT AND EVIDENCE
+Host seymour, Ryzen 5950X, 128 GB RAM. Installed commercial solver environments
+were verified and preserved. No additional optimization solver is needed.
+The open-source GRAT tools were compiled locally from pinned upstream
+sources using existing GCC and MLton. Compilation used the upstream
+extracted ML checker; the Isabelle development was not regenerated.
+GRAT conversion alone was never accepted as proof.
+
+All 116 frozen hashes still match. 17 saved SAT families passed
+direct integer union/frequency replay. All accepted proof hashes and logs
+passed the final audit. Every source, command, CNF, model, raw proof,
+proof fragment, checker log and resource log is preserved locally.
+Peak sampled research RSS: 51.90GiB;
+minimum sampled available memory: 68.47GiB.
+Concurrency was increased only after memory measurements.
+
+PORTABLE FILES
+frankl_full55_checked_grat_certificate.zip: checked full55 GRAT proof,
+exact CNF/source rebuild, mathematical dependency audit, checker sources,
+and six prerequisite section proofs. Fresh replay of all seven passed.
+frankl_g11_and_section28_checked_certificates.zip: 45 checked certificates
+and their complete fresh independent replays, plus exact reduction sources.
+frankl_stronger_invariants_checked.zip: compact exact seven-point and
+deficit invariants, rational certificates and arithmetic replays.
+frankl_section_hierarchy_invariants.zip: pair/triple-intersection and
+principal-ideal reductions, Lean sources, direct checks and sanity proofs.
+frankl_eight_point_minimum_size_invariant.zip: the short 21M<=40D+4 proof,
+independent union-fibre enumeration and Lean arithmetic checks.
+DELIVERABLE_HASHES_3.json records exact archive/output identities.
+
+NEXT WORK
+The asymmetric M57 encoder has been prepared with block sizes 13, 15, 15, 14.
+Its default full55 output matches frozen bytes and three asymmetric sanity
+cases pass. No real M57 search has run. Before doing so, parameterize the
+independent verifier's currently M55-specific isolated-section counts.
+Use only separately proved M57 restrictions: the section has 29 members,
+cap 15 and at least 8 active points/irreducibles; the old first-shell
+frequency band and unconditional g>=12 bound do not transfer.
+If its active support is exactly 8, the new minimum-size bound forces a triple.
+The new principal-ideal and pair-avoiding cuts are ready for further work.
+
+Local continuation root:
+/home/clong/frankl_local_handoff/runs/local_campaign3_20261124
+Read HANDOFF_LOCAL.txt, RESEARCH_STATUS_LOCAL.json, STRUCTURAL_PROGRESS.txt,
+FULL55_CONDITIONAL_PROOF_AUDIT.txt, CERTIFICATE_AUDIT.json, and the evidence
+manifest. The earlier frozen handoff is preserved and describes an older
+checkpoint; runs/LATEST.json identifies this completed batch.

@@ -1,0 +1,277 @@
+FRANKL CONTINUATION 2 — STRUCTURAL REDUCTIONS AND THEIR SCOPE
+24 November 2026
+
+Scope
+-----
+Throughout, F is a separating globally member-minimum Frankl counterexample,
+with support minimized secondarily, normalized to contain the empty member.
+The working first-shell reduction fixes |F|=55, n=13. This is not a statement
+about arbitrary 55-member families or about all counterexamples. All uses of
+minimality are inherited from the frozen research note. New arguments below
+are written deductions and computational reductions; they are not external
+peer review or proof-assistant formalization.
+
+Notation: actual irreducible generators G_1,...,G_g; distinct essential point
+types H={T_x : x in V}, T_x={i:x in G_i}; D=unionclosure(H). The original
+family is in bijection with D, with x absent exactly for U containing T_x.
+Maximal selected types correspond to undominated points. Let K be the crown
+{V} union {Z_x:x in V}, and R=F\K. Every residual coordinate degree is <=14.
+Every undominated coordinate has full degree 25,26,or27. The only crown member
+avoiding an undominated x is Z_x. Thus its avoiding section has 28,29,or30
+members and EVERY coordinate occurs in it at most 15 times.
+
+A. Small avoiding sections improve the maximal-type bound
+--------------------------------------------------------
+For distinct maximal types T,R the old filter intersection bound gives
+  |T union R| <= g-4.
+The old incidence-counting bound gives g-h>=6, where h=max |T|.
+Choose a largest type T, which is maximal. Put q=g-h. The family
+  E = {U\T : U in D, T subset U}
+is exactly the union closure on q indices of the distinct nonempty
+projections R\T, R in H\{T}. It covers all q indices, has at most twelve
+specified generating types, and has m=28,29,or30 members.
+
+Each R lies below a maximal type S. If S=T its projection is empty;
+otherwise |S union T|<=g-4, so |R\T|<=q-4. The principal filter of
+P=R\T in E counts members of F avoiding both x and the coordinate R.
+Since every coordinate occurs at most fifteen times in the x-avoiding
+section, EVERY specified nonempty projection satisfies
+  |up_E(P)| >= m-15.
+No critical-pair orientation or fixed generator incidence orbit is assumed.
+
+For q=6, all generators of E have size <=2. There are exactly 564,929
+irredundant singleton/edge presentations on six labelled indices, allowing
+smaller support. On full support, their counts at sizes28,29,30 are
+8,190;5,820;9,870. None meets the required minimum principal filter bound.
+Indeed in each of those three sizes some irreducible has filter size <=12.
+Two independent enumerators agree: a C++ bitset union-closure traversal and
+Python vertex coverage within each subset. The latter uses the criterion
+that each vertex of a subset is either a singleton generator or belongs to
+a selected edge contained in the subset. Exact sources, histograms and
+commands are preserved. Three separately encoded SAT instances also have
+independently checked raw and trimmed DRAT refutations:
+  graph_filter_28, graph_filter_29, graph_filter_30.
+These SAT models allow arbitrary redundant chosen generators and impose no
+12-generator cap; hence their exclusions are stronger than needed here.
+Consequently q>=7, so h<=g-7. At g10 all selected types have size <=3.
+
+For q=7 the same reduction has generators of size <=3, at most twelve of
+them, and the same three possible sizes and filter thresholds. The exact
+models are section_g7_d3_m28, section_g7_d3_m29, section_g7_d3_m30.
+All three now have successful raw and trimmed independent proof checks,
+and the portable bundle was replayed with a freshly compiled original checker.
+Thus q=7 is excluded as well: h<=g-8. Every actual original generator has
+size>=3, so double-counting generator/point incidences gives
+  3g <= sum_{x in V}|T_x| <= 13(g-8).
+Hence g>=ceil(104/10)=11. This conclusion does not need Knill's theorem.
+This excludes all g10 cases without enumerating critical-pair orbits.
+It does NOT exclude generator counts11..40 and does not resolve full55.
+
+The section SAT clauses are explicit: X_P selects nonempty types of bounded
+size, Y_U is equivalent to coverage of every bit of U by selected P subset U,
+Y_empty is true, exactly m of the Y variables are true, and X_P implies its
+principal filter has size at least m-15. Every index must be covered. The
+seven-index model additionally imposes sum X<=12. No minimum generator size,
+essential-type cut, or conjectural classification of equality families is
+used in these section models. Cardinality uses PySAT's standard sequential
+encoding, independently of the new binary-counter implementation.
+
+B. Earlier maximal-type census (a separate route)
+------------------------------------------------
+Before the section reduction, a necessary incidence census established at
+least six maximal types and five critical points for g10. It permits maximal
+type sizes2..4, so it remains independent of Part A's new degree-three bound.
+For each maximal type T, call an index private when T is the only maximal
+type containing it. Essentiality of T provides a witness index absent from
+all selected proper subtypes. That witness cannot be globally private,
+otherwise its original generator would be a singleton, forbidden here.
+A maximal pair has no private index. A maximal triple has at most one:
+if two indices a,b were private, its witness would be the third index;
+minimum original generator size three would force selected {a},{b},{a,b},
+contradicting essentiality of {a,b}. A maximal quadruple has at most three
+private indices, or at most two if another maximal quadruple exists,
+since two maximal quadruples intersect in at least two indices.
+
+Every maximal type having a private index needs at least two selected
+proper types beneath it to make that original generator have size>=3.
+A quadruple with three private indices needs at least three such types.
+These costs are disjoint between maximal types: a type containing an index
+private to T cannot lie below a different maximal type. Their total cannot
+exceed 13 minus the number of maximal types.
+
+The census writes ten sorted incidence columns on m maximal types, marks
+all m or m-1 as critical, and imposes these necessary conditions, each
+row size2..4, incomparability, maximal pair union<=6, critical omission
+by each actual generator and by each pair, and the private-index budget.
+Sorting the sizes of critical rows and sorting columns is justified by
+permuting coordinates and generator indices respectively.
+Three maximal types are impossible already by critical omissions: every
+index would be private, contradicting the witness observation. Both
+four-maximal cases and the five-maximal/one-exception case have checked
+CNF refutations. The five-maximal/all-critical case has exactly three
+sorted-column models, one orbit. A final CNF containing their three explicit
+blocking clauses has a checked UNSAT proof. The independent census replay
+checks each incidence model, the exact blocking clauses, and its orbit.
+
+The surviving orbit consists of four triples each with one private index
+and a quadruple with none. Its eight proper selected types must be the four
+private singletons and, for each triple, one of its two pairs containing
+the private index. These are all 2^4=16 possibilities. Direct reconstruction
+of both dual and original families, and all pairwise unions and frequencies,
+gives sizes192,204,215,217,229,241. Thus none has55 members. The standard-
+library replay is verify_max5_census.py, with its complete result in
+max5_census/independent_replay.json. SAT skeletons are never called Frankl
+counterexamples.
+
+C. With maximum type size three, six maximal types are also excluded
+------------------------------------------------------------------
+This is an optional stronger g10 route, conditional on Part A's q6 exclusion.
+A maximal pair has no private index and a maximal triple at most one. If
+there were m<=5 maximal types, their total incidence <=3m on ten covered
+indices would require at least20-3m private indices; the private-index
+budget and at most one private per row give a contradiction. Thus m>=6.
+
+For m=6, let p be the number of private indices, q2 the number lying in
+exactly two maximal types, and r the number lying in at least three.
+There are seven nonmaximal selected types, all of size<=2. Every private
+index forces its singleton and a pair, so p<=3 and the incidence supplied
+by nonmaximal types is at most14-p. The lower deficits to make all ten
+actual generators have size>=3 give 2p+q2<=14-p.
+
+There are p+q2+r=10 indices and at most18 maximal incidences. Hence
+20-p+r<=18, so p>=2+r. Combining 3p+q2<=14 with q2=10-p-r gives
+2p-r<=4. These inequalities force r=0,p=2,q2=8. Thus all six maximal
+types are triples. Every nonmaximal type except the two forced singletons
+is a pair, and every actual original generator has size exactly3.
+
+Every critical point is then a maximal triple. A residual-overlap-one
+critical pair has disjoint types: if they shared an actual generator,
+that unique common residual member would have size>=6 by the previous
+campaign's irreducible-overlap theorem, contradicting size3. Therefore
+only the (3,3,0) pair and its two dense-filter orbits remain. Its two-
+singleton orbit has a general checked proof in binary_g10_33d_two_singletons.
+The singleton/pair orbit with all generators of size3 has a checked proof
+in g10_m6_last. Thus this route gives at least seven maximal types and six
+critical points. It is superseded by Part A's checked q7 certificates.
+
+D. New full55 encodings
+----------------------
+All are extensions of the previously audited exact block model. No fixed
+upper bound on generator count is imposed.
+
+(1) The unique common residual member A has size>=6 or is reducible.
+The previous campaign proves size>=6 if A is irreducible. The new encoding
+chooses either the size bound or a pair of distinct proper actual members
+whose union is A (equivalently their complements intersect to Q). A finite
+reducible member is a union of two proper members, so this is exhaustive.
+
+(2) At least ten actual irreducibles. For each original member A and each
+coordinate v in A, a witness requires every proper member B below A to
+omit v. A row flag may be selected only with such a witness. This is exactly
+the definition of irreducibility via the union of all proper members.
+Exact complement-row inclusions make this a direct condition on the actual
+family. The lower bound follows from the preceding complete g9 exclusion.
+The new encoding passed261 comparisons across all45 normalized three-point
+closed families, a variable Boolean-family positive test with direct replay,
+and a checked negative test asking that same family to have five generators.
+
+(3) Order ordinary coordinates by nondecreasing original frequency.
+Strict domination implies strictly smaller frequency, so this order is a
+valid linear extension of the implication poset and is compatible with the
+existing natural labeling. The distinguished critical pair stays fixed.
+Binary sums and a carry-out comparison enforce the ordering; 3,060 direct
+truth-table checks validated the comparator, including constant offsets.
+This is a symmetry restriction with a stated orbit-preserving justification.
+
+E. Binary counters and evidence discipline
+------------------------------------------
+The new dual encoder uses unconditional exact balanced binary-adder
+circuits, shared for identical signed-literal lists. Only the comparison
+against a constant is conditional. This avoids unsound reuse of gated
+counter definitions. Tests include6,120 direct input checks, ten checked
+UNSAT equivalence miters, direct positive-family replay, checked negative
+sanity cases, and reproduction of an earlier substantive g9 exclusion.
+The g9 regression shrank from1,217,752 variables to56,398, solved in18.147s,
+and its raw and trimmed proofs both passed the standalone checker.
+
+All UNKNOWN or interrupted runs remain unresolved as individual experiments.
+A branch may be excluded by a later, different verified reduction; this
+never changes the earlier timeout into an UNSAT result. Proof fragments,
+commands, immutable input copies, source snapshots, solver versions and
+hashes are preserved. The complete mathematical goal remains open.
+
+F. Isolated sections and a smaller generator-independent target
+--------------------------------------------------------------
+The old undominated-column theorem supplies a critical x whose residual
+column meets every undominated residual column. Its avoiding section has
+28 members and maximum frequency at most14; a critical overlap-one partner
+has degree exactly14 there. It contains the empty member, at most twelve
+active points, and no nonempty member smaller than three. These observations
+justify generic_section28, which has6,210 variables and125,592 clauses.
+
+The generic model includes28 distinct sorted actual rows on twelve positions,
+with unused and duplicate columns permitted. Its top row is variable and
+contains every row; it is not fixed to twelve active points. Explicit union
+selectors impose every pairwise union. Self-unions and unions with empty or
+top are automatic. Because rows are strictly numerically sorted, the output
+of a union of rows i<j has index>=j; restricting selectors accordingly loses
+nothing. Coordinate frequencies can be sorted after relabeling, then rows
+resorted, so ascending frequency is a valid symmetry restriction. Maximum
+frequency is exactly14 as supplied by the critical partner.
+
+For this section, its actual irreducibles are precisely the original
+irreducibles avoiding x: a decomposition into proper family members cannot
+use any member containing x. Hence it has exactly q=g-|T_x| irreducibles,
+and Part A proves q>=8. A second generic variant imposes at least eight
+actual irreducibles. It detects reducibility exactly from the existing union
+selectors: row k is reducible iff some selected union output k comes from
+two nonempty rows i<j<k. Distinctness of rows makes the unique matching
+output selector mandatory for each pair, so this is an equivalence.
+
+Furthermore each irreducible of the28-member section omits a point of section
+degree14. Otherwise deleting it leaves27 union-closed members with every
+frequency<=13, a counterexample smaller than the globally minimum55-member
+family. This extra cut is encoded and independently checked on any SAT replay.
+Both the simpler and strengthened generic models are generators-independent
+necessary conditions for full55, not claims that arbitrary sections extend
+to a full55 family. A SAT section would not itself be a counterexample.
+
+The positive generic sanity model is the16-member Boolean family whose four
+atoms are disjoint triples on twelve points. All256 unions are checked.
+A pinned missing-union family has a checked UNSAT certificate. The exact
+irreducibility encoding accepts the pinned Boolean family with four generators
+and has a checked UNSAT proof when five are demanded.
+
+For focused g11 work, a critical singleton type is impossible: adding its
+index pairs all27 dual members avoiding it with27 of the28 containing it,
+leaving only one unpaired member. Any other essential selected type containing
+that index must be unpaired, so the original generator would contain at most
+two points, forbidden. Thus the isolated critical type has size>=2.
+At g11, Part A bounds its size by3, so its avoiding section has either eight
+or nine actual generators and projection type size at most four or five.
+The two exact-generator, frequency-cap14 models cover these cases. Their
+conclusions depend on their individual independently checked statuses; UNKNOWN
+in either branch leaves g11 unresolved.
+
+Collapsing coincident nonzero point projections in these incidence-section
+models is allowed. It preserves the family lattice and actual irreducibles,
+so the exact-generator witness clauses remain necessary. It need not preserve
+generator sizes; therefore no unweighted minimum-size-three cut is added to
+those collapsed incidence models. The generic row model retains all twelve
+positions and can impose the actual minimum member size directly.
+
+G. A focused g11 boundary case
+-----------------------------
+At g11 Part A gives maximum type size three. If m_max is the number of
+maximal types, every other type has size at most two. Since all eleven
+actual generators have size at least three,
+  33 <= sum |T_x| <= 3*m_max + 2*(13-m_max) = 26+m_max.
+Thus m_max>=7 and at least six points are critical. If equality m_max=7
+holds, every maximal type is a triple, every nonmaximal type is a pair,
+and every actual generator has size exactly three. A residual-overlap-one
+critical pair cannot share a generator, because its common irreducible
+would have size>=6. Its only possible shape is therefore (3,3,0).
+The saved g11_seven_maximal_model encodes this necessary branch exactly,
+with a canonical pair [7,56], no extra fixed generator or triple, and no
+four-outside-index dense-filter split (there are five outside indices here).
+Its status must be read separately; UNKNOWN would not raise m_max to eight.

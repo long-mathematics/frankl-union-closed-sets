@@ -1,0 +1,337 @@
+FRANKL: CORRELATION, UNIFORMITY, AND HORN SEARCHES
+Research checkpoint, 25 November 2026
+
+Frankl's conjecture remains unresolved. This round refutes two proposed
+correlation shortcuts, establishes a stronger conditional-abundance statement
+for normalized families on at most six active coordinates by a checked finite
+certificate, and supplies a reproducible search corpus. No novelty or priority
+claim is made. The mathematics and computations here do not assume the new
+Euclidean tensor theorem; a useful inequality for the enriched tensor structure
+has not yet been established.
+
+1. Definitions and the surviving target
+
+Let F be a finite union-closed family containing the empty set, with nonempty
+support and M members. All probabilities in the statements below use the
+UNIFORM distribution on these M distinct sets. Write
+
+ d_x = |{A in F : x in A}|,
+ q_x = M-d_x,
+ q_xy = |{A in F : x not in A and y not in A}|.
+
+Here q denotes a COUNT, not a probability. An active coordinate is rare when
+0<2d_x<M, and abundant when 2d_x>=M. Define a directed witness edge x -> y,
+x != y, by
+
+                         2q_xy <= q_x.                         (1)
+
+This says that y is abundant in the x-avoiding family G_x. The main candidate
+tested in this round is:
+
+ (E) Every active rare x has a witness y that is also abundant in F:
+
+                 2d_y >= M  AND  2q_xy <= q_x.                 (2)
+
+(E) is UNPROVED in general. It would imply Frankl: if every active coordinate
+were rare, choose any x and apply (E). Conversely, this report does not prove
+that Frankl implies (E). Treat it as a potentially stronger conjecture.
+
+A weaker candidate allows a directed path from each rare x to a globally
+abundant coordinate. The search also tests the stronger numerical condition
+that, for any mutually witnessing rare pair x,y, some z outside the pair has
+
+                       d_z >= min(q_x,q_y).                    (3)
+
+Neither the path statement nor (3) is proved generally. The six-coordinate
+SAT certificate establishes (E), and hence the path statement, but NOT (3).
+
+In the marked Gram formulation, q_x=Gamma[Z_x,Z_x] and
+q_xy=Gamma[Z_x,Z_y]. Thus (E) asks for one marked diagonal at most M/2 whose
+entry in row Z_x is at most half that row's diagonal. It uses the alignment
+of coordinates and overlaps that an unmarked tensor price discarded.
+
+2. A seven-set obstruction to two simpler proposed lemmas
+
+Use coordinates x,y,p,q and the family
+
+ F = {empty, {x,p}, {y,q}, {p,q}, {x,p,q}, {y,p,q}, {x,y,p,q}}.
+
+It is union-closed. Its degrees, in that order, are (3,3,5,5). Thus x and y
+are rare, but
+
+ Pr(y in A | x not in A) = Pr(x in A | y not in A) = 1/2.
+
+Their absence indicators have covariance
+
+                         2/7 - (4/7)^2 = -2/49.
+
+This disproves BOTH of the following universal claims:
+ - The graph of negative correlations on rare coordinates has an isolated
+   vertex whenever it is nonempty.
+ - The witness graph induced by the rare coordinates has a vertex with no
+   outgoing edge.
+
+The two rare coordinates form a two-cycle. This is not a counterexample to
+Frankl or to (E): p and q are globally abundant and provide escape witnesses.
+The census found no smaller such obstruction among families on at most five
+labelled coordinates. No unrestricted minimum-size assertion is made.
+
+This example also has a compact Horn presentation. Let the Horn variables
+encode ABSENCE of the corresponding original coordinate. The rules
+
+           p -> x,  q -> y,  (x and q) -> p,  (y and p) -> q
+
+have models whose set complements are exactly F. These feedback rules are
+useful for planting the obstruction inside larger searches. They are not
+asserted to escape every known special-case theorem.
+
+3. What the witness geometry actually proves
+
+Define the integer witness margin H_xy=q_x-2q_xy. Symmetry of q_xy gives
+
+                   H_xy-H_yx = q_x-q_y = d_y-d_x.              (4)
+
+Hence a one-way edge x -> y strictly increases global degree. Bidirectional
+edges are the obstruction to a pure degree-ascent argument, as section 2 shows.
+This identity holds for every finite uniform set family, even without closure.
+
+Now suppose a normalized counterexample exists, and choose one with minimum
+member count among normalized counterexamples. Choose x of maximum degree.
+G_x is a smaller nontrivial normalized union-closed family, so minimality gives
+an abundance witness y in G_x. Equation (4), together with d_y<=d_x, makes the
+edge reciprocal.
+
+Partition F into four blocks, with sizes
+
+ a = neither x nor y, b = x only, c = y only, d = both.
+
+The reciprocal witness inequalities and strict rarity give
+
+                 b,c >= a,       d < a-|b-c|.                 (5)
+
+Also d>=1, since the union of all members contains both coordinates. In
+particular, a>=2 and b,c>=a>d.
+
+Every union of a member of the x-only block with a member of the y-only block
+lands in the both block. This is a map from bc pairs into d outputs. If r_D
+counts the pairs with union D, then
+
+ sum_D r_D=bc,  sum_D r_D^2 >= (bc)^2/d,
+ max_D r_D >= ceil(bc/d) >= a+2.                               (6)
+
+For a fixed output D, put U=D minus {x,y}. Such a pair has union D precisely
+when its two missing subsets of U are disjoint. The unresolved local problem
+is therefore about collisions in a bipartite disjointness relation, together
+with how those missing subsets use the OTHER coordinates.
+
+This is a proof target, not a completed contradiction. The seven-set example
+has (a,b,c,d)=(2,2,2,1), realizes the lower bound four in (6), and compensates
+with abundance in p,q. Counts alone do not identify the compensating coordinate.
+The existing minimal-counterexample reductions can constrain this pattern
+further; no M55-specific restriction was imported into this round.
+
+Two elementary positive cases of (E) are available. If G_x's nonempty members
+share an element y, then y occurs in |G_x|-1 members of G_x and also in the top
+member outside G_x. Thus d_y>=|G_x|>M/2, and y is conditionally abundant too.
+Also, if F contains a singleton {y}, union with {y} gives injections proving
+y abundant in F and in every G_x with x!=y. A rare x cannot itself be such a
+singleton coordinate. These observations do not settle the general case.
+
+4. Uniformity is essential and has an exact algebraic form
+
+For the inclusion zeta matrix Z[C,A]=1[A subset C], choose positive real weights
+w_A with sum w_A=M and form
+
+              Gamma_w = Z diag(w_A) Z^T.
+
+The zeta matrix is triangular with diagonal one in an inclusion ordering, so
+
+                  det Gamma_w = product_A w_A <= 1,            (7)
+
+with equality exactly for uniform weights w_A=1. This is an elementary
+determinant identity and the arithmetic-geometric mean inequality, not a new
+general Frankl inequality.
+
+For computation, one need not evaluate a large determinant numerically. If
+s_C=Gamma_w[C,C], the exact equations are
+
+                 s=Zw,        Z^{-1}s=the all-one vector       (8)
+
+for uniform counting. The other Gram entries are s_(C meet D), where the meet
+is taken in the finite lattice F, not necessarily by raw set intersection.
+For a FIXED lattice these equations determine the matrix; the difficult part
+is controlling possible lattices/section patterns, not optimizing a freely
+chosen positive definite matrix.
+
+An exact false positive for a relaxation illustrates the issue. On the full
+Boolean family on two coordinates, use weights
+
+                        (36,24,24,16)/25
+
+on empty, {1}, {2}, {1,2}. Their total is four, both presence probabilities are
+2/5, and the Gram matrix is positive definite. But its determinant is
+
+                        331776/390625 < 1.
+
+It is not a uniform counterexample. These weights also fail the increasing-
+weight condition needed for our earlier lift. Positivity and valid Horn support
+alone therefore cannot replace uniformity in a proof or a search.
+
+5. Exact coverage and certificate scope
+
+All threshold decisions used integers. The labelled family census contains
+empty but allows inactive ground labels.
+
+ Ground labels   Families      Rare-coordinate checks
+       4             2,480                2,580
+       5         1,385,552            1,357,885
+
+Neither (E), the path statement, (3), nor Frankl failed in these censuses.
+The two refuted graph claims fail in respectively 60 and 36 four-label
+families, and 32,460 and 9,480 five-label families. These are labelled counts,
+not isomorphism classes. An independent Python brute-force enumeration on
+four labels reproduces every failure count. Five-label enumeration uses the
+documented Next-Closure algorithm; no proof-assistant verification is claimed.
+
+An unrestricted six-active-coordinate SAT model searches for a failure of (E)
+with distinguished x=0. It has 7,482 variables and 16,201 clauses. CaDiCaL 1.9.5
+returned UNSAT. Its original and trimmed DRAT proofs passed an independent
+checker; the trimmed proof also passed a freshly compiled checker replay.
+
+ CNF SHA-256:
+ b898e64656d8560af9d9dfc08c7f3861944f2cb2927a15278ca6bce04a3d9f7a
+ Trimmed proof SHA-256:
+ 7d340df8307836899e32b31db6014c0c0a2193ef8fa5dd2cc7d44c3351ce3fcb
+
+This establishes the finite version of (E) for normalized families on at most
+six active coordinates, subject to the explicit encoding reduction below.
+It is not a new unrestricted abundance bound or a proof of general Frankl.
+
+Seven-coordinate runs, without and with degree-order symmetry, returned
+UNKNOWN after 60 and 300 seconds. Neither excludes any seven-coordinate case.
+Their incomplete traces are not certificates. No unfinished solver is being
+represented as continuing in the background.
+
+Encoding audit. There is one Boolean f_A for every subset A. Empty and full
+are members; every pairwise union is enforced. Full membership makes every
+coordinate active. A counterexample on a smaller support is addressed by the
+smaller censuses; any six-coordinate example can rename its distinguished x
+to zero. For each coordinate y, the signed-literal cardinality inequality
+
+ sum_(A contains y) f_A + sum_(A avoids y) (1-f_A) <= 2^(n-1)-1
+
+is exactly 2d_y<M. Restricted to x-avoiding subsets, the analogous bound
+2^(n-2)-1 says y is strictly rare in G_x. A gate chooses one of these two
+alternatives for each y!=x. Thus a satisfying assignment would be precisely
+an (E) failure. Cardinality auxiliaries impose no further restrictions.
+
+With closure disabled to admit positive examples, a second SAT engine,
+Minisat22, checked the arithmetic against direct counts for all 16,384 pinned
+four-label families containing empty and full. There are 880 positive cases.
+The ordered variant also agrees on all 16,384 cases, with 382 positives.
+Ordering applies only to coordinates other than the distinguished x, and is
+justified by their permutation symmetry.
+
+6. Horn search coverage and a diagnostic correction
+
+The exhaustive six-label Horn class has exactly TWO rules per head, each
+with a binary premise, and the two premises for that head are disjoint.
+There are 15 choices per head, hence 15^6=11,390,625 presentations. They yield
+669,310 distinct model families, whose complements are union-closed.
+
+A C++ dynamic program enumerates the distinct model sets. A separate Python
+implementation evaluates the implication truth tables and reproduces the
+complete sorted family list, not just its count. A second C++ checker verifies
+union closure directly and recomputes the relevant inequalities by bit counts.
+
+ Family-list SHA-256:
+ dd6266dfe72dfe79ba5df4f2a7c6f189b726171af0c4e226fb20903e988189f4
+
+There are 26,808 rare-coordinate checks and no (E) failure. BUT there are zero
+mutually witnessing rare pairs in this corpus. Consequently its check of (3)
+is VACUOUS, and the corpus poorly samples the collision pattern in section 3.
+This diagnostic motivated a broader search rather than treating a large count
+as strong evidence for the hard case.
+
+The broader seeded search evaluates 90,000 Horn presentations on 7--12 labels,
+15,000 per size. It mixes disjoint alternative premises, heterogeneous rule
+sets, and extensions of the seven-set obstruction with additional rules.
+For EACH selected presentation it enumerates every assignment exactly; the
+selection of presentations itself is NOT exhaustive and duplicates can occur.
+
+ Seed: 2026112503 (std::mt19937_64)
+ Rare-coordinate checks: 160,991
+ Mutually witnessing rare-pair checks: 5,586
+ Presentations preserving the planted pair: 3,576
+ Of these, not a Cartesian product across the original/new variable split:
+ 3,103.
+
+No failure of (E), the path statement, (3), or Frankl was found. Non-product
+across that one split is weaker than complete indecomposability. An earlier
+30,000-presentation exploratory scan is archived separately and is not added
+to these counts.
+
+7. A concrete benchmark with the desired obstruction
+
+The search saved a ten-label, 300-set example. Direct factorization removes
+one independent Boolean coordinate, leaving nine labels and 150 distinct
+sets. Its coordinate degrees are
+
+                    (66,64,90,98,80,92,86,91,80).
+
+Coordinates 0 and 1 are rare and mutually witness each other. Their four
+block sizes are
+
+                         (a,b,c,d)=(42,44,42,22).
+
+Their 44*42=1,848 cross-union pairs land in 22 outputs. The largest fibre has
+652 pairs. Every coordinate bipartition was checked: the nine-coordinate
+family is not a Cartesian product across any such split. Abstract lattice
+indecomposability is not asserted.
+
+The absence-model Horn rules on labels 0,...,8 are
+
+  {2}->{0}, {3}->{1}, {0,3}->{2}, {1,2}->{3},
+  {6,7}->{2}, {4,5,8}->{6}, {0,5}->{2}.
+
+The complete truth table, complement family, all unions, frequencies, and
+cross-union fibres were independently checked. The maximum frequency is
+98/150=49/75, so this is NOT especially close to violating Frankl. Its value
+is as a coupled test example for collision-based and conditional-abundance
+arguments. It also satisfies the common-abundance test in every proper
+principal ideal larger than half the family.
+
+8. A useful extension of the target and the remaining gap
+
+Candidate (E), quantified over all families, is equivalent to the following
+principal-ideal version:
+
+ Every proper principal ideal I with |I|>M/2 has an element abundant both
+ in I and in F.
+
+One direction uses I=G_x. For the other, let I=downarrow C and append a new
+coordinate z to A exactly when A is not a subset of C. This is an injective
+union-preserving encoding because A union B subset C iff both A,B subset C.
+The new z is rare, its avoiding family is I, and applying (E) supplies an
+original coordinate, since z is not abundant. This is an exact equivalence
+of candidate statements, not a proof that either is true.
+
+This extension returns the problem to the full marked Gram matrix and the
+existing principal-ideal hierarchy. The central gap remains a structural
+inequality connecting uniformity, the collision fibres, and one common
+abundance witness. The new Euclidean tensor framework has not yet supplied
+that inequality. In particular, no tensor monotonicity statement used here
+proves the lower bound needed for (E).
+
+Primary context: V. Lozin and V. Zamaraev, Union-closed sets and Horn Boolean
+functions, Journal of Combinatorial Theory A 202 (2024), 105818:
+https://wrap.warwick.ac.uk/id/eprint/180696/1/1-s2.0-S0097316523000869-main.pdf
+The present enumeration uses standard definite Horn implications; their model
+sets are the false-point families in the paper's DNF convention. We do not
+claim that the candidate (E) or the small obstructions are historically new.
+
+The companion archive contains the source, exact families, certified six-label
+CNF and trimmed proof, checker source/license, validation records, and a replay
+script. The seven-label timeout metadata is included; incomplete traces are
+preserved in work/ but omitted from the archive. Earlier research outputs and
+the original handoff were not modified.

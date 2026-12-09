@@ -1,0 +1,51 @@
+USER-SUPPLIED LOCAL COMPUTATIONAL MATHEMATICS ENVIRONMENT
+Recorded24 November2026, host seymour. Verify availability before each future use.
+
+Workstation: Kubuntu26.04.1 LTS x86-64; Ryzen9 5950X,16physical/32logical cores;
+128GB RAM; RTX3090,24GB VRAM; NVIDIA595.99.02; CUDA toolkit13.1.
+GCC15, Clang, Rust, C/C++, Python, Julia, SageMath and Lean4 available.
+
+Commercial solvers (working academic/personal trial licenses):
+CPLEX Optimization Studio22.2.0: /opt/ibm/ILOG/CPLEX_Studio222
+ Python: /home/clong/.venvs/cplex/bin/python; cplex,docplex.
+ Includes CP Optimizer and OPL; native C/C++, direct Rust FFI, Python and
+ Julia/JuMP verified by the user.
+Gurobi14.0.0 CPU: /opt/gurobi1400/linux64
+ Python: /home/clong/.venvs/gurobi/bin/python; gurobipy.
+Gurobi14.0.0 CUDA13.4: /opt/gurobi1400/linux64cuda13
+ Python: /home/clong/.venvs/gurobi-gpu/bin/python; gurobipy14.0.0+cu134.
+ GPU PDHG verified by user and this campaign. Method=6,PDHGGPU=1.
+ Keep CPU and GPU runtime library paths separate.
+COPT8.0.7: /opt/copt80
+ Python: /home/clong/.venvs/copt/bin/python; coptpy,numpy,scipy.
+ CPU/GPU LP,PDLP,barrier,SDP and native C/C++,Rust FFI,Python,Julia/JuMP
+ verified by user. Supports SOCP,exponential cones,nonconvex quadratic models.
+MOSEK12.0.1 Beta: /opt/mosek/12.0
+ Python: /home/clong/.venvs/mosek12/bin/python; mosek12.0b1,numpy,scipy.
+ Julia project: /home/clong/.julia/environments/mosek12
+ Rust crate: mosek = "=12.0.0-beta.0".
+ MILP,SDP,exponential/power cones; native C/C++,Rust FFI,official Rust API,
+ Python Fusion and native Julia verified. MosekTools/JuMP v12 support pending.
+
+Python policy: existing environments are managed with uv and Python3.13 for
+commercial solvers. Use their interpreter directly, or
+ uv run --no-project --python /home/clong/.venvs/gurobi/bin/python script.py
+Check available packages before installing anything; use uv, not global/sudo pip.
+Do not reinstall commercial solvers, replace runtime libraries, create redundant
+environments or modify licenses unnecessarily. The historical PySAT research
+venv remains at its recorded Python3.12.14 for exact reproduction.
+
+Methodology: structural reductions before exhaustive computation; benchmark
+thread counts; selective GPU use for suitable continuous models; compare solvers;
+native Rust/C/C++ for hot enumeration; exact arithmetic, independent certificates
+and Lean when feasible. Floating-point infeasibility/optimality is not itself a
+mathematical certificate. Independently verify witnesses; preserve code, parameters,
+dependencies and results. Never commit proprietary binaries or license files/keys.
+
+This campaign found all four native executables, passed a known-family solve
+and integer replay with all four, and supplied missing runtime paths per process.
+It did not reinstall solvers, alter licenses, create a commercial environment,
+or copy proprietary binaries into research evidence. Initial Gurobi CPU-method
+and GPU-method tests both used the CUDA build, with GPU mode requested only in
+the latter; their exact paths are retained. Future CPU-build runs use linux64
+with only its own Gurobi runtime path. Do not silently relabel those prior runs.
