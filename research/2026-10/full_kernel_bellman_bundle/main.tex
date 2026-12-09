@@ -1,0 +1,805 @@
+\documentclass[11pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{microtype}
+\usepackage{xurl}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\usepackage[nameinlink,noabbrev,capitalise]{cleveref}
+\usepackage[backend=biber,style=alphabetic,maxnames=99]{biblatex}
+\setlength{\emergencystretch}{3em}
+\addbibresource{references.bib}
+\hypersetup{
+  pdftitle={An Exact Full-Kernel Bellman Inequality for Liu's Example 4},
+  pdfauthor={Christopher D. Long},
+  pdfsubject={Union-closed sets; entropy; conditionally IID coupling},
+  pdfkeywords={union-closed sets, Frankl conjecture, entropy, Bellman inequality}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pcal}{\mathcal P}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,d}
+\newcommand{\UC}{\mathrm{UC}}
+\newcommand{\Ber}{\operatorname{Ber}}
+\newcommand{\supp}{\operatorname{supp}}
+
+\title{An Exact Full-Kernel Bellman Inequality\\for Liu's Example~4}
+\author{Christopher D. Long\\\texttt{galizur@gmail.com}}
+\date{October 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $c_{\UC}$ be the largest constant such that every finite nontrivial
+union-closed family has an element contained in at least a $c_{\UC}$ fraction
+of its members.  Costa and Sadhu recently proved
+$c_{\UC}\ge 0.3828852549667978$ and identified
+$0.3828852599667\ldots$ as the exact ceiling of the product-minorant
+inequality used in their argument.  We prove a full-kernel inequality for
+Liu's conditionally i.i.d. Example~4 which attains that ceiling exactly.
+
+The key object is the kernel
+\[
+ B(x,y)=xH(y)+yH(x)-H(xy),
+\]
+where $H$ is binary entropy.  We show that
+\[
+ B(x,y)=xy\sum_{k\ge1}\frac{(1-x^k)(1-y^k)}{k(k+1)},
+\]
+so $B$ is positive semidefinite.  A computer-assisted pointwise estimate
+then gives $K_4(x,y)\ge C_*B(x,y)$ for the entropy kernel $K_4$ of Liu's
+Example~4.  Jensen's inequality on the full conditionally i.i.d. cone yields
+an exact Bellman inequality, and Liu's sequential criterion implies
+\[
+ c_{\UC}\ge 0.3828852599667977965582045552\ldots.
+\]
+The compact inequalities are certified by a standard-library Python program
+using outward-rounded decimal interval arithmetic; all singular and boundary
+regions are treated analytically.
+\end{abstract}
+
+\section{Introduction}
+
+A finite family $\mathcal F$ of sets is \emph{union-closed} if
+$A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$.  Frankl's
+union-closed sets conjecture asserts that every finite union-closed family
+containing a nonempty set has an element belonging to at least half of its
+members; see the survey of Bruhn and Schaudt~\cite{BruhnSchaudt2015}.
+Define
+\[
+ c_{\UC}:=\inf_{\mathcal F}
+ \max_i\frac{|\{A\in\mathcal F:i\in A\}|}{|\mathcal F|},
+\]
+where the infimum is over finite union-closed families containing a
+nonempty set.  Frankl's conjecture is equivalent to $c_{\UC}=1/2$.
+
+The recent quantitative progress uses entropy.  Gilmer~\cite{Gilmer2022}
+proved the first absolute lower bound.  Subsequent work sharpened the
+independent-coupling argument to $(3-\sqrt5)/2$ and introduced dependent
+and conditionally i.i.d. couplings; see
+\cite{AlweissHuangSellke2024,ChaseLovett2022,Sawin2022,Yu2023,Cambie2025,Liu2023}.
+Costa and Sadhu~\cite{CostaSadhu2026} combined the independent protocol
+with a parameterized form of Liu's Example~5 to obtain
+\[
+ c_{\UC}\ge 0.3828852549667978.
+\]
+They also proved that the product-minorant inequality used in their method
+cannot exceed
+\[
+ \widehat c=0.3828852599667\ldots.
+\]
+Their ceiling is defined by
+\[
+ J(x):=xH(x)-\frac12H(x^2),\qquad
+ \widehat m:=\frac12+\frac{\max_{0\le x\le1}J(x)}{\log2},
+ \qquad \widehat c:=1-\widehat m.
+\]
+
+The purpose of this paper is to reach the same constant without replacing
+the protocol kernel by a rank-one product.  We retain the complete
+entropy kernel of Liu's Example~4 and dominate it by a genuinely
+infinite-rank positive-semidefinite kernel.  This gives an exact Bellman
+inequality on Liu's full conditionally i.i.d. cone.
+
+Throughout,
+\[
+ H(x):=-x\log x-(1-x)\log(1-x),\qquad 0\le x\le1,
+\]
+with $0\log0=0$, and all logarithms are natural.
+
+\subsection{Constants and main results}
+
+Let $q_*\in(0,1)$ be the unique nonzero solution of
+\begin{equation}
+ (1-q)\log(1-q)+q\log(1+q)=0.
+ \label{eq:qstar}
+\end{equation}
+Put
+\begin{equation}
+ J_*:=J(q_*),\qquad
+ m_*:=\frac12+\frac{J_*}{\log2},\qquad
+ C_*:=\frac{\log2}{2J_*},
+ \label{eq:constants}
+\end{equation}
+and
+\begin{equation}
+ w_0:=\frac1{2m_*},\qquad w_4:=1-w_0.
+ \label{eq:weights}
+\end{equation}
+Numerically,
+\begin{align*}
+ q_*&=0.6909077387254077545572611165\ldots,\\
+ J_*&=0.0811777518560250630306769162\ldots,\\
+ m_*&=0.6171147400332022034417954448\ldots,\\
+ 1-m_*&=0.3828852599667977965582045552\ldots,\\
+ C_*&=4.2693174220277418059949862458\ldots.
+\end{align*}
+
+In complemented coordinates $x=1-s$, $y=1-t$, Liu's Example~4 has
+\begin{equation}
+ a(x)=
+ \begin{cases}
+ 1,&0\le x\le\frac12,\\[2mm]
+ \displaystyle\sqrt{\frac{1-2x^2}{2x(1-x)}},
+     &\frac12<x<\frac1{\sqrt2},\\[4mm]
+ 0,&\frac1{\sqrt2}\le x\le1,
+ \end{cases}
+ \label{eq:a-def}
+\end{equation}
+and
+\begin{equation}
+ r_4(x,y):=xy+a(x)a(y)\bigl(\min\{x,y\}-xy\bigr),
+ \qquad K_4(x,y):=H(r_4(x,y)).
+ \label{eq:K4-def}
+\end{equation}
+This is exactly the probability that the union bit is zero under the
+protocol, after complementing the two Bernoulli parameters
+\cite[Example~4]{Liu2023}.
+
+Our central pointwise estimate is the following.
+
+\begin{theorem}[Full-kernel domination]
+\label{thm:pointwise}
+For every $x,y\in[0,1]$,
+\begin{equation}
+ K_4(x,y)\ge C_*\bigl(xH(y)+yH(x)-H(xy)\bigr).
+ \label{eq:pointwise}
+\end{equation}
+Within $(0,1)^2$, equality holds only at $(x,y)=(q_*,q_*)$.
+\end{theorem}
+
+For a probability measure $P$ on $[0,1]$, let $\Ccal_3(P)$ be the set
+of self-couplings $\rho$ of $P$ belonging to the weak closure of
+\[
+ \operatorname{conv}\{Q^{\otimes2}:Q\in\Pcal([0,1])\}.
+\]
+Liu proved that every induced law of a conditionally i.i.d. protocol with
+common marginal $P$ lies in $\Ccal_3(P)$~\cite[Definition~2 and
+Eq.~(26)]{Liu2023}.  The pointwise theorem yields the exact Bellman
+inequality below.
+
+\begin{theorem}[Full-kernel Bellman inequality]
+\label{thm:bellman}
+Let $P$ be a probability measure on $[0,1]$, let $\rho\in\Ccal_3(P)$,
+and put
+\[
+ \mu:=\int x\,P(\dd x),\qquad
+ E:=\int H(x)\,P(\dd x),\qquad
+ I:=\iint H(xy)\,P(\dd x)P(\dd y).
+\]
+Then
+\begin{equation}
+ w_0 I+w_4\iint K_4(x,y)\,\rho(\dd x,\dd y)
+ \ge \frac{\mu}{m_*}E.
+ \label{eq:bellman}
+\end{equation}
+Consequently the same inequality holds after taking the infimum over
+$\rho\in\Ccal_3(P)$.
+\end{theorem}
+
+Combining \cref{thm:bellman} with Liu's sequential entropy criterion gives
+the announced improvement.
+
+\begin{corollary}
+\label{cor:uc}
+The universal union-closed frequency constant satisfies
+\begin{equation}
+ c_{\UC}\ge1-m_*
+ =0.3828852599667977965582045552\ldots.
+ \label{eq:uc-bound}
+\end{equation}
+\end{corollary}
+
+The constant in \cref{eq:uc-bound} is exactly the ceiling identified in
+\cite[Theorem~7.1]{CostaSadhu2026}.  The present proof does not contradict
+that result: their restriction concerns rank-one product minorants, whereas
+\cref{eq:pointwise} retains the full two-variable kernel.
+
+\section{Liu's protocol framework}
+
+We briefly record the part of Liu's framework needed for the final
+corollary.  A protocol is a family $\Pi=(\Pi_{s,t})_{s,t\in[0,1]}$ in which
+$\Pi_{s,t}$ is a coupling of $\Ber(s)$ and $\Ber(t)$.  In the sequential
+construction, two copies of a prescribed binary random vector are generated
+coordinate by coordinate.  At a fixed coordinate the conditional
+probabilities of the two bits have a common marginal law, and
+$\Pi_{s,t}(0,0)$ is the conditional probability that their union bit is
+zero.
+
+The following is Liu's criterion in the form used by Costa and Sadhu.
+
+\begin{proposition}[Liu's criterion]
+\label{prop:liu}
+Let $c>0$.  For $j=1,\dots,N$, let $\Pi^{(j)}$ be protocols, let
+$w_j\ge0$ with $\sum_jw_j=1$, and for every probability measure $\nu$ on
+$[0,1]$ let $\mathcal K_j(\nu)$ be a nonempty collection of self-couplings
+of $\nu$ containing every law induced by $\Pi^{(j)}$ with common marginal
+$\nu$.  Suppose there is a constant $\gamma>1$ such that every $\nu$ with
+$\int s\,\nu(\dd s)\le c$ satisfies
+\[
+ \sum_{j=1}^N w_j
+ \inf_{\rho\in\mathcal K_j(\nu)}
+ \iint H\bigl(\Pi^{(j)}_{s,t}(0,0)\bigr)\,\rho(\dd s,\dd t)
+ \ge \gamma\int H(s)\,\nu(\dd s).
+\]
+Then $c\le c_{\UC}$.
+\end{proposition}
+
+We use two protocols.  The first is independent, so in complemented
+coordinates its entropy kernel is $H(xy)$ and its induced coupling is
+$P^{\otimes2}$.  The second is Liu's Example~4, whose complemented entropy
+kernel is $K_4$ from \cref{eq:K4-def}; every induced law belongs to
+$\Ccal_3(P)$.
+
+\section{The positive-semidefinite interaction kernel}
+
+Define
+\begin{equation}
+ B(x,y):=xH(y)+yH(x)-H(xy).
+ \label{eq:B-def}
+\end{equation}
+The decisive observation is that $B$ is positive semidefinite.
+
+\begin{lemma}[Kernel expansion]
+\label{lem:psd}
+For every $x,y\in[0,1]$,
+\begin{equation}
+ B(x,y)=xy\sum_{k=1}^{\infty}
+ \frac{(1-x^k)(1-y^k)}{k(k+1)}.
+ \label{eq:B-series}
+\end{equation}
+In particular, with
+\[
+ \phi_k(x):=\frac{x(1-x^k)}{\sqrt{k(k+1)}},
+\]
+one has
+\[
+ B(x,y)=\sum_{k\ge1}\phi_k(x)\phi_k(y).
+\]
+Moreover
+\begin{equation}
+ B(x,x)=2xH(x)-H(x^2)=2J(x).
+ \label{eq:B-diagonal}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0<x\le1$,
+\begin{equation}
+ \frac{H(x)}x=-\log x+
+ \sum_{k=1}^{\infty}\frac{1-x^k}{k(k+1)}.
+ \label{eq:H-series}
+\end{equation}
+Indeed, expand $-\log(1-x)$ and sum by partial fractions.  Multiplying
+\[
+ \frac{H(x)}x+\frac{H(y)}y-\frac{H(xy)}{xy}
+\]
+by $xy$ cancels the logarithmic terms and gives \cref{eq:B-series}.
+The endpoint cases follow by continuity.  Every summand in
+\cref{eq:B-series} is nonnegative and has the asserted rank-one form.
+The diagonal identity is immediate.
+\end{proof}
+
+\begin{lemma}[The critical point]
+\label{lem:qstar}
+The function $J$ has a unique maximizer $q_*\in(0,1)$, characterized by
+\cref{eq:qstar}.  At this point
+\begin{equation}
+ J_*=\frac12(1-q_*)\log(1+q_*).
+ \label{eq:Jstar-formula}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Direct differentiation gives
+\begin{align}
+ J'(x)&=-\bigl((1-x)\log(1-x)+x\log(1+x)\bigr),\label{eq:Jp}\\
+ J''(x)&=\log\frac{1-x}{1+x}+\frac1{1+x},\label{eq:Jpp}\\
+ J'''(x)&=-\frac{x+3}{(1-x)(1+x)^2}<0.\label{eq:Jppp}
+\end{align}
+Thus $J''$ is strictly decreasing, from $1$ to $-\infty$, so $J'$ first
+increases and then decreases.  Since $J'(0^+)=0$, $J'(x)>0$ for small
+$x>0$, and $J'(1^-)=-\log2$, it has exactly one zero in $(0,1)$.
+This zero is the unique maximizer and is characterized by
+\cref{eq:qstar}.  Substituting \cref{eq:qstar} into the definition of $J$
+gives \cref{eq:Jstar-formula}.
+\end{proof}
+
+The PSD expansion extends Costa and Sadhu's one-function Jensen argument to
+the whole kernel.
+
+\begin{lemma}[Jensen on the conditionally i.i.d. cone]
+\label{lem:C3-jensen}
+For every probability measure $P$ on $[0,1]$ and every
+$\rho\in\Ccal_3(P)$,
+\begin{equation}
+ \iint B(x,y)\,\rho(\dd x,\dd y)
+ \ge \iint B(x,y)\,P(\dd x)P(\dd y).
+ \label{eq:C3-jensen}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+First suppose
+\[
+ \rho=\sum_i\lambda_i Q_i^{\otimes2},\qquad
+ P=\sum_i\lambda_iQ_i.
+\]
+For each finite $N$, Jensen's inequality and \cref{eq:B-series} give
+\begin{align*}
+ \iint\sum_{k\le N}\phi_k(x)\phi_k(y)\,\rho(\dd x,\dd y)
+ &=\sum_{k\le N}\sum_i\lambda_i
+   \left(\int\phi_k\,\dd Q_i\right)^2\\
+ &\ge\sum_{k\le N}
+   \left(\int\phi_k\,\dd P\right)^2\\
+ &=\iint\sum_{k\le N}\phi_k(x)\phi_k(y)\,P(\dd x)P(\dd y).
+\end{align*}
+For a general $\rho\in\Ccal_3(P)$, approximate it weakly by finite
+mixtures.  Their first marginals converge weakly to $P$.  Each finite
+truncation is continuous and bounded, so the truncated inequalities pass
+to the limit.  Finally let $N\to\infty$ and use monotone convergence.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:bellman} from \cref{thm:pointwise}]
+By \cref{thm:pointwise,lem:C3-jensen},
+\[
+ \iint K_4\,\dd\rho
+ \ge C_*\iint B\,\dd\rho
+ \ge C_*\iint B\,\dd P^{\otimes2}.
+\]
+Fubini and \cref{eq:B-def} give
+\begin{equation}
+ \iint B\,\dd P^{\otimes2}=2\mu E-I.
+ \label{eq:B-average}
+\end{equation}
+The definitions imply
+\begin{equation}
+ w_4C_*=w_0.
+ \label{eq:weight-cancel}
+\end{equation}
+Therefore
+\begin{align*}
+ w_0I+w_4\iint K_4\,\dd\rho
+ &\ge w_0I+w_4C_*(2\mu E-I)\\
+ &=2w_0\mu E
+ =\frac{\mu}{m_*}E.
+\end{align*}
+\end{proof}
+
+\section{Proof of the pointwise inequality}
+\label{sec:pointwise}
+
+Put
+\[
+ s_0:=\frac1{\sqrt2}.
+\]
+We first collect elementary facts about the Example~4 parameter.
+
+\begin{lemma}[Structure of the middle branch]
+\label{lem:a-structure}
+On $1/2<x<s_0$, the function $a$ is strictly decreasing and
+\begin{equation}
+ a(x)^2=\frac{1-2x^2}{2x(1-x)}.
+ \label{eq:a-square}
+\end{equation}
+Define
+\[
+ L(x):=a(x)-(1-x)a'(x).
+\]
+Then
+\begin{equation}
+ a(x)L(x)-1
+ =\frac{2x^2-1}{4x^2(x-1)}>0.
+ \label{eq:aL}
+\end{equation}
+Consequently
+\begin{equation}
+ 0\le r_4(x,y)\le\frac12
+ \qquad(0\le x,y\le s_0).
+ \label{eq:r-half}
+\end{equation}
+On the interval $I_0=[0.685,0.697]$, the function $L$ is increasing.
+\end{lemma}
+
+\begin{proof}
+Differentiating \cref{eq:a-square} gives
+\[
+ \frac{\dd}{\dd x}a(x)^2
+ =-\frac{2x^2-2x+1}{2x^2(x-1)^2}<0.
+\]
+A second direct calculation yields \cref{eq:aL}.
+
+Assume $x\le y\le s_0$.  If $y\le1/2$, then $r_4(x,y)=x$.  If
+$x\le1/2\le y$, then
+\[
+ r_4(x,y)=x\bigl(y+a(y)(1-y)\bigr)\le x\le\frac12.
+\]
+Finally, if $1/2\le x\le y\le s_0$, then $r_4(x,x)=1/2$ and
+\[
+ \partial_y r_4(x,y)=x\bigl(1-a(x)L(y)\bigr)
+ \le x\bigl(1-a(y)L(y)\bigr)<0
+\]
+by \cref{eq:aL}.  This proves \cref{eq:r-half}.
+
+For the final assertion one computes
+\begin{equation}
+ L(x)^2=
+ \frac{(4x^3-2x^2-1)^2}{8x^3(x-1)(2x^2-1)}
+ \label{eq:L-square}
+\end{equation}
+and
+\begin{equation}
+ \frac{\dd}{\dd x}L(x)^2
+ =-\frac{(4x^3-2x^2-1)
+ (12x^4-24x^3+12x^2+4x-3)}
+ {8x^4(x-1)^2(2x^2-1)^2}.
+ \label{eq:L-square-derivative}
+\end{equation}
+On $I_0$, the first factor in the numerator is negative.  For the second
+factor
+\[
+ Q(x)=12x^4-24x^3+12x^2+4x-3,
+\]
+one has $Q''(x)=24(6x^2-6x+1)<0$ throughout $I_0$.  Thus $Q'$ is
+decreasing there; directed evaluation gives $Q'(0.697)>0$, hence
+$Q'>0$ on $I_0$, and $Q(0.685)>0$ then gives $Q>0$ throughout.
+Consequently $(L^2)'>0$, and therefore $L$ is increasing on $I_0$.
+\end{proof}
+
+We also need a sharp elementary lower bound for binary entropy.
+
+\begin{lemma}
+\label{lem:quadratic-entropy}
+For every $0\le z\le1$,
+\begin{equation}
+ H(z)\ge4(\log2)z(1-z).
+ \label{eq:quadratic-entropy}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Put $u=1-2z$.  The identity
+\[
+ \frac12\bigl((1+u)\log(1+u)+(1-u)\log(1-u)\bigr)
+ =\sum_{k\ge1}\frac{u^{2k}}{2k(2k-1)}
+\]
+has nonnegative coefficients whose sum is $\log2$.  Since
+$u^{2k}\le u^2$, the series is at most $u^2\log2$, which is equivalent
+to \cref{eq:quadratic-entropy}.
+\end{proof}
+
+\subsection{The square \texorpdfstring{$[0,s_0]^2$}{the square [0,s0]}}
+
+We prove the stronger inequality
+\begin{equation}
+ B(x,y)\le8J_*r_4(x,y)(1-r_4(x,y))
+ \qquad(0\le x,y\le s_0).
+ \label{eq:q-strong}
+\end{equation}
+Together with \cref{lem:quadratic-entropy}, this implies
+\cref{eq:pointwise} on the square.
+
+By symmetry assume $x\le y$.
+
+\subsubsection{The strip \texorpdfstring{$x\le0.1$}{x <= 0.1}}
+
+If $y\le1/2$, then $r_4=x$.  From \cref{eq:B-series},
+$B(x,y)\le xy$, and therefore
+\[
+ \frac{B(x,y)}{r_4(1-r_4)}
+ \le\frac{y}{1-x}\le\frac59<0.6494.
+\]
+
+Suppose $1/2\le y\le s_0$, and set
+\[
+ k(y):=y+a(y)(1-y).
+\]
+Then $r_4=xk(y)$.  Moreover $k(y)\ge s_0$: after squaring, this is
+exactly
+\[
+ 1-2y+2(\sqrt2-1)y^2\ge0,
+\]
+whose left side decreases to zero on $[1/2,s_0]$.  The series expansion
+also gives
+\[
+ B(x,y)\le-x(1-y)\log(1-y).
+\]
+Since $-(1-y)\log(1-y)\le1/e$, $k(y)\ge s_0$, and
+$1-xk(y)\ge0.9$,
+\[
+ \frac{B(x,y)}{r_4(1-r_4)}
+ \le\frac{1/e}{0.9s_0}<0.579<0.6494.
+\]
+Finally, directed evaluation gives
+\begin{equation}
+ 8J_*>8J(0.69)>0.6494.
+ \label{eq:J-lower-decimal}
+\end{equation}
+Thus \cref{eq:q-strong} holds on this strip.
+
+\subsubsection{A neighborhood of the equality point}
+
+Let $I_0=[0.685,0.697]$.  Directed evaluation gives
+\begin{equation}
+ q_*\in(0.6909,0.691),\qquad
+ J''(x)\le-1.08\quad(x\in I_0),\qquad
+ J_*<0.082.
+ \label{eq:local-scalars}
+\end{equation}
+For $x,y\in I_0$ one has the exact identity
+\begin{align}
+ 8J_*r_4(1-r_4)-B
+={}&[J_*-J(x)]+[J_*-J(y)]\notag\\
+ &+[J(x)+J(y)-B(x,y)]
+ -8J_*\left(\frac12-r_4\right)^2.
+ \label{eq:local-decomposition}
+\end{align}
+Strong concavity gives
+\begin{equation}
+ [J_*-J(x)]+[J_*-J(y)]
+ \ge\frac{1.08}{4}(x-y)^2.
+ \label{eq:local-concavity}
+\end{equation}
+The PSD expansion, retaining only $k=1$, gives
+\begin{align}
+ J(x)+J(y)-B(x,y)
+ &=\frac12\sum_{k\ge1}(\phi_k(x)-\phi_k(y))^2\notag\\
+ &\ge\frac14[x(1-x)-y(1-y)]^2\notag\\
+ &\ge\frac{0.37^2}{4}(x-y)^2.
+ \label{eq:local-psd}
+\end{align}
+
+Assume $x\le y$.  By \cref{lem:a-structure},
+$r_4(x,x)=1/2$ and $\partial_y r_4\le0$.  The exact endpoint estimates
+\begin{equation}
+ a(0.685)<0.378,
+ \qquad L(0.697)<4.05
+ \label{eq:aL-bounds}
+\end{equation}
+therefore imply
+\begin{equation}
+ 0\le\frac12-r_4(x,y)
+ \le0.375|x-y|.
+ \label{eq:r-local-lipschitz}
+\end{equation}
+Indeed,
+$|\partial_y r_4|=x(a(x)L(y)-1)
+<0.697(0.378\cdot4.05-1)<0.375$.
+Finally,
+\[
+ \frac{1.08+0.37^2}{4}
+ >8(0.082)(0.375)^2.
+\]
+Combining these estimates in \cref{eq:local-decomposition} proves
+\cref{eq:q-strong} on $I_0^2$, with equality only at
+$(q_*,q_*)$.
+
+\subsubsection{The remaining compact region}
+
+The supplied interval verifier proves
+\begin{equation}
+ B(x,y)\le0.6494\,r_4(x,y)(1-r_4(x,y))
+ \label{eq:compact-q}
+\end{equation}
+on
+\[
+ [0.1,s_0]^2\setminus I_0^2.
+\]
+Together with \cref{eq:J-lower-decimal}, this completes the proof of
+\cref{eq:q-strong}.
+
+For completeness, the middle branch is parameterized by $t=a(x)$.  The
+inverse is
+\begin{equation}
+ x(t)=\frac1{t^2+\sqrt{(t^2-1)^2+1}},\qquad0\le t\le1,
+ \label{eq:a-inverse}
+\end{equation}
+which removes the derivative singularity at $x=s_0$.  The low--low,
+low--middle, and middle--middle regions require respectively $63$, $139$,
+and $2549$ adaptive boxes; $135$ of the middle--middle boxes lie wholly in
+$I_0^2$ and are discharged analytically.  The smallest interval-certified
+positive margin outside $I_0^2$ is greater than
+$2.94\cdot10^{-9}$.
+
+\subsection{The region \texorpdfstring{$\max\{x,y\}\ge s_0$}{max(x,y) >= s0}}
+
+Assume $x\le y$ and $y\ge s_0$.  Then $a(y)=0$, so
+\[
+ r_4(x,y)=xy,
+ \qquad K_4(x,y)=H(xy).
+\]
+The cases $x=0$ and $y=1$ follow by continuity, so write
+\[
+ x=e^{-u},\qquad y=e^{-v},\qquad t=u+v,
+ \qquad a_0:=\frac12\log2.
+\]
+Then $u\ge v$ and $0\le v\le a_0$.  Define
+\[
+ G(z):=\frac{H(e^{-z})}{e^{-z}}.
+\]
+A direct calculation gives
+\begin{equation}
+ B(x,y)=xy\bigl(G(u)+G(v)-G(t)\bigr),
+ \qquad H(xy)=xyG(t).
+ \label{eq:G-reduction}
+\end{equation}
+Furthermore
+\begin{align*}
+ G'(z)&=-e^z\log(1-e^{-z}),\\
+ G''(z)&=-e^z\log(1-e^{-z})-\frac1{1-e^{-z}}<0.
+\end{align*}
+The last sign follows from $-\log(1-p)<p/(1-p)$ for $0<p<1$,
+with $p=e^{-z}$.  Thus $G$ is strictly concave.  For fixed $t$, the function
+$v\mapsto G(v)+G(t-v)$ is increasing on
+$0\le v\le\min\{t/2,a_0\}$.  Since $C_0:=4.27>C_*$ and
+$G(u)+G(v)-G(t)\ge0$ by \cref{lem:psd}, it is enough to prove
+\begin{equation}
+ (1+C_0)G(t)\ge
+ \begin{cases}
+ 2C_0G(t/2),&0\le t\le\log2,\\[1mm]
+ C_0\bigl(G(t-a_0)+G(a_0)\bigr),&t\ge\log2.
+ \end{cases}
+ \label{eq:G-scalar}
+\end{equation}
+
+For $0<t\le0.05$, the elementary estimates
+\begin{equation}
+ G(t)\ge t(1-\log t),
+ \qquad
+ G(t)\le t+\frac{t}{1-t}(-\log t+t)
+ \label{eq:G-small}
+\end{equation}
+follow respectively from
+$1-e^{-t}\le t$, $e^t-1\ge t$, and
+$1-e^{-t}\ge te^{-t}$, $e^t-1\le t/(1-t)$.
+After applying the upper bound at $t/2$, dividing by $t$, and using
+$(1-t/2)^{-1}\le40/39$, the resulting lower bound is affine with
+positive coefficient in $-\log t$ and decreases with $t$.  Directed
+evaluation at $t=0.05$ is positive, proving the first line of
+\cref{eq:G-scalar}.  For $t\ge16$, the bounds
+\begin{equation}
+ t\le G(t)\le t+1
+ \label{eq:G-large}
+\end{equation}
+reduce the second line to $t-2C_0>0$.
+
+The compact residual intervals $[0.05,0.694]$ and $[0.693,16]$ are
+certified by the verifier with $41$ and $89$ adaptive subintervals,
+respectively.  The smallest certified margins exceed
+$1.48\cdot10^{-3}$ and $1.47\cdot10^{-4}$.  This proves
+\cref{eq:G-scalar} and completes the proof of \cref{thm:pointwise}.
+
+\section{The union-closed consequence}
+
+\begin{proof}[Proof of \cref{cor:uc}]
+Fix $c<1-m_*$.  Let $\nu$ be a probability measure on $[0,1]$ with
+mean at most $c$, as in \cref{prop:liu}, and let $P$ be its image under
+$s\mapsto1-s$.  Then
+\[
+ \mu:=\int x\,P(\dd x)\ge1-c>m_*.
+\]
+Binary entropy is invariant under complementation, so
+$\int H\,\dd P=\int H\,\dd\nu$.  Apply \cref{thm:bellman} to the
+independent protocol with weight $w_0$ and to Liu's Example~4 with weight
+$w_4$.  It gives the uniform amplification factor
+\[
+ \gamma:=\frac{1-c}{m_*}>1.
+\]
+Liu's criterion therefore implies $c\le c_{\UC}$.  Since this holds for
+every $c<1-m_*$, taking the supremum gives
+$c_{\UC}\ge1-m_*$.
+\end{proof}
+
+\section{Computer-assisted verification}
+\label{sec:verification}
+
+The ancillary program \texttt{verify\_full\_kernel.py} uses only Python's
+standard-library \texttt{decimal} module.  Algebraic interval operations
+use directed rounding at $55$ decimal digits.  All ordinary scalar
+arithmetic, including midpoints and complements, is set globally to the
+$85$-digit guard context.  The functions \texttt{ln}, \texttt{exp}, and
+\texttt{sqrt} are evaluated at that guard precision and then enlarged by
+one representable $55$-digit number in each outward direction.  This is
+substantially larger than the guard-precision rounding uncertainty.
+
+The program verifies:
+\begin{enumerate}
+\item rigorous enclosures of $q_*$, $J_*$, $m_*$, $C_*$, and $1-m_*$, including the strict comparison with the Costa--Sadhu bound;
+\item the rational endpoint bounds used in the analytic neighborhood
+      $I_0^2$;
+\item the compact two-variable inequality \cref{eq:compact-q};
+\item the two compact scalar inequalities in \cref{eq:G-scalar}.
+\end{enumerate}
+
+For the middle branch, the program uses the exact change of variables
+\cref{eq:a-inverse}.  Every terminal box is either contained in the
+analytic equality neighborhood or carries a strictly positive direct
+interval lower bound or a strictly positive coordinatewise mean-value
+lower bound.  Across the nondifferentiability locus of $\min\{x,y\}$,
+the program uses the hull of the two one-sided partial derivatives; the
+resulting Lipschitz bound is valid by integration along coordinate lines.
+There are no unresolved boxes.
+
+Running
+\begin{center}
+\texttt{python3 verify\_full\_kernel.py}
+\end{center}
+produces
+\begin{verbatim}
+verified exact full-kernel Bellman inequalities
+q* [0.6909077387254077545572611165046429183807812349958,
+    0.6909077387254077545572611165046429183807812349960]
+1-m* [0.3828852599667977965582045552029098018703202309718970947,
+      0.3828852599667977965582045552029098018703202309722539462]
+LL boxes 63 depth 6 analytic-local 0 ...
+LM boxes 139 depth 7 analytic-local 0 ...
+MM boxes 2549 depth 16 analytic-local 135 ...
+H1 boxes 41 depth 6 ...
+H2 boxes 89 depth 11 ...
+\end{verbatim}
+The omitted fields report the smallest certified positive margin in each
+region.  The SHA-256 checksum of the supplied verifier is recorded in the
+ancillary file \texttt{verifier\_sha256.txt}.
+
+\begin{remark}
+The computation certifies only compact inequalities with positive slack.
+The equality point and all singular, endpoint, and unbounded regions are
+handled by the analytic arguments above.
+\end{remark}
+
+\section{Concluding remarks}
+
+The full-kernel proof reaches exactly the constant that Costa and Sadhu
+identified as the ceiling of their product relaxation.  Thus the small
+remaining numerical gap in that framework is not caused by the constant
+itself, but by scalarizing the conditionally i.i.d. entropy kernel before
+applying Jensen's inequality.
+
+The argument also indicates a limitation.  Liu's Example~4, combined with
+the independent protocol through the present PSD kernel, lands at the same
+critical function $J$ as the product ceiling.  A substantial further
+improvement is therefore likely to require a different protocol, a richer
+Bellman state, or a genuinely multi-coordinate use of exact union closure.
+
+\begingroup
+\footnotesize
+\raggedright
+\printbibliography
+\endgroup
+
+\end{document}

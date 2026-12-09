@@ -9,3 +9,5 @@ The December 2026 research archive contains three investigations of entropy meth
 The original conjecture remains open in these drafts. The notes distinguish finite checks from proposed extensions.
 
 [November 2026 manuscripts, structural reductions and checked certificates](november-2026/README.md)
+
+[October 2026 research sources and verification code](research/2026-10/README.md).
