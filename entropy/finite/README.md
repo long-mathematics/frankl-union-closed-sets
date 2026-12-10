@@ -1,5 +1,29 @@
 # Minimum counterexample size
 
+[Rank counts and entropy](rank-entropy/frankl_rank_entropy.pdf) · [Proof and verification guide](rank-entropy/README.md) · [Larger ground sets](rank-entropy/large/replay.md)
+
+Let $m$ count distinct sets, including the empty set if present, and $n$ count distinct nonzero incidence columns. With [Koňařík’s reported fourteen-point theorem](https://hdl.handle.net/11025/57294) as an external input, the computer-assisted bounds are
+
+| Scope | Minimum number of members |
+| --- | ---: |
+| Any number of points | **135** |
+| At most 16 points | **137** |
+| 15 points | **143** |
+
+For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The 135-member bound does not require the earlier 117-member computation.
+
+On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. The fifteen-point case remains open.
+
+### Reproduce the rank and entropy results
+
+Run the following from the repository root with Python 3.10 or later and `g++` supporting C++17 and signed 128-bit integers. The replay checks all 213 certificates and reruns the larger-dimension search. The external ground-set theorem is a separate input.
+
+```bash
+python3 entropy/finite/rank-entropy/replay.py
+```
+
+## Earlier prefix search with two residual pairs
+
 [Extended proof](extended/finite_plus.md) · [Full draft, Chapter 5](../frankl_entropy_extensions.pdf) · [C++17 search](extended/finite_plus.cpp) · [Combined log](extended/finite_plus.log) · [Audit and replay](extended/check_finite.py)
 
 Choose a counterexample minimizing first the number $m$ of distinct members, then the number $n$ of distinct nonzero incidence columns. Its size is odd, $m\ge 2n+1$. Neither of the external computations below is reproduced here.
@@ -9,9 +33,9 @@ Choose a counterexample minimizing first the number $m$ of distinct members, the
 | Vučković and Živković, *The 12-Element Case of Frankl’s Conjecture*, IPSI BgD Transactions on Internet Research 13 (2017), no. 1, 65–71 | Through 99 for $n\ge13$ | **$m\ge101$** |
 | [Koňařík and Teska, p. 6](https://www.dml.cz/manakin/handle/10338.dmlcz/152929) and [Koňařík’s thesis, Theorem 2.7.1](https://hdl.handle.net/11025/57294) reporting the fourteen-element result | Through 115 for $n\ge15$ | **$m\ge117$** |
 
-With the second input the only remaining candidate at $m=117$ for the minimum is $n=15$. This does not establish existence, or constrain every possible 117-set family to that dimension.
+The prefix computation alone left $(m,n)=(117,15)$ unresolved. The [rank certificate for that pair](rank-entropy/dual/15-117.json) now excludes it under the same minimality hypotheses.
 
-## Extended verification
+### Extended verification
 
 The [sparse-family computations](../../sparse/README.md) cover $n=13,14$ through $m=93$ and $n\ge15$ through $m=107$. Section 3 of [Entropy and coordinate deletion](../deletion/frankl_general.pdf) proves the two-residual-pair condition used in the strengthened search. [The five-trace argument](extended/two_edges.md) describes directions with exactly two such pairs. This last restriction is independent of the finite exclusion.
 
@@ -33,15 +57,6 @@ python3 entropy/finite/extended/check_finite.py --replay --jobs 6
 ```
 
 To repeat the underlying sparse exclusions as well, follow [the original finite replay](../../sparse/README.md). The earlier Appendix C runs below provide separate checks with different pruning. Their counts should be compared with their own verifiers.
-
-### Open case on a workstation
-
-The following runs the remaining $(m,n)=(117,15)$ test in 256 parts with 16 workers. Adjust the worker count to suit the host. An unresolved profile describes a necessary condition and does not establish that a realizing family exists.
-
-```bash
-g++ -O3 -march=native -std=c++17 entropy/finite/extended/finite_plus.cpp -o /tmp/frankl-extended
-python3 sparse/parallel.py 15 117 --parts 256 -j 16 --exe /tmp/frankl-extended
-```
 
 ## Earlier Appendix C computation
 

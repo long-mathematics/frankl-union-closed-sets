@@ -1,0 +1,3 @@
+k=1  families=808154  min D,g=0,0  base=47  impure=69  one=432,1067  both=1224,1497  G=1224
+k=2  families=2216  min D,g=0,0  base=66  impure=50  one=84,340  both=289,423  G=289
+Overlap checks passed.

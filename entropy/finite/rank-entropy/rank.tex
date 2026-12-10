@@ -1,0 +1,306 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.90in,right=.90in,top=.93in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,unicode-math,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{15334D}
+\definecolor{teal}{HTML}{006E66}
+
+\hypersetup{colorlinks=true,urlcolor=teal}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\newcommand{\sect}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\titlep}[1]{{\LARGE\sffamily\bfseries\color{navy}#1}\par\medskip}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\smallcount}{30}
+\newcommand{\nextp}[1]{\clearpage\titlep{#1}}
+\newcommand{\repo}[1]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/f199f669c8d468990ef7835bf4b3bc7f95ff317f/#1}{project proof}}
+\fontsize{11.3}{14.4}\selectfont
+\titlep{Rank counts and entropy in union-closed families}
+A counterexample to Frankl's conjecture is a finite union-closed family $\F$ with nonempty union $U$ in which every element occurs in strictly fewer than half the members. Write $m=|\F|$, counting the empty set if present. Identify points belonging to exactly the same members. This preserves every retained frequency, all distinct rows and their unions. Write $n$ for the number of remaining points.
+
+\sect{Results}
+Assume Frankl's conjecture holds on ground sets of size at most fourteen. The following bounds are computer-assisted.
+\begin{center}
+\renewcommand{\arraystretch}{1.27}
+\begin{tabular}{@{}ll@{}}
+\toprule
+\textsf{\bfseries Scope} & \textsf{\bfseries Necessary condition for a counterexample}\\
+\midrule
+Any ground size & $m\ge135$ \\
+$n\le16$ & $m\ge137$ \\
+$n=15$ & $m\ge143$ \\
+On fifteen points & At least $\smallcount$ members of sizes three to five \\
+\bottomrule
+\end{tabular}
+\end{center}
+Even without the fourteen-point input, a counterexample on fifteen points with distinct incidence columns has at least 21 members of sizes three through five. In particular, a counterexample on fifteen points must have a smallest nonempty member of size three, four or five. These bounds leave open whether the ground set must have more than fifteen points. When equal columns have been identified, all member sizes in these conclusions refer to the resulting family.
+
+The external ground-set input is reported in \href{https://hdl.handle.net/11025/57294}{Koňařík's thesis, Theorem 2.7.1}. We do not repeat that computation. We use the binary entropy inequality of \href{https://arxiv.org/abs/2211.11689}{Chase and Lovett, Corollary 3.2}. The archive provides exact certificates and a replay of the larger-dimension search. No floating-point optimization is needed for verification.
+
+\sect{The common idea}
+Remove the empty set, the full union and the largest row avoiding each point. Sample two independent rows from the remainder. The union may land on a removed row, but it is still a member. Its entropy is bounded below by revealing coordinates. For an upper bound, count how many ordered pairs give each possible output. Grouping these pairs by the sizes of both inputs and the union gives linear inequalities. Squared norms couple the different input sizes.
+
+Two applications use the same counts. At fixed $m$ we retain an entropy correction from forced absences. On fifteen points a change of scale lets a single inequality cover a whole interval of $m$, giving a lower bound on the number of small members.
+\nextp{Normalization and directional pairs}
+\fontsize{11.4}{14.95}\selectfont
+\sect{Choosing a family}
+For a bound on $m$, minimize $(m,n)$ lexicographically, imposing $n\le15$ or $n\le16$ when proving the corresponding restricted assertion. Deleting an inclusion-minimal row preserves closure. If $m$ were even or the maximum frequency were less than $(m-1)/2$, the deletion would leave a counterexample. The top survives since a counterexample has more than one nonempty member. Thus $m=2t+1$ and the maximum frequency is $t$. If necessary replace a minimal row by the empty set. Any loss of a column or distinction would contradict minimality.
+
+For the bound of 30 small members on fifteen points, adjoin the empty set if absent and, if the resulting size is even, delete a minimal nonempty member. Integrality preserves strict failure. Neither step increases the number of nonempty members of size at most five. In this argument all projections onto fewer points satisfy Frankl by hypothesis. In the minimum-$m$ argument the same holds for the projections and their subfamilies used below by minimality.
+
+A singleton or a pair is impossible. Adjoining it injects rows missing the whole set into rows containing it. For a pair this forces the two frequencies to sum to at least $m$.
+
+\sect{Compression and marked rows}
+Order the points by inclusion of their incidence columns. If $y<x$, adjoin $y$ to every row containing $x$ but omitting $y$ whenever the enlarged row is absent. This is the compression associated with Lo Faro in the \href{https://arxiv.org/abs/1309.3297}{Bruhn–Schaudt survey}. Each moved row has a distinct new position. A union involving one is the old union enlarged by $y$, which is available. If a union of unchanged rows were moved, a constituent containing $x$ would already have its enlarged partner, forcing the same for the union. Only the frequency of $y$ can rise and it stays at most that of $x$.
+
+Repeat until stable, since every effective step increases the incidence sum. The empty set stays. For every threshold, the number of nonempty members at or below it cannot increase. Distinctness of columns follows from minimality or the fourteen-point hypothesis. At stability each point has at most one strict successor. Indeed, if $y<x,z$, every $x$-row contains $z$ by considering its partner with $y$, and conversely.
+\[
+ M_i=\bigcup_{B\in\F,\ i\notin B} B=U\setminus(\{i\}\cup\{y:y<i\}),\qquad
+ \M=\{U\}\cup\{M_i:i\in U\}.
+\]
+More than half the rows omit any given point, so $M_i$ is nonempty. If $M_i=M_j$ then $i\le j$ and $j\le i$, whence $i=j$. A maximal point occurs in $n$ marked rows, so $t\ge n$. Put $\R=\F\setminus(\M\cup\{\varnothing\})$ and $L=m-n-2$. Residual sizes lie between 3 and $n-2$ since any member of size $n-1$ is marked. An edge in direction $i$ is a pair of rows differing only at $i$.
+\nextp{Why two residual edges survive}
+Here we use the odd family with the smaller-projection property from page 2. This argument follows the \repo{entropy/finite/extended/finite_plus.md} and its references. Let $f_z$ be a point frequency and $\delta_z=t-f_z$. Fix a point $i$. Write $P$ for the lower endpoints of all $r$ edges in its direction, $j_z$ for the number of rows of $P$ containing $z$ and
+\[
+ d=\min_{z\ne i}(\delta_z+j_z).
+\]
+Deleting column $i$ gives a union-closed family $G$ of size $m-r$ with maximum frequency $t-d$. Its top is nonempty. Hence $r\ge2d+1$. In particular there is an edge. Joining its upper endpoint to $M_i$ gives $M_i\in P$. If $j_z=0$ then every row containing $z$ also contains $i$, and the $r$ upper endpoints all omit $z$. Thus $\delta_z\ge\delta_i+r$.
+
+Suppose $j_z=1$. Only the lower endpoint $M_i$ contains $z$. Let $\mathcal D$ be the rows containing $z$ and properly contained in $M_i$. Since at least $r-1$ of the $i$-rows miss $z$,
+\[
+ |\mathcal D|\ge r-2+\delta_i-\delta_z.
+\]
+For $A\in\mathcal D$ and $B\in P$, joining $A$ to both endpoints over $B$ shows that $A\cup B$ is a lower endpoint containing $z$. It must equal $M_i$. Each $y\ne i$ with $\delta_y+j_y<r$ therefore belongs to every $A\in\mathcal D$. Indeed $y\in M_i$ by the zero case, and some $B\in P$ misses $y$.
+
+Delete the first $r-2d$ rows of $\mathcal D$ in increasing order of size from $G$, if possible. The top survives. A deleted row $A$ has no lift containing $i$, as that would give another edge involving $z$. Nor can any projected subset of $A$ have such a lift, by union with $A$. Consequently in any representation of $A$ as a union of two proper projected subsets, one contains $z$ and was already deleted. Closure survives.
+
+The new size would be $2(t-r+d)+1$. Points with $\delta_y+j_y<r$ would have lost $r-2d$ occurrences and the others already had frequency at most $t-r$. This contradicts the smaller-projection property. Thus $|\mathcal D|\le r-2d-1$ and $\delta_z\ge\delta_i+2d-1$. A minimizer with $j_z=1$ would have $\delta_z=d-1$ with $d\ge1$, impossible. Every minimizer has $j_z\ge2$, so $r\ge5$.
+
+Choose a minimizer $z$ maximal in column order among minimizers. Any $k\ne i$ dominating $z$ is also a minimizer by projection, hence equals $z$. Of the $r-j_z$ edges missing $z$, none starts at $M_i$ or ends at $U$. None starts at $M_k$ for $k\ne i$, since the larger endpoint would still miss $k$. An upper endpoint $M_k$ missing $z$ requires $k=z$, costing at most one edge. Indeed $k\ne i$ since the upper endpoint contains $i$. The empty set has no neighbor. At least $r-j_z-1\ge r-d-1\ge2$ edges lie wholly in $\R$.
+
+\nextp{What the pair counts measure}
+\sect{Residual frequencies}
+Write $s_y$ for the number of strict successors of $y$, which is zero or one after compression. A nonmaximal point $y$ loses at least five occurrences relative to its successor since all lower endpoints in direction $y$ contain that successor. Precisely $n-s_y$ marked rows contain $y$. Thus the residual frequencies $d_y$ satisfy
+\[
+ d_y\le k-4s_y,\qquad k=t-n=(L-n+1)/2,\qquad q=L-k.
+ \tag{1}
+\]
+In particular $k>0$ since $L\ge n-1$ and the residual rows are nonempty.
+
+\sect{Variables and constraints}
+Write $F_a,S_a$ for the residual and marked counts of rank $a$. For ordered pairs $(A,B)$ with $A\in\R$, put $a=|A|$, $b=|B|$, $u=|A\cup B|$ and $j=a+b-u$. Let $Y_{abu}$ count the pairs with $B\in\R$ and $W_{abu}$ those with $B\in\M$. All counts are nonnegative, zero for impossible ranks, and $Y_{abu}=Y_{bau}$. In particular $Y_{aaa}=F_a$. We have
+\[
+ \sum_a F_a=L,\quad S_n=1,\quad\sum_{b<n}S_b=n,\quad
+ \sum_{b,u}Y_{abu}=LF_a,\quad\sum_{a,u}W_{abu}=LS_b.
+\]
+The number of residual edges is $\sum_aY_{a,a+1,a+1}\ge2n$. Counting pairs for a given output and counting residual subsets of $M_i$ give
+\[
+ Y_{abu}\le\binom ua\binom aj(F_u+S_u),\qquad
+ \sum_a W_{abb}\ge q S_b\quad (b<n).
+\]
+The latter follows because every row missing $i$ lies in $M_i$.
+
+With anchor $A$ fixed, a partner $M_i$ has $u>b$ exactly when $i\in A$. For each of these $a$ partners there are $p=u-b-1$ predecessors of $i$ inside $A$ and $v=n-u$ outside. For the other $n-a$ partners all $v=n-1-b$ predecessors are outside and $p=0$. Thus the corresponding totals of $W$ at rank $a$ are $aF_a$ and $(n-a)F_a$. Also $W_{ann}=F_a$ and $W_{aaa}=0$.
+
+The total number of strict comparisons $C=\sum_{b<n}(n-1-b)S_b$ is at most $n-1$. For each $a$, $\sum_{b<n,u}(p+v)W_{abu}=CF_a\le(n-1)F_a$. Sum (1) globally, and separately inside and outside each anchor of rank $a$, to get
+\begin{align*}
+ \sum_a aF_a+4C&\le nk,\\
+ \sum_{b,u}jY_{abu}+4\sum_{b<n,u}pW_{abu}&\le ak F_a,\\
+ \sum_{b,u}(u-a)Y_{abu}+4\sum_{b<n,u}vW_{abu}&\le (n-a)k F_a.
+\end{align*}
+
+\nextp{Traces and mixed ranks}
+\sect{Grouping by exterior trace}
+Fix a residual row $A$ of size $a$. For each exterior part $R\subseteq U\setminus A$ of size $r$, the interior traces of nonempty members $B$ with $B\setminus A=R$ form a union-closed family. If occupied it contains $A$ by union with the anchor. Write $g_j$ for the number of interior traces of rank $j$. Thus $g_a$ is the occupancy indicator. Summed over anchors of size $a$ and exterior parts of size $r$, $g_j$ contributes
+\[
+ Y_{a,r+j,a+r}+W_{a,r+j,a+r}.
+\]
+The sum at $j=a$ is at most $\binom{n-a}{r}F_a$. In each group $g_j\le\binom aj g_a$.
+
+For $3\le a\le6$, the tables \texttt{h3} through \texttt{h6} contain integer vectors $c$ giving $\sum_{j=1}^a c_jg_j\le0$. Each is checked on all possible nonempty-rank profiles. The program \texttt{profiles.cpp} starts with the top, considers masks in descending ranks down to two and admits a mask exactly when its unions with chosen masks are present or equal to the new mask. A missing strictly larger union cannot be added later.
+
+After completing each rank at least three we may require the points to be sorted lexicographically by their degrees at the ranks processed, highest rank first. Sort once on the final degree tuples to see that a suitable labeling exists. Base 16 suffices for the degree digits, each at most ten. Eligible singleton masks must form a clique in the chosen pairs. Every size up to the maximum clique size occurs. The empty trace is optional. The numbers of profiles at $a=3,4,5,6$ are $12,71,681,11981$.
+
+For larger anchors use two inequalities for $1\le j<a$, with integer $z\ge1$,
+\begin{align*}
+ (a-j+1)g_{j-1}&\le\binom ajg_a+(j-1)g_j,\\
+ 2zg_j-z(z+1)g_a&\le\sum_{p=j+1}^{\min(2j,a)}\binom pj\binom j{2j-p}g_p .
+\end{align*}
+A missing $j$-mask contains at most one trace of rank $j-1$. In an occupied group the second left side is at most $g_j(g_j-1)$ by integrality. Count ordered distinct pairs of $j$-traces by their union for the right side.
+
+\sect{Squared norms}
+With $(x)_i$ the falling factorial define
+\[
+ G_h(a,b,u)=\sum_{i=0}^h(-1)^i\binom hi(j)_{h-i}(n-u)_{h-i}(a-j)_i(b-j)_i.
+\]
+Then $\sum_{a,b,u}c_ac_bG_h(a,b,u)Y_{abu}\ge0$ for any real weights. Give each row a vector with coordinates $\prod_{i=1}^h(1_A(x_i)-1_A(y_i))$ over ordered lists of $2h$ distinct points. Counting the $i$ pairs with discordant signs gives inner product $2^h G_h$. Take the squared norm of the sum weighted by $c_{|A|}$.
+\nextp{Intersecting triples at small family sizes}
+This page is used only for fixed sizes. It records the local calculation of \texttt{overlap/overlap.md}. Suppose two triples $S,T$ meet in $b=1$ or $2$ points. A triple $S$ forces a cube. For any two of its points more rows miss both than contain both. Each occupied group by exterior part contains the top trace. Thus some group has both the empty trace and the singleton of the third point. Unite these rows with the union of all rows disjoint from $S$. Repeating for all three points and taking unions gives all eight traces at that single exterior part. This is the cube argument attributed to Pacheco in the \href{https://github.com/Asaka-Astronage/frankl-union-closed}{thirteen-point proof}.
+
+Put $V=S\cup T$, $I=S\cap T$ and $r=n-6+b$. Project onto the remaining $r$ points. The fiber $H$ at each projected row consists of traces on $V$. It contains $V$, is union-closed and is closed under adjoining $S$ or $T$. Call it pure if it contains the empty trace. With the weights from \href{https://github.com/ZetaAstra/frankl-strict-abundance/blob/main/sections/overlap.tex}{Project Zeta, Proposition A.1}, set
+\[
+ D=\sum_{A\in H}(a|A\cap I|+c|A\setminus I|-z),\quad
+ g=sD+P(|H|-h),\quad W=ab+c(6-2b).
+\]
+\begin{center}
+\begin{tabular}{@{}rrrrrrrrrrr@{}}
+\toprule
+$b$ & $a$ & $c$ & $z$ & $W$ & $s$ & $P$ & $h$ & $d_0$ & $d_*$ & $G$ \\ \midrule
+1&41&25&69&141&5&72&6&47&69&1224\\
+2&31&24&54&110&3&28&7&66&50&289\\ \bottomrule
+\end{tabular}
+\end{center}
+Here $t=(m-1)/2$. The checker visits all $808154$ and $2216$ labeled fibers in decreasing mask order. A strictly larger required union must already be present. It finds $D,g\ge0$, $D\ge d_*$ on impure fibers and $D\ge d_0$ at the empty projection, which has both triples and no singletons or pairs. A fiber with both cube types has $g\ge G$. The minima for just one type in pure and impure fibers are respectively $(432,1067)$ and $(84,340)$ in the two cases.
+
+The sum of $D$ outside the base is at most $B=Wt-zm-d_0$. Exterior columns are still distinct. Every maximal exterior point occurs in at least $r$ projected rows by the largest-avoiding-set count. If $B<rd_*$, each such point occurs in some pure index, since otherwise its $r$ indices would cost at least $rd_*$. The union $C$ of all pure indices is itself pure. Unite both cubes with $C$. Their two witness indices now contain $C$, hence are nonempty. Any pure witness equals $C$. Thus either one witness has both cubes, or the two distinct witnesses include an impure one. Their total $g$ is at least $G$. Fix a maximal exterior point. Summing over its indices gives
+\[
+ sB+Pt\ge Phr+G.
+\]
+Substitution here or in $B\ge rd_*$ gives, for $n\ge15$, $87m\ge864n-625$ if $b=1$ and $17m\ge196n-118$ if $b=2$. Both exclude $m\le141$.
+
+\nextp{Two bounds on the entropy of a union}
+\sect{Triple constraints at fixed size}
+When $m\le141$, all triples are disjoint. For an anchor of rank $a$ their total incidences inside and outside the anchor are at most $a$ and $n-a$. At most $\lfloor a/3\rfloor$ lie inside it and $\lfloor(n-a)/3\rfloor$ lie outside it. The number of residual triples is at most $\lfloor n/3\rfloor$, and two distinct residual triples have union size six. For fixed $a$ these become linear inequalities by summing over anchors. A triple partner contributes $a+3-u$ incidences inside and $u-a$ outside.
+
+If $J$ is the number of triples including marked ones, then
+\[
+ \sum_u(Y_{a3u}+W_{a3u})=JF_a,\qquad F_{3i}+S_{3i}\ge\binom Ji\quad(1\le i\le J).
+\]
+All unions counted on the right are distinct by disjointness. We use this refinement only when splitting into cases by $J$.
+
+For each residual triple designate the cube on page 6. Its exterior size $r$ is at least three since the base is a member and adjoining one point cannot give a singleton. Let $T_r$ count these choices. Then $\sum_rT_r=F_3$ and
+\[
+ \binom 3j T_r\le Y_{3,r+j,r+3}+W_{3,r+j,r+3}\qquad(0\le j\le3).
+\]
+No two points of a triple are comparable by the cube, so for a marked partner of a triple $u-b\le1$.
+
+\sect{Input and output laws}
+Take independent uniform $X,X'$ on $\R$, write $Z=X\cup X'$ and use natural logarithms. Let $h$ denote binary entropy and $\varphi=(1+\sqrt5)/2$. The scalar inequality is
+\[
+ h(xy)\ge\tfrac12\varphi\big(xh(y)+yh(x)\big),\qquad 0\le x,y\le1.
+\]
+Condition on both input histories instead of just the union history. This lowers the conditional entropy of the next union bit. Its conditional absence probability is $xy$ with $x,y$ independent copies having mean at least $q/L$. Summing by the entropy chain rule gives $H(Z)\ge\varphi(q/L)\log L$.
+
+For any positive $w_u$, apply $x\log x\ge x(1+\log w_u)-w_u$ to the number $x$ of ordered input pairs giving each nonempty member of rank $u$, including zeros. Since $\sum x=L^2$ and $H(Z)=2\log L-L^{-2}\sum x\log x$, we get
+\[
+ \sum_{a,b,u}Y_{abu}\log w_u-\sum_u(F_u+S_u)w_u
+ \le L^2(2\log L-1-H(Z)). \tag{2}
+\]
+This upper bound keeps the output rank. Replacing it by $H(Z)\le\log(m-1)$ discards how many outputs are actually available at each rank.
+
+\nextp{An entropy correction from forced absences}
+At a coordinate reveal, let $d$ history classes split. Write $b$ for the total number of rows absent at this bit within those classes. At least $(q-b)_+$ rows have deterministic absence in their history class. If $x=1$ the scalar inequality on page 7 has slack $(1-\varphi/2)h(y)$. Either input can give this event. For a split into $u$ absent and $v$ present rows put
+\[
+ H_*(u,v)=(u+v)\log(u+v)-u\log u-v\log v.
+\]
+The excess in $L^2 H(Z)$ above the scalar estimate therefore includes at least $(2-\varphi)(q-b)_+\sum H_*(u,v)$ for this reveal.
+
+\sect{Choosing the coordinates in reverse}
+Starting with all bits, project away a remaining bit of minimum edge count among distinct projected residual rows. Read these deletions backwards as reveals. If $s$ bits and $L-j$ distinct rows remain just before deletion, the edge count $d$ is the number of splits for the corresponding reveal. Each direction retains at least one projected edge as long as it remains. When $d=1$ the two original edges must have merged, requiring at least two previous identifications. The choice of direction gives
+\[
+ d\le\min\{k,\lfloor(L-j)/2\rfloor,\lfloor V(L-j)/s\rfloor\},
+ \quad V(x)=\max_{1\le v\le x/2}(V(v)+V(x-v)+v)
+\]
+with $V(0)=V(1)=0$. The recurrence bounds all internal edges by splitting on a nonconstant coordinate. The other bounds count present and distinct rows. The next deletion merges at least $\lceil d/2\rceil$ pairs because each projected edge has at most two preimages in its direction.
+
+After $h$ deletions there are at least $\lceil3h/2\rceil$ identifications. Compress the deleted coordinates downwards within each remaining fiber. This preserves the edge count in the compressed direction and cannot lower another, since neighboring two-point fibers now intersect in the smaller of their sizes. Each deleted point still has at least two edges. In the downsets divide unit weight on each nonempty set equally among its points. Each deleted point gets two singleton contributions in different fibers, or one singleton and at least half from a pair. Each occupied fiber has exactly one empty set, proving the claim.
+
+\sect{The recursion}
+If $d=1$, two original edges give $u,v\ge2$, so $2\le b\le j$ and use $H_*(b,2)$. Otherwise $d\le b\le j+d$ since $\sum(u+v-2)\le j$. Monotonicity in $v$ and concavity in $u$ give the lower bound $2(d-1)\log2+H_*(b-d+1,1)$. Multiply by $(q-b)_+$ and minimize at the endpoints, clipping the upper one at $q$. This works by concavity up to $q$.
+
+Add the minimum cost at $(s-1,j+d)$ with the new previous edge count, and minimize over allowed $d$. Stop at $j\ge q$ with cost zero. Reject impossible dimensions $L-j>2^s$. At the first step $d\ge2$. Starting at $(n,0)$ gives cost $D$ and the lower bound
+\[
+ L^2 H(Z)\ge 1.6180339\,q L\log L +0.381966\,D. \tag{3}
+\]
+\nextp{Checking the fixed-size exclusions}
+For $m\le49$, the checker verifies $1.618(q/L)\log L>\log(m-1)$ directly for the odd candidates $2n+3\le m\le49$, $n\ge15$. The case $m=2n+1$ was excluded by $k>0$. The output cannot be empty, so the entropy comparison suffices.
+
+\sect{Exact certificates on fifteen to eighteen points}
+The following table gives all the odd sizes checked by \texttt{verify.py}. At a split endpoint it checks every integer $0\le J\le\lfloor n/3\rfloor$ using the extra triple constraints on page 7.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$n$ & All odd sizes in & Split endpoint & Certificates\\
+\midrule
+15 & $[51,139]$ & 141 & $45+6$\\
+16 & $[51,133]$ & 135 & $42+6$\\
+17 & $[51,133]$ & none & $42$\\
+18 & $[51,131]$ & 133 & $41+7$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each JSON file gives nonnegative integer multipliers of valid inequalities. Either direction of an equality may be used. Gram vector entries are integers divided by $10^{25}$. Inequality (2) uses weights with denominator $10^{12}$, the lower bound (3), and a division by $L$. Logarithms on the left are rounded down and those on the right up. Combine inequalities after multiplying by $L\cdot10^{50}$ to clear denominators.
+
+Write the resulting inequality as $c\cdot x\le B$. The four blocks $Y,W,S,T$ have mass at most $L^2,(n+1)L,n+1,L$, respectively. In the first block count a symmetric pair only once and use $F_a=Y_{aaa}$. Thus the checker obtains a contradiction if
+\[
+ \sum_{\text{blocks }E}\!\operatorname{massbound}(E)\min(0,\min_{i\in E}c_i)> B.
+\]
+Every one of the 189 comparisons is strict. The smallest recorded separation, divided by $10^{16}L\cdot10^{50}$ and rounded down, is $0.002437$ at $(n,m)=(17,133)$. The scale is a certificate convention.
+
+\sect{Larger ground sets}
+For $n\ge19$, $m\le133$ gives $n\le66$. The archive reruns the \repo{entropy/finite/extended/finite_plus.md} of the greedy prefix exclusions with enlarged table bounds. That search samples from $\R\cup\{\varnothing\}$, using the two residual edges on page 3. It enumerates counts on up to five coordinates and applies necessary conditional entropy and projection inequalities. See \texttt{large/replay.md} for the method references, arithmetic ranges and exact command. The run covers $19\le n\le67$ and odd $51\le m\le133$. Together with oddness at a minimum, this proves the three bounds on $m$ on page 1.
+
+\nextp{Small members across all family sizes}
+\sect{A version independent of the fourteen-point result}
+Here $n=15$. A separating family has distinct incidence columns. For the 21-member bound just adjoin the empty set if needed. Keep all nonempty rows, permit either parity and use $t=(m-1)/2$ even if half-integral. No compression or projection assumption is used.
+
+For a point $y$ with $s_y>0$ strict successors, choose a maximal successor $x$. The $s_y$ distinct rows $M_y$ and $M_z$ for successors $z\ne x$ all contain $x$ and omit $y$. Thus $f_y\le t-s_y$, also true when $s_y=0$. Exactly $15-s_y$ marked rows contain $y$, giving $2d_y\le L-14$. Use the count inequalities on pages 4–5 with this weaker frequency bound, $C\le\binom{15}2=105$, and no edge inequality. For the bound of 30 small members use pages 2–5 with $C\le14$ and $2d_y\le L-14-8s_y$. Neither version uses the overlap calculation or the entropy correction.
+
+\sect{Linear inequalities on an interval}
+Write $P_a=F_a$ and $Q_a=S_a$ for raw rank counts. Divide the pair and trace counts and their inequalities by $L$. Keep variables for $F_a/L$ and $S_a/L$ separately. Products such as $LF_a$ become $P_a$ after division. For $l\le L\le h$, bound each raw rank count between $l$ and $h$ times its scaled version, and put $L=\sum_a P_a$. This gives linear constraints. Write $D_u=\sum_{a,b}Y_{abu}/L$.
+
+Take $w_u=Lc_u$ for arbitrary positive rational $c_u$ in (2). Divide by $L$ and use $H(Z)\ge1.618(L+14)\log L/(2L)$ to obtain
+\[
+ \sum_u D_u\log c_u-\sum_u(P_u+Q_u)c_u
+ \le (0.191L-11.326)\log L-L.
+\]
+The second derivative on the right is $0.191/L+11.326/L^2>0$. Its chord through upper bounds at $l,h$ is a valid linear upper bound throughout. This avoids a separate search at each integer size.
+
+\sect{Certifying the objective}
+Let $K=\sum_{a=3}^5(P_a+Q_a)$. For the combined inequality $c\cdot x\le B$ and multiplier denominator $D$, let $b$ be the coefficient vector of $c\cdot x+DK$. All variables lie in $[0,h+15]$, and an auxiliary variable fixed at zero can be ignored. Then
+\[
+ K\ge\frac{(h+15)\sum_i\min(0,b_i)-B}{D}.
+\]
+The archive writes the scaled counts as $f_a,S_a,Y,W$ in \texttt{interval.py}, reserving $P_a,Q_a$ for the unscaled rank counts. The exact checks on the next page give the two integer bounds. They apply to the original families because normalization cannot increase $K$.
+
+\nextp{Verification and scope}
+The table lists certified lower bounds on $K$ rounded down to six decimals. Every interval is closed. The residual size $L$ is positive and the upper limit $2^{15}$ suffices. Integer rounding of the weakest bound in each column gives $K\ge21$ and $K\ge30$, respectively.
+\begin{center}
+\renewcommand{\arraystretch}{1.19}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+\multicolumn{2}{c}{\textsf{\bfseries Separating family}}&\multicolumn{2}{c}{\textsf{\bfseries With fourteen-point theorem}}\\
+\cmidrule(r){1-2}\cmidrule(l){3-4}
+$L$ interval & Lower bound & $L$ interval & Lower bound\\
+\midrule
+$1\text{–}60$ & 21.363551 & $1\text{–}110$ & 32.992818\\
+$60\text{–}95$ & 20.531638 & $110\text{–}150$ & 30.637928\\
+$95\text{–}140$ & 20.596130 & $150\text{–}180$ & 30.332300\\
+$140\text{–}175$ & 20.802581 & $180\text{–}220$ & 29.315867\\
+$175\text{–}220$ & 21.012533 & $220\text{–}270$ & 29.586207\\
+$220\text{–}325$ & 23.467376 & $270\text{–}325$ & 29.082760\\
+$325\text{–}450$ & 24.134549 & $325\text{–}450$ & 29.126641\\
+$450\text{–}650$ & 23.598065 & $450\text{–}650$ & 30.064192\\
+$650\text{–}950$ & 25.549183 & $650\text{–}950$ & 35.015356\\
+$950\text{–}1600$ & 32.777475 & $950\text{–}1600$ & 46.876594\\
+$1600\text{–}5000$ & 34.216866 & $1600\text{–}5000$ & 54.707800\\
+$5000\text{–}32768$ & 61.461034 & $5000\text{–}32768$ & 86.558303\\
+\bottomrule
+\end{tabular}
+\end{center}
+\sect{Exact logarithmic enclosures}
+Both checkers reduce arguments by powers of two to $1\le x\le2$. With $z=(x-1)/(x+1)$, use $\log x=2\sum_{j\ge0}z^{2j+1}/(2j+1)$. Since $0\le z\le1/3$, a tail beginning at odd exponent $k$ is at most $3z^k$. The fixed-size checker floors each of 24 terms at scale $10^{16}$ and adds 25 units for the upper bound. The interval checker sums 11 terms as rationals and rounds outward at scale $10^9$. The larger-dimension program has its own integer enclosures described in the referenced prefix proof.
+
+\sect{Reproduction}
+Run \texttt{python3 replay.py} in the archive with Python 3.10 or later and a C++17 compiler supporting signed 128-bit arithmetic. The driver rebuilds the local trace and overlap enumerations, verifies the 189 fixed-size and 24 interval certificates, then compiles and reruns the prefix search. The archive includes the inputs, code and expected results.
+
+The computations are finite checks of the displayed necessary conditions. They do not enumerate all union-closed families on fifteen points. A remaining counterexample on fifteen points would need at least 143 members under the fourteen-point input, with at least 30 of ranks three through five. The question whether all fifteen-point counterexamples can be excluded remains open here.
+\end{document}

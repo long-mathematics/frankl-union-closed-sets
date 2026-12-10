@@ -4,21 +4,25 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 **The unrestricted conjecture remains open in this work.** The research drafts below give necessary conditions for a counterexample and prove the conjecture for particular classes of generators. The proofs and computational certificates are available for independent review.
 
-Let $m$ count distinct sets and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
+Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Counterexample bounds](entropy/frankl_entropy_extensions.pdf) · [Individual point frequencies](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Rank counts and entropy](entropy/finite/rank-entropy/frankl_rank_entropy.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Counterexample bounds](entropy/frankl_entropy_extensions.pdf) · [Individual point frequencies](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Restrictions on a counterexample
 
 | Question | Bound in the drafts | Proof and verification |
 | --- | --- | --- |
-| How many sets? | **At least 101** using the twelve-element theorem, or **at least 117** using the reported fourteen-element result | [Search, inputs and logs](entropy/finite/README.md) |
+| How many sets? | **At least 135** using the reported fourteen-element theorem, or **at least 101** using the twelve-element theorem | [Proofs and assumptions](entropy/finite/README.md) · [Certificates](entropy/finite/rank-entropy/README.md) |
 | What frequency is guaranteed? | $p>0.403$ through $e^{90}$ sets, $p>0.4001$ through $e^{105}$, $p>0.400$ through $10^{46}$ and $p>0.390$ through $10^{100}$ | [Frequency table](entropy/README.md) · [Overlap estimate](entropy/deletion/quadratic.md) |
 | How sparse can the family be? | $m>5.26931742202774\ldots\,n$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
 | How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Proof guide](density/README.md) |
-| What happens on fifteen elements? | If every nonempty member has size at least six, a counterexample needs six-sets meeting in five, with no common endpoint for all such pairs. | [Fiber argument](sparse/Fibers15.md) · [Enumeration](sparse/fibers15.py) |
+| What happens on fifteen elements? | A separating counterexample has **at least 21 members of sizes 3 to 5**. With the fourteen-element theorem this rises to **30**. | [Rank counts, pp. 10–11](entropy/finite/rank-entropy/frankl_rank_entropy.pdf#page=10) · [Interval checks](entropy/finite/rank-entropy/intervals.txt) |
 
-Choose a counterexample minimizing $m$ first and $n$ second. With the [fourteen-element input](entropy/finite/README.md), the first unresolved pair is **$(m,n)=(117,15)$**. This is a lower bound. No example is known here. At $(115,15)$ the search examined 495,286,108 four-coordinate profiles. Exactly 110,902,101 passed the fourth-level tests. Every fifth split was pruned before completion. The [archived search](entropy/finite/extended/finite_plus.log) includes all 72 parts of this case.
+### Fifteen points and the number of sets
+
+The [rank and entropy argument](entropy/finite/rank-entropy/README.md) gives $m\ge135$ in general, $m\ge137$ for $n\le16$ and **$m\ge143$ for $n=15$**, assuming [Koňařík’s reported fourteen-element theorem](https://hdl.handle.net/11025/57294). These are lower bounds on the number of sets. **Whether every counterexample has more than fifteen distinct points remains open.**
+
+A family is separating if its incidence columns are distinct. On fifteen points, the bound of 21 small members needs only separation and applies at every family size. It proves Frankl’s conjecture for separating fifteen-point families whose nonempty members all have size at least six. The remaining possibilities for the smallest nonempty member have size 3, 4 or 5. Member sizes here are measured after identifying equal columns.
 
 ### Entropy after deleting large sets
 
@@ -92,7 +96,10 @@ bash entropy/check.sh
 bash sparse/check.sh
 python3 density/verify_density.py
 python3 entropy/face-compression/verify.py
+python3 entropy/finite/rank-entropy/replay.py
 ```
+
+The [rank and entropy replay](entropy/finite/rank-entropy/README.md#reproduction) checks 189 fixed-size certificates and 24 interval certificates, then reruns the prefix search for 19 or more points. It uses the Python standard library and `g++`.
 
 The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
 

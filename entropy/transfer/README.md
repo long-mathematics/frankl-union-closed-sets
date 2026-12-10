@@ -2,7 +2,7 @@
 
 [Full argument, Chapters 9–11](../frankl_entropy_extensions.pdf) · [Input laws](transfer.md) · [Changing the cap](boost2.md) · [Cartesian powers and collisions](clusters.md)
 
-The following are research deductions using the componentwise estimates in [Asaka Astronage, *A strict 38.50905% frequency bound for union-closed families*, v1](https://hexagonmath.org/pdf/2612.00374v1). The published uniform-frequency statement alone would not imply this calculation. The change of law in Chapter 9 and the repricing in Chapter 10 require independent review. The generator results and the 101- and 117-member exclusions do not depend on this input.
+The following are research deductions using the componentwise estimates in [Asaka Astronage, *A strict 38.50905% frequency bound for union-closed families*, v1](https://hexagonmath.org/pdf/2612.00374v1). The published uniform-frequency statement alone would not imply this calculation. The change of law in Chapter 9 and the repricing in Chapter 10 require independent review. The generator results and the [finite counterexample bounds](../finite/README.md) are independent of this input.
 
 ## Conclusions under the stated inputs
 

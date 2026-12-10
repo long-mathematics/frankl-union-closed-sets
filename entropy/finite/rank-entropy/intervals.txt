@@ -1,0 +1,30 @@
+Separating
+L interval | multipliers | lower bound in millionths
+1 60 270 21363551 millionths
+60 95 288 20531638 millionths
+95 140 297 20596130 millionths
+140 175 305 20802581 millionths
+175 220 298 21012533 millionths
+220 325 323 23467376 millionths
+325 450 316 24134549 millionths
+450 650 323 23598065 millionths
+650 950 343 25549183 millionths
+950 1600 346 32777475 millionths
+1600 5000 350 34216866 millionths
+5000 32768 349 61461034 millionths
+All intervals passed, count >= 21
+Compressed
+L interval | multipliers | lower bound in millionths
+1 110 281 32992818 millionths
+110 150 289 30637928 millionths
+150 180 302 30332300 millionths
+180 220 311 29315867 millionths
+220 270 317 29586207 millionths
+270 325 322 29082760 millionths
+325 450 323 29126641 millionths
+450 650 339 30064192 millionths
+650 950 357 35015356 millionths
+950 1600 361 46876594 millionths
+1600 5000 358 54707800 millionths
+5000 32768 352 86558303 millionths
+All intervals passed, count >= 30
