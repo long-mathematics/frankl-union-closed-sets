@@ -1,0 +1,434 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=1in,right=1in,top=.95in,bottom=.95in,headheight=15pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs,hyperref}
+\ifdefined\XeTeXpdffile
+\newcommand{\diagram}{\centerline{\XeTeXpdffile "components.pdf" width .99\linewidth}}
+\else
+\usepackage{graphicx}
+\newcommand{\diagram}{\centerline{\includegraphics[width=.99\linewidth]{components.pdf}}}
+\fi
+\ifdefined\XeTeXpdffile\renewcommand{\rmdefault}{lmr}\fi
+\definecolor{ink}{HTML}{14324B}
+\definecolor{jade}{HTML}{006B62}
+\definecolor{grey}{HTML}{526477}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={Frankl-complete triple systems and sharp marked frequencies}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Frankl-complete triple systems}
+\fancyhead[R]{\small\sffamily\color{grey}Union-closed families}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research draft \quad 10 December 2026}
+\fancyfoot[R]{\sffamily\color{jade}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.11}
+\newcommand{\sect}[2]{\par{\color{jade}\sffamily\bfseries #1\quad}\textcolor{ink}{\Large\bfseries #2}\par\vspace{3pt}}
+\newcommand{\subh}[1]{\par\smallskip\textbf{\color{jade}#1}\quad}
+\newcommand{\TT}{\mathcal T}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\emp}{\varnothing}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\tagg}[1]{\textsf{\textcolor{ink}{#1}}}
+\newcommand{\row}[1]{\texttt{#1}}
+\newcommand{\cl}[1]{\langle #1\rangle}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\file}[1]{\texttt{\small #1}}
+\newcommand{\pfend}{\hfill\(\square\)}
+\newcommand{\lab}[1]{\textbf{\color{ink}#1}}
+\raggedbottom
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\color{jade}EXTREMAL COMBINATORICS \hfill RESEARCH DRAFT}\par
+\vspace{3pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink} Frankl-complete triple systems\\and sharp marked frequencies\par}
+\vspace{6pt}
+Let $\TT$ be a nonempty finite collection of distinct triples, with support $V=\bigcup\TT$.
+An extension is any finite union-closed family $\FF$ containing the triples as members.
+Points outside $V$ are allowed. Write $d_i(\FF)$ for the number of members containing $i$.
+We determine the worst possible frequency of the most frequent marked point,
+\[
+    \alpha(\TT)=\inf_{\FF\supseteq\TT}\ \max_{i\in V}\frac{d_i(\FF)}{|\FF|}.
+\]
+The infimum runs over extensions. The full cube gives $\alpha\le 1/2$. Call $\TT$
+\emph{Frankl-complete} (FC) if $\alpha=1/2$. A non-FC example can have very frequent exterior points.
+
+\lab{Theorem 1 (classification).}
+Form the intersection graph on the triples, labelling each edge by the size of the intersection. A system is non-FC if and only if each component is one of the seven paths below. A double line denotes an intersection of size two. Unjoined triples are disjoint.
+\par\smallskip
+\diagram
+\smallskip
+Equivalently, the inclusion-minimal FC systems are exactly the seventeen systems on page 3, up to relabelling. Every FC system thus has an FC witness with at most five triples on at most eleven points. Both bounds are sharp.
+
+\lab{Theorem 2 (frequency).}
+For a non-FC system the value of $\alpha$ is the largest entry among its components in the following table. Each finite extension strictly exceeds this infimum.
+\[
+\begin{array}{c|ccccccc}
+\toprule
+ & P_1 & P_2 & P_3 & P_4 & D_2 & D_3 & D_4\\ \midrule
+\alpha & 4/9 & 23/47 & 233/469 & 1093/2189 & 27/55 & 278/559 & 2171/4345\\
+\bottomrule
+\end{array}
+\]
+\lab{Theorem 3 (exclusion).}
+In a counterexample to Frankl's conjecture on at most seventeen points, each connected component of the triples has at most three members. The last case uses published four-set bounds.
+
+\subh{Context.} Pulaj proved Morris's numerical three-sets conjecture for every $n\ge4$ [4]. The classification identifies which configurations force abundance even below that threshold. The proofs here use finite integer certificates. None requires the fourteen-point theorem or a conjecture about larger union-closed families.
+
+\newpage
+\sect{1}{Reduction to local inequalities}
+Fix a subsystem on support $V$ and let $\GG=\cl{\TT}$ consist of its unions, including the empty union. For each exterior part $K$ in an extension, put
+\[
+     H_K=\{A\subseteq V: A\cup K\in\FF\},\qquad K\cap V=\emp .
+\]
+Each occupied fibre is union-closed and is stable under adjoining every $g\in\GG$. In particular it contains $V$. This argument does not assume $\emp\in\FF$.
+For a weight vector $w\ge0$, put $w(A)=\sum_{i\in A}w_i$, $W=w(V)>0$, and define
+\begin{equation}
+ D(H)=\sum_{A\in H}\bigl(w(A)-t\bigr),\qquad
+ \sum_K D(H_K)=\sum_{i\in V} w_i d_i(\FF)-t|\FF|.
+\end{equation}
+If $D(H)\ge0$ for every stable union-closed fibre, some marked point has frequency at least $t/W$. This is the sufficient direction of the weight criterion of Poonen [2]. It also applies with the remaining marked points of a larger system regarded as exterior points.
+
+\subh{A common forced set.}
+Let $h_A=\one_{\{A\in H\}}$. Say that $a$ forces $z$ when $a\cup g=z$ for some $g\in\GG$. Take a nonempty set $X$ of $k$ distinct masks, each forcing $z$, and suppose that $a\cup a'=b$ for every distinct pair in $X$. Then
+\begin{equation}
+ L(z,b,X)=h_z+(k-1)h_b-\sum_{a\in X}h_a\ \ge\ 0 .
+\end{equation}
+For $k=1$ the choice of $b$ is immaterial. If any source is present, $z$ is present. If at least two are present, so is $b$, and the two positive terms contribute $k$. This generalizes the situation of Ko\v{n}a\v{r}\'ik [5, eq.~(20)], in which the sources omit one point each from a common set.
+
+\subh{An example.}
+For $\TT=\{123,124,125\}$, the three sources $34,135,145$ each force $12345$ and their pairwise unions are all $1345$. Thus
+\[
+      h_{12345}+2h_{1345}\ \ge\ h_{34}+h_{135}+h_{145}.
+\]
+Here and below a string denotes a set. For example, $34$ forces the top by adjoining $125$. This is the fifth stored row of \file{M2.json}.
+
+\subh{Certificate format.}
+For FC witnesses take $t=W/2$. Each file contains a list $\Pi$ of permutations preserving the triples, a positive denominator $d$, and positive integer multipliers $m_r$. The exact identity is
+\begin{equation}
+ \sum_{\pi\in\Pi}\sum_r m_r L(\pi z_r,\pi b_r,\pi X_r)
+      =d|\Pi|\sum_{A\subseteq V}\bigl(2w(A)-W\bigr)h_A .
+\end{equation}
+The verifier compares the coefficient of every individual $h_A$. Symmetry of $H$ would be an unwarranted assumption. Expanding the entire left side removes any need for it. The same identity can be tested with missing-set variables since every row has coefficient sum zero and $\sum_A(2w(A)-W)=0$.
+
+\newpage
+\sect{2}{The seventeen minimal FC systems}
+Each row specifies the triples, the weights in point order, the number of stored inequalities, the number of permutations and the multiplier denominator in (3). Letters \row{a} and \row{b} stand for 10 and 11. The first column also names the JSON files.
+\par\medskip
+{\small\setlength{\tabcolsep}{3.4pt}\renewcommand{\arraystretch}{1.19}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllr rr@{}}
+\toprule
+ID & Triples & $w$ & Rows & $|\Pi|$ & $d$\\
+\midrule
+M1 & \row{123 124 134} & 3,2,2,2 & 6 & 6 & 1\\
+M2 & \row{123 124 125} & 3,3,2,2,2 & 5 & 12 & 1\\
+M3 & \row{123 134 145} & 5,3,4,4,3 & 17 & 2 & 4\\
+M4 & \row{123 134 156} & 18,9,14,9,9,9 & 29 & 4 & 1\\
+M5 & \row{123 145 167} & 2,1,1,1,1,1,1 & 12 & 48 & 1\\
+T1 & \row{123 124 345} & 2,2,2,2,1 & 15 & 4 & 5\\
+T2 & \row{123 345 156} & 2,1,2,1,2,1 & 14 & 6 & 2\\
+\midrule
+X & \row{127 348 569 789} & 1,1,1,1,1,1,2,2,2 & 31 & 48 & 1\\
+D & \row{125 346 578 678} & 1,1,1,1,2,2,2,2 & 37 & 16 & 1\\
+E & \row{123 124 356 567} & 3,3,4,2,3,3,2 & 28 & 8 & 5\\
+4 & \row{135 237 458 678} & 1,1,2,1,2,1,2,2 & 40 & 8 & 3\\
+E1 & \row{123 124 356 467} & 2,2,2,2,1,2,1 & 44 & 4 & 3\\
+E2 & \row{123 124 356 456} & 2,2,2,2,2,2 & 11 & 16 & 1\\
+\midrule
+P & \row{123 345 567 789 9ab} & 2,2,4,3,5,3,5,3,4,2,2 & 570 & 8 & 4\,739\,370\,249\\
+Z & \row{123 124 356 678 79a} & 6,6,8,4,5,7,5,4,2,2 & 546 & 4 & 1\,780\,832\,336\\
+Y & \row{124 346 578 678 129} & 2,2,2,3,1,3,2,2,1 & 136 & 8 & 9\\
+C & \row{123 345 567 789 19a} & 2,1,2,1,2,1,2,1,2,1 & 123 & 10 & 2\,862\\
+\bottomrule
+\end{tabular*}}
+\par\medskip
+\lab{Finite verification.}
+The files in \file{certificates/} supply all terms of (3). With bit $i-1$ representing point $i$, the row $[m,z,b,X]$ encodes $m L(z,b,X)$. For each row, \file{verify.py} checks force relations by constructing $\GG$, checks pairwise unions and adds every permuted row to an integer array. It then checks (3) at every mask. An independent implementation, \file{check\_expanded.py}, checks each relabelled source by adjoining all triples contained in its proposed target. This reaches the target exactly when the force relation holds.
+
+Both checks pass. There are 1,664 stored inequalities, 13,004 terms after expansion and 6,320 coefficient comparisons. These computer-assisted identities prove that each listed system is FC by (1)--(3). Local results of Vaughan, Poonen and Pulaj already account for a number of these patterns [2--4]. Several chosen weights come from [4]. The certificates permit a single verification method throughout.
+
+\subh{Containment.}
+An FC subsystem suffices in any larger system since an extension of the latter is also an extension of the former. The witnesses are ordinary subcollections of triples. No restriction is imposed on any other triples among their points. We prove completeness and minimality after treating the seven exceptions.
+
+\newpage
+\sect{3}{The seven exceptions and Morris's test}
+For $i\in V$ consider the family $\BB_i$ obtained by taking all unions of a subset of $V\setminus\{i\}$ with a member of $\GG$. Equivalently, $A\in\BB_i$ if $i\notin A$ or $A$ contains a triple of $\TT$ through $i$. Each $\BB_i$ contains $\GG$, is union-closed, and is stable under adjoining $\GG$. Put
+\[
+ Q_{ij}=2d_j(\BB_i)-|\BB_i|.
+\]
+The following small integer calculation is reproduced by \file{verify.py}. In every row,
+$\lambda^{\top}Q=-\delta\one^{\top}$. The last two columns refer to the explicit extension below.
+\par\smallskip
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lllrrr@{}}
+\toprule
+Type & Triples & $\lambda$ & $\delta$ & Size & $\max d_j$\\\midrule
+$P_1$ & \row{123} & 1,1,1 & 1 & 40 & 19\\
+$P_2$ & \row{123 345} & 1,1,2,1,1 & 2 & 288 & 143\\
+$P_3$ & \row{123 345 567} & 12,12,28,15,28,12,12 & 48 & 20\,520 & 10\,214\\
+$P_4$ & \row{123 345 567 789} & 36,36,92,51,108,51,92,36,36 & 192 & 372\,880 & 186\,252\\
+$D_2$ & \row{123 124} & 5,5,2,2 & 2 & 320 & 159\\
+$D_3$ & \row{123 124 356} & 84,84,64,30,27,27 & 48 & 27\,463 & 13\,685\\
+$D_4$ & \row{123 124 356 678} & 240,240,208,81,96,172,66,66 & 96 & 407\,950 & 203\,882\\
+\bottomrule
+\end{tabular*}}
+\par\smallskip
+\subh{An actual extension.}
+Take a set $J$ of $2\sum_i\lambda_i$ fresh labels, with $2\lambda_i$ labels of type $i$. Assign fibre $\GG$ to $\emp$, fibre $\BB_i$ to $J\setminus\{j\}$ for each label $j$ of type $i$, and fibre $2^V$ to $J$. All other fibres are empty. Two distinct coatoms have union $J$, so the family is union-closed. It contains the prescribed triples. The signed count at $j\in V$ is
+\[
+  2d_j(\FF)-|\FF|=2d_j(\GG)-|\GG|-2\delta<0,
+\]
+as the last two columns verify. For disjoint components take the product of the constructions on disjoint grounds, including disjoint exterior labels. Each factor contains $\emp$, so the product contains each triple individually. It preserves every local frequency. This proves non-completeness for all unions of the seven exceptions.
+
+\subh{A second question of Morris.}
+With the classification proved on the next page, a triple system is FC precisely when
+\begin{equation}
+      Qw\ge0,\qquad w\in\mathbb Z_{\ge0}^{V},\qquad \sum_{i\in V}w_i\ge1
+\end{equation}
+is feasible. Indeed, in the FC case extend the weights of a witness by zero. Its weighted inequality holds on each $\BB_i$ by (1)--(3). Otherwise $Q$ is block diagonal, with each component block multiplied by $2^{|V|-|V_{\rm comp}|}$. This follows from the explicit description of $\BB_i$, since all other coordinates are free. The corresponding $\lambda$ then rules out any positive total weight on that block.
+
+Thus coatom feasibility suffices for families generated by triples. This is a restricted affirmative answer to Morris's question [3, Question 2]. It concerns existence of weights. We make no assertion that every feasible vector satisfies all of Poonen's tests. Pulaj gave a negative answer in general [3, Corollary 6].
+
+\newpage
+\sect{4}{Why the lists are exhaustive}
+Suppose that a connected triple system avoids the seventeen patterns on page 3.
+
+\subh{Repeated points.}
+If three triples share a point, deleting it gives three distinct edges of a simple graph. The possibilities are a triangle, a three-edge star, a three-edge path, a two-edge path with a disjoint edge, or a matching. These give M1 through M5. Hence every point occurs at most twice. The labelled intersection graph now determines the system. Each edge uses its indicated number of distinct points, and the remaining places of each triple are private.
+
+\subh{Cycles and branches.}
+A triangle in the intersection graph has labels $111$ or $211$ up to symmetry, giving T2 or T1. Three neighbours of a vertex are therefore independent, and all three overlaps at that vertex must be single. This gives X. The remaining connected graphs are paths or cycles. Double edges cannot be adjacent. A four-cycle has zero, one, or two opposite double edges, giving 4, E1, or E2. In a longer cycle any double edge lies inside a four-vertex path labelled $121$, giving D. A simple five-cycle gives C, and a longer simple cycle contains P.
+
+\subh{Paths.}
+An internal double edge again gives D. Two doubled ends on four vertices give E. On any path with at least five vertices, the first five have overlap sequence $1111$, $2111$ up to reversal, or $2112$. These are P, Z, Y respectively. The remaining paths have at most four vertices and at most one double overlap, at an end. These are exactly the seven systems on page 4. This proves the classification.
+
+Deleting any one triple from any of the seventeen systems leaves a union of listed exceptions. This finite check is included in \file{verify.py}. By monotonicity all further deletions are non-FC as well, with the empty system understood to force nothing. The five-triple loose path P shows that the bounds five and eleven are attained simultaneously. \pfend
+
+\subh{Exhaustiveness by a second route.}
+Order a connected system by growing it one intersecting triple at a time. For an exception on $n$ points the next triple needs at most two new points. The checker tests all $\binom{n+2}{3}-|\TT|$ choices. Of 471 extensions across the seven cases, 29 stay on the list and 442 contain a listed FC subsystem. For isomorphism, minimize the sorted multiset of point incidence columns over all orderings of the at most five triples. Equality of these invariants is equivalent to a bijection matching the incidence columns.
+
+\subh{Morris's threshold.}
+Let $p$ be the number of ordinary path components $P_i$. In every non-FC system,
+\[
+             |\bigcup\TT|=2|\TT|+p .
+\]
+Hence $\FC(3,n)=\lfloor n/2\rfloor+1$ for $n\ge4$ once sharpness is checked. For $n=2s\ge4$, write $s=2a+3b$ with $a,b\ge0$ and take $a$ copies of $D_2$ and $b$ copies of $D_3$. For $n=5$ use $P_2$. For odd $n\ge7$ use $P_1$ and the even construction on $n-3$ points. This recovers the theorem of Morris and Pulaj [1,4].
+
+\newpage
+\sect{5}{Sharp frequencies by quadratic identities}
+For the seven non-FC systems use (1) with the following positive integer weights in the point order of page 4. The table gives the threshold $t$, the number of quadratic rows and their denominator $d$. In each case $\alpha=t/W$.
+\par\medskip
+{\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+Type & Weights $w$ & $t$ & $t/W$ & Rows & $d$\\ \midrule
+$P_1$ & 3,3,3 & 4 & $4/9$ & 6 & 1\\
+$P_2$ & 25,25,41,25,25 & 69 & $23/47$ & 16 & 1\\
+$P_3$ & 102,102,195,140,195,102,102 & 466 & $233/469$ & 106 & 1\\
+$P_4$ & 164,164,328,244,389,244,328,164,164 & 1093 & $1093/2189$ & 663 & 270\,965\,468\\
+$D_2$ & 31,31,24,24 & 54 & $27/55$ & 19 & 1\\
+$D_3$ & 111,111,127,74,68,68 & 278 & $278/559$ & 66 & 1\\
+$D_4$ & 630,630,819,420,502,672,336,336 & 2171 & $2171/4345$ & 380 & 75\\
+\bottomrule
+\end{tabular*}}
+\par\medskip
+\lab{Conditional rows.}
+A row in \file{sharp/} has data $[m,x,k,P,Q]$. Here $P,Q$ are lists, with repeated terms counted. The row polynomial before multiplication by $m$ is
+\begin{equation}
+ R(h)=u\left(\sum_{a\in P}h_a-\sum_{b\in Q}h_b\right),\qquad
+ u=\begin{cases} h_x& k=0,1,\\1-h_x& k=2.\end{cases}
+\end{equation}
+The parenthesis is either $h_a\ge0$ or (2). When $k=0$ we may use $x$ as an additional generator in the force relations since the row contributes only when $x\in H$. This use of conditional inequalities is a degree-two lift of the indicator formulation.
+
+If $a$ forces $b$, then $h_ah_b=h_a$, including the case $b=a$. Write $\pi R$ for relabelling all masks in (5). After these reductions the certificates give the identity
+\begin{equation}
+ \sum_{\pi\in\Pi}\sum_r m_r\,(\pi R_r)(h)
+     =d|\Pi|\sum_{a\subseteq V}\bigl(w(a)-t\bigr)h_a .
+\end{equation}
+Every quadratic coefficient still present on the left cancels. The 1,256 stored rows expand to 8,176 rows. Both \file{verify\_sharp.py} and \file{check\_sharp\_expanded.py} verify the integer identity for each system. The latter also checks each conditional row by closing all sublists of its negative terms. Equation (1) now proves the lower bound.
+
+\subh{Strictness.}
+If $\FF$ contains a marked singleton, adjoining it gives frequency at least half. Otherwise the exterior-empty fibre lacks singletons and contains every nonempty union of triples. In each file at least one row of (6) is forced strictly positive there. Its factor is either $h_x$ for a guaranteed set or $1-h_x$ for an absent singleton. The guaranteed positive terms outnumber the possibly present negative terms. The second checker verifies this test in every case. Thus every finite extension has maximum marked frequency strictly greater than $t/W$.
+
+\newpage
+\sect{6}{Matching constructions and finite bounds}
+For an omitted-point mask $b$ put $H(b)=\{a\cup g:a\subseteq V\setminus b,\ g\in\GG\}$. These are stable union-closed families. In the following list $(b,m_b)$ specifies $m_b$ copies of $H(b)$, with $b$ written as a decimal bit mask.
+\par\smallskip
+{\small\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ll@{}}
+\toprule
+Type& Pairs $(b,m_b)$\\ \midrule
+$P_1$ & $(6,1),(5,1),(3,1)$\\
+$P_2$ & $(24,1),(4,1),(3,1)$\\
+$P_3$ & $(16,28),(8,15),(4,28),(99,64)$\\
+$P_4$ & $(64,1252),(32,1173),(16,2484),(8,1173),(4,1252),(388,2304),(67,2304)$\\
+$D_2$ & $(8,1),(4,1),(3,5)$\\
+$D_3$ & $(48,1),(56,20),(4,16),(3,42)$\\
+$D_4$ & $(32,6020),(16,525),(24,4536),(4,7280),(3,10200),(131,5280),(67,5280)$\\
+\bottomrule
+\end{tabular*}}
+\par\smallskip
+Direct integer counting in \file{sharp\_upper.py} gives
+$W\sum_b m_b d_i(H(b))=t\sum_b m_b|H(b)|$ for every marked $i$. To realize the mixture without repeated sets, take $L m_b$ fresh exterior labels of each type $b$. Use the construction on page 4 with $H(b)$ over the coatom missing a label of type $b$. The two fixed fibres have bounded size as $L\to\infty$. Thus all marked frequencies tend to $t/W$ simultaneously. Taking products as on page 4 proves the upper bound for disjoint components. The lower bound and strictness follow by restricting attention to a component of largest value. This proves Theorem 2. \pfend
+
+\subh{Finite counterexamples.}
+Let $M=|\FF|$ in a strict counterexample. No singleton is present. A pair is also impossible, since adjoining it injects sets missing both points into sets containing both. Thus the two frequencies would sum to at least $M$. In the base fibre one may add $\emp$ locally if needed, decreasing $D$ by $t$ while preserving closure and stability. The resulting fibre contains $\GG$ and has no singleton or pair. The following are lower bounds $B$ on its score, and the resulting minimum possible sizes.
+\[
+\begin{array}{c|rrrrrrr}
+\toprule
+ &P_1&P_2&P_3&P_4&D_2&D_3&D_4\\ \midrule
+B&1&47&804&4204&66&429&7344\\
+M\text{ odd}&11&79&425&3533&121&473&6345\\
+M\text{ even}&20&126&582&4262&176&660&7794\\\bottomrule
+\end{array}
+\]
+The file \file{verify\_base.py} subtracts nonnegative multiples of $h_z-h_x$ for $x$ forcing $z$, then minimizes the residual coefficients separately over all free indicators. The base minima occur at $\GG$, except for $D_4$, where one also includes mask 228. For the original $M$ put $\epsilon=1$ if odd and $2$ if even. Using (1), the other fibres have nonnegative score, so
+\begin{equation}
+   2B\le 2\sum_KD(H_K)\le (W-2t)M-\epsilon W.
+\end{equation}
+Rounding with the prescribed parity gives the table. These are local necessary conditions. Other known restrictions may be stronger, particularly for one or two triples.
+
+\newpage
+\sect{7}{Four-triple components through sixteen points}
+Suppose a strict counterexample has a component $P_4$ or $D_4$ on $V$. By Theorem 1 no other triple meets $V$. Put $r=|(\bigcup\FF)\setminus V|$, $k=|K|$ and $s_K=|H_K|$. Call an occupied exterior index $K$ \emph{pure} if $\emp\in H_K$, equivalently $K\in\FF$. All sums use occupied indices. Adjoining $\emp$ preserves strict failure, so assume $\emp\in\FF$. Both paths have $W-2t=3$. For any $\beta>0$, put
+\begin{equation}
+ \Phi_K=2D(H_K)+(\beta k-c)s_K,\qquad c\ge 3+\beta r/2 .
+ \qquad\text{Then}\quad \sum_K\Phi_K\le -W .
+\end{equation}
+Indeed $2\sum_KD(H_K)\le3M-W$ by (7), and $\sum_K k s_K\le rM/2$ by the exterior frequencies. We use the integer slack $W$ even if $M$ is odd.
+
+\subh{Local checks.}
+The scripts under \file{layers/} verify these bounds for nonempty fibres. Write $s=|H|$. The base includes $\GG$, excludes sets of sizes one and two and, for the $P_4$ check, excludes all other triples. An impure fibre lacks the empty trace.
+\[
+\begin{array}{l|rr}
+\toprule
+\text{Hypothesis}&P_4&D_4\\ \midrule
+\text{Base}&2D-24s\ge8024&2D-24s\ge14328\\
+\text{Impure, no singleton}&2D-18s\ge1102&2D-21s\ge4320\\
+\text{Impure}&2D-6s\ge-16&2D-18s\ge509\\
+\bottomrule
+\end{array}
+\]
+Each certificate subtracts multiples of (2), then bounds the residual as on page 7. It can split on a singleton's presence. A present singleton is an additional generator for this fibre. At $k=1,2$ the index is impure and has no singleton trace, since a singleton trace would give either a pair or a further triple meeting $V$.
+
+\subh{The ordinary path.}
+If $r\le7$, take $(\beta,c)=(6,24)$. Every nonbase contribution is nonnegative except possibly at $k=3$. There are at most three pure triples by Theorem 1. Each costs at most $6\cdot512$ by $D\ge0$, and each impure triple costs at most 16. Hence
+\[
+ \sum_K\Phi_K\ge8024-3\cdot6\cdot512-32\cdot16=-1704>-2189 .
+\]
+This contradicts (8).
+
+\subh{The path with a double overlap.}
+For $r\le8$ take $(\beta,c)=(6,27)$. The base contributes at least $14328-3\cdot256=13560$. Every impure index has nonnegative contribution. For a fixed $A\subseteq V$ let $\mathcal U_A$ be the nonempty pure indices $K$ for which $A\in H_K$. This is union-closed, since both $K$ and $K\cup A$ are members. We bound the cost of these indices on the next page.
+
+\newpage
+\sect{8}{Counting pure exterior indices}
+In $\mathcal U_A$ write $a_j$ for the number of $j$-sets. If necessary pad the exterior ground to eight points. Each four-set occurs in four five-sets. An absent five-set contains at most one present four-set, since two would force it. Thus $4a_4\le56+4a_5$. By Theorem 1 we have $a_3\le4$, and $a_3=4$ forces the full eight-set as their union. In particular
+\[
+     \sum_{K\in\mathcal U_A}(27-6|K|)
+          \le 9a_3+3(a_4-a_5)-21a_8\le69.
+\]
+Summing this over the $256$ possible $A$ counts each pure nonbase index exactly $s_K$ times. Since $D\ge0$, the total in (8) is at least $13560-69\cdot256=-4104>-4345$, a contradiction. This establishes Theorem 3 through sixteen points using only the present certificates.
+
+\subh{Additional inputs for seventeen points.}
+For a union-closed subfamily $\mathcal U$ of a strict counterexample, consisting of sets of size at least three, put
+\[
+ R(\mathcal U)=\sum_{K\in\mathcal U}(5-|K|)
+     =2a_3+a_4-\sum_{j\ge6}(j-5)a_j .
+\]
+Write $n$ for the size of its support. In any support subset of size $5,6,7,8$, the number of four-sets is at most $4,6,9,11$, respectively, by [1,6,7]. On nine points the cap is 19, since $5a_4\le9\cdot11$. These are the only outside computational results used here.
+
+\lab{Finite lemma.}
+For $n\le6,\, n=7,\,n=8,\,n=9$, respectively, $R$ is at most $11,10,8,12$. The empty family has $R=0$. The proof for $n\le6$ follows from the caps and the full support set, which is present for nonempty $\mathcal U$. The other checks are explained on page 11.
+
+\subh{The double overlap on seventeen points.}
+Now $r=9$. Use $(\beta,c)=(6,30)$. The strengthened certificates in \file{seventeen/} give $2D-30s\ge14238$ at the base and $2D-24s\ge4324$ for impure fibres lacking singletons. All other impure indices with $k\ge2$ are covered by $2D-18s\ge509$. Each $\mathcal U_A$ has $R\le12$. Therefore
+\[
+       \sum_K \Phi_K\ \ge\ 14238-6\cdot12\cdot256=-4194>-4345 .
+\]
+This contradicts (8). The use of a fixed marked subset $A$ retains the union closure of the exterior indices even when many fibres have different sizes.
+
+\subh{Separation for the last case.}
+If two exterior points have identical incidence columns, identify them. This preserves the family size, all surviving frequencies, and the four marked triples. Any additional triple that now meets the path would contradict Theorem 1 in the smaller counterexample. The result through sixteen points therefore allows us to assume distinct exterior columns.
+
+\newpage
+\sect{9}{The ordinary path on seventeen points}
+Here $r=8$ and $(\beta,c)=(3,15)$. The base contributes at least 8024 by page 8. The additional $P_4$ inequalities checked in \file{seventeen/} are
+\[
+ \begin{array}{lr}
+ \toprule
+ \text{Impure}& 2D-3s\ge571,\qquad 2D+6s\ge2170\\
+ \text{Every occupied fibre}& 2D-6s\ge-2220\\
+ \bottomrule
+ \end{array}
+\]
+Impure indices with $k=1,2$ have positive contribution by page 8. Those at $k=3$ contribute at least $-16$ each. At $k=4$ they contribute at least 571. At $k=5,6$ they contribute nonnegatively, and at $k\ge7$ they contribute at least 2170.
+
+\subh{Truncating the sizes.}
+For a nonbase pure index, $k\ge3$. Put $u_K=\min(s_K,370)$. Since $2D\ge\max(0,6s_K-2220)$,
+\begin{equation}
+ \Phi_K=2D+3(k-5)s_K\ge3(k-5)u_K.
+\end{equation}
+For $k=3,4$ the excess $s_K-u_K$ costs at most $6(s_K-u_K)$, which explains the choice $370=2220/6$. For $k\ge5$ the estimate follows from nonnegativity.
+
+If $K,L$ are pure with $K\subseteq L$, then $H_K\subseteq H_L$ by adjoining $L$. Thus for each $1\le j\le370$ the nonempty pure indices with $s_K\ge j$ form a union-closed family. Whenever nonempty, such a family contains the union $B$ of all nonempty pure indices. Its support therefore has size $b=|B|$. Use $b=0$ when there are none. Summing (9) over the 370 levels bounds the total pure nonbase contribution below by $-3\cdot370\,C_b$, where $C_8=8$, $C_7=10$ and $C_b=11$ for $b\le6$.
+
+\subh{Two large exterior sets.}
+The full exterior occurs. Choose an exterior point whose nonempty column support is minimal under inclusion among exterior points. Every other exterior point occurs without it somewhere by separation and minimality. The union of the corresponding members has exterior size seven. At least $h=0,1,2$ of these two indices are impure when $b=8,7,\le6$, respectively.
+
+Even charging all $\binom83$ triples as impure in addition to the pure estimate gives
+\[
+  \sum_K \Phi_K+2189
+    \ \ge\ 8024-16\binom83-3\cdot370\,C_b+2170h+2189 .
+\]
+The three right sides are $437,387,1447$, respectively. Each is positive, contradicting (8). This concludes the proof of Theorem 3 subject to the finite lemma. \pfend
+
+\subh{Scope.}
+A counterexample with either four-triple component must have at least eighteen distinct incidence columns. Indeed, identifying duplicate columns inside a triple would create a pair, and two distinct marked points with identical columns would have to share a triple. The argument leaves open shorter components and families without triples.
+
+\newpage
+\sect{10}{Verification of the exterior lemma}
+These checks only need necessary conditions on the counted sets. Dropping a closure condition enlarges the class being tested. The following description specifies how the two finite searches cover all possible violations of the lemma on page 9.
+
+\subh{Seven and eight points.}
+List the members of size at least six, including the full set. On seven points a violation requires $a_6\le2$ since $2a_3+a_4\le15$ and the full set costs two. Up to permutation there are three choices. On eight points $2a_3+a_4\le19$ and a violation requires $a_6+2a_7\le7$. Represent the proper high sets by their complements. Mark the singleton complements and draw each two-point complement as an edge. Two incident edges force a mark at their common endpoint by intersection closure of the complements. Unmarked vertices have degree at most one.
+
+It therefore suffices to list the graph on the marked vertices, the number of unmarked leaves attached to each, and a matching of the remaining unmarked vertices. At most three vertices are marked. The cost cap leaves 60 lists, allowing repetitions up to isomorphism. For each list the script retains candidate triples and four-sets whose unions with listed high sets are listed. A pair is compatible when its union has size at most five or belongs to the list. Recursive inclusion and exclusion tests every compatible collection that could exceed the bound, enforcing the support caps for triples and four-sets. Sets of size five have zero contribution and can be ignored. No violation survives.
+
+\subh{Nine points.}
+The top costs four. Put $e=a_6+2a_7+3a_8$. Since $a_3\le4$, it suffices to show $a_4\le8+e$. The bound $a_4\le19$ settles $e\ge11$. Otherwise enumerate the nonempty complements of proper high sets, in nondecreasing size from one to three, requiring intersection closure with the empty set. A nontrivial proper intersection has smaller size and must already have been added. Among points with identical membership in earlier complements, only the number chosen matters. Splitting these classes after each insertion yields 1,341 lists.
+
+If every pair of four-sets meets in at least three points there are at most six. Indeed, after fixing $1234,1235$, every other set contains $123$ or lies in $12345$. A set of the first kind extending outside $12345$ precludes a set of the second kind missing any of $123$. Otherwise fix two four-sets $A,B$ with $|A\cup B|\ge6$. Every four-set $X$ lies in a proper high set. If both $X\cup A$ and $X\cup B$ have size at most five, then $X\cup A\cup B$ has size at most six and must be $A\cup B$. In the other case one of the two unions suffices.
+
+Keep such four-sets compatible with the high list and join compatible pairs. A violation requires a clique of size $>8+e$. Delete a vertex whenever its closed neighbourhood has too few vertices or insufficient support under the four-set caps. For every remaining case, a greedy colouring uses at most $8+e$ colours. This proves the lemma. The checks are \file{verify\_p4\_17.py} and \file{verify\_exterior9.py} in \file{seventeen/}.\pfend
+
+\newpage
+\sect{11}{Sources and reproducibility}
+
+\subh{Attribution.}
+Morris posed the numerical problem. Pulaj [4] proved it for all $n\ge4$. We use the fibre method of Poonen, extend the local implication inequalities of [5] and use some existing small configurations and weights. The marked frequency $4/9$ goes back to W\'ojcik, as reported in [8]. The value $27/55$ appears in [9]. Both $23/47$ and $27/55$ occur in [10]. We give certificates and constructions for all seven cases in a common format. No assertion of priority is intended.
+
+\subh{A check on the preprint.}
+For four triples spanning nine points, Table 6 of the arXiv version of [4] lists J and K, which are isomorphic via the permutation with images $(7,8,9,5,6,4,3,1,2)$. The eight printed entries represent seven types. The missing eighth is $P_4$. The script \file{table6.py} enumerates them by incidence columns. This observation concerns that table in the preprint. We have not checked the typeset journal table. Our classification uses an independent exhaustion.
+
+\subh{Verification.}
+From the root of the proof bundle run \file{python3 -B run\_all.py --python-only} in Python 3.10 or later, with assertions enabled. The checkers require only the standard library. The external four-set results enter only the seventeen-point step. The alternative certificates reproduce the marked lower and upper bounds by branching on singleton traces. The finite verifications do not establish the general union-closed sets conjecture.
+
+\par\medskip
+{\large\bfseries\color{ink}References}\par
+\begingroup\small\setlength{\parskip}{4pt}
+\newcommand{\refline}[2]{\noindent\hangindent=2em\hangafter=1\makebox[2em][l]{[#1]}#2\par}
+\refline{1}{R. Morris, \emph{FC-families and improved bounds for Frankl's conjecture}, European J. Combin. 27 (2006), 269--282. \href{https://arxiv.org/abs/math/0702348}{arXiv:math/0702348}.}
+\refline{2}{B. Poonen, \emph{Union-closed families}, J. Combin. Theory Ser. A 59 (1992), 253--268.}
+\refline{3}{J. Pulaj, \emph{Cutting planes for families implying Frankl's conjecture}, Math. Comp. 89 (2020), 829--857. \href{https://arxiv.org/abs/1702.05947}{arXiv:1702.05947}.}
+\refline{4}{J. Pulaj, \emph{Characterizing 3-sets in union-closed families}, Exp. Math. 32 (2023), 350--361.\newline \href{https://arxiv.org/abs/1903.02317}{arXiv:1903.02317}.}
+\refline{5}{J. Ko\v{n}a\v{r}\'ik, \emph{Union-closed sets conjecture and the strength of constraints in linear programming}, bachelor's thesis, University of West Bohemia (2024), p.~24, eq.~(20).}
+\refline{6}{F. Mari\'c, B. Vu\v{c}kovi\'c and M. \v{Z}ivkovi\'c, \emph{Fully automatic, verified classification of all Frankl-complete (FC(6)) set families}. \href{https://arxiv.org/abs/1902.08765}{arXiv:1902.08765}.}
+\refline{7}{J. Pulaj and K. Wood, \emph{Local configurations in union-closed families}. \href{https://arxiv.org/abs/2301.01331}{arXiv:2301.01331}.}
+\refline{8}{I. Balla, \emph{Minimum density of union-closed families}. \href{https://arxiv.org/abs/1106.0369}{arXiv:1106.0369}.}
+\refline{9}{T. Blok, \href{https://mathoverflow.net/questions/490226/sharper-version-of-renaud-sarvate-example}{MathOverflow contribution 490226}, on the two triples sharing a pair.}
+\refline{10}{Project Zeta, \href{https://github.com/ZetaAstra/frankl-strict-abundance/blob/main/sections/overlap.tex}{frankl-strict-abundance}, overlap calculations, Proposition A.1.}
+\endgroup
+\end{document}

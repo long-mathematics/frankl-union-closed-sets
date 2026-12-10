@@ -6,15 +6,15 @@ Let $m$ count distinct sets, including the empty set if present, and $n$ count d
 
 | Scope | Minimum number of members |
 | --- | ---: |
-| Any number of points | **135** |
-| At most 16 points | **137** |
-| 15 points | **143** |
+| Any number of points | **137** |
+| At most 16 points | **139** |
+| 15 points | **147** |
 
-For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The 135-member bound does not require the earlier 117-member computation.
+For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The extension excludes 143 and 145 on 15 points, 137 on 16 points, and 135 in every remaining dimension. [Fixed-size extension and prefix replay](rank-extension/README.md)
 
-On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. The fifteen-point case remains open.
+On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. At least 55 members have sizes 3 through 6 using the fourteen-point theorem. The fifteen-point case remains open. [Results and remaining cases](fifteen/README.md)
 
-In a counterexample with $n\ge15$ and a triple $S$, the avoidance argument requires at least 14 nonempty members disjoint from $S\cup\{p\}$ for every point $p$ outside $S$, and at least 29 nonempty members disjoint from $S$. Separately, counting overlapping triples shows that all triples must be disjoint when $m\le230$, and two triples can meet in at most one point when $m\le268$. [Assumptions, proofs and bounds by parity](fourteen/context/frankl_restrictions.md)
+In a counterexample with $n\ge15$ and a triple $S$, the avoidance argument requires at least 14 nonempty members disjoint from $S\cup\{p\}$ for every point $p$ outside $S$, and at least 32 nonempty members disjoint from $S$ on fifteen points. [Support and dimension bounds](fifteen/avoidance/README.md) Separately, counting overlapping triples shows that all triples must be disjoint when $m\le230$, and two triples can meet in at most one point when $m\le268$. [Assumptions, proofs and bounds by parity](fourteen/context/frankl_restrictions.md)
 
 ### Reproduce the rank and entropy results
 
@@ -22,6 +22,7 @@ Run the following from the repository root with Python 3.10 or later and `g++` s
 
 ```bash
 python3 entropy/finite/rank-entropy/replay.py
+python3 -B entropy/finite/rank-extension/check.py
 ```
 
 ## Earlier prefix search with two residual pairs

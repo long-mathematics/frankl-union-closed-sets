@@ -12,7 +12,9 @@ For a finite union-closed family with nonempty union, let $m$ count distinct mem
 
 Remove the empty set, the full union and the largest member avoiding each point. Draw two independent uniform members from the remaining family. Counting pairs by the sizes of both inputs and their union bounds the output entropy. Positive semidefinite inequalities relate the different input sizes.
 
-On fifteen points, the interval certificates force at least 21 members of sizes 3 through 5 in every separating counterexample. With the fourteen-point theorem, compression raises that count to 30. The three possible minimum nonempty sizes 3, 4 and 5 remain open here. [Interval certificates](finite/rank-entropy/intervals.txt) · [Fourteen-point replay](finite/fourteen/README.md)
+On fifteen points, the interval certificates force at least 21 members of sizes 3 through 5 in every separating counterexample. With the fourteen-point theorem, compression raises that count to 30. Extending the interval calculation gives at least 55 members of sizes 3 through 6. [Extended interval certificates](finite/fifteen/ranks-through-six/README.md)
+
+The three possible minimum nonempty sizes 3, 4 and 5 remain open here. [Interval certificates](finite/rank-entropy/intervals.txt) · [Fourteen-point replay](finite/fourteen/README.md)
 
 ## Strict frequency guarantees
 
@@ -48,7 +50,7 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 
 - [Coordinate deletion](deletion/README.md) covers $N\le e^{105}$ and Section 6 of the weighted-pairs paper covers $9\le\ln N\le106$. Together these imply $m\ge6n+2$ for $N\le e^{106}$. The stronger $m\ge7n+2$ holds on $9\le\ln N\le40$.
 - [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
-- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, [rank counts and the prefix search](finite/rank-entropy/README.md) give $m\ge135$ in general, $m\ge137$ for $n\le16$ and $m\ge143$ for $n=15$. These bounds are independent of the transfer argument.
+- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, the extended rank and prefix certificates give $m\ge137$ in general, $m\ge139$ for $n\le16$ and $m\ge147$ for $n=15$. [Rank extension](finite/rank-extension/README.md) These bounds are independent of the transfer argument.
 
 ## Recursive residual entropy and compression
 

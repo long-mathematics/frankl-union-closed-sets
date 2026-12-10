@@ -4,6 +4,8 @@ Every finite union-closed family with a nonempty union of at most fourteen eleme
 
 On December 10, 2026 we replayed the public thirteen- and fourteen-point packages from Asaka-Astronage, the separate checkers recovered from our research notes, and a new shorter certificate for one step. The proof reduces to a separating family containing the empty set, uses the published twelve-point theorem, and invokes known local Frankl-completeness bounds. The arithmetic checks below rely on the written case reductions and on the interpretation of each inequality for actual set families. [Upstream proof and archives](https://github.com/Asaka-Astronage/frankl-union-closed/blob/f6c5304624a72fa9197aeb635c99405a8d496ed9/RESEARCH-2026-11-28.md) · [Twelve-point theorem](https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf) · [Local bounds](https://arxiv.org/abs/2301.01331)
 
+The mathematical audit corrects the duality statement and empty-family issue in the Czech text, examines case coverage and dependencies in the separate proof, and identifies what transfers to fifteen points. [Audit of the written reductions](audit/README.md)
+
 ## Replay
 
 From the root of this repository, run the following in Bash. The upstream programs use Python 3.10 or later and a C++20 compiler for the catalogue check. The separate avoidance-row audit requires NumPy. The integer verification of the shorter certificate uses the Python standard library.

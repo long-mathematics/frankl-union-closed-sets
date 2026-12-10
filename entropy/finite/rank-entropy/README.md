@@ -16,6 +16,8 @@ The following conclusions use Frankl’s conjecture through fourteen points. Thi
 | $n\le16$ | $m\ge137$ |
 | $n=15$ | $m\ge143$ and $K\ge30$ |
 
+The subsequent extension raises the member bounds in the table to **137, 139 and 147** respectively. On fifteen points it also gives **55** members of sizes 3 through 6. The table records the results in the archived manuscript. [Fixed-size certificates](../rank-extension/README.md) · [Interval extension](../fifteen/ranks-through-six/README.md)
+
 It remains open in this analysis whether $n\ge16$. In particular, counterexamples with smallest nonempty member of size three, four or five have not been excluded on fifteen points. The statement that a counterexample must have more than fifteen distinct points is different from any bound on $m$.
 
 The proofs use [Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689) and the arguments linked in [the prefix verification guide](large/replay.md). The finite checks here include the smaller sizes and do not require a previously reported lower bound on $m$.

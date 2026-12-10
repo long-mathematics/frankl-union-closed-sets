@@ -1,0 +1,17 @@
+# What remains on fifteen points
+
+Work throughout on the distinct nonzero incidence columns of a union-closed family. Merging identical columns preserves all point frequencies, the number of rows and union closure. The question is whether a strict counterexample can have exactly fifteen such columns. It remains open after the following computations.
+
+| Necessary condition on a counterexample | Assumptions and certificate |
+| --- | --- |
+| At least **147 members** | Uses the fourteen-point theorem, rank and entropy inequalities, and the disjoint-triple restrictions. The member bound applies to every fifteen-point counterexample. [Exact fixed-size exclusions](../rank-extension/README.md) |
+| At least **30 members of sizes 3 through 5** and **55 of sizes 3 through 6** | Both use the fourteen-point theorem. The weaker bound of 21 through rank five needs only separation, and excludes minimum nonempty size six or greater. [Original rank paper](../rank-entropy/README.md) · [Eleven interval certificates for 55](ranks-through-six/README.md) |
+| At most **138 four-sets** at minimum size four, and **991 five-sets** at minimum size five | Uses local FC bounds and integer moment certificates. These two caps are independent of the fourteen-point theorem. [Moment inequalities and checker](moments/README.md) |
+| At least **32 nonempty members disjoint from each triple**, covering at least **eight exterior points** | Uses the transferred four-point avoidance bound, small-family results and 25 separately checked SAT refutations. [Proof, assumptions and replay](avoidance/README.md) |
+| **49 candidate triple layers** up to isomorphism, including the empty layer | The triple-system classification excludes the two four-triple path components through sixteen points. Only six layers remain when the total size is at most 230, because the triples must then be disjoint. Each layer still allows many choices at higher ranks. [Triple manuscript and census](triples/README.md) · [Overlap proof](../fourteen/context/frankl_restrictions.md) |
+
+## Which calculation to try next
+
+At a normalized fifteen-point minimum, 147 is the first open odd size. The exact certificates at that size settle the cases with four and five triples. In a separate Gurobi pilot we added both the 55-small-member and 32-disjoint-member inequalities and ran up to 25 rounds of entropy and Gram-matrix cuts. For each of zero, one, two and three triples the LP still had a floating-point feasible solution. A feasible relaxation does not construct a union-closed family. The complete run at 145 shows what additional information can do: fixing the sizes of the largest members disjoint from the triples closed the one- and two-triple cases. [Fixed-size proof and complete case inventory](../rank-extension/README.md)
+
+At 147 the zero-triple branch deserves particular attention. The smallest member there has size four or five, so triple avoidance supplies no restriction. Splitting on that minimum, fixing a smallest member and imposing its trace inequalities would combine the rank model with information already used in the two moment caps. In the other three remaining branches, the support and rank distribution of the members disjoint from each triple supply additional case splits. Recording integer contradictions per branch would allow timings to be measured on actual proof-producing jobs. There is no full case tree or reliable workstation time estimate for fifteen points yet.

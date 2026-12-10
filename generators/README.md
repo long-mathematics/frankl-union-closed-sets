@@ -10,6 +10,8 @@ Frankl-completeness asks for an abundant point on the generators’ support in e
 
 For an arbitrary system of distinct triples, label each edge of the triples’ intersection graph by the size of the intersection. The draft proves that the system fails Frankl-completeness exactly when every component is a path on at most four vertices with all labels one, except for an optional label two at one end. This gives a maximum of $\lfloor 4n/9\rfloor$ triples in a non-FC linear system on at most $n\ge3$ points. The verifier checks finite configurations and all ordered pairs of members in the explicit 7,371-member extension. [Verifier and instructions](completeness/README.md) · [Pulaj’s earlier small-ground classification and extremal theorem](https://arxiv.org/abs/1903.02317)
 
+The separate triple-systems paper gives explicit certificates for the 17 inclusion-minimal Frankl-complete configurations and the sharp marked frequencies of the seven remaining connected types. It excludes the two four-triple paths in a counterexample on at most seventeen points. [Triple-systems manuscript and certificates](../entropy/finite/fifteen/triples/README.md)
+
 ## Entropy and counting
 
 For a union-closed family, take the nonempty members that cannot be written as unions of strictly smaller members. These irreducible generators recover the family, with the empty union adjoined if necessary. Omitting the empty union only increases positive frequencies.

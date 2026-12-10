@@ -1,0 +1,2 @@
+Minimum at least 4: at most 138 sets of size 4. 180 rows, integer contradiction margin 18604669420.
+Minimum at least 5: at most 991 sets of size 5. 173 rows, integer contradiction margin 11824878938784.

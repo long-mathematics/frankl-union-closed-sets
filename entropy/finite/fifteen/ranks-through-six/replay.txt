@@ -1,0 +1,12 @@
+126 150 lower bound in millionths 54166394
+150 180 lower bound in millionths 55113663
+180 220 lower bound in millionths 56115011
+220 270 lower bound in millionths 61670621
+270 325 lower bound in millionths 69464105
+325 450 lower bound in millionths 78109142
+450 650 lower bound in millionths 99892295
+650 950 lower bound in millionths 135223742
+950 1600 lower bound in millionths 195128630
+1600 5000 lower bound in millionths 301991748
+5000 32768 lower bound in millionths 937145222
+All intervals passed, count >= 55.
