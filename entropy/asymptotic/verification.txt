@@ -1,0 +1,5 @@
+Scalar bound passed on both tails and 299 closed intervals
+12 direction profiles passed
+case 1 b in 0 1/2 least transformed coefficient 71593242521804703/10000000000000000
+case 1 b in 1/2 7/3 least transformed coefficient 71593242521804703/10000000000000000
+case 2 b in 5/8 7/3 least transformed coefficient 1428891499498267/64800000000000000

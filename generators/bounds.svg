@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="972" height="404" viewBox="0 0 972 404" role="img" aria-labelledby="title description">
+<title id="title">Points that occur in more than half the distinct unions</title>
+<desc id="description">Lower bounds for linear k-uniform generators when every point has degree three. The share is above 2.4 percent for k equal to three, above 50.9 percent at eight, and exactly 100 percent for k at least thirteen.</desc>
+<rect width="972" height="404" rx="12" fill="#f6f9fb"/>
+<g font-family="DejaVu Sans,Arial,sans-serif" fill="#13334d">
+<text x="30" y="41" font-weight="bold" font-size="24">Points that occur in more than half the distinct unions</text>
+<text x="30" y="70" font-size="16" fill="#3e576b">Guaranteed share of all points in a linear system of point degree three</text>
+<path d="M78 324H942" stroke="#c4d1db"/>
+<text x="68" y="329" text-anchor="end" font-size="14" fill="#496173">0%</text>
+<path d="M78 274H942" stroke="#c4d1db"/>
+<text x="68" y="279" text-anchor="end" font-size="14" fill="#496173">25%</text>
+<path d="M78 224H942" stroke="#c4d1db"/>
+<text x="68" y="229" text-anchor="end" font-size="14" fill="#496173">50%</text>
+<path d="M78 174H942" stroke="#c4d1db"/>
+<text x="68" y="179" text-anchor="end" font-size="14" fill="#496173">75%</text>
+<path d="M78 124H942" stroke="#c4d1db"/>
+<text x="68" y="129" text-anchor="end" font-size="14" fill="#496173">100%</text>
+<rect x="95" y="319.11" width="50" height="4.89" rx="2" fill="#007568"/>
+<text x="120" y="309.11" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;2.4%</text>
+<text x="120" y="348" text-anchor="middle" font-size="16">3</text>
+<rect x="173" y="308.16" width="50" height="15.84" rx="2" fill="#007568"/>
+<text x="198" y="298.16" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;7.9%</text>
+<text x="198" y="348" text-anchor="middle" font-size="16">4</text>
+<rect x="251" y="278.83" width="50" height="45.17" rx="2" fill="#007568"/>
+<text x="276" y="268.83" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;22.5%</text>
+<text x="276" y="348" text-anchor="middle" font-size="16">5</text>
+<rect x="329" y="255.95" width="50" height="68.05" rx="2" fill="#007568"/>
+<text x="354" y="245.95" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;34.0%</text>
+<text x="354" y="348" text-anchor="middle" font-size="16">6</text>
+<rect x="407" y="237.39" width="50" height="86.61" rx="2" fill="#007568"/>
+<text x="432" y="227.39" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;43.3%</text>
+<text x="432" y="348" text-anchor="middle" font-size="16">7</text>
+<rect x="485" y="222.08" width="50" height="101.92" rx="2" fill="#007568"/>
+<text x="510" y="212.08" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;50.9%</text>
+<text x="510" y="348" text-anchor="middle" font-size="16">8</text>
+<rect x="563" y="209.17" width="50" height="114.83" rx="2" fill="#007568"/>
+<text x="588" y="199.17" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;57.4%</text>
+<text x="588" y="348" text-anchor="middle" font-size="16">9</text>
+<rect x="641" y="198.24" width="50" height="125.76" rx="2" fill="#007568"/>
+<text x="666" y="188.24" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;62.8%</text>
+<text x="666" y="348" text-anchor="middle" font-size="16">10</text>
+<rect x="719" y="188.80" width="50" height="135.20" rx="2" fill="#007568"/>
+<text x="744" y="178.80" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;67.6%</text>
+<text x="744" y="348" text-anchor="middle" font-size="16">11</text>
+<rect x="797" y="180.64" width="50" height="143.36" rx="2" fill="#007568"/>
+<text x="822" y="170.64" text-anchor="middle" font-size="14" font-weight="bold" fill="#007568">&gt;71.6%</text>
+<text x="822" y="348" text-anchor="middle" font-size="16">12</text>
+<rect x="875" y="124.00" width="50" height="200.00" rx="2" fill="#145e87"/>
+<text x="900" y="114.00" text-anchor="middle" font-size="14" font-weight="bold" fill="#145e87">100%</text>
+<text x="900" y="348" text-anchor="middle" font-size="16">13+</text>
+<text x="510" y="384" text-anchor="middle" font-weight="bold" font-size="16">Generator size k</text>
+</g>
+</svg>

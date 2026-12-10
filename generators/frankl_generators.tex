@@ -1,0 +1,67 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.98in,right=.98in,top=.95in,bottom=.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,unicode-math,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{15334D}
+\definecolor{teal}{HTML}{006E66}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={Point frequencies in unions of linear generators}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}UNION-CLOSED FAMILIES}
+\fancyhead[R]{\small\sffamily\color{navy}Unions of linear generators}
+\fancyfoot[L]{\small\sffamily\color{navy}Research draft \quad 10 December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4.5pt}\setlength{\parindent}{0pt}
+\newcommand{\sect}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\titlep}[1]{{\LARGE\sffamily\bfseries\color{navy}#1}\par\medskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Uo}{U_0}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\source}[1]{\textsf{\color{teal}#1}}
+\raggedbottom
+\begin{document}
+{\sffamily\color{teal}\bfseries EXTREMAL COMBINATORICS\quad /\quad RESEARCH NOTE}\par\medskip
+{\fontsize{25}{29}\selectfont\sffamily\bfseries\color{navy}Point frequencies in unions\\of linear generators\par}
+\medskip
+Let $\mathcal G$ be a nonempty finite system of distinct $k$-element sets. Any two meet in at most one point, and every point is in exactly three sets. Choose uniformly from the \emph{distinct} unions of subcollections of $\mathcal G$, including the empty union. Write $p_v$ for the probability of seeing point $v$ and $\bar p$ for the mean of $p_v$ over points.
+
+\sect{Mean frequency}
+For $k=3$ we obtain $\bar p\ge1111/2182>.5091$ by a local count in Section 4. For $k\ge4$ the mean exceeds $52.97\%$. In particular at least one point reaches the indicated frequency. A biased independent sample of generators, followed by a deterministic deletion, gives a lower bound on the entropy of a uniform union. An upper bound uses the possible patterns around each generator and counts the ways to delete one generator. Section 1 gives the estimates for individual sizes.
+
+\sect{Every point}
+With no further restriction on intersections, Section 2 gives the following bounds. Each applies from the indicated size onward. The parameter $x$ is used in the proof.
+\begin{center}
+\renewcommand{\arraystretch}{1.05}
+\begin{tabular}{rrr}
+\toprule
+Minimum $k$ & $p_v>$ & $x$ \\
+\midrule
+13 & .578 & .02020 \\
+14 & .749 & .01280 \\
+15 & .8117 & .00870 \\
+16 & .836 & .00610 \\
+17 & .8487 & .00437 \\
+18 & .8564 & .00317 \\
+20 & .865 & .00170 \\
+\bottomrule
+\end{tabular}
+\end{center}
+More generally, at each fixed common point degree $d\ge2$, the frequencies converge to $1-2^{-d}$ uniformly in the point as $k$ tends to infinity.
+
+\sect{Short cycles in the incidence graph}
+With point degree three and incidence girth at least 14, every $p_v$ exceeds $51.82\%$ for $k\ge3$. Section 3 allows a shared outer boundary in the tree calculation. The incidence graph joins each point to the generators that contain it.
+
+\sect{Comparison and scope}
+The \href{https://github.com/1337isnot1337/solved-conjectures/blob/c55315795107a6066f6203446ec8d0b6c2398fc2/results/frankl-generator-families/HIGH-GIRTH.md}{linked proof at commit c5531579} gives $p_v\ge.657$ for $k\ge15$ and $p_v\ge.518208$ at girth at least 16. The accompanying \texttt{README.md} records the checks of that work and links the exact verifiers for our results. The arguments are research drafts. They have not been formalized.
+\input{dualgen/dual}
+\input{root}
+\input{girth14/proof}
+\input{dualgen/cubic}
+\end{document}

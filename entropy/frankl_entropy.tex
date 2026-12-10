@@ -1,0 +1,228 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.98in,right=.98in,top=.95in,bottom=.95in,headheight=15pt]{geometry}
+\usepackage{amsmath,unicode-math,xcolor,booktabs,fancyhdr,hyperref}
+\setmainfont{P052}
+\setsansfont{Lato}
+\setmathfont{Latin Modern Math}
+\definecolor{navy}{HTML}{15334D}
+\definecolor{teal}{HTML}{006E66}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=navy,pdftitle={Entropy and weighted pairs in union-closed families}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal}UNION-CLOSED FAMILIES}
+\fancyhead[R]{\small\sffamily\color{navy}Entropy and weighted pairs}
+\fancyfoot[L]{\small\sffamily\color{navy}Research draft \quad 10 December 2026}
+\fancyfoot[R]{\sffamily\color{navy}\thepage}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parskip}{4.5pt}\setlength{\parindent}{0pt}
+\newcommand{\sect}[1]{\par\smallskip{\large\sffamily\bfseries\color{teal}#1}\par}
+\newcommand{\titlep}[1]{{\LARGE\sffamily\bfseries\color{navy}#1}\par\medskip}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Uo}{U_0}
+\newcommand{\VV}{\operatorname{Var}}
+\newcommand{\HH}{\mathsf H}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\source}[1]{\textsf{\color{teal}#1}}
+\raggedbottom
+\begin{document}
+{\sffamily\color{teal}\bfseries EXTREMAL COMBINATORICS\quad /\quad RESEARCH NOTE}\par\medskip
+{\fontsize{25}{29}\selectfont\sffamily\bfseries\color{navy}Entropy and weighted pairs\\in union-closed families\par}
+\medskip
+Let $\F$ be a family of $m$ distinct finite sets, closed under pairwise union, with nonempty union. Let $p_*$ denote the largest fraction of its members containing one element. The following bounds have no restriction on the size of the ground set. All logarithms in the main note are natural.
+
+\sect{Frequency theorem}
+Every entry is a strict lower bound. The two halves of the table read independently. Each row applies to every smaller family as well.
+\begin{center}
+\renewcommand{\arraystretch}{1.14}
+\begin{tabular}{rrr@{\hspace{.42in}}rrr}
+\toprule
+$\log m\le$ & Includes $m\le$ & $p_*>$ & $\log m\le$ & Includes $m\le$ & $p_*>$\\
+\midrule
+10 & $10^4$ & .455 & 90 & $10^{39}$ & .403\\
+13 & $10^5$ & .450 & 106 & $10^{46}$ & .400\\
+15 & $10^6$ & .445 & 155 & $10^{67}$ & .395\\
+22 & $10^9$ & .435 & 231 & $10^{100}$ & .390\\
+32 & $10^{13}$ & .425 & 300 & $10^{130}$ & .389\\
+45 & $10^{19}$ & .416 & 470 & $10^{204}$ & .387\\
+60 & $10^{26}$ & .410 & 692 & $10^{300}$ & .3855\\
+\bottomrule
+\end{tabular}
+\end{center}
+The proof uses a tilted input law and a second, quadratic exponential law on the possible unions. Two positive-weight elements that rarely occur together give extra information when read first. When all such pairs overlap substantially, the union score has a smaller second moment. A triangle inequality for three random elements quantifies the tradeoff.
+
+\sect{Bounds after deleting the largest avoiding sets}
+Identify identical nonzero incidence columns, leaving $n$ elements. In a counterexample to Frankl's conjecture put $N=m-n-1$. The same method gives
+\[
+\begin{array}{rl}
+9\le\log N\le40 &\Longrightarrow\quad m\ge7n+2,\\
+9\le\log N\le106 &\Longrightarrow\quad m\ge6n+2.
+\end{array}
+\]
+Both intervals start at $\log N=9$. The verifiers work directly with the residual rows. The sharper coefficient seven applies, for instance, to $8104\le N\le10^{17}$.
+
+\sect{Scope}
+These are computer-assisted bounds for independent review. Page 2 shows why replacing Shannon entropy by any fixed positive Rényi order other than one cannot by itself supply the required growth lemma. Appendix C raises the minimum size of a counterexample to 113 members assuming the fourteen-element result, or 97 assuming the twelve-element result alone. The unrestricted conjecture remains open in this work.
+\newpage
+
+\titlep{1. A limitation of Rényi entropy}
+Let $Z_r$ be the union of $r\ge2$ independent copies of $X$. For every fixed $0<\alpha\le\infty$, $\alpha\ne1$, and every $\epsilon>0$, there are laws on finite cubes with full support, equal one-coordinate probabilities below $\epsilon$, and
+\[
+ \HH_\alpha(X)\longrightarrow\infty,
+ \qquad \HH_\alpha(Z_r)=O(1).
+\]
+In particular the infimum of the output-to-input entropy ratio is zero. For finite $\alpha$ use $\HH_\alpha(P)=(1-\alpha)^{-1}\log\sum_z P(z)^\alpha$. At infinity use the negative logarithm of the largest atom. In both constructions choose a fixed even $G\ge4$ with $2/G<\epsilon$ and partition the ground set into $G$ blocks of $k$ points. Let $k$ tend to infinity.
+
+\sect{Orders above one, including min-entropy}
+Pair the blocks. With probability $1-1/G$, select a uniform block, include it entirely and take an independent uniform subset of its partner. Include nothing else. With the remaining probability $1/G$ use a uniform subset of the whole ground set. Each marginal is at most $2/G$. A fixed output of a single draw has at most two representations in the first component. Consequently the largest atom is at most $2/(G2^k)+2^{-Gk}/G$, so $\HH_\alpha(X)\ge k\log2-O(1)$.
+
+Fix one pair of blocks. If all draws use the first component and the chosen blocks follow a prescribed sequence visiting both members of this pair and no other block, their union is exactly the full pair. This event has probability $((1-1/G)/G)^r$. One such atom bounds every output Rényi entropy of order greater than one by a constant depending only on $G,r,\alpha$.
+
+\sect{Orders strictly between zero and one}
+Put $\delta=2^{-(1-\alpha)(G-1/2)k/\alpha}$. Choose one full block uniformly with probability $1-\delta$, and otherwise take a uniform subset of the entire ground set. Each marginal is $(1-\delta)/G+\delta/2<\epsilon$ for large $k$. The uniform component alone gives
+\[
+ \sum_z\Pr(X=z)^\alpha\ge \delta^\alpha 2^{(1-\alpha)Gk}
+ =2^{(1-\alpha)k/2}.
+\]
+Split the output law according to the number $j$ of uniform-cube draws. A subprobability measure of mass $w$ on at most $s$ points has power sum at most $w^\alpha s^{1-\alpha}$. The power sum is subadditive. For $j=0$ there are at most $G^r$ outcomes. For $1\le j<r$ there is at least one full block, hence at most $G2^{(G-1)k}$ outcomes and mass at most $2^r\delta$. For $j=r$ use $2^{Gk}$ outcomes and mass $\delta^r$. These contributions are bounded, with the last two tending to zero.
+
+\sect{Allowing dependence below order one}
+For any coupling in the second construction, the chance at least one input is not a whole block is at most $r\delta$. The output power sum is at most
+\[
+ G^{r(1-\alpha)}+(r\delta)^\alpha 2^{Gk(1-\alpha)}
+ \le G^{r(1-\alpha)}+r^\alpha e^{(1-\alpha)\HH_\alpha(X)}.
+\]
+Thus even an optimal coupling gains at most $\alpha\log r/(1-\alpha)+o(1)$ in this example.
+
+Both supports are union-closed. The laws are nonuniform. This leaves room for results about uniform input on a family, for adaptive orders, or for Rényi divergences as auxiliary estimates.
+\newpage
+
+\titlep{2. Two probability laws and a pair of bits}
+Let $\cE\subseteq\F$ be nonempty, $N=|\cE|$, $H=\log N$ and $\Uo$ uniform on $\cE$. Assume each marginal under $\Uo$ is at most $P<1/2$. Write $\Phi=(1+\sqrt5)/2$. We use the binary Shannon entropy inequality of Chase and Lovett, Corollary 3.2,
+\[
+ h(rs)\ge\tfrac\Phi2\{s h(r)+r h(s)\}.
+\]
+\sect{The input law}
+Partially order the distinct columns by inclusion of their supports in $\F$. For $L>0$ minimize $\E_{\Uo}\exp(-LS)$ over probability vectors $w$ on the maximal columns, with $S(A)=\sum_{i\in A}w_i$. Give other columns weight zero. A minimizer exists by compactness. Give a row in $\cE$ probability proportional to $\exp(-LS)$ and call this law $\nu$. Write
+\[
+ p=\E_\nu S,\quad x=S-p,\quad M=p(1-p),\quad d=D(\nu\Vert\Uo),\quad \mu=\E_{\Uo}x .
+\]
+Differentiating toward each maximal column shows that its marginal under $\nu$ is at most $p$. By domination this holds for every column. Averaging gives equality on all positive weights, called active columns. Since $\log(\nu/\Uo)=d-Lx$, the reverse divergence gives
+\[
+ 0\le d\le L\mu\le L(P-p),\qquad
+ \E_{\Uo} e^{-Lx}=e^{-d},\qquad \E_\nu e^{Lx}=e^d . \tag{1}
+\]
+For independent $X,Y\sim\nu$ put $Z=X\cup Y$. We have $\E x(Z)=M$.
+
+\sect{Reading the least overlapping pair first}
+Let $r$ be the smallest joint presence probability of two active columns under $\nu$, allowing repetition. Define $h_4(a,b)$ as the Shannon entropy of $(b,a-b,a-b,1-2a+b)$, and put
+\[
+ \lambda=\Phi(1-p),\qquad
+ J_2=\max\{0,h_4((1-p)^2,(1-2p+r)^2)-\lambda h_4(p,r)\}.
+\]
+Then $\HH(Z)\ge\lambda(H-d)+J_2$. Indeed, reveal an attaining pair first. The displayed entropies are exactly those of the two output absence bits and the two input presence bits. On each remaining coordinate, condition the output bit on both input pasts. The conditional absence probabilities are independent with common mean at least $1-p$. Applying the scalar inequality and averaging gives at least $\lambda$ times that input bit's conditional entropy. The usual bound on all coordinates justifies the maximum with zero. Repetition simply reads one bit.
+
+\sect{The comparison law for the union}
+For any real $f$ on $\F$, compare the law of $Z$ with the law proportional to $e^f$ on $\F$. Nonnegativity of relative entropy gives
+\[
+ \exp\{(\lambda-1)H-\lambda d+J_2+\E f(Z)\}
+ \le N^{-1}\sum_{A\in\F}e^{f(A)}. \tag{2}
+\]
+\newpage
+\titlep{3. A quadratic test for the union}
+Use $f(T)=A x(T)-B x(T)^2$ on rows $T$, with constants $A,B>0$. Define
+\[
+ V=\VV_\nu S,\qquad a=\E_\nu x_+,\qquad Q=\E x(Z)^2,
+ \qquad R=L(P-p)-1+e^{-d}.
+\]
+\sect{The two sides of the test}
+Choose $K$ so that for $u\le1$,
+\[
+ e^{Au-Bu^2}\le 1+Au+K(e^{-Lu}-1+Lu).
+\]
+Equation (1) bounds the mean of this right side under $\Uo$ by $1+A(P-p)+KR$. When $\cE=\F$, (2) therefore implies
+\[
+ \exp\{(\lambda-1)H-\lambda d+J_2+AM-BQ\}
+ \le 1+A(P-p)+KR . \tag{3}
+\]
+The key is to bound $Q$ using the same parameter $r$ that gives $J_2$. Pages 5 and 6 give this bound. Smaller $r$ permits a larger second moment but can force a larger two-bit entropy gain.
+
+\sect{Controlling the input fluctuations}
+For $p>0$,
+\[
+ V\le\min\left\{M,\frac{p^2(e^d-1)}{e^{-Lp}-1+Lp}\right\},
+ \qquad
+ a\le\min\left\{M,\frac{e^{d-1}}L,\frac{d+\sqrt{d/2}}L\right\}. \tag{4}
+\]
+The bounds by $M$ follow by convexity on $[0,1]$. For $V$ use $x\ge-p$ and the increasing ratio $(e^t-1-t)/t^2=\int_0^1(1-u)e^{ut}\,du$. For $a$ use $t_+\le e^{t-1}$ and (1). Alternatively, on $C=\{x>0\}$, use $Lx=d+\log(\Uo/\nu)\le d+\Uo/\nu-1$. Integration and Pinsker give $La\le d+\Uo(C)-\nu(C)\le d+\sqrt{d/2}$.
+
+\sect{A shifted moment constraint}
+For $s\ge0$ put $b=Lp+s$ and $k=b(1-e^{-b})/(e^{-b}-1+b)$, with value 2 at zero. Then
+\[
+ 0\le e^{d-s}\{L(P-p)-s-k\}+k-(k-1)s. \tag{5}
+\]
+Indeed $v(e^v-1)/(e^v-1-v)$ is increasing with removable value 2 at zero. The numerator of its derivative is $(e^v-1)^2-v^2e^v\ge0$ by $2|\sinh(v/2)|\ge |v|$. Thus $v(e^v-1)\ge k(e^v-1-v)$ for $v=Lx-s\ge-b$. Average under $\nu$, using $\E_\nu Lx e^{Lx}=L\mu e^d$, and increase $\mu$ to $P-p$. Any smaller $k$ also works.
+\newpage
+\input{frequency/weighted}
+\titlep{6. Deleting the largest avoiding sets}
+In a separating counterexample, each element $i$ is absent somewhere. Let $M_i$ be the union of all rows omitting $i$. Then $M_i\in\F$ and the complement of $M_i$ is precisely the set of columns dominated by $i$. These complements are distinct. Remove all $M_i$ and the top row, leaving $\cE$ of size $N=m-n-1$. Every maximal column occurs in exactly $n$ removed rows. Hence $N\ge n$ and by domination the maximum uniform residual frequency is at most
+\[
+ P_0=\frac{N-n}{2N}.
+\]
+Thus $m\le7n+1$ gives $P_0\le5/12<.4167$, and $m\le6n+1$ gives $P_0\le.4$. In the corresponding checks we assume the indicated upper bound $P$ on the residual frequencies. We also have $(n+1)/N\le R_0:=1-2p+e^{-H}$.
+
+\sect{Separating the very large scores}
+The removed rows have scores $1,1-w_1,\dots,1-w_n$, taking zero weights on nonmaximal columns. At most 1000 have score below $.999$. For a test bounded above by $h_0$, reset $f$ to $-b$ on removed rows with score at least $.999$. Let $W=L(x(X)+x(Y))$. Then $\E W=0$, $\E e^W=e^{2d}$, and $W\ge z=L(.999-2p)>0$ whenever the union reaches such a row. By Markov applied to $e^W$ and $e^W-1-W$ the probability is at most
+\[
+ T=\min\left\{1,e^{2d-z},\frac{e^{2d}-1}{e^z-1-z}\right\}.
+\]
+In (3) subtract $(h_0+b)T$ from the exponent and add $R_0e^{-b}+1000e^{h_0-H}$ to the right side. For the quadratic take $h_0=A^2/(4B)$. The same adjustment applies to the capped test on the next page. The unmodified zero test uses right side $1+R_0$.
+
+\sect{A derivative bound at the short end}
+For $9\le H\le12$ the quadratic test is left unchanged, with no subtraction on the left. The derivative of $e^{Au-Bu^2}$ has absolute value at most $\sqrt{2B/e}\,e^{A^2/(4B)}$ by completing the square. Summing the changes from the top score, using $\sum w_i=1$, adds at most
+\[
+ R_0 e^{A(1-p)-B(1-p)^2}
+ +e^{-H}\sqrt{2B/e}\,e^{A^2/(4B)}
+\]
+to the right side of (3). This controls all removed rows including exceptional weights.
+\newpage
+\titlep{7. Auxiliary tests and exact verification}
+\sect{The capped test}
+For $Lp>1$ use $f=t\min(x,p)$, $t>0$, with $h_0=tp$. The ratio of the remainders $e^{tu}-1-tu$ and $e^{-Lu}-1+Lu$ increases in $u$ by the integral representation on page 4. The denominator at $p$ exceeds $Lp-1$. Beyond $p$ the majorant increases. Thus the same upper bound as in (3) holds with $A=t$ and $K=(e^{tp}-1-tp)/(Lp-1)$. Since $L(x(Z)-p)\le W$, we can use
+\[
+ \E f(Z)\ge t\left(M-\frac{J(d)}L\right),\qquad
+ J(d)=\min\left\{2e^{d-1},e^{2d-1},\frac{e^{2d}-1+.022}{.4}\right\}.
+\]
+The first two estimates bound $\E W_+$ by $v_+\le e^{v-1}$ applied separately or jointly. The last uses $.2|v|\le e^v-1-v+.022$. Maximizing the difference on the two half-lines reduces this to $1.2\log(1.2)-.2<.022$ and $.8\log(.8)+.2<.022$, both by the cubic upper Taylor bound for $\log(1+x)$. In this test we drop $J_2$.
+
+\sect{Covering the parameters}
+Use Python 3.10 or later with assertions enabled. Run both programs from the \texttt{entropy} directory.
+\begin{quote}\ttfamily
+python3 frequency/verify.py\\
+python3 symmetric/verify403.py
+\end{quote} The first program applies (1)–(7), the zero and capped tests and the deletion adjustments to exclude parameter boxes. The second supplies the extra estimate for $.403$ on $60\le H\le90$ using the symmetric inequality proved in \texttt{symmetric/symmetric.md}. The first alone gives $.4025$ there.
+
+Each row of the verifier specifies an interval for $H$, a frequency cap $P$, a tilt $L$, and a list of test pairs $(A,B)$. On a box $p\in[p_1,p_2]$, $d\in[d_1,d_2]$, reduce $d_2$ to at most $L(P-p_1)$ with upward rounding. For $(\lambda-1)H$ use $p_2$ and the worse of the two endpoints of $H$. Use $p_1,d_2$ for an upper bound on $\lambda d$, and $p_1,d_1$ for an upper bound on $R$. The shift ratio in (5) is rounded down at $p_2$. Empty boxes are discarded.
+
+For a quadratic comparison, subdivide the possible $r$ values as well. Bound each $-x\log x$ separately using its endpoints and, for maxima, the possible critical point $e^{-1}$. Use (4) with upper numerators and lower denominators. In (7) use an upper bound on $a$ in both occurrences, by monotonicity, before rounding the numerator up and denominator down. Each accepted box has a strict contradiction. A bisection shares the boundary between its two closed children. An unresolved box raises an error.
+\newpage
+\titlep{8. Error bounds and scope}
+\sect{The exponential envelope}
+For $u\le.01$ use $e^{Au-Bu^2}\le e^{Au}$ and the increasing ratio of exponential remainders at $.01$. On $[.01,1]$ start with intervals of length $.01$. For a cell $[a,b]$ use upper numerator $e^{Ab-Ba^2}-1-Aa$ and positive lower denominator $e^{-La}-1+La$. A cell whose numerator is already covered needs no further work. Otherwise bisect until its width is at most $1/20000$ and update $K$ using the upper ratio. This proves the envelope on the entire possible score range.
+
+\sect{Integer rounding}
+The scale is $S_0=10^{16}$. All divisions in the bounds round outwards. The main program divides a nonnegative argument by $1024$, uses the degree-18 Taylor polynomial in Horner form and squares ten times. The supplement uses $128$ and seven squarings. The reduced argument is at most 1 and the Taylor remainder is less than $3/19!<1/S_0$. Negative arguments use reciprocals. Zero is always a safe lower bound. Brackets for $\Phi$ are checked by squaring.
+
+For $0<x\le1$ on this grid, reduce $1/x$ to $2^j y$ with $1\le y\le2$ and $j\le54$. Approximate $\log y$ by $2\sum_{i=0}^{17} t^{2i+1}/(2i+1)$ with $t=(y-1)/(y+1)$. The tail is at most $2(1/3)^{37}/(37(1-1/9))<1/S_0$. In grid units the errors in $t,t^2$ are at most 1 and 2. Horner's inner values are at most $2/(1-1/9)=9/4$. Thus each inner error is at most $2+2(9/4)$ plus one ninth of the preceding error. Including the last product and tail, 20 units suffice per logarithm. The allowance of 10000 units for $-x\log x$ covers reduction, multiplication and rounding. The zero endpoint is exact.
+
+\sect{Extending to smaller families}
+For $0<\log m<5$ take the least Cartesian power on disjoint ground sets with log size at least 5. Its log size is below 10 and the maximum frequency is unchanged. The power is union-closed. The one-member case is immediate. All remaining intervals follow by overlap in the table of checks. No powering is used for the residual result.
+
+\sect{Sources and companion proofs}
+The scalar comparison is due to Z. Chase and S. Lovett, \href{https://arxiv.org/abs/2211.11689}{\emph{Approximate union closed conjecture}}, Corollary 3.2, following J. Gilmer's \href{https://arxiv.org/abs/2211.09055}{entropy method}. The input tilt and capped comparison come from the earlier project draft \emph{Entropy and coordinate deletion for union-closed families}. Appendix A gives the symmetric refinement, Appendix B the conditional ratio bound, and Appendix C the finite search. Each states its own hypotheses.
+%% Appendix
+\input{symmetric/extra}
+\input{asymptotic/extra}
+\input{finite/extra}
+\end{document}

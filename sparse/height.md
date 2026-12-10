@@ -15,7 +15,7 @@ $$
 R_*=1+\frac1{1-2C_*}=5.26931742202774\ldots .
 $$
 
-This invokes the same external inputs as that argument. Independently, the [size exclusions](frankl_sparse.pdf) yield $t\ge47$ using the twelve-point theorem, and $t\ge54$ with the reported fourteen-point theorem. These deductions apply because the size and linear conclusions hold for arbitrary counterexamples. They do not require a least counterexample in the unrestricted problem to obey the height cap.
+This invokes the same external inputs as that argument. Independently, the [size exclusions](../entropy/finite/README.md) yield $t\ge48$ using the twelve-point theorem, and $t\ge56$ with the reported fourteen-point theorem. These deductions apply because the size and linear conclusions hold for arbitrary counterexamples. They do not require a least counterexample in the unrestricted problem to obey the height cap.
 
 ## A bound for every direction
 

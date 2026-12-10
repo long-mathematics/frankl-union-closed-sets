@@ -1,0 +1,182 @@
+\newpage\fontsize{10.5}{12.4}\selectfont
+\setlength{\parskip}{3pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\titlep{Appendix C. Excluding 111 members}
+\newcommand{\res}{\mathcal E}
+\newcommand{\spc}{\mathcal S}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\renewcommand{\theequation}{C.\arabic{equation}}
+\setcounter{equation}{0}
+\emph{Finite theorem.} Assuming the fourteen-element result reported by Koňařík and Teska, any counterexample to Frankl's conjecture has at least 113 members. Using only the twelve-element theorem of Vučković and Živković gives 97 members. These are external inputs. The searches below do not repeat either ground-set calculation.
+
+Choose a counterexample minimizing the number $m$ of distinct members, then the number $n$ of elements in the union $U$. Its nonzero columns are distinct, since one can identify twins. Deleting an inclusion-minimal member preserves union closure. The remaining family has a nonempty member, so minimality gives $m=2t+1$ odd and maximum frequency $D=t$. In particular $m\ge2n+1$ by the following count.
+
+\sect{The residual distribution}
+Order the elements by inclusion of their membership columns. Call the maximal ones maximal elements. If $\F$ is a counterexample, every element $i$ is omitted somewhere, so
+\[
+ M_i=\bigcup_{A\in\F,\ i\notin A}A\in\F,\qquad
+ \spc=\{U\}\cup\{M_i:i\in U\},\quad \res=\F\setminus\spc.
+\]
+One has $j\notin M_i$ precisely when $j\le i$. Thus $|\spc|=n+1$. Each maximal element occurs in exactly $n$ of these rows, and each element is below a maximal one. In particular $D\ge n$. Set
+\[
+ N=m-n-1,\qquad k=D-n,\qquad q=N-k=m-D-1.
+\]
+The maximum frequency on $\res$ is exactly $k$ and $q\ge\floor{m/2}$. For the sizes at issue $N\ge n\ge13$ and $k>0$, as distinct residual rows cannot all be empty.
+
+Use natural logarithms, binary entropy $h$ and $\Phi=(1+\sqrt5)/2$. Corollary 3.2 of Chase and Lovett gives
+\begin{equation}\label{eq:scalar}
+ h(xy)\ge\frac\Phi2[xh(y)+yh(x)]\qquad(0\le x,y\le1).
+\end{equation}
+If $x=1$, the slack is $(1-\Phi/2)h(y)$, and similarly if $y=1$.
+Take independent $X,Y$ uniform on $\res$, and let $Z=X\cup Y$. Its support is in $\F$ even though $\res$ need not be closed. Conditional on both input histories in a fixed order, the two absence probabilities $x,y$ are independent copies of a random variable with mean at least $q/N$. Their product is the conditional absence probability of the output bit. Apply \eqref{eq:scalar} and the entropy chain rule to obtain
+\begin{equation}\label{eq:global}
+ \log m\ge H(Z)\ge \Phi\frac qN\log N .
+\end{equation}
+Since $N\ge\floor{m/2}$, this already gives $m\ge(3+\sqrt5)n-o(m)$.
+
+\sect{Prefixes}
+Fix $a$ distinct maximal elements as the first $a$ bits. Let $P_i,F_i$ count rows of $\res,\F$ with prefix mask $i$ respectively. With $B=2^a-1$,
+\[
+ F_i=P_i+r_i,\qquad r_B=n+1-a,\qquad r_{B-2^j}=1\ (0\le j<a),
+\]
+and all remaining $r_i=0$. Write $Z_c=\sum_{i\lor j=c}P_iP_j$.
+Revealing both input prefixes and continuing the chain rule on the suffix gives
+\begin{equation}\label{eq:prefix}
+ \Phi q\sum_i P_i\log P_i\le
+ N^2 H(Z_{\rm suffix}\mid X_{\rm prefix},Y_{\rm prefix})
+ \le\sum_c Z_c\log F_c.
+\end{equation}
+For the lower bound we average over both independent histories, including the prefixes. The suffix input entropy is $\sum_i P_i\log P_i/N$. The upper bound uses the cell determined by the OR of the input prefixes. A positive $Z_c$ with $F_c=0$ is impossible. Terms of zero weight vanish throughout.
+
+\newpage\sect{Two residual edges in every direction}
+An edge in direction $i$ consists of two rows differing only at $i$. First we show that there are at least five such edges in the whole family and at least two in the residual family.
+Write \(f_z\) for the frequency of point \(z\), and \(\delta_z=t-f_z\). Fix \(i\). Write \(P\) for the lower endpoints of the \(r\) edges in direction \(i\) and \(j(z)\) for the number of these lower endpoints containing \(z\). Set \[
+ d=\min_{z\ne i}(\delta_z+j(z)).
+\] Deleting the column \(i\) gives a union-closed projection \(G\) of size \(m-r\) whose maximum remaining frequency is \(t-d\). There is at least one edge, since otherwise the projection preserves all remaining frequencies and contradicts minimality in the ground-set size. Minimality now gives \(2d\le r-1\). The union \(M_i\) of all members omitting \(i\) is a lower endpoint, by taking its union with an upper endpoint. It contains every other lower endpoint. If \(j(z)=0\), then every member containing \(z\) contains \(i\), while all \(r\) upper endpoints omit \(z\). Consequently \(\delta_z\ge\delta_i+r\).
+
+Suppose \(j(z)=1\). Only the edge starting at \(M_i\) contains \(z\). Let \(\mathcal A\) be the rows omitting \(i\), containing \(z\), and properly contained in \(M_i\). At least \(r-1\) rows containing \(i\) omit \(z\), so \[
+ |\mathcal A|\ge r-2+\delta_i-\delta_z.
+\] For \(A\in\mathcal A\) and \(B\in P\), joining \(A\) to both endpoints shows that \(A\cup B\) is a lower endpoint containing \(z\), hence equals \(M_i\). Every \(y\ne i\) with \(\delta_y+j(y)<r\) must then belong to \(A\). Indeed \(y\) must belong to \(M_i\) by the case \(j(y)=0\), and if \(A\) misses it all \(r\) lower endpoints contain it.
+
+Deleting an initial segment of \(\mathcal A\) ordered by increasing cardinality preserves union closure in \(G\). For any deleted \(A\), its lift \(A\cup\{i\}\) is absent, since otherwise it gives a second edge involving \(z\). Every projected subset of \(A\) is itself an original row omitting \(i\), since a lift containing \(i\) would force \(A\cup\{i\}\) by union with \(A\). In a representation of \(A\) as a union of two proper projected subsets, one of those subsets contains \(z\) and was deleted earlier. This proves the assertion.
+
+Put \(L=r-2d\ge1\). If \(|\mathcal A|\ge L\), delete the first \(L\) such rows from \(G\). The projected top survives. Each point with \(\delta_y+j(y)<r\) loses \(L\) occurrences, leaving frequency at most \(t-d-L=t-r+d\). Every other point already has frequency at most \(t-r\). The size is \(2(t-r+d)+1\), contradicting minimality. Thus \(|\mathcal A|\le L-1\), or \(\delta_z\ge\delta_i+2d-1\). If \(z\) were a minimizer with \(j(z)=1\), this would give \(d-1\ge\delta_i+2d-1\) despite \(d\ge1\). Therefore every minimizer has \(j(z)\ge2\), so \(d\ge2\) and \(r\ge5\).
+
+Choose a minimizer \(z\) maximal under original support inclusion among the minimizers. Any \(k\ne i\) dominating \(z\) must also be a minimizer by projection, hence equals \(z\). Of the \(r-j(z)\) edges omitting \(z\), none starts at \(M_i\) or ends at \(U\). None starts at \(M_k\) for \(k\ne i\) since it would have a larger endpoint still omitting \(k\). An upper endpoint \(M_k\) omitting \(z\) forces \(k\) to dominate \(z\), and so \(k=z\) since that endpoint contains \(i\). At most one edge has this upper endpoint. At least \(r-j(z)-1\ge r-d-1\ge2\) edges are therefore entirely residual.
+
+\sect{How the next coordinate is chosen}
+First take a maximum-frequency element, giving $P=(q,k)$. Next take a maximum-frequency element on the rows avoiding all chosen bits. It can be extended to a globally maximal column without lowering that frequency. The avoiding subfamily is union-closed and proper. When its size exceeds one it has a nonempty member, so minimality forces the new bit to occur in at least half its rows.
+
+Write $x_i$ for its count in residual cell $i$. Then $0\le x_i\le P_i$, $\sum x_i\le k$. For $a=1$, the discarded row $M_{y_1}$ in the zero cell contains the next bit, giving $x_0\ge\floor{P_0/2}$. For $a\ge2$ we need $x_0\ge\ceil{P_0/2}$. At each earlier stage $u\ge1$, the sum of $x_i$ over masks with the first $u$ bits zero cannot exceed the count recorded for bit $u+1$ there. Discarded rows contribute equally to both bits. The search flags an unresolved branch if the avoiding subfamily is too small for this step.
+\newpage
+\sect{An entropy gain from forced absences}
+We describe the lower correction to \eqref{eq:prefix} used by both verifiers. Work at the scale of that display. If a suffix bit splits $d$ current history classes, let $b'$ count absent rows in those split classes. At least $(q-b')_+$ rows then have deterministic absence in their class. If a split divides its class into $u$ absent and $v$ present rows, its contribution to the sum of binary entropies over rows is at least
+\[
+ (u+v)\log(u+v)-u\log u-v\log v\ge g(u),
+ \quad g(u)=(u+1)\log(u+1)-u\log u.
+\]
+This follows by monotonicity in $v\ge1$. Since $g$ is concave, the sum over the split classes is at least $2(d-1)\log2+g(b'-d+1)$. Using either input for the deterministic absence in \eqref{eq:scalar} adds at least
+\begin{equation}\label{eq:cost}
+ (2-\Phi)(q-b')_+\big[2(d-1)\log2+g(b'-d+1)\big].
+\end{equation}
+
+\textit{Choosing the order in reverse.}
+Starting with all coordinates, delete a remaining suffix coordinate of minimum edge count among the distinct projected rows of $\res$. Read these deletions backwards as reveals. If $s$ suffix coordinates are still present just before a deletion, let $N-j$ be the number of distinct projected rows. The deletion merges $d$ pairs. The residual edge bound ensures $d\ge1$, since its witnesses remain distinct as long as their differing coordinate is retained. If the original prefix cells have size at most $T$, then
+\[
+ d\le\min\left\{k,\frac{N-j}2,\frac{(N-j)\log T}{2s\log2}\right\}.
+\]
+The first two bounds count rows. For the third, a set of $u$ cube vertices has at most $u\log_2(u)/2$ internal edges. Indeed for a uniform vertex the conditional entropy in bits of one coordinate given all others is twice its edge count divided by $u$. Summing is bounded by the joint entropy. Apply this in each projected prefix cell and average over the $s$ suffix directions.
+
+After the deletion the excess of rows over distinct histories is $j+d$. Hence $d\le b'\le\min(j+d,d(T-1))$. In \eqref{eq:cost} we can minimize at $b'=d$ or $b'=\min(q,j+d,d(T-1))$. The product is concave up to $q$ because $g$ is increasing and concave, and vanishes afterwards.
+
+Before the following refinements, the routine \texttt{more} takes the minimum over the indicated $d$ of this endpoint bound plus the value at $(s-1,j+d)$. It returns zero for $j\ge q$. At $s=0$, $j\ge N-2^a$ is necessary. The initial state is $(n-a,0)$. Only the upper bound $T$ on cell size is needed, so the parent's largest cell may be used even before all child counts are known. All charged gains are lower bounds, regardless of the choice among tied directions.
+\newpage\sect{Two further restrictions on the deletion order}
+\emph{First restriction.} After any \(t\) deletions there are at least \(\lceil3t/2\rceil\) identifications. To see this, partition the original residual rows into fibers having the same retained coordinates. In every fiber compress downwards on the \(t\) deleted coordinates until stable. This preserves the number of nonempty fibers and total number of rows. A compression preserves edges in its own direction and never decreases the count in any other direction, since adjacent two-point fibers now intersect in the minimum of their sizes. There were at least two residual edges in each of the \(t\) directions by the deletion theorem above. In the resulting downward-closed fibers, direction \(i\) has at least two occurrences across the fibers. Give every nonempty set weight one, divided equally among its points. If \(i\) appears in two fibers it receives two singleton contributions. Otherwise it receives at least the singleton and one pair contribution. Hence the total number of nonempty sets in these fibers is at least \(3t/2\). Each occupied fiber also has exactly one empty set. The number of nonempty sets therefore counts the identifications.
+
+\emph{Second restriction.} The next deletion merges at least \(\lceil d/2\rceil\) pairs. Before the current deletion every other suffix direction has at least \(d\) edges by the choice rule. Each such edge survives in the projection, and each projected edge has at most two preimages in that direction. New edges can only increase the count.
+
+Together these give \(j+d\ge\lceil3(n-a-s+1)/2\rceil\) and a lower bound on the next value of \(d\). The function \texttt{more} adds the lower bound to its state and takes suffix minima over allowable choices of \(d\). It also discards states having \(N-j>2^{a+s}\) in the indicated small dimensions. It still uses the earlier lower bound on the extra conditional Shannon entropy from deterministic absences and returns zero when \(j\ge q\), which is a valid relaxation.
+\sect{The extra estimate used at 111}
+
+The program \texttt{finite111.cpp} adds a bound based on small cells. Any nonempty proper subset of the \(s\)-dimensional cube has at least \(s\) edges to its complement. For \(s=1\) this is immediate. Split on the last coordinate. If both halves are nonempty and proper, their internal boundaries already total at least \(2(s-1)\ge s\). If only one is nonempty and proper, it contributes \(s-1\) and at least one crossing edge exists. If one half is empty and the other full there are \(2^{s-1}\ge s\) crossing edges. These cases prove the claim by induction.
+
+At a deletion step suppose at least \(c\) prefix cells have nonempty proper projections in the remaining \(s\) coordinates. Summing the degree identity across the projected cells, the total internal edge count in the suffix directions is at most \(s(N-j-c)/2\). The least edge count is therefore at most \((N-j-c)/2\). A cell initially of size strictly between zero and \(2^s\) stays nonempty and proper. Even if a tentative prefix split has not yet been specified, each such parent supplies at least one nonempty proper child.
+
+For \(s\ge3\) use the number of initial nonempty cells smaller than eight capped at 16. For \(s=2\) use the number smaller than four capped at eight and rounded down to a multiple of four. At a partially assigned refinement the program uses counts in the parent. The caps and rounding reduce the number of cached states and only weaken the inequality. This improvement is used at depths four and five, for both completed profiles and refinement tests.
+
+\newpage
+\sect{Three restrictions on completed profiles}
+\textit{Diagonal pairs.} If $P_i=F_i=s$, order the rows of this cell by increasing size, breaking ties arbitrarily. The output rank is at least the maximum of the two input ranks. The latter has probabilities $v_j=(2j-1)/s^2$. Nonnegativity of relative entropy against $v$, and monotonicity of $\log v_j$, bound the conditional output entropy by $-\sum v_j\log v_j$. Subtract from the right side of \eqref{eq:prefix}
+\[
+ V_s=\sum_{j=1}^s (2j-1)\log(2j-1)-s^2\log s .
+\]
+
+\textit{Pairs involving the all-zero cell.}
+Suppose $a\ge2$ and $P_0=s\ge2$. Then $F_0=s$ and there is a suffix bit present in at least half its rows by minimality. For $i\ne0$ with $P_i>0$ let $u_i$ be its absence probability in the residual cell. Conditional on input prefixes $(0,i)$, its output absence is at most $u_i/2$. Under the uniform distribution on the $F_i$ available rows the absence probability is at least $u_i-r_i/F_i$. The entropy loss relative to the uniform upper bound is at least $2(u_i/2-r_i/F_i)_+^2$ by projecting relative entropy to this bit and using Pinsker's inequality. Summing both orders and applying Cauchy--Schwarz, we may subtract a further
+\[
+ \frac{4s}{N-s}
+ \left(\frac{q-\floor{s/2}}2-\sum_{i\ne0,\ P_i>0}\frac{P_i r_i}{F_i}\right)_+^2 .
+\]
+These pairs are disjoint from the diagonal ones.
+
+\textit{Fixing one partner.}
+For a positive cell $P_i=s$, take a uniform input in it, with suffix chain entropies $e_j$ summing to $\log s$. A fixed partner $T\in\res$ reveals all input bits outside $T$ via the union. The entropy of those bits is at least $\sum_{j\notin T}e_j$. If at most $f$ different outputs are possible, then $\sum_{j\in T} e_j\ge(\log(s/f))_+$. Summed over partners this may not exceed $k\log s$.
+
+For partners in cell $l$ use $f=F_{i\lor l}$. When $i\lor l=l$, a partner of rank $v$ among the $P_l$ rows in increasing size order excludes the $v-1$ earlier rows as possible supersets. Use $f=F_l-v+1$ instead. This is the separate test \texttt{projection}. The entropy weights are common to all partners of the chosen input cell.
+
+\sect{Integer output multiplicities}
+For $u$ equiprobable ordered pairs and $f$ output rows, let $L(u,f)$ be a lower bound on $u$ times the entropy loss relative to $\log f$. For output multiplicities $c_j$ the exact loss is
+\[
+       u\log(f/u)+\sum_j c_j\log c_j .
+\]
+It is minimized when the integers $c_j$ differ by at most one. Take zero loss for zero pairs. A positive count with no available outputs is forbidden.
+\newpage\sect{Parity constraints}
+For two copies of the same cell of size $s$, there is a stronger bound $L_=(s,f)$. The $s$ input rows have odd output counts, since their diagonal pairs contribute one each. The other $f-s$ counts are even. In the size order on input rows the first $j$ odd counts sum to at most $j^2$. To minimize the convex sum subject to these restrictions we may require the $j$th odd count to be at most $2j-1$. Indeed at the first violation $j$ transfer two units to the last earlier odd bin $i$ below its own cap. Every intervening prefix has slack at least two, and the transfer lowers the convex sum. The separate caps also imply the prefix bounds. Start the odd bins at one, the others at zero. Repeatedly add two to a least occupied eligible bin until the total is $s^2$. Increasing marginal costs prove optimality.
+
+\sect{Why the search can stop a partial assignment}
+Suppose a new bit splits $P_i$ into $w_i=P_i-x_i$ and $x_i$, with absence fraction $u_i=w_i/P_i$ for nonempty cells. Put $c=i\lor j$. The child capacities at $c$ are $f=w_c+\mathbb 1_{c=B}$ and $g=F_c-f$. For an ordered pair of old cells put
+\[
+ A=w_iw_j,\qquad B'=x_ix_j,\qquad C=x_iw_j,\qquad E'=w_ix_j,\qquad W=P_iP_j.
+\]
+Define
+\begin{align*}
+ C_{ij}={}&W\log F_c-A\log f-(W-A)\log g\\
+ &-\tfrac\Phi2 W [u_i h(u_j)+u_j h(u_i)]\\
+ &+L(A,f)+L(B',g)+L(C,g)+L(E',g).
+\end{align*}
+For $i=j$ use $L_=$ on the two same-child terms. Each $C_{ij}$ is nonnegative. Indeed, the first line is $W$ times the cross entropy of $u_i u_j$ relative to $f/F_c$, at least $Wh(u_i u_j)$. Now use \eqref{eq:scalar}.
+
+A necessary condition for the refinement is
+\[
+ \sum_{i,j} C_{ij}+G\le
+ \sum_c Z_c\log F_c-\Phi q\sum_i P_i\log P_i,
+\]
+where $G$ is the child's suffix gain. To see this, apply \eqref{eq:prefix} with the gain and integer losses to the child. In summing the second line of $C_{ij}$ the multiplier of $\Phi\sum P_i h(u_i)$ is $\sum w_i\ge q$. This only weakens the necessary condition. The right side uses the parent's uncorrected budget so no losses are counted twice.
+
+The program assigns mask zero first, then positive cells in decreasing order of the number of one bits. The OR of two assigned masks is already determined, including when its cell has size zero. For each future mask reserve the minimum combined cost of its self-pair and its two pairings with zero. Other future terms may be discarded by nonnegativity. Each completed child is checked independently. An unresolved leaf stops the run with a nonzero exit code.
+\sect{Completing partial masks}
+
+The routine \texttt{fast} is an acceleration of the previous refinement test. The masks are assigned starting with zero and then in decreasing cardinality. For each unassigned nonzero mask, and each possible split of that mask, retain its diagonal cost plus its two ordered interactions with each assigned mask. When the latest mask is nonzero, its union with any future mask is already determined, since the union equals the latest mask or has greater cardinality. An empty mask cell has known capacities throughout. Thus these costs can be updated exactly for each tentative value. Reserve the minimum over that mask's choices. The sum of these minima is a lower bound on the completion costs, since interactions between distinct unassigned masks are nonnegative. Every pair is counted once on the diagonal or twice for distinct masks, as in the earlier certificate. All common scalar inequalities and outward rounding are unchanged.
+\newpage
+\sect{Error bounds for the finite search} The scale is $10^9$. For $1\le t\le16384$ the program computes a lower bound on the scaled logarithm and adds two units for an upper bound. Write $t=2^j u$ with $1\le u<2$. Use the first 18 terms of $2\sum_{i\ge0}z^{2i+1}/(2i+1)$ with $z=(u-1)/(u+1)\le1/3$ at scale $2^{50}$. The omitted tail is at most $2\cdot3^{-37}/(37(1-1/9))<2^{-50}$. With downward rounding, errors in $z,z^2$ are at most one and two units at that scale. Each computed odd power has error at most two units by induction, using $1+2/3+2/9<2$. One series thus loses at most 109 units. Combining at most 15 series and flooring at the output scale gives the stated enclosure. The two adjacent approximations $1.618033988$ and $1.618033989$ bracket $\Phi$. The coefficient in \eqref{eq:cost} is rounded down to $0.381966$. Intermediate products needing extra precision use signed 128-bit arithmetic.
+\sect{Exhaustion of the possible sizes}
+The first verifier covers odd sizes $31$ through $109$ with $n\ge15$. The second handles $111$ with $n\ge15$ and also odd sizes through $95$ for $n=13,14$, starting at $27$. The bound $2n+1\le m$ limits the range. The case $k=0$ is impossible since the residual rows must be distinct. At the largest sizes we obtained the following counts at depth four.
+\begin{center}
+\begin{tabular}{rr rr r}
+\toprule
+$n$ & $m$ & Completed & Accepted & Completed at depth five\\
+\midrule
+13&95&4,224,110&1,018,095&0\\
+14&95&9,568&1,163&0\\
+15&109&7,110,545&2,472,346&0\\
+15&111&67,633,044&17,580,295&0\\
+16&111&681,710&138,218&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each profile represents a histogram of prefix counts. The largest run was divided into six parts by the serial number of an accepted third profile. No branch reached an unresolved leaf. See \texttt{finite/README.md} for the commands, logs and coverage test. This proves the stated exclusions subject to the external inputs.
+
+\sect{Ground-set inputs}
+B. Vučković and M. Živković, \emph{The 12-Element Case of Frankl's Conjecture}, IPSI BgD Transactions on Internet Research 13 (2017), no. 1, 65–71. J. Koňařík and J. Teska, \href{https://www.dml.cz/manakin/handle/10338.dmlcz/152929}{\emph{Franklova hypotéza}}, Pokroky matematiky, fyziky a astronomie 70 (2025), no. 1, 1–10, especially pp. 6–8.

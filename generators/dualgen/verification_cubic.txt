@@ -1,0 +1,1 @@
+Verified 7 leaves and the mean-frequency bound 1111/2182 for k=3.

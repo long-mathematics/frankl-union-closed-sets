@@ -1,0 +1,10 @@
+k = 3 upper bound in billionths 999988560
+k = 4 upper bound in billionths 993164523
+k = 5 upper bound in billionths 998570733
+k = 6 upper bound in billionths 885675889
+k = 7 upper bound in billionths 799439659
+k = 8 upper bound in billionths 711932698
+k = 9 upper bound in billionths 630770888
+k = 10 upper bound in billionths 559696756
+k = 11 upper bound in billionths 499788112
+All tests passed.

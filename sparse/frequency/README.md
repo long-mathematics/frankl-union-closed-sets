@@ -1,5 +1,7 @@
 # A frequency above two fifths through 30,000 members
 
+For stronger bounds from a different argument, see [the weighted-pair estimates](../../entropy/README.md). The short two-coordinate proof below is independent of those interval checks.
+
 **Proposition.** Let $\mathcal F$ be a finite union-closed family containing a nonempty set. Write $m=|\mathcal F|$ and let $p$ be the largest fraction of members containing one element. Then
 
 $$

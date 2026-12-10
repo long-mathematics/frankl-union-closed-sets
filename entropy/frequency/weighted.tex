@@ -1,0 +1,68 @@
+\titlep{4. Sampling three active columns}
+Choose $i,j,k$ independently according to $w$. Let $q_{ij}=\Pr_\nu(X_i=X_j=1)$,
+\[
+ u=p-q_{ij},\qquad v=p-q_{ik},\qquad z=p-q_{jk},\qquad D=p-r.
+\]
+These three distances are half the respective probabilities of disagreement. They lie in $[0,D]$, satisfy the triangle inequalities and have sum at most 1, since three binary digits have either zero or two disagreeing pairs. Furthermore,
+\[
+ \E u=M-V,\qquad \E(u\mid i)=M-\E_\nu[X_i x(X)]\in[M-a,M+a].
+\]
+The first identity uses $\E_{i,j}q_{ij}=\E_\nu S^2$. For the second, both the positive and negative parts of $x$ have expectation $a$.
+
+Let $K_0=\sum_i w_iX_iY_i$. Then $\E K_0^2=\E_{i,j}q_{ij}^2$ and $\E(K_0\mid X)=pS(X)$. Expanding the square of $S(X)+S(Y)-K_0-p$ gives
+\[
+ Q=\E u^2+2(1-p)V. \tag{6}
+\]
+The simple estimate $\E u^2\le D\E u$ will suffice for some parameters.
+
+\sect{Weighted triangle bound}
+For $D\ge1/3$ set
+\[
+ \beta=\frac{(3D-1)(2M-D)}D,\quad
+ g=\max\{3D-1,D/5\},\quad
+ C=\min\left\{D,\frac{2D(M+a)+2ga}{2(M+a)+\beta}\right\}.
+\]
+Use $C=D$ for $D<1/3$. We claim
+\[
+ Q\le C(M-V)+2(1-p)V. \tag{7}
+\]
+The right side is nondecreasing in $a$ and $V$ over the feasible ranges. For interval upper bounds, first bound $C$ above and then replace $V$ by its upper bound.
+
+Put $F(t)=t(D-t)$ and $T=v+z$. For each $u$ there is an affine minorant $L_u(T)$ of $F(v)+F(z)$ with $L_u(2M)\ge\beta u$ and $|L'_u|\le g$. The construction is on the next page. Conditioning on $i,j$ shifts the mean of $T$ away from $2M$ by at most $2a$. Thus
+\[
+ \E[F(v)+F(z)\mid i,j]\ge\beta u-2ga.
+\]
+Multiply by $u$ and average. Conditional on $i$, $u,v$ are independent, and $\E[uF(v)]\le(M+a)\E F(v)$. Use the same argument given $j$ for $z$. Hence
+\[
+ 2(M+a)\big(D\E u-\E u^2\big)\ge\beta\E u^2-2ga\E u.
+\]
+Solving for $\E u^2$ and applying (6) proves (7).
+\newpage
+\titlep{5. The affine minorants}
+Fix $1/3\le D<1/2$. At fixed $u$, the polygon of feasible $(v,z)$ is cut out by $0\le v,z\le D$, $|v-z|\le u$ and $u\le v+z\le1-u$. Its vertices, up to interchange, are
+\[
+ (u,0),\quad(D,D-u),\quad(D,\min(D,1-u-D)).
+\]
+The corresponding values of $T$ are $u,2D-u,\min(2D,1-u)$. At the first two vertices $F(v)+F(z)=A_0=u(D-u)$. At the third the value is zero if $u\le1-2D$, and otherwise it is $B_0=(1-u-D)(2D+u-1)$. Concavity reduces each affine comparison to these vertices.
+
+\sect{Small distances, $0\le u\le1-2D$}
+Use $L_u(T)=A_0(2D-T)/(2D-u)$. This decreases from $A_0$ to zero between the extreme vertices. Its absolute slope is at most $D/5$ since $5u(D-u)\le D(2D-u)$. The ratio $(D-u)/(2D-u)$ decreases in $u$, so
+\[
+ L_u(2M)\ge u(3D-1)\frac{2(D-M)}{4D-1}\ge\beta u .
+\]
+For the second inequality, $2D(D-M)-(4D-1)(2M-D)$ decreases with $M$ and equals $(3D-1)(4D-1)/2$ at $M=1/4$.
+
+\sect{Intermediate distances, $1-2D\le u\le (1-D)/2$}
+Use the line joining $(u,A_0)$ to $(1-u,B_0)$. Since $B_0-A_0=(1-2D)(D+2u-1)\le0$, it also lies below $A_0$ at $2D-u$. Its absolute slope is at most $(1-2D)(3D-1)/(4D-1)\le3D-1$ by monotonicity of $(1-D-2u)/(1-2u)$. As $M$ increases, $L_u(2M)$ decreases and $\beta u$ increases. At $M=1/4$ their difference is
+\[
+ \frac{(D-u)(-2D^2+2Du+3D-1)}{2D}\ge0,
+\]
+because the second factor of the numerator is at least $(1-2D)(3D-1)$.
+
+\sect{Large distances, $(1-D)/2\le u\le D$}
+Use $L_u(T)=A_0+(2u+D-1)(T-2D+u)$. This line joins the last two vertices in the $(T,F(v)+F(z))$ plane. Its slope lies in $[0,3D-1]$ and its value at the first vertex is at most $A_0$. Factoring gives
+\[
+ L_u(2M)-\beta u=(u-D)\left(u-\frac{2(1-D)(D-M)}D\right)\ge0,
+\]
+since $2(1-D)(D-M)-D^2\ge (3D-1)(1-2D)/2$ by $M\le1/4$.
+\newpage
