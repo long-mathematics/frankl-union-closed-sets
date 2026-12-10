@@ -1,0 +1,4 @@
+check_four_range {'witnessed nodes': 291, 'split': 145, 'leaf': 146, 'rows': 148053, 'claimed_gap_match': 146} 410 local inequalities 27.8 seconds
+check_no_four {'witnessed nodes': 337, 'split': 156, 'leaf': 181, 'rows': 156156, 'claimed_gap_match': 181} 459 local inequalities 37.8 seconds
+independent catalogue checks {('rank', 4): 138, ('anch', 4): 135, ('rank', 5): 145, ('free', 4): 7, ('free', 3): 2, ('free', 5): 9, ('rank', 3): 22, ('anch', 3): 1} six-point checks 0
+Completed bounds {'witnessed nodes': 337, 'split': 156, 'leaf': 181, 'rows': 156156, 'claimed_gap_match': 181} 146.2 seconds

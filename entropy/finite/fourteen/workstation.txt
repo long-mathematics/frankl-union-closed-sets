@@ -1,0 +1,54 @@
+Selected terminal output from the December 10, 2026 workstation replay.
+See README.md for inputs, scope, and commands.
+
+original
+Verified all fourteen-point cases, given the earlier finite lemmas.
+Replayed the earlier computational inputs and the fourteen-point proof.
+
+referee
+REFEREE: all checks passed
+
+bounds
+Completed bounds {'witnessed nodes': 337, 'split': 156, 'leaf': 181, 'rows': 156156, 'claimed_gap_match': 181} 69.5 seconds
+
+triples
+Completed triples {'witnessed nodes': 456, 'split': 123, 'leaf': 333, 'rows': 220249, 'claimed_gap_match': 333, 'count': 44} 69.3 seconds
+
+pure
+Completed pure {'witnessed nodes': 156, 'leaf': 89, 'rows': 124057, 'claimed_gap_match': 89, 'split': 67} 61.8 seconds
+
+minimum4
+Completed minimum4 {'witnessed nodes': 383, 'leaf': 217, 'rows': 177987, 'claimed_gap_match': 217, 'split': 166} 26.9 seconds
+
+final
+Completed final {'witnessed nodes': 756, 'leaf': 406, 'rows': 249383, 'claimed_gap_match': 406, 'split': 350} 56.2 seconds
+
+min5
+q 50 {'split': 54, 'leaf': 55, 'rows': 58291, 'claimed_gap_match': 55} least gap 12599 seconds 5.0
+q 100 {'split': 102, 'leaf': 103, 'rows': 166218, 'claimed_gap_match': 103} least gap 35511 seconds 14.7
+q 200 {'split': 104, 'leaf': 105, 'rows': 184163, 'claimed_gap_match': 105} least gap 65976 seconds 24.4
+
+moments
+five-final-moments.json.gz bound 1943759152121 / 10000000000 integer upper 194 rows 787
+four-moment-bound.json.gz bound 932955931735916453140049 / 10000000000000000000000 integer upper 93 rows 676
+all-four-moment-bound.json.gz bound 9809201079147034464661501440 / 100000000000000000000000000 integer upper 98 rows 1118
+
+data
+13, minimum six, fiber minima [4, 6, 6, 5, 6, 9, 14] states 5708
+14, minimum six, three gaps [14264, 2631839, 795427] local search states 84027
+PASS for the listed inputs under the hypotheses in README.md.
+
+avoidance
+PASS Counter({'rows': 3832, 'L': 2123, 'R': 2042, 'I': 43, 'matrices': 38, 'outer': 3})
+
+short-verified
+Verified 1776 linear leaves and 0 bound conflicts across 38 systems.
+
+gurobi-leaves
+gurobi reported all 1776 retained LP leaves infeasible.
+
+cplex-leaves
+cplex reported all 1776 retained LP leaves infeasible.
+
+copt-leaves
+copt reported all 1776 retained LP leaves infeasible.

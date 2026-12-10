@@ -1,0 +1,4 @@
+check_pair_links {'witnessed nodes': 64, 'leaf': 48, 'rows': 22536, 'claimed_gap_match': 48, 'split': 16} 115 local inequalities 7.4 seconds
+check_exact_links {'witnessed nodes': 383, 'leaf': 217, 'rows': 177987, 'claimed_gap_match': 217, 'split': 166} 381 local inequalities 35.1 seconds
+independent catalogue checks {('rank', 4): 162, ('anch', 4): 181, ('free', 5): 24, ('free', 4): 9, ('free', 3): 5} six-point checks 0
+Completed minimum4 {'witnessed nodes': 383, 'leaf': 217, 'rows': 177987, 'claimed_gap_match': 217, 'split': 166} 70.4 seconds

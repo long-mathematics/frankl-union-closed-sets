@@ -10,6 +10,10 @@ The argument controls the odd Fourier levels by rounding the even part of a Bool
 
 The [source](frankl_density.tex) and the [alternate proof at density 91/256](alternate/proof91.pdf) ([source](alternate/proof91.tex)) are available for independent review. The alternate proof uses a finite interpolation table. For related work see the [December 2026 dense-family argument and review](https://www.gokhanmergen.com/agentic-information-theory/problems/union-closed-sets-conjecture.html).
 
+The final scalar comparison is sharp at $17/48$. An explicit sequence of dyadic pairs approaches the threshold from below and violates the required scalar inequality at every step. Whether union-closed families realize those pairs remains open. [Derivation](scalar-sharpness.md)
+
+Asaka-Astronage’s working note gives the same half-frequency conclusion at density at least $127/256$. Karpas had previously proved such a threshold strictly below $1/2$ without giving an explicit margin. [Asaka-Astronage](https://github.com/Asaka-Astronage/frankl-union-closed/blob/f6c5304624a72fa9197aeb635c99405a8d496ed9/working-notes/karpas-density/README.md) · [Karpas](https://arxiv.org/abs/1708.01434)
+
 ## Determinants and union roots
 
 Write $N=|\mathcal F|$ and let $d$ be the largest number of members containing a single element. The following notes assume $\varnothing\in\mathcal F$.

@@ -1,0 +1,30 @@
+13_8.bin order, distinct isomorphism classes and census checked: 2
+13_9.bin order, distinct isomorphism classes and census checked: 503
+14_8.bin order, distinct isomorphism classes and census checked: 1
+14_9.bin order, distinct isomorphism classes and census checked: 29
+15_10.bin order, distinct isomorphism classes and census checked: 354
+15_8.bin order, distinct isomorphism classes and census checked: 1
+15_9.bin order, distinct isomorphism classes and census checked: 4
+16_10.bin order, distinct isomorphism classes and census checked: 31
+16_11.bin order, distinct isomorphism classes and census checked: 4051
+16_9.bin order, distinct isomorphism classes and census checked: 2
+17_10.bin order, distinct isomorphism classes and census checked: 7
+17_11.bin order, distinct isomorphism classes and census checked: 254
+18_11.bin order, distinct isomorphism classes and census checked: 38
+18_12.bin order, distinct isomorphism classes and census checked: 2754
+19_12.bin order, distinct isomorphism classes and census checked: 296
+20_12.bin order, distinct isomorphism classes and census checked: 8
+cap=8, largest size including empty=16, classes at maximum=1
+cap=9, largest size including empty=17, classes at maximum=2
+cap=10, largest size including empty=18, classes at maximum=7
+cap=11, largest size including empty=19, classes at maximum=38
+cap=12, largest size including empty=21, classes at maximum=8
+cap=13, largest size including empty=23, classes at maximum=4
+Renaud 2B: 2048 column systems, five-set extremum 4, strict nonempty chain length 4.
+18 nonempty sets: frequencies [10, 10, 11, 11, 3]
+19 nonempty sets: frequencies [11, 11, 11, 12, 4]
+20 nonempty sets: frequencies [12, 12, 12, 12, 5]
+21 nonempty sets: frequencies [13, 13, 12, 12, 6]
+22 nonempty sets: frequencies [13, 13, 13, 13, 7]
+23 nonempty sets: frequencies [14, 13, 14, 13, 8]
+24 nonempty sets: frequencies [14, 14, 14, 14, 9]

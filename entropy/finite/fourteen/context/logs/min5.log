@@ -1,0 +1,6 @@
+q 50 {'split': 54, 'leaf': 55, 'rows': 58291, 'claimed_gap_match': 55} least gap 12599 seconds 7.1
+q 100 {'split': 102, 'leaf': 103, 'rows': 166218, 'claimed_gap_match': 103} least gap 35511 seconds 29.6
+q 200 {'split': 104, 'leaf': 105, 'rows': 184163, 'claimed_gap_match': 105} least gap 65976 seconds 55.8
+six-dimensional integer Horn checks 7
+catalogue {3: 122, 4: 4960, 5: 2771104} local inequalities 671
+exhaustive local checks {('rank', 5): 651, ('free', 5): 14, ('free', 3): 4, ('free', 4): 2} seconds 279.0

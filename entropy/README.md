@@ -12,7 +12,7 @@ For a finite union-closed family with nonempty union, let $m$ count distinct mem
 
 Remove the empty set, the full union and the largest member avoiding each point. Draw two independent uniform members from the remaining family. Counting pairs by the sizes of both inputs and their union bounds the output entropy. Positive semidefinite inequalities relate the different input sizes.
 
-On fifteen points, the [interval certificates](finite/rank-entropy/intervals.txt) force at least 21 members of sizes 3 through 5 in every separating counterexample. With the reported fourteen-point theorem, compression raises that count to 30. The three possible minimum nonempty sizes 3, 4 and 5 remain open here.
+On fifteen points, the interval certificates force at least 21 members of sizes 3 through 5 in every separating counterexample. With the fourteen-point theorem, compression raises that count to 30. The three possible minimum nonempty sizes 3, 4 and 5 remain open here. [Interval certificates](finite/rank-entropy/intervals.txt) · [Fourteen-point replay](finite/fourteen/README.md)
 
 ## Strict frequency guarantees
 
@@ -30,6 +30,8 @@ Read each half of the table independently. Each row applies to every smaller fam
 
 The [overlap argument](deletion/quadratic.md) adds $p_*>.405$ through $\ln m\le75$ and $p_*>.4001$ through $\ln m\le105$. For the unbounded range, the [transfer note](transfer/README.md) states precisely which external certificate inequalities it uses to obtain $p_*>.3850915633$.
 
+Yang and Zhang’s preprint reports $p_*>.38880$ without a size cutoff. The table gives a higher guarantee over its ranges through $\ln m\le300$. [Yang and Zhang, 10 December 2026](https://hexagonmath.org/2612.01098v1)
+
 Sections 2–8 of the weighted-pairs paper combine the [Chase–Lovett scalar inequality](https://arxiv.org/abs/2211.11689) with a change of measure on both inputs and outputs. For a weighted incidence score $S$, take input probabilities proportional to $e^{-LS}$ and compare the union law with weights $e^{Ax-Bx^2}$, where $x$ is the score centered at its tilted mean. The least joint occurrence probability enters both the two-coordinate entropy gain and the bound on the second moment.
 
 | Argument | What the verifier checks |
@@ -46,7 +48,7 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 
 - [Coordinate deletion](deletion/README.md) covers $N\le e^{105}$ and Section 6 of the weighted-pairs paper covers $9\le\ln N\le106$. Together these imply $m\ge6n+2$ for $N\le e^{106}$. The stronger $m\ge7n+2$ holds on $9\le\ln N\le40$.
 - [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
-- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the reported fourteen-point result, [rank counts and the prefix search](finite/rank-entropy/README.md) give $m\ge135$ in general, $m\ge137$ for $n\le16$ and $m\ge143$ for $n=15$. These bounds are independent of the transfer argument.
+- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, [rank counts and the prefix search](finite/rank-entropy/README.md) give $m\ge135$ in general, $m\ge137$ for $n\le16$ and $m\ge143$ for $n=15$. These bounds are independent of the transfer argument.
 
 ## Recursive residual entropy and compression
 

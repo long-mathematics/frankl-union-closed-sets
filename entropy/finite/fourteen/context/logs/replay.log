@@ -1,0 +1,18 @@
+13, minimum six, fiber minima [4, 6, 6, 5, 6, 9, 14] states 5708
+14, minimum six, three gaps [14264, 2631839, 795427] local search states 84027
+five-final-moments rows 787 upper 1943759152121 / 10000000000 integer cap 194
+four-moment-bound rows 676 upper 932955931735916453140049 / 10000000000000000000000 integer cap 93
+all-four-moment-bound rows 1118 upper 9809201079147034464661501440 / 100000000000000000000000000 integer cap 98
+13, minimum 5 leaves 22 min gap 181940 FC inputs (rank, ground, cap) []
+13, minimum 4 leaves 33 min gap 28834 FC inputs (rank, ground, cap) [(4, 5, 4), (4, 8, 11)]
+small pure leaves 5 min gap 468738 FC inputs (rank, ground, cap) [(3, 5, 2), (3, 6, 3), (3, 7, 3), (3, 9, 4), (4, 6, 6), (4, 7, 9)]
+one triple leaves 115 min gap 14802 FC inputs (rank, ground, cap) [(4, 8, 11)]
+triple collections 2 leaves 14 min gap 123852 FC inputs (rank, ground, cap) [(4, 8, 11)]
+triple collections 3 leaves 7 min gap 273747 FC inputs (rank, ground, cap) [(3, 6, 3), (3, 7, 3), (3, 13, 6)]
+disjoint leaves 16 min gap 13482 FC inputs (rank, ground, cap) [(4, 8, 11)]
+14, 114, min 4 leaves 91 min gap 11592 FC inputs (rank, ground, cap) []
+14, 114, min 5 leaves 19 min gap 60985 FC inputs (rank, ground, cap) []
+14, five cap 50 leaves 55 min gap 12599 FC inputs (rank, ground, cap) []
+14, five cap 100 leaves 103 min gap 35511 FC inputs (rank, ground, cap) []
+14, five cap 200 leaves 105 min gap 65976 FC inputs (rank, ground, cap) []
+PASS for the listed inputs under the hypotheses in README.md.

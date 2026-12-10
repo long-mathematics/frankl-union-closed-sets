@@ -4,6 +4,8 @@
 
 The following are research deductions using the componentwise estimates in [Asaka Astronage, *A strict 38.50905% frequency bound for union-closed families*, v1](https://hexagonmath.org/pdf/2612.00374v1). The published uniform-frequency statement alone would not imply this calculation. The change of law in Chapter 9 and the repricing in Chapter 10 require independent review. The generator results and the [finite counterexample bounds](../finite/README.md) are independent of this input.
 
+Yang and Zhang report $p>0.38880$ for every finite union-closed family with nonempty union. That estimate exceeds the constant $Q$ below. The transfer also gives size-dependent and residual-family inequalities, which use the componentwise input. [Yang and Zhang, 10 December 2026](https://hexagonmath.org/2612.01098v1)
+
 ## Conclusions under the stated inputs
 
 Let $m$ count distinct sets, $n$ count distinct nonzero columns and $p$ be the largest frequency fraction. The stronger rounded coefficient in Chapter 10 is

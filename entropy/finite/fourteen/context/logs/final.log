@@ -1,0 +1,9 @@
+check_global_links {'witnessed nodes': 139, 'leaf': 82, 'rows': 57462, 'claimed_gap_match': 82, 'split': 57} 168 local inequalities 12.6 seconds
+check_global_links {'witnessed nodes': 170, 'leaf': 101, 'rows': 62287, 'claimed_gap_match': 101, 'split': 69} 207 local inequalities 13.8 seconds
+check_global_links {'witnessed nodes': 453, 'leaf': 248, 'rows': 159509, 'claimed_gap_match': 248, 'split': 205} 340 local inequalities 26.6 seconds
+check_global_links {'witnessed nodes': 700, 'leaf': 374, 'rows': 232620, 'claimed_gap_match': 374, 'split': 326} 452 local inequalities 36.7 seconds
+check_global_links {'witnessed nodes': 749, 'leaf': 399, 'rows': 246670, 'claimed_gap_match': 399, 'split': 350} 474 local inequalities 40.2 seconds
+check_global_links {'witnessed nodes': 755, 'leaf': 405, 'rows': 249287, 'claimed_gap_match': 405, 'split': 350} 490 local inequalities 40.9 seconds
+check_global_links {'witnessed nodes': 756, 'leaf': 406, 'rows': 249383, 'claimed_gap_match': 406, 'split': 350} 490 local inequalities 41.0 seconds
+independent catalogue checks {('rank', 4): 236, ('anch', 4): 88, ('free', 3): 6, ('free', 4): 10, ('free', 5): 20, ('rank', 3): 59, ('anch', 3): 2, ('rank', 5): 69} six-point checks 0
+Completed final {'witnessed nodes': 756, 'leaf': 406, 'rows': 249383, 'claimed_gap_match': 406, 'split': 350} 97.7 seconds

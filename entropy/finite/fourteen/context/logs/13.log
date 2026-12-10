@@ -1,0 +1,27 @@
+floor6 direct {1: (0, 8, 0), 2: (0, 12, 0), 3: (20, 12, 0), 4: (15, 10, 0), 5: (6, 12, 0), 6: (7, 18, 0), 7: (1, 28, 28)}
+('min5', {'split': 21, 'leaf': 22, 'rows': 10420, 'claimed_gap_match': 22}, 181940, {}, 1.3)
+('min4', {'split': 32, 'leaf': 33, 'rows': 24367, 'claimed_gap_match': 33}, 28834, {(4, 8): 112, (4, 5): 2}, 1.8)
+('basicmax3', {'leaf': 1, 'rows': 63, 'claimed_gap_match': 1}, 4099501, {}, 0.0)
+('basicmax4', {'leaf': 1, 'rows': 65, 'claimed_gap_match': 1}, 3555042, {}, 0.0)
+('basicmax5', {'leaf': 1, 'rows': 63, 'claimed_gap_match': 1}, 3153322, {(3, 5): 1}, 0.0)
+('basicmax6', {'leaf': 1, 'rows': 56, 'claimed_gap_match': 1}, 1970029, {(3, 6): 1, (4, 6): 1, (3, 9): 1}, 0.0)
+('basicmax7', {'leaf': 1, 'rows': 59, 'claimed_gap_match': 1}, 468738, {(3, 7): 1, (4, 7): 1}, 0.0)
+pair classes 3
+('two[7, 11]', {'split': 1, 'leaf': 2, 'rows': 328, 'claimed_gap_match': 2}, 569577, {(4, 8): 1}, 0.1)
+('two[7, 25]', {'split': 1, 'leaf': 2, 'rows': 444, 'claimed_gap_match': 2}, 1991276, {}, 0.1)
+('two[7, 56]', {'split': 9, 'leaf': 10, 'rows': 4233, 'claimed_gap_match': 10}, 123852, {(4, 8): 9}, 0.5)
+triple classes 12
+('three[1408, 6656, 7168]', {'leaf': 1, 'rows': 207, 'claimed_gap_match': 1}, 1139226, {(3, 7): 1, (3, 13): 1}, 0.1)
+('three[2240, 4864, 7168]', {'leaf': 1, 'rows': 361, 'claimed_gap_match': 1}, 1290110, {(3, 13): 1}, 0.0)
+('three[224, 4864, 7168]', {'leaf': 1, 'rows': 344, 'claimed_gap_match': 1}, 513426, {(3, 13): 1}, 0.0)
+('three[2688, 4864, 7168]', {'leaf': 1, 'rows': 346, 'claimed_gap_match': 1}, 2749809, {(3, 7): 1, (3, 13): 1}, 0.0)
+('three[4288, 4864, 7168]', {'leaf': 1, 'rows': 288, 'claimed_gap_match': 1}, 1442047, {(3, 13): 1}, 0.0)
+('three[4480, 6656, 7168]', {'leaf': 1, 'rows': 267, 'claimed_gap_match': 1}, 2182064, {(3, 13): 1}, 0.0)
+('three[448, 6656, 7168]', {'leaf': 1, 'rows': 263, 'claimed_gap_match': 1}, 273747, {(3, 6): 1, (3, 13): 1}, 0.0)
+('disjoint3', {'split': 13, 'leaf': 14, 'rows': 7236, 'claimed_gap_match': 14}, 13482, {(4, 8): 21}, 0.7)
+('disjoint4', {'split': 1, 'leaf': 2, 'rows': 1129, 'claimed_gap_match': 2}, 93654, {(4, 8): 2}, 0.1)
+('unique_M8', {'split': 1, 'leaf': 2, 'rows': 159, 'claimed_gap_match': 2}, 126272, {(4, 8): 1}, 0.1)
+('unique_M9', {'split': 7, 'leaf': 8, 'rows': 2077, 'claimed_gap_match': 8}, 1203462, {(4, 8): 11}, 0.4)
+('unique_M10', {'split': 104, 'leaf': 105, 'rows': 82664, 'claimed_gap_match': 72}, 14802, {(4, 8): 341}, 6.2)
+local inequalities checked exhaustively {('rank', 5): 355, ('rank', 4): 163, ('anch', 4): 300, ('free', 4): 12, ('free', 3): 8, ('free', 5): 24, ('rank', 3): 25, ('anch', 3): 12} distinct 899 by k Counter({4: 475, 5: 379, 3: 45}) 187.4
+REFEREE: all checks passed

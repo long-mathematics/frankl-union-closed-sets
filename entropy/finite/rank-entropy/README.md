@@ -8,7 +8,7 @@ Let $m$ count all distinct members, including the empty set if present. Let $n$ 
 
 For a **separating** counterexample on fifteen points, $K\ge 21$. This proof uses no smaller-ground-set computation. In particular a separating fifteen-point family with every nonempty member of size at least six satisfies Frankl's conjecture.
 
-With [Koňařík’s reported fourteen-point theorem](https://hdl.handle.net/11025/57294) as an external input, the following conclusions hold.
+The following conclusions use Frankl’s conjecture through fourteen points. This is Theorem 2.7.1 in Koňařík’s thesis. A separate replay of the public Asaka-Astronage proof checks its thirteen- and fourteen-point certificates. [Thesis](https://hdl.handle.net/11025/57294) · [Workstation replay and assumptions](../fourteen/README.md)
 
 | Scope | Necessary conditions for a counterexample |
 |---|---|
@@ -18,7 +18,9 @@ With [Koňařík’s reported fourteen-point theorem](https://hdl.handle.net/110
 
 It remains open in this analysis whether $n\ge16$. In particular, counterexamples with smallest nonempty member of size three, four or five have not been excluded on fifteen points. The statement that a counterexample must have more than fifteen distinct points is different from any bound on $m$.
 
-The proofs use [Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689) and the arguments linked in [the prefix verification guide](large/replay.md). The fourteen-point theorem is not reverified. The finite checks here include the smaller sizes and do not require a previously reported lower bound on $m$.
+The proofs use [Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689) and the arguments linked in [the prefix verification guide](large/replay.md). The finite checks here include the smaller sizes and do not require a previously reported lower bound on $m$.
+
+For comparison, Yancheng Jason Peng reports a certificate-based proof for all families with at most 62 members. Asaka-Astronage reports a separate verification through 68 members, using the thirteen-element result. These bounds count family members, including the empty set if present, and apply to families with nonempty union of any size. [Peng](https://doi.org/10.5281/zenodo.24386036) · [Asaka-Astronage](https://github.com/Asaka-Astronage/frankl-union-closed/blob/f6c5304624a72fa9197aeb635c99405a8d496ed9/README.md)
 
 ## Reproduction
 
@@ -34,7 +36,7 @@ The last line should read `All checks passed.` The certificates were found by nu
 |---|---|
 | [verify.py](verify.py), [dual](dual), [output](fixed.txt) | Direct small-size entropy comparison, local enumerations and all 189 fixed-size certificates on 15–18 points. A final integer in a filename after the first two numbers denotes the number of triples in that case. |
 | [profiles.cpp](profiles.cpp), h3 through h6 | Enumerate rank profiles of trace families containing their top. Check each proposed inequality on every profile. No assumption about completeness of the inequality lists is needed. |
-| [Overlap lemma](overlap/overlap.md) and [checker](overlap/check_overlap.cpp) | Intersecting triples at small $m$. The computation examines 810,370 labeled fibers. |
+| [Overlap lemma](overlap/overlap.md) and [checker](overlap/check_overlap.cpp) | Intersecting triples at small $m$. The computation examines 810,370 labeled fibers. A [separate argument](../fourteen/context/frankl_restrictions.md) strengthens the lower bounds on $m$ by parity. |
 | [interval.py](interval.py), [intervals](intervals), [output](intervals.txt) | Verify the two lists of twelve interval certificates, covering all residual sizes from 1 through 32,768. The uncompressed proof is independent of the fourteen-point theorem and of the overlap lemma. |
 | [Larger ground sets](large/replay.md) | Rebuild and rerun the prefix search for $19\le n\le67$, odd $51\le m\le133$. The source and invocation are pinned in the audit. |
 | [Nonuniform sampling](tilt.md) | An additional entropy inequality for arbitrary positive weights by rank. The main results only use uniform residual sampling. |

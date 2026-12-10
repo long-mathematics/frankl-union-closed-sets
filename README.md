@@ -6,23 +6,25 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Rank counts and entropy](entropy/finite/rank-entropy/frankl_rank_entropy.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Counterexample bounds](entropy/frankl_entropy_extensions.pdf) · [Individual point frequencies](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Cube density at 17/48](density/frankl_density.pdf) · [Frankl-completeness of linear systems](generators/completeness/linear-frankl-completeness.pdf) · [Rank counts and entropy](entropy/finite/rank-entropy/frankl_rank_entropy.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Restrictions on a counterexample
 
 | Question | Bound in the drafts | Proof and verification |
 | --- | --- | --- |
-| How many sets? | **At least 135** using the reported fourteen-element theorem, or **at least 101** using the twelve-element theorem | [Proofs and assumptions](entropy/finite/README.md) · [Certificates](entropy/finite/rank-entropy/README.md) |
+| How many sets? | **At least 135** using the fourteen-element theorem, or **at least 101** using the twelve-element theorem | [Rank certificates](entropy/finite/rank-entropy/README.md) · [Fourteen-point proof replay](entropy/finite/fourteen/README.md) · [Earlier bound of 101](entropy/finite/README.md) |
 | What frequency is guaranteed? | $p>0.403$ through $e^{90}$ sets, $p>0.4001$ through $e^{105}$, $p>0.400$ through $10^{46}$ and $p>0.390$ through $10^{100}$ | [Frequency table](entropy/README.md) · [Overlap estimate](entropy/deletion/quadratic.md) |
 | How sparse can the family be? | $m>5.26931742202774\ldots\,n$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
-| How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Proof guide](density/README.md) |
+| How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Sharpness of the final scalar inequality](density/scalar-sharpness.md) |
 | What happens on fifteen elements? | A separating counterexample has **at least 21 members of sizes 3 to 5**. With the fourteen-element theorem this rises to **30**. | [Rank counts, pp. 10–11](entropy/finite/rank-entropy/frankl_rank_entropy.pdf#page=10) · [Interval checks](entropy/finite/rank-entropy/intervals.txt) |
 
 ### Fifteen points and the number of sets
 
-The [rank and entropy argument](entropy/finite/rank-entropy/README.md) gives $m\ge135$ in general, $m\ge137$ for $n\le16$ and **$m\ge143$ for $n=15$**, assuming [Koňařík’s reported fourteen-element theorem](https://hdl.handle.net/11025/57294). These are lower bounds on the number of sets. **Whether every counterexample has more than fifteen distinct points remains open.**
+The rank and entropy argument gives $m\ge135$ in general, $m\ge137$ for $n\le16$ and **$m\ge143$ for $n=15$**. All three bounds use Frankl’s conjecture through fourteen points. Koňařík’s thesis states this as Theorem 2.7.1. We replayed the certificates of Asaka-Astronage’s separate proof on our workstation, using the published twelve-point result and the written reductions. The fifteen-point case remains open. [Rank and entropy proof](entropy/finite/rank-entropy/README.md) · [Thesis](https://hdl.handle.net/11025/57294) · [Replay, sources and assumptions](entropy/finite/fourteen/README.md)
 
 A family is separating if its incidence columns are distinct. On fifteen points, the bound of 21 small members needs only separation and applies at every family size. It proves Frankl’s conjecture for separating fifteen-point families whose nonempty members all have size at least six. The remaining possibilities for the smallest nonempty member have size 3, 4 or 5. Member sizes here are measured after identifying equal columns.
+
+In a counterexample with $n\ge15$, two triples meeting in one point require at least 231 members if $m$ is odd and 244 if $m$ is even. Two triples meeting in two points require at least 269 and 284 respectively. These restrictions use no smaller-ground-set theorem. [Overlap proof and checker](entropy/finite/fourteen/context/frankl_restrictions.md)
 
 ### Entropy after deleting large sets
 
@@ -35,7 +37,7 @@ $$
 
 The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>12.295$ for sequences of separating counterexamples with $n\to\infty$ **provided** each direction has at least five pairs differing only at that coordinate, including two pairs among the remaining sets. [Section 3 of the deletion paper](entropy/deletion/frankl_general.pdf) establishes these conditions at a lexicographic minimum. The asymptotic result supplies no finite cutoff.
 
-The [change of input law](entropy/transfer/README.md) uses componentwise comparisons in [Astronage’s entropy certificate](https://hexagonmath.org/pdf/2612.00374v1). Subject to those external inputs, the draft obtains $p>0.3850915633$ without a size cutoff and an additional $0.075\ln\ln m/\ln m$ when $\ln m\ge90$. The new arithmetic checks cover the transfer calculations. The external comparisons and the extension to nonuniform laws require separate review.
+The change of input law uses componentwise comparisons in Astronage’s entropy certificate. Subject to those inputs, the draft obtains $p>0.3850915633$ with an additional $0.075\ln\ln m/\ln m$ when $\ln m\ge90$. The arithmetic checks cover the transfer calculations. The external comparisons and the extension to nonuniform laws require separate review. Yang and Zhang’s December 2026 preprint reports $p>0.38880$ for all family sizes. [Transfer proof](entropy/transfer/README.md) · [Astronage](https://hexagonmath.org/pdf/2612.00374v1) · [Yang and Zhang](https://hexagonmath.org/2612.01098v1)
 
 ### Recursive entropy and face-or-compression
 
@@ -86,12 +88,15 @@ The [incidence matrix bound](generators/two-laws/spectral.md) and [entropy compa
 
 A [weighted criterion for Frankl-completeness](generators/two-laws/core.md) can certify an abundant point on the support of a subfamily in **every** union-closed extension. The [independent sampling obstruction](generators/two-laws/obstruction.md) shows why support and point-frequency caps alone can give too weak an entropy upper bound, even for the family generated by all triples.
 
+The standalone Frankl-completeness draft gives a necessary and sufficient condition for linear systems, testable by a polynomial-size linear program. For linear $k$-uniform, $d$-regular systems with $k\ge2$, the exact threshold is $d\ge\lceil(2^{k-1}-1)/(k-1)\rceil$. The draft also classifies triple systems with arbitrary intersections that fail Frankl-completeness. [Manuscript](generators/completeness/linear-frankl-completeness.pdf) · [Examples and verifier](generators/completeness/README.md)
+
 ## Reproduce the checks
 
 Run from the repository root with Bash, Python 3.10 or later and GCC supporting C++17 and signed 128-bit integers. Keep Python assertions enabled.
 
 ```bash
 bash generators/check.sh
+python3 generators/completeness/verify.py --all-pairs
 bash entropy/check.sh
 bash sparse/check.sh
 python3 density/verify_density.py
@@ -101,7 +106,7 @@ python3 entropy/finite/rank-entropy/replay.py
 
 The [rank and entropy replay](entropy/finite/rank-entropy/README.md#reproduction) checks 189 fixed-size certificates and 24 interval certificates, then reruns the prefix search for 19 or more points. It uses the Python standard library and `g++`.
 
-The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
+The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The [fourteen-point replay](entropy/finite/fourteen/README.md) documents the upstream certificates, the exact checks and a smaller certificate for the four-point avoidance lemma on fourteen points.
 
 ## Further results and methods
 
@@ -110,4 +115,5 @@ The generator checks reproduce the [two-law tables and cyclic example](generator
 - [Height and coordinate deletion](sparse/height.md) and the [optional mixed-integer model](sparse/milp/README.md) study additional structural restrictions. The proof checks require no commercial optimizer.
 - [Density, determinants and uniform union roots](density/README.md) develops an alternative formulation via Möbius inversion.
 - [Bounds above two fifths](above-two-fifths/README.md), [tensor consistency and capacity](tensor/README.md), and [inverse moments and marginal repair](inverse-moments/README.md) investigate the unrestricted frequency problem.
+- [Amplification and projection](tensor/amplification/README.md) gives exact frequency formulas for substitutions, fiber products and coordinate deletions, with sufficient conditions for decreasing the maximum frequency of a hypothetical counterexample.
 - [November manuscripts and certificates](november-2026/README.md) and [October sources](research/2026-10/README.md) include the earlier structural reductions, finite search, exact coupling and Bellman inequalities.

@@ -2,7 +2,7 @@
 
 [Rank counts and entropy](rank-entropy/frankl_rank_entropy.pdf) · [Proof and verification guide](rank-entropy/README.md) · [Larger ground sets](rank-entropy/large/replay.md)
 
-Let $m$ count distinct sets, including the empty set if present, and $n$ count distinct nonzero incidence columns. With [Koňařík’s reported fourteen-point theorem](https://hdl.handle.net/11025/57294) as an external input, the computer-assisted bounds are
+Let $m$ count distinct sets, including the empty set if present, and $n$ count distinct nonzero incidence columns. The following member counts use Frankl’s conjecture through fourteen points. Koňařík’s thesis states that theorem, and Asaka-Astronage gives a separate computational proof. We replayed the latter’s thirteen- and fourteen-point certificates using the published twelve-point theorem and the written reductions. [Thesis, Theorem 2.7.1](https://hdl.handle.net/11025/57294) · [Replay and dependencies](fourteen/README.md)
 
 | Scope | Minimum number of members |
 | --- | ---: |
@@ -14,9 +14,11 @@ For each row, minimize $m$ and then $n$ within the specified range. The minimum 
 
 On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. The fifteen-point case remains open.
 
+In a counterexample with $n\ge15$ and a triple $S$, the avoidance argument requires at least 14 nonempty members disjoint from $S\cup\{p\}$ for every point $p$ outside $S$, and at least 29 nonempty members disjoint from $S$. Separately, counting overlapping triples shows that all triples must be disjoint when $m\le230$, and two triples can meet in at most one point when $m\le268$. [Assumptions, proofs and bounds by parity](fourteen/context/frankl_restrictions.md)
+
 ### Reproduce the rank and entropy results
 
-Run the following from the repository root with Python 3.10 or later and `g++` supporting C++17 and signed 128-bit integers. The replay checks all 213 certificates and reruns the larger-dimension search. The external ground-set theorem is a separate input.
+Run the following from the repository root with Python 3.10 or later and `g++` supporting C++17 and signed 128-bit integers. The replay checks all 213 rank certificates and reruns the larger-dimension search. The [separate ground-set replay](fourteen/README.md) checks the certificates through fourteen points starting from the twelve-point theorem.
 
 ```bash
 python3 entropy/finite/rank-entropy/replay.py
@@ -26,7 +28,7 @@ python3 entropy/finite/rank-entropy/replay.py
 
 [Extended proof](extended/finite_plus.md) · [Full draft, Chapter 5](../frankl_entropy_extensions.pdf) · [C++17 search](extended/finite_plus.cpp) · [Combined log](extended/finite_plus.log) · [Audit and replay](extended/check_finite.py)
 
-Choose a counterexample minimizing first the number $m$ of distinct members, then the number $n$ of distinct nonzero incidence columns. Its size is odd, $m\ge 2n+1$. Neither of the external computations below is reproduced here.
+Choose a counterexample minimizing first the number $m$ of distinct members, then the number $n$ of distinct nonzero incidence columns. Its size is odd, $m\ge 2n+1$. The prefix search uses the following ground-set results as starting points.
 
 | External starting point | Odd sizes excluded at the minimum | Consequence |
 | --- | --- | --- |

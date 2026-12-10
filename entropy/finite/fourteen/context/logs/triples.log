@@ -1,0 +1,8 @@
+check_triple_paths {'witnessed nodes': 6, 'split': 2, 'leaf': 4, 'rows': 2617, 'claimed_gap_match': 4} 20 local inequalities 0.4 seconds
+check_templates {'witnessed nodes': 20, 'split': 2, 'leaf': 18, 'rows': 9560, 'claimed_gap_match': 18} 34 local inequalities 2.4 seconds
+check_four {'witnessed nodes': 70, 'split': 16, 'leaf': 54, 'rows': 29095, 'claimed_gap_match': 54} 68 local inequalities 13.5 seconds
+check_disjoint {'witnessed nodes': 165, 'split': 18, 'leaf': 147, 'rows': 81182, 'claimed_gap_match': 147} 83 local inequalities 38.0 seconds
+check_mixed_triples {'witnessed nodes': 345, 'split': 107, 'leaf': 238, 'rows': 193355, 'claimed_gap_match': 238} 281 local inequalities 53.8 seconds
+check_intersecting {'witnessed nodes': 456, 'split': 123, 'leaf': 333, 'rows': 220249, 'claimed_gap_match': 333, 'count': 44} 345 local inequalities 67.7 seconds
+independent catalogue checks {('rank', 3): 62, ('anch', 3): 16, ('free', 3): 9, ('free', 5): 24, ('free', 4): 8, ('rank', 5): 90, ('rank', 4): 46, ('anch', 4): 90} six-point checks 0
+Completed triples {'witnessed nodes': 456, 'split': 123, 'leaf': 333, 'rows': 220249, 'claimed_gap_match': 333, 'count': 44} 128.8 seconds

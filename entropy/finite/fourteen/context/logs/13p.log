@@ -1,0 +1,16 @@
+minimum six, ground thirteen {'ok': 9, 'rows': 7, 'split': 2}
+minimum 5 {'split': 21, 'linear': 22, 'rows': 10420, 'least gap': 181940}
+minimum 4 {'split': 32, 'linear': 33, 'rows': 24367, 'least gap': 28834}
+triple, maximal pure support 3 {'linear': 1, 'rows': 63, 'least gap': 4099501}
+triple, maximal pure support 4 {'linear': 1, 'rows': 65, 'least gap': 3555042}
+triple, maximal pure support 5 {'linear': 1, 'rows': 63, 'least gap': 3153322}
+triple, maximal pure support 6 {'linear': 1, 'rows': 56, 'least gap': 1970029}
+triple, maximal pure support 7 {'linear': 1, 'rows': 59, 'least gap': 468738}
+prescribed triples 2 classes 3 labelled 40755 {'split': 11, 'linear': 14, 'rows': 5005, 'least gap': 123852}
+prescribed triples 3 classes 12 labelled 3858140 {'handled separately': 1, 'linear': 7, 'rows': 2076, 'least gap': 273747, 'FC3': 4}
+exactly 3 pairwise disjoint triples {'split': 13, 'linear': 14, 'rows': 7236, 'least gap': 13482}
+exactly 4 pairwise disjoint triples {'split': 1, 'linear': 2, 'rows': 1129, 'least gap': 93654}
+unique triple, maximal pure support 8 {'split': 1, 'linear': 2, 'rows': 159, 'least gap': 126272}
+unique triple, maximal pure support 9 {'split': 7, 'linear': 8, 'rows': 2077, 'least gap': 1203462}
+unique triple, maximal pure support 10 {'split': 104, 'linear': 105, 'rows': 82664, 'least gap': 14802}
+All thirteen-point cases passed.

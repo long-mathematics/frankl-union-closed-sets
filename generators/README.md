@@ -4,6 +4,12 @@
 
 A generator system is linear if any two distinct generators meet in at most one point. Sample uniformly among all **distinct unions**, including the empty union. Write $p_v$ for the probability that point $v$ belongs to the sample, $\bar p$ for the mean of $p_v$ over the ground set, and $D$ for the largest number of generators through a point.
 
+## Frankl-completeness
+
+Frankl-completeness asks for an abundant point on the generators’ support in every union-closed family containing them, even when extra points are allowed. The standalone draft characterizes Frankl-completeness for a linear system by a linear program of size $O(\sum_e |e|^3)$. For $k$-uniform, $d$-regular linear systems with $k\ge2$, it holds exactly when $d\ge\lceil(2^{k-1}-1)/(k-1)\rceil$. [Manuscript](completeness/linear-frankl-completeness.pdf) · [LaTeX source](completeness/linear-frankl-completeness.tex)
+
+For an arbitrary system of distinct triples, label each edge of the triples’ intersection graph by the size of the intersection. The draft proves that the system fails Frankl-completeness exactly when every component is a path on at most four vertices with all labels one, except for an optional label two at one end. This gives a maximum of $\lfloor 4n/9\rfloor$ triples in a non-FC linear system on at most $n\ge3$ points. The verifier checks finite configurations and all ordered pairs of members in the explicit 7,371-member extension. [Verifier and instructions](completeness/README.md) · [Pulaj’s earlier small-ground classification and extremal theorem](https://arxiv.org/abs/1903.02317)
+
 ## Entropy and counting
 
 For a union-closed family, take the nonempty members that cannot be written as unions of strictly smaller members. These irreducible generators recover the family, with the empty union adjoined if necessary. Omitting the empty union only increases positive frequencies.

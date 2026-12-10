@@ -1,0 +1,3 @@
+check_no_four {'witnessed nodes': 156, 'leaf': 89, 'rows': 124057, 'claimed_gap_match': 89, 'split': 67} 264 local inequalities 23.6 seconds
+independent catalogue checks {('rank', 3): 21, ('anch', 3): 1, ('rank', 5): 113, ('rank', 4): 62, ('anch', 4): 46, ('free', 5): 18, ('free', 4): 3} six-point checks 0
+Completed pure {'witnessed nodes': 156, 'leaf': 89, 'rows': 124057, 'claimed_gap_match': 89, 'split': 67} 130.1 seconds

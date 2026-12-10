@@ -1,0 +1,15 @@
+complete links 1 edges 1 orbits 66 labelled graphs
+complete links 2 edges 2 orbits 2145 labelled graphs
+complete links 3 edges 5 orbits 45760 labelled graphs
+complete links 4 edges 11 orbits 720720 labelled graphs
+complete links 5 edges 26 orbits 8936928 labelled graphs
+disjoint triples 1 pure-base profiles 4 labelled assignments 232
+disjoint triples 2 pure-base profiles 20 labelled assignments 8649
+disjoint triples 3 pure-base profiles 91 labelled assignments 17576
+disjoint triples 4 pure-base profiles 22 labelled assignments 256
+intersecting triples 1 pure-base profiles 73 labelled assignments 53824
+intersecting triples 2 pure-base profiles 50 labelled assignments 53824
+matching templates 14 plus the four disjoint triples
+five-final-moments.json.gz bound 1943759152121 / 10000000000 integer upper 194 rows 787
+four-moment-bound.json.gz bound 932955931735916453140049 / 10000000000000000000000 integer upper 93 rows 676
+all-four-moment-bound.json.gz bound 9809201079147034464661501440 / 100000000000000000000000000 integer upper 98 rows 1118
