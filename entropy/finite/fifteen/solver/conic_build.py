@@ -155,6 +155,11 @@ def marked_basis(n, ell, mark_masks):
     products = {(b, c): sum(rank.gram(n, b, c, (s | t).bit_count(), ell)
                            for s in layers[b] for t in layers[c])
                 for b in ranks for c in ranks}
+    return independent_layers(ranks, products), products
+
+
+def independent_layers(ranks, products):
+    """Select a nonsingular principal submatrix of a positive-semidefinite matrix."""
     reduced = {key: Fraction(val) for key, val in products.items()}
     active = []
     for i, b in enumerate(ranks):
@@ -167,13 +172,23 @@ def marked_basis(n, ell, mark_masks):
         for c in ranks[i+1:]:
             for d in ranks[i+1:]:
                 reduced[c, d] -= reduced[c, b] * reduced[b, d] / pivot
-    return active, products
+    return active
 
 
-def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False):
+def mixture_layers(n, ell, mixture):
+    """Gram layers of marked vectors whose full pair counts depend on the selected order."""
+    known = [(selector, marked_basis(n, ell, masks)[1]) for selector, masks in mixture]
+    ranks = sorted({b for _, products in known for b, _ in products})
+    totals = {(b, c): sum(v.get((b, c), 0) for _, v in known) for b in ranks for c in ranks}
+    return independent_layers(ranks, totals), known
+
+
+def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=()):
     """Export rank-pair entropy and every harmonic Gram block on the selected ground."""
     import mosek.fusion as mf
 
+    if mark_mixture and mark_masks:
+        raise ValueError("Choose fixed marks or a mixture of marked orders")
     L = M - N - 2
     ranks_in_model = range(3, N - 1)
     index, rows, zeros = simplify(linear_rows)
@@ -205,7 +220,10 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
         dimensions = []
         for ell in range(N // 2 + 1):
             ranks = [a for a in ranks_in_model if ell <= a <= N - ell and rank.F(a) not in zeros]
-            marked_ranks, known_products = marked_basis(N, ell, mark_masks)
+            if mark_mixture:
+                marked_ranks, variable_products = mixture_layers(N, ell, mark_mixture)
+            else:
+                marked_ranks, known_products = marked_basis(N, ell, mark_masks)
             dimension = len(ranks) + len(marked_ranks)
             dimensions.append(dimension)
             if dimension == 0:
@@ -234,9 +252,17 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                     model.constraint(mf.Expr.sub(block.index(i, j), sparse_expr(x, index, terms)),
                                      mf.Domain.equalsTo(0.0))
                 for j, c in enumerate(marked_ranks[:i-len(ranks)+1], start=len(ranks)):
-                    inner = known_products[b, c]
                     other = sqrt(rank.gram(N, c, c, c, ell))
-                    model.constraint(block.index(i, j), mf.Domain.equalsTo(inner / (L * norm * other)))
+                    if mark_mixture:
+                        # Exactly one selector equals 1 for an actual order. Each
+                        # mark-layer product therefore equals this linear expression.
+                        terms = [(selector, products.get((b, c), 0) / (L * norm * other))
+                                 for selector, products in variable_products]
+                        entry = mf.Expr.sub(block.index(i, j), sparse_expr(x, index, terms))
+                        model.constraint(entry, mf.Domain.equalsTo(0.0))
+                    else:
+                        inner = known_products[b, c]
+                        model.constraint(block.index(i, j), mf.Domain.equalsTo(inner / (L * norm * other)))
         # The first two EXP coordinates are N_u/L and Y_u/L^2, respectively.
         # The third is -t_u, giving t_u >= (Y_u/L^2) log((Y_u/L^2)/(N_u/L)).
         # An identically zero numerator contributes zero to relative entropy.
