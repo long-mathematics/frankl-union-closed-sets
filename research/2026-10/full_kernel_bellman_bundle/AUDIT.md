@@ -31,7 +31,7 @@ The audit checked the argument against the primary sources.
 
 - Liu's Example 4 gives
 
-  $$\Pi_{s,t}(0,0)=\bar s\bar t+a(s)a(t) (\bar s\wedge\bar t-\bar s\bar t),$$
+  $`\displaystyle \Pi_{s,t}(0,0)=\bar s\bar t+a(s)a(t) (\bar s\wedge\bar t-\bar s\bar t),`$
 
   with the stated piecewise choice of `a`.  Under `x=1-s`, `y=1-t`,
   this is exactly the manuscript's `r_4(x,y)`.
@@ -43,7 +43,7 @@ The audit checked the argument against the primary sources.
 - Costa--Sadhu prove the current bound
   `0.3828852549667978` and define their product ceiling by
 
-  $$J(x)=xH(x)-\tfrac12H(x^2),\qquad \widehat m=\tfrac12+\max J/\log2.$$
+  $`\displaystyle J(x)=xH(x)-\tfrac12H(x^2),\qquad \widehat m=\tfrac12+\max J/\log2.`$
 
   These are exactly the constants appearing here.
 
@@ -53,7 +53,7 @@ The following identities and reductions were independently recalculated.
 
 1. **PSD identity.**
 
-   $$xH(y)+yH(x)-H(xy) =xy\sum_{k\ge1}\frac{(1-x^k)(1-y^k)}{k(k+1)}.$$
+   $`\displaystyle xH(y)+yH(x)-H(xy) =xy\sum_{k\ge1}\frac{(1-x^k)(1-y^k)}{k(k+1)}.`$
 
    The series is nonnegative and uniformly dominated by
    $`\sum 1/(k(k+1))`$, so the endpoint and monotone-convergence passages
@@ -61,7 +61,7 @@ The following identities and reductions were independently recalculated.
 
 2. **Critical constants.**  Direct differentiation gives
 
-   $$J'(x)=-[(1-x)\log(1-x)+x\log(1+x)],$$
+   $`\displaystyle J'(x)=-[(1-x)\log(1-x)+x\log(1+x)],`$
 
    and `J'''<0`; hence `J` has one interior maximizer.  The formulas for
    `m_*`, `C_*`, `w_0`, `w_4`, and `w_4 C_*=w_0` are correct.
@@ -73,7 +73,7 @@ The following identities and reductions were independently recalculated.
 
 4. **Example 4 geometry.**  Symbolic differentiation confirmed
 
-   $$aL-1=\frac{2x^2-1}{4x^2(x-1)},$$
+   $`\displaystyle aL-1=\frac{2x^2-1}{4x^2(x-1)},`$
 
    the exact formulas for `L^2` and `(L^2)'`, and the monotonicity needed
    on `[0.685,0.697]`.

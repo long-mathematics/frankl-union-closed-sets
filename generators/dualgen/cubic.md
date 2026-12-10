@@ -39,7 +39,7 @@ Use bits $0,1$ for the first pair, $2,3$ for the second, $4,5$ for the third and
 2. Union closure gives $f_x+f_y-f_{x\vee y}\le1$. For any incident triple $T$, adjoining it gives the stronger $f_x-f_{x\vee T}\le0$.
 3. Let $\mathcal D$ consist of the seven nonempty unions of the incident triples. For each allowed $y$ with center present,
 
-   $$f_y\le\sum_{x\lt 64:\space \exists T\in\mathcal D,\space x\vee T=y} f_x.$$
+   $`\displaystyle f_y\le\sum_{x<64:\ \exists T\in\mathcal D,\ x\vee T=y} f_x.`$
 
    Indeed choose a representation by generators and drop every incident triple. This preserves the outside part and removes the center. The remaining trace is a predecessor on the right, even when the remaining union is empty.
 4. Swapping endpoints independently and permuting the three pairs leaves the score unchanged. Sort the single-point trace indicators within each pair and then order pairs by their larger indicator. Thus we may assume $f_1\ge f_2$, $f_4\ge f_8$, $f_{16}\ge f_{32}$, $f_1\ge f_4\ge f_{16}$.
