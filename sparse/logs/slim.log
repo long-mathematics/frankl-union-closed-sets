@@ -1,0 +1,30 @@
+[25,27] 68 nodes
+[27,29] 101 nodes
+[29,31] 171 nodes
+[31,33] 239 nodes
+[33,35] 321 nodes
+[35,40] 633 nodes
+[40,50] 2777 nodes
+[50,64] 4935 nodes
+[64,85] 5179 nodes
+[85,125] 5537 nodes
+[125,160] 5337 nodes
+[160,220] 6196 nodes
+[220,300] 6629 nodes
+[300,400] 6756 nodes
+[400,550] 7046 nodes
+[550,750] 7285 nodes
+[750,1000] 7469 nodes
+[1000,1500] 7641 nodes
+[1500,2500] 7805 nodes
+[2500,4500] 7906 nodes
+[4500,8000] 7990 nodes
+[8000,15000] 8076 nodes
+[15000,30000] 8160 nodes
+[30000,50000] 8279 nodes
+[50000,100000] 8357 nodes
+[100000,300000] 8533 nodes
+[300000,1000000] 8700 nodes
+[1000000,18014398509481984] 70585 nodes
+Verified independent band in 218711 nodes
+Verified coupled band in 62862 nodes

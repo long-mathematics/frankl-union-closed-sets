@@ -1,0 +1,395 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.96in,bottom=.94in,left=1.10in,right=1.10in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173752}
+\definecolor{teal}{HTML}{09685E}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Sparse union-closed families}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}UNION-CLOSED FAMILIES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}RESEARCH DRAFT \quad 10 DECEMBER 2026}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ff}{\widehat f}
+\newcommand{\sect}[1]{\subsection*{\color{teal}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\newcommand{\res}{\mathcal E}
+\newcommand{\spc}{\mathcal S}
+\newcommand{\lowbound}{109}
+\newcommand{\lastodd}{107}
+\newcommand{\basicbound}{95}
+\newcommand{\basictop}{93}
+\newcommand{\pr}{\mathop{\rm Pr}}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink} Sparse union-closed families}\par
+\smallskip
+\noindent{\large Entropy after removing the largest avoiding sets}\par
+\medskip
+\noindent\textbf{Research draft.} This note gives proposed computer-assisted bounds for independent checking. The unrestricted conjecture remains open here.
+
+\sect{What the bounds count}
+Let $\F$ be a finite union-closed family with nonempty union $U$. Write $m=|\F|$ and let $n$ count the distinct nonzero membership columns. Identifying equal columns preserves unions, the number of rows, and the maximum element frequency $D$. We work with this separating representative on $n$ elements. A counterexample has $2D<m$. We allow the empty set. Counting twins separately would make even a fixed positive linear threshold equivalent to Frankl, since cloning an element preserves every frequency fraction.
+
+\begin{thm}\label{th:main}
+The following bounds use the scalar entropy inequality of Chase and Lovett.
+\begin{enumerate}
+\item With the twelve-element theorem of Vučković and Živković, a counterexample has at least $\basicbound$ members. Using the fourteen-element result reported by Koňařík and Teska raises this to $\lowbound$ members.
+\item If $m\le(3+\sqrt5)n$, then $2D\ge m$. The independent certificate for this statement uses the twelve-element result and the known bound through 50 members.
+\item For any sequence of separating counterexamples with $m\to\infty$,
+\[
+                  m\ge (3+\sqrt5)n+b-o(m),
+\]
+where $b$ counts the directions with an edge among the residual rows defined below. Thus the coefficient becomes $4+\sqrt5$ if $b=n$.
+\end{enumerate}
+\end{thm}
+
+Theorem~\ref{th:sharp} uses Jiang's coupling to raise the uniform coefficient to $5.26931705869\ldots$.
+
+The computational work for (1) eliminates integer histograms of at most five coordinates. For (2) it bounds a continuous function of seven variables on boxes. Part (3) needs no computation. The two prior ground-set results are external inputs. Their computer checks are not reproduced here. Hu's Theorem 1 gives $m\ge4n-1$ at a minimum counterexample, hence $m\ge59$ using fourteen elements. Bhattacharjee and Bhattacharya separately report a verification through 54 sets.
+
+\sect{Why arbitrary low cube density would settle Frankl}
+Suppose a counterexample has maximum frequency fraction $p<1/2$. Its $r$-fold Cartesian power on disjoint ground sets has the same maximum fraction and density $(m/2^n)^r\to0$. Even a threshold $m\le n f(n)$ for all sufficiently large $n$, with $f(n)\to\infty$, would suffice for the full conjecture. Fix $0<c<1-2p$. To the power family add $t=\lfloor cm^r\rfloor$ new sets, each consisting of the whole old universe and a different nonempty initial segment of $t$ fresh elements. This family is separating and union-closed and has maximum frequency $pm^r+t<(m^r+t)/2$. Its ratio of rows to columns tends to $(1+c)/c$. This is the padding principle in Hu's reduction combined with powers. In particular, a coefficient $C>2$ would imply the universal frequency fraction $(C-2)/(2(C-1))$.
+
+\newpage
+\sect{The residual distribution}
+Order the elements by inclusion of their membership columns. Call the maximal ones maximal elements. If $\F$ is a counterexample, every element $i$ is omitted somewhere, so
+\[
+ M_i=\bigcup_{A\in\F,\ i\notin A}A\in\F,\qquad
+ \spc=\{U\}\cup\{M_i:i\in U\},\quad \res=\F\setminus\spc.
+\]
+One has $j\notin M_i$ precisely when $j\le i$. Thus $|\spc|=n+1$. Each maximal element occurs in exactly $n$ of these rows, and each element is below a maximal one. In particular $D\ge n$. Set
+\[
+ N=m-n-1,\qquad k=D-n,\qquad q=N-k=m-D-1.
+\]
+The maximum frequency on $\res$ is exactly $k$ and $q\ge\floor{m/2}$. For the sizes at issue $N\ge n\ge13$ and $k>0$, as distinct residual rows cannot all be empty.
+
+Use natural logarithms, binary entropy $h$ and $\Phi=(1+\sqrt5)/2$. Corollary 3.2 of Chase and Lovett gives
+\begin{equation}\label{eq:scalar}
+ h(xy)\ge\frac\Phi2[xh(y)+yh(x)]\qquad(0\le x,y\le1).
+\end{equation}
+If $x=1$, the slack is $(1-\Phi/2)h(y)$, and similarly if $y=1$.
+Take independent $X,Y$ uniform on $\res$, and let $Z=X\cup Y$. Its support is in $\F$ even though $\res$ need not be closed. Conditional on both input histories in a fixed order, the two absence probabilities $x,y$ are independent copies of a random variable with mean at least $q/N$. Their product is the conditional absence probability of the output bit. Apply \eqref{eq:scalar} and the entropy chain rule to obtain
+\begin{equation}\label{eq:global}
+ \log m\ge H(Z)\ge \Phi\frac qN\log N .
+\end{equation}
+Since $N\ge\floor{m/2}$, this already gives $m\ge(3+\sqrt5)n-o(m)$.
+
+\sect{Prefixes}
+Fix $a$ distinct maximal elements as the first $a$ bits. Let $P_i,F_i$ count rows of $\res,\F$ with prefix mask $i$ respectively. With $B=2^a-1$,
+\[
+ F_i=P_i+r_i,\qquad r_B=n+1-a,\qquad r_{B-2^j}=1\ (0\le j<a),
+\]
+and all remaining $r_i=0$. Write $Z_c=\sum_{i\lor j=c}P_iP_j$.
+Revealing both input prefixes and continuing the chain rule on the suffix gives
+\begin{equation}\label{eq:prefix}
+ \Phi q\sum_i P_i\log P_i\le
+ N^2 H(Z_{\rm suffix}\mid X_{\rm prefix},Y_{\rm prefix})
+ \le\sum_c Z_c\log F_c.
+\end{equation}
+For the lower bound we average over both independent histories, including the prefixes. The suffix input entropy is $\sum_i P_i\log P_i/N$. The upper bound uses the cell determined by the OR of the input prefixes. A positive $Z_c$ with $F_c=0$ is impossible. Terms of zero weight vanish throughout.
+\newpage
+\sect{A consequence of minimality}
+In the finite search choose a counterexample minimizing $(m,n)$ lexicographically. Removing any inclusion-minimal row preserves union closure. Since the remaining family has a nonempty member and must satisfy Frankl, $m=2t+1$ is odd and $D=t$. The twelve-element theorem gives $n\ge13$. For the second version of the search, use $n\ge15$ instead.
+
+\begin{lem}\label{lem:edge}
+For each $i$ some two rows of $\res$ differ only at $i$.
+\end{lem}
+\begin{proof}
+Deleting $i$ merges $r$ pairs of the form $A,A\cup\{i\}$. If $r=0$, deleting it contradicts minimal $n$. Taking unions with $M_i$ shows there is a distinguished pair with lower endpoint $M_i$.
+
+Suppose no pair is internal to $\res$. Every other pair has upper endpoint $M_j$ for some $j\ne i$. Indeed a pair ending at $U$ must start at $M_i$. A pair starting at $M_j$ with $j\ne i$ would have $i\le j$ and could not add $i$ without adding $j$.
+
+Let $x$ be maximal in the order restricted to the remaining elements. If $x\not\le i$, the distinguished pair contains $x$, as do all the others except possibly the one ending at $M_x$. Its frequency drops by at least $\max(1,r-1)\ge\ceil{r/2}$.
+
+If $x\le i$, its original frequency is at most $t-1$ by separation. Any other pair ending at $M_j$ also lacks $x$, since the lower member lacks $i$. Thus $j=x$ by maximality among remaining elements. The lower member $M_x\setminus\{i\}$ is contained in $M_i$, and $M_i\subseteq M_x$ with $i\notin M_i$. Hence the pair is the distinguished one after all, so $r=1$.
+
+All surviving columns are dominated by such an $x$, and the domination persists under projection. Their projected frequencies are therefore at most $t-\ceil{r/2}<(2t+1-r)/2$. The smaller projected family contradicts minimality.
+\end{proof}
+
+\sect{How the next coordinate is chosen}
+First take a maximum-frequency element, giving $P=(q,k)$. Next take a maximum-frequency element on the rows avoiding all chosen bits. It can be extended to a globally maximal column without lowering that frequency. The avoiding subfamily is union-closed and proper. When its size exceeds one it has a nonempty member, so minimality forces the new bit to occur in at least half its rows.
+
+Write $x_i$ for its count in residual cell $i$. Then $0\le x_i\le P_i$, $\sum x_i\le k$. For $a=1$, the discarded row $M_{y_1}$ in the zero cell contains the next bit, giving $x_0\ge\floor{P_0/2}$. For $a\ge2$ we need $x_0\ge\ceil{P_0/2}$. At each earlier stage $u\ge1$, the sum of $x_i$ over masks with the first $u$ bits zero cannot exceed the count recorded for bit $u+1$ there. Discarded rows contribute equally to both bits. The search flags an unresolved branch if the avoiding subfamily is too small for this step.
+
+\newpage
+\sect{An entropy gain from forced absences}
+We describe the lower correction to \eqref{eq:prefix} used by \texttt{finite.cpp}. Work at the scale of that display. If a suffix bit splits $d$ current history classes, let $b'$ count absent rows in those split classes. At least $(q-b')_+$ rows then have deterministic absence in their class. If a split divides its class into $u$ absent and $v$ present rows, its contribution to the sum of binary entropies over rows is at least
+\[
+ (u+v)\log(u+v)-u\log u-v\log v\ge g(u),
+ \quad g(u)=(u+1)\log(u+1)-u\log u.
+\]
+This follows by monotonicity in $v\ge1$. Since $g$ is concave, the sum over the split classes is at least $2(d-1)\log2+g(b'-d+1)$. Using either input for the deterministic absence in \eqref{eq:scalar} adds at least
+\begin{equation}\label{eq:cost}
+ (2-\Phi)(q-b')_+\big[2(d-1)\log2+g(b'-d+1)\big].
+\end{equation}
+
+\textit{Choosing the order in reverse.}
+Starting with all coordinates, delete a remaining suffix coordinate of minimum edge count among the distinct projected rows of $\res$. Read these deletions backwards as reveals. If $s$ suffix coordinates are still present just before a deletion, let $N-j$ be the number of distinct projected rows. The deletion merges $d$ pairs. Lemma~\ref{lem:edge} ensures $d\ge1$, since its witnesses remain distinct as long as their differing coordinate is retained. If the original prefix cells have size at most $T$, then
+\[
+ d\le\min\left\{k,\frac{N-j}2,\frac{(N-j)\log T}{2s\log2}\right\}.
+\]
+The first two bounds count rows. For the third, a set of $u$ cube vertices has at most $u\log_2(u)/2$ internal edges. Indeed for a uniform vertex the conditional entropy in bits of one coordinate given all others is twice its edge count divided by $u$. Summing is bounded by the joint entropy. Apply this in each projected prefix cell and average over the $s$ suffix directions.
+
+After the deletion the excess of rows over distinct histories is $j+d$. Hence $d\le b'\le\min(j+d,d(T-1))$. In \eqref{eq:cost} we can minimize at $b'=d$ or $b'=\min(q,j+d,d(T-1))$. The product is concave up to $q$ because $g$ is increasing and concave, and vanishes afterwards.
+
+The routine \texttt{more} takes the minimum over the indicated $d$ of this endpoint bound plus the value at $(s-1,j+d)$. It returns zero for $j\ge q$. At $s=0$, $j\ge N-2^a$ is necessary. The initial state is $(n-a,0)$. Only the upper bound $T$ on cell size is needed, so the parent's largest cell may be used even before all child counts are known. All charged gains are lower bounds, regardless of the choice among tied directions.
+
+\newpage
+\sect{Three restrictions on completed profiles}
+\textit{Diagonal pairs.} If $P_i=F_i=s$, order the rows of this cell by increasing size, breaking ties arbitrarily. The output rank is at least the maximum of the two input ranks. The latter has probabilities $v_j=(2j-1)/s^2$. Nonnegativity of relative entropy against $v$, and monotonicity of $\log v_j$, bound the conditional output entropy by $-\sum v_j\log v_j$. Subtract from the right side of \eqref{eq:prefix}
+\[
+ V_s=\sum_{j=1}^s (2j-1)\log(2j-1)-s^2\log s .
+\]
+
+\textit{Pairs involving the all-zero cell.}
+Suppose $a\ge2$ and $P_0=s\ge2$. Then $F_0=s$ and there is a suffix bit present in at least half its rows by minimality. For $i\ne0$ with $P_i>0$ let $u_i$ be its absence probability in the residual cell. Conditional on input prefixes $(0,i)$, its output absence is at most $u_i/2$. Under the uniform distribution on the $F_i$ available rows the absence probability is at least $u_i-r_i/F_i$. The entropy loss relative to the uniform upper bound is at least $2(u_i/2-r_i/F_i)_+^2$ by projecting relative entropy to this bit and using Pinsker's inequality. Summing both orders and applying Cauchy--Schwarz, we may subtract a further
+\[
+ \frac{4s}{N-s}
+ \left(\frac{q-\floor{s/2}}2-\sum_{i\ne0,\ P_i>0}\frac{P_i r_i}{F_i}\right)_+^2 .
+\]
+These pairs are disjoint from the diagonal ones.
+
+\textit{Fixing one partner.}
+For a positive cell $P_i=s$, take a uniform input in it, with suffix chain entropies $e_j$ summing to $\log s$. A fixed partner $T\in\res$ reveals all input bits outside $T$ via the union. The entropy of those bits is at least $\sum_{j\notin T}e_j$. If at most $f$ different outputs are possible, then $\sum_{j\in T} e_j\ge(\log(s/f))_+$. Summed over partners this may not exceed $k\log s$.
+
+For partners in cell $l$ use $f=F_{i\lor l}$. When $i\lor l=l$, a partner of rank $v$ among the $P_l$ rows in increasing size order excludes the $v-1$ earlier rows as possible supersets. Use $f=F_l-v+1$ instead. This is the separate test \texttt{projection}. The entropy weights are common to all partners of the chosen input cell.
+
+\sect{Integer output multiplicities}
+For $u$ equiprobable ordered pairs and $f$ output rows, let $L(u,f)$ be a lower bound on $u$ times the entropy loss relative to $\log f$. For output multiplicities $c_j$ the exact loss is
+\[
+       u\log(f/u)+\sum_j c_j\log c_j .
+\]
+It is minimized when the integers $c_j$ differ by at most one. Take zero loss for zero pairs. A positive count with no available outputs is forbidden.
+
+\newpage
+For two copies of the same cell of size $s$, there is a stronger bound $L_=(s,f)$. The $s$ input rows have odd output counts, since their diagonal pairs contribute one each. The other $f-s$ counts are even. In the size order on input rows the first $j$ odd counts sum to at most $j^2$. To minimize the convex sum subject to these restrictions we may require the $j$th odd count to be at most $2j-1$. Indeed at the first violation $j$ transfer two units to the last earlier odd bin $i$ below its own cap. Every intervening prefix has slack at least two, and the transfer lowers the convex sum. The separate caps also imply the prefix bounds. Start the odd bins at one, the others at zero. Repeatedly add two to a least occupied eligible bin until the total is $s^2$. Increasing marginal costs prove optimality.
+
+\sect{Why the search can stop a partial assignment}
+Suppose a new bit splits $P_i$ into $w_i=P_i-x_i$ and $x_i$, with absence fraction $u_i=w_i/P_i$ for nonempty cells. Put $c=i\lor j$. The child capacities at $c$ are $f=w_c+\mathbf1_{c=B}$ and $g=F_c-f$. For an ordered pair of old cells put
+\[
+ A=w_iw_j,\qquad B'=x_ix_j,\qquad C=x_iw_j,\qquad E'=w_ix_j,\qquad W=P_iP_j.
+\]
+Define
+\begin{align*}
+ C_{ij}={}&W\log F_c-A\log f-(W-A)\log g\\
+ &-\tfrac\Phi2 W [u_i h(u_j)+u_j h(u_i)]\\
+ &+L(A,f)+L(B',g)+L(C,g)+L(E',g).
+\end{align*}
+For $i=j$ use $L_=$ on the two same-child terms. Each $C_{ij}$ is nonnegative. Indeed, the first line is $W$ times the cross entropy of $u_i u_j$ relative to $f/F_c$, at least $Wh(u_i u_j)$. Now use \eqref{eq:scalar}.
+
+A necessary condition for the refinement is
+\[
+ \sum_{i,j} C_{ij}+G\le
+ \sum_c Z_c\log F_c-\Phi q\sum_i P_i\log P_i,
+\]
+where $G$ is the child's suffix gain. To see this, apply \eqref{eq:prefix} with the gain and integer losses to the child. In summing the second line of $C_{ij}$ the multiplier of $\Phi\sum P_i h(u_i)$ is $\sum w_i\ge q$. This only weakens the necessary condition. The right side uses the parent's uncorrected budget so no losses are counted twice.
+
+The program assigns mask zero first, then positive cells in decreasing order of the number of one bits. The OR of two assigned masks is already determined, including when its cell has size zero. For each future mask reserve the minimum combined cost of its self-pair and its two pairings with zero. Other future terms may be discarded by nonnegativity. Each completed child is checked independently. An unresolved leaf stops the run with a nonzero exit code.
+
+\newpage
+\sect{Finite verification and scope}
+The checks use \texttt{finite.cpp}. Each pair below displays the number of completed profiles tested and the number accepted at the indicated depth. Profiles pruned partway through a split are excluded from the first count.
+\[
+\begin{array}{rr|rrrr}
+ n&m&2&3&4&5\\\hline
+13&91&53/44&7690/2615&39500/9494&0/0\\
+13&93&53/44&10335/3664&216401/60106&0/0\\
+15&103&64/54&11083/3412&56437/13169&0/0\\
+15&105&64/54&14869/4946&328342/98895&0/0\\
+15&107&78/65&26346/9394&2789354/969415&0/0
+\end{array}
+\]
+A final $0/0$ means the cost bounds exclude every fifth split before completion. For the 16-way split at $(15,107)$ the first three depths are common, and later counts are summed over disjoint branches. The logs cover all relevant odd $m$ up to $\basictop$ for $n=13,14$ and up to $\lastodd$ for $n\ge15$. The upper limit on $n$ is automatic from $m\ge2n+1$. A counterexample with an even number of members would yield a smaller one. This proves part (1) subject to the indicated ground-set inputs.
+
+\textit{Rounding.} The scale is $10^9$. For $1\le t\le16384$ the program computes a lower bound on the scaled logarithm and adds two units for an upper bound. Write $t=2^j u$ with $1\le u<2$. Use the first 18 terms of $2\sum_{i\ge0}z^{2i+1}/(2i+1)$ with $z=(u-1)/(u+1)\le1/3$ at scale $2^{50}$. The omitted tail is at most $2\cdot3^{-37}/(37(1-1/9))<2^{-50}$. With downward rounding, errors in $z,z^2$ are at most one and two units at that scale. Each computed odd power has error at most two units by induction, using $1+2/3+2/9<2$. One series thus loses at most 109 units. Combining at most 15 series and flooring at the output scale gives the stated enclosure. The two adjacent approximations $1.618033988$ and $1.618033989$ bracket $\Phi$. The coefficient in \eqref{eq:cost} is rounded down to $0.381966$. Intermediate products needing extra precision use signed 128-bit arithmetic.
+
+\sect{A uniform threshold from three coordinates}
+Here we give the argument for part (2). The appendix \texttt{Boundary.md} supplies further arithmetic details. Assume $m\le(3+\sqrt5)n$ and strict failure. We no longer use minimality. Set $a=q/N$, $e=1/N$. By the known small cases $n\ge13$, $m\ge51$, $N\ge25$. Since $m\le2N+1$, \eqref{eq:global} implies $a<0.77$. Since $n\le2q-N$ and $n\ge(\sqrt5-2)(N+1)$,
+\[
+ a\ge\tfrac12+\max\{(\sqrt5-2)(1+e)/2,13e/2\}>1/\Phi .
+\]
+Choose the same three maximal coordinates greedily as before. The two avoidance subfamilies have sizes at least $q+1$ and $N-2k\ge n$, respectively. Each has a nonempty member.
+
+\newpage
+\textit{Bounds on both restrictions.}
+Any union-closed family of $T\ge2$ rows has an element absent at most $\max(T/2,d_0(T))$ times, where
+\[
+ d_0(T)=\begin{cases}
+ \max(0.606T-5,\ 0.610T-7,\ 0.613T-17.5),&T\le50000,\\
+ 0.61804T-5.6,&T>50000 .
+ \end{cases}
+\]
+Indeed in a counterexample let $d$ be the smallest absence count, $b$ its residual size, $x=(d-1)/b$ and $r=d/T$. The residual output has absence probability $x^2$ at a maximum column, whereas a uniform member has probability $r$. Relative entropy and \eqref{eq:global} imply
+\[
+ \Phi x\log b+2(x^2-r)^2\le\log T.
+\]
+Since $25\le b\le T-14$, increasing $b$ to $T-14$ weakens this bound. With $d$ fixed the derivative in $x$ is $\Phi(\log b-1)+8x(x^2-r)>0$ by $x(1-x^2)\le2/(3\sqrt3)$. At $b=T-14$ the expression increases in $d\ge T/2$ up to $d=T-13$, since $x\ge r$ and $x^2-r\ge-1/4$. The first loop in \texttt{Boundary.cpp} verifies strict violation at $d_0(T)$ for $51\le T\le50000$. For larger $T$ even the first term gives
+\[
+ d\le 1+\frac{(T-14)\log T}{\Phi\log(T-14)}\le0.61804T-5.6
+\]
+using $\log(1+u)\le u$. For $T\le50$ invoke the small cases.
+
+\textit{A seven-variable inequality.}
+Let $t_J$ be the chance a uniform residual input avoids the bits of mask $J$, with bit values $1,2,4$. Then $t_0=1,t_1=a$, $t_2,t_4\ge a$ and $t_5\ge t_3$. Write $B(T)=\max(T/2,d_0(T))$. The first restriction has $Na+1$ rows with one discarded row containing the second bit, and the next restriction has no discarded rows. Hence
+\[
+ t_3\le e B(Na+1),\qquad t_7\le eB(Nt_3).
+\]
+The bound $0.61804T-5.6$ may also be used when the first branch applies and $T\ge85$ by the same logarithmic estimate. For $T<85$ the displayed maximum with $T/2$ remains valid as checked by comparing the affine terms or using the small cases.
+
+Set $p_i=P_i/N$, $z_i=Z_i/N^2$, $s_i=r_i/N$. By inclusion-exclusion $p=Mt$, $z=M(t^2)$, with $M_{iJ}=(-1)^{|i\cap J|}\mathbf1_{i\lor J=7}$ and componentwise squares. We have $s_7\le 2a-1-2e$, $s_3=s_5=s_6=e$, with other entries zero. By \eqref{eq:prefix} the following expression must be nonpositive:
+\begin{equation}\label{eq:box}
+ (\Phi a-1)\log N+\sum_i[\Phi a p_i\log p_i-z_i\log(p_i+s_i)] .
+\end{equation}
+\newpage
+\textit{Two nonnegative corrections.}
+For $N\ge35$ we have $k>0.23N\ge8$. Before each suffix reveal put $h'=N$ minus the number of distinct histories. Each split class of size $s$ has at most $s-1$ absent rows. Thus at least $(q-h')_+$ rows have deterministic absence. A bit splitting $d$ classes decreases $h'$ by $d\le k$, and contributes at least $0.529 d(q-h')_+$ at the scale of \eqref{eq:prefix}, by \eqref{eq:cost} or directly using $4(1-\Phi/2)\log2>0.529$. Initially $h'\ge N-8\ge q$ and finally $h'=0$. Let $v$ be the successive increases of $(q-h')_+$. They sum to $q$, with $v\le d\le k$. Therefore
+\[
+ \sum d(q-h')_+\ge(q^2-\textstyle\sum v^2)/2\ge k(q-k).
+\]
+The sorted pair $(k,q-k)$ majorizes the increments. Since $(1-a)(2a-1)\ge0.09$ on $[1/\Phi,0.77]$, we can add $0.529\cdot0.09$ to \eqref{eq:box} when $N\ge35$.
+
+For a non-top cell of size $s=P_i>0$ and $f=F_i\in\{s,s+1\}$, take two inputs from this cell. Their union is among the first $u=\floor{f/2}$ rows in size order with probability at most $(u/s)^2$. The uniform probability exceeds this upper bound by at least $1/4-3/(4s)$, by the four parity cases. The entropy loss is at least $2(1/4-3/(4s))_+^2\ge1/8-3/(4s)$. Multiply by $p_i^2$, sum over the seven non-top cells and use Cauchy--Schwarz. We may add $\max(0,(1-p_7)^2/56-3/(4N))$ to \eqref{eq:box}.
+
+\textit{Checking all sizes at once.}
+The certificate splits $N\in[25,\infty)$ into intervals with lower endpoint $N_0$, and the seven variables into boxes. If $a\ge a_0$ on a box, let $\phi_0$ be a lower approximation to $\Phi$ and $w$ a lower approximation to $\phi_0 a_0$. Replace $\log N$ by $\log N_0$ first, using $\Phi a\ge1$. Then replace $\Phi a$ by $w$ and retain a further lower bound $\phi_0(a-a_0)\log(N_0/8)$, since prefix entropy is at most $\log8$.
+
+For each cell take an upper bound $s$ for $s_i$. Subtract an arbitrary $Lp$ from $wp\log p-z\log(p+s)$. At each endpoint of the $z$ interval bound this convex function of $p$ from below by its tangent at a positive point. Minimize the tangent on the $p$ interval. Interpolate the two bounds linearly in $z$, then restore $Lp$. The resulting affine minorant in $p,z$ becomes a sum of separate univariate quadratics in $t_J$, each minimized at an endpoint or its vertex. Floating-point suggestions choose slopes and tangent points only. The signs use integer bounds. The run checked 158,358 boxes and excluded every branch, proving (2).
+\newpage
+\sect{A stronger bound for every counterexample}
+The following refinement uses the coupling inequalities in Jiang's preprint \cite{J}. The independent part of its certificate already works up to a residual size of $2^{50}$.
+
+\begin{thm}\label{th:sharp}
+Subject to Jiang's scalar certificate and the same small-case inputs as in Theorem~\ref{th:main}(2), every separating counterexample satisfies
+\[
+ m>\left(1+\frac{2\,000\,000}{468\,459}\right)n
+   =5.26931705869\ldots\,n.
+\]
+\end{thm}
+\noindent
+Put $\tau=2468459/4000000=0.61711475$. If the displayed inequality fails then $a=q/N\ge1/2+(\tau-1/2)(1+e)\ge\tau$. Again $a<0.77$. Use the same three coordinates, indexing and boxes as in the preceding proof. We give all changes below. The file \texttt{Sharp.md} describes the implementation in \texttt{Sharp.cpp}. Its name denotes the endpoint for this choice of $\tau$. No optimality among all methods is claimed.
+
+\textit{Stronger losses for the independent output.}
+Consider the diagonal pair in a non-top cell of residual size $s$ and full size $f\le s+1$. Order its outputs as before. Compare the rank law by relative entropy with the increasing probability vector $2j/[f(f+1)]$. The output rank $J$ is at least the maximum of two independent uniform input ranks in $[s]$. Coupling those ranks by rounding up two independent continuous uniforms on $(0,s)$ gives
+\[
+ \log f-H(J)\ge\log\frac{2}{f+1}+\mathbb E\log J
+ \ge\log\frac{2s}{f+1}-\frac12\ge0.193-\frac2s .
+\]
+The middle inequality integrates the density $2x$ of the larger of two uniforms on $(0,1)$. Summing and separating cell zero from the six intermediate cells gives the correction
+\[
+ D_1=0.193\left[p_0^2+\frac{(1-p_0-p_7)^2}{6}\right]-2e .
+\]
+Take $D_*$ to be the maximum of zero, $D_1$ and the previous diagonal lower bound.
+
+If $Np_0\ge2$, choose a fourth coordinate most frequent in the all-zero group. Suppose its frequency fraction there is at least $\beta$. For the independent output the zero-cell argument on page 5, now restricted to pairs with intermediate cells, gives an additional loss
+\[
+ D_2=\frac{4p_0}{1-p_0-p_7}
+ \left[\beta\{a-p_7-(1-\beta)p_0\}-3e\right]_+^2 .
+\]
+Indeed the total normalized absence mass on intermediate cells is at least $a-p_7-(1-\beta)p_0$. Each of the three extra discarded rows costs at most $e$ in the gap before squaring. Use zero if the denominator vanishes or the fourth bit is unavailable. This loss needs only the correct conditional output probability for this one bit given the two prefix masks.
+
+\newpage
+\textit{The finite band.}
+For $25\le N\le2^{50}$ take $\beta=0.38196$, which follows from \eqref{eq:scalar} on the whole zero group. Use the independent computation with both losses. The deterministic gain for $N\ge35$ becomes $0.529\cdot0.089$, since $(1-a)(2a-1)\ge0.089$ on $[\tau,0.77]$. On an interval $[N_0,N_1]$ a negative coefficient $w-1$ in the rounded bound uses $\log N_1$ in place of $\log N_0$. The rest of the box argument applies without requiring $\Phi a\ge1$. This band used 157,795 boxes.
+
+\textit{The unbounded band.}
+Jiang's reduction in Sections 3 and 5 of \cite{J} uses an independent pair with weight $w_0=0.8102221$ and a pair generated from shared randomness with weight $1-w_0$. In either rule each individual sample has the prescribed law $X$. For each bit $i$ the weighted average of the output entropies conditional on both histories, averaged over those histories, is at least
+\[
+             \tau^{-1}\Pr(X_i=0) H(X_i\mid X_{<i}).
+\]
+Specifically, in the coupled rule the histories are conditionally independent and identically distributed given the past shared randomness. Inequality (K) and conditional Jensen give the lower bound $(\mathbb E\psi(S))^2$ with $S$ the input conditional absence probability. Inequality (M) combines this with the independent rule. Only the output support bound uses union closure. In particular a whole union-closed family has a column of frequency at least $1-\tau$, so take $\beta=1-\tau$ and bound the two smaller restrictions' missing fractions by $\tau$.
+
+Generate the first four bits independently across the two samples in both rules. The same argument applies from bit five onwards because the earlier independent draws may be included among the private random variables. If the zero group is too small, generate only three independent bits. On bit four, with overall absence $x$, the replacement of $\tau^{-1}$ by $\Phi$ costs at most
+\[
+ (\tau^{-1}-\Phi)xh(x)\le
+ (\tau^{-1}-\Phi)\frac{(\log 3)^2}{4\log 2}<0.0011,
+\]
+by the tangent $h(x)\le\log 3-x\log2$. Both outputs use the same prefix laws, and both earn $D_2$ since the fourth bit is independent. Only the independent output earns the diagonal correction in this estimate.
+
+Consequently replace $\Phi$ in \eqref{eq:box} by $1/\tau$, add $0.81 D_*+D_2-0.0011$, and omit the deterministic correction. The exact coefficient of $\log N$ is nonnegative. Thus $\log N$ can first be replaced by $50\log2$ for all $N\ge 2^{50}$. The check used 62,852 boxes. Both bands exclude every branch. This proves Theorem~\ref{th:sharp} with the stated inputs. Jiang's auxiliary certificate is external. An alternative check, \texttt{Slim.cpp}, replaces the initial one-bit test with an elementary missing-count bound and extends the independent range to $N\le 2^{54}$.
+
+\newpage
+\sect{A second layer of large avoiding sets}
+We now prove the asymptotic assertion (3) of Theorem~\ref{th:main}. Here $k$ can be relaxed to $\floor{(m-1)/2}-n$ and $q=N-k=\floor{m/2}$. Let $b$ be the number of labels $v$ for which there is a pair $T_v,T_v\cup\{v\}$ in $\res$ with $v\notin T_v$. Choose one such edge for each label. Set $\lambda=\Phi/2$ and $Z_*=N-(1-\lambda)b$. We show
+\begin{equation}\label{eq:second}
+ \log m\ge\frac{\Phi q}{Z_*}\log Z_*-
+ \frac{(2-\Phi)\lambda}{Z_*}\log N-2\log2.
+\end{equation}
+
+For each maximal column $i$ and each chosen edge avoiding $i$, let $M_{iv}$ be the largest row avoiding $i,v$. It exists by the lower endpoint. Only $M_i$ in $\spc$ avoids $i$, and $M_i$ contains $v$ by the upper endpoint. Thus $M_{iv}\in\res$. For fixed $i$ these rows are distinct for different labels $v$, since their edges distinguish the columns in the section avoiding $i$. Write $G$ for the collection of all such $M_{iv}$.
+
+For any probability weights $w$ on maximal columns set $L(T)=\sum_{i\notin T}w_i$. There is a fixed $A\subseteq\res$ of size $b$ with
+\begin{equation}\label{eq:forest}
+ \sum_{T\in A}L(T)\le 1+b\max_{M\in G}L(M)
+\end{equation}
+simultaneously for every $w$, with the empty maximum zero. If $|G|\ge b$ choose $b$ of its members. Otherwise the selected edges form a forest, since a cube cycle repeats a label. Root each tree and assign each edge its child, giving $b$ distinct endpoints. Replacing a lower endpoint by an upper one only reduces $L$. Hence
+\[
+ \sum_{T\in A}L(T)\le\sum_v L(T_v)
+ \le 1+\sum_i w_i|\{M\in G:i\notin M\}|=1+\sum_{M\in G}L(M).
+\]
+For each $i$ only the label $v=i$ could fail to give a distinct $M_{iv}$ in the middle step.
+
+Put weight $\lambda$ on each row of $A$, one on each other residual row, and normalize by $Z_*$. For an input $X$ of this law let $e_j$ be its chain entropies in a fixed order, $H=\sum e_j$, $R_j=\Pr(X_j=0)$. Assign each $j$ to a maximal column $i(j)\ge j$ and put $w_i=\sum_{j:i(j)=i}e_j/H$. Then $L(T)H\le\sum_{j\notin T}e_j$. By \eqref{eq:forest}, writing $u=\max_{M\in G}L(M)$,
+\[
+ \sum_j R_j e_j\ge H\sum_i w_iR_i
+ \ge \frac{H}{Z_*}\{q-(1-\lambda)(1+bu)\}.
+\]
+
+\newpage
+Choose a maximizing row $M\in G$ if one exists. Every residual row missing the defining two labels lies in $M$. Thus $p=\Pr(X\subseteq M)\ge\lambda(N-2k)/Z_*\ge\lambda b/Z_*$. Condition each of two independent inputs on its own containment indicator. The conditional chain entropies $e'_j$ satisfy $e'_j\le e_j$ and $\sum_j(e_j-e'_j)\le\log 2$. For $j\notin M$ the conditional absence probability is one with probability at least $p$. The endpoint slack in \eqref{eq:scalar}, in both orders, gives
+\begin{align*}
+ \log m&\ge\Phi\sum_j R_j e'_j+(2-\Phi)p\sum_{j\notin M}e'_j\\
+ &\ge\Phi\sum_j R_j e_j+(2-\Phi)p uH-2\log2.
+\end{align*}
+If $G$ is empty use the unconditioned inequality with $u=0$. Since $\Phi(1-\lambda)=(2-\Phi)\lambda$, the terms in $u$ cancel. Now $\log Z_*\le H\le\log N$, proving \eqref{eq:second}. As $Z_*\ge\lambda N$ and $N\ge\floor{m/2}$, division by $\log m$ gives $Z_*\ge\Phi m/2-o(m)$. Substitution yields
+\[
+ m\ge \frac{n}{1-\lambda}+b-o(m)=(3+\sqrt5)n+b-o(m).
+\]
+In particular the all-directions hypothesis of the stronger asymptotic estimate is automatic under Lemma~\ref{lem:edge}. For arbitrary families the edge hypothesis is additional. The supplementary notes \texttt{edge\_mixture.md} and \texttt{edge\_conditioned.md} develop a stronger asymptotic estimate, $\liminf m/n>7.1$ when $b=n$, by conditioning on the directions of selected edges. This claim is separate from the uniform theorem.
+
+\sect{A restriction at fifteen elements}
+The supplementary note \texttt{Fibers15.md} gives a separate argument using weighted set sizes. On fifteen elements, if a counterexample has no nonempty set of size less than six, form the graph on its six-sets joining two whose intersection has size five. This graph must have edges, and no one vertex meets them all.
+
+The proof fixes a smallest nonempty set $A$ and groups rows by their intersections with the complement of $A$. Every nonempty group induces a union-closed family on $A$ containing $A$. At $|A|=7$ use weights 10 on $A$ and 8 outside. Counting pairs of rows in each group by the size of their union proves the required weighted average. At $|A|=6$ use weights 3 and 2. Under the excluded graph condition there can be groups of negative score, but every pair of such groups forces positive score in the group indexed by their union. The local checks in \texttt{fibers15.py} enumerate only families on six elements. This argument leaves the smaller ranks and the remaining six-set configurations open.
+
+\sect{Where the full problem remains}
+A fixed positive upper cutoff on Boolean cube density, or a superlinear bound in the number of distinct columns, would settle the full conjecture by the first reduction. The distinguished rows account for a vanishing proportion when $m/n$ grows unboundedly. The second layer above only adds $b\le n$ rows to the estimate. An argument extending this method to that regime would have to explain how to obtain gains on a larger collection or use a different quantity.
+
+\newpage
+\sect{Reproduction and references}
+For the main finite result, compile \texttt{finite.cpp} with a C++17 compiler supporting signed 128-bit integers. Run the commands below from the source directory. The first two numerical arguments specify an inclusive column range. The next two give a range of odd cardinalities, followed by the depth. Every successful run must end with its own \texttt{PASS} record.
+\begin{verbatim}
+g++ -O3 -std=c++17 finite.cpp -o finite
+./finite 13 14 27 93 5
+./finite 15 53 31 105 5
+./finite 16 54 107 107 5
+python3 parallel.py 15 107 -j 4 --parts 16
+\end{verbatim}
+For the independent sparse test and the six-point check, run
+\begin{verbatim}
+g++ -std=c++17 -O3 -fsanitize=undefined \
+    -fno-sanitize-recover=all Boundary.cpp -o boundary
+./boundary
+g++ -O3 -std=c++17 Sharp.cpp -o sharp
+./sharp
+python3 fibers15.py
+\end{verbatim}
+The included logs record the outputs. For distributed runs the manifest and receipts should be kept with the source. The optional integer programming model is a separate way to search for realizations of specific profiles. No solver's infeasibility assertion is used in the proofs here.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}
+\bibitem{CL} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture}, 2022. \href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}, Corollary 3.2.
+\bibitem{J} Y. Jiang, \emph{Entropy bounds and global couplings for union-closed families}, 2026. \href{https://arxiv.org/abs/2609.08291}{arXiv:2609.08291}, Sections 3 and 5.
+\bibitem{Hu} Y. Hu, \emph{On the Union-Closed Sets Conjecture}, 2017. \href{https://arxiv.org/abs/1706.06167}{arXiv:1706.06167}, Theorems 1 and 2.
+\bibitem{VZ} B. Vučković and M. Živković, \emph{The 12-Element Case of Frankl's Conjecture}, \emph{IPSI BgD Transactions on Internet Research} 13 (2017), no. 1, 65--71.
+\bibitem{KT} J. Koňařík and J. Teska, \href{https://www.dml.cz/manakin/handle/10338.dmlcz/152929}{\emph{Franklova hypotéza}}, \emph{Pokroky matematiky, fyziky a astronomie} 70 (2025), no. 1, 1--10, especially pp. 6--8. See also J. Koňařík's \href{https://dspace.zcu.cz/items/603f1fe0-eb71-4a91-b6e5-be0af5d82396}{2024 thesis} reporting joint work with J. Chrastinová, A. Kabela and J. Teska.
+\bibitem{BB} D. Bhattacharjee and U. Bhattacharya, \href{https://doi.org/10.5281/zenodo.23645724}{\emph{Attaining the entropy limit for union-closed families}}, version 1.2.1, 2026, manuscript and verification software.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -1,0 +1,15 @@
+{
+  "threshold": "17/48",
+  "status": "passed",
+  "positive_margins": {
+    "size_6": "5939/10530",
+    "size_8": "20771/15795",
+    "size_10_squared": "1207/33800",
+    "two_sets": "3014/5265",
+    "common_triple": "1663/1053",
+    "five_set": "277/351",
+    "small_R": "4457/171000",
+    "final": "6816581/108000000000"
+  },
+  "triangle_grid_points": 66049
+}

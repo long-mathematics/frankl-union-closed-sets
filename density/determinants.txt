@@ -1,0 +1,10 @@
+Up-set estimates for dimensions 5 through 7 passed
+Five-cycle {"N": 17, "d": 10, "R": 402653184, "threshold": 410338673, "gram": "466386229239929/5997984525582336", "score": "2291355544255771177/5997984525582336"}
+Unlabeled 1 {"hadamard_equal": 1, "total": 1, "unweighted_fail": 0, "weighted_equal": 1, "weighted_fail": 0}
+Unlabeled 2 {"hadamard_equal": 3, "total": 3, "unweighted_fail": 0, "weighted_equal": 2, "weighted_fail": 0}
+Unlabeled 3 {"hadamard_equal": 9, "total": 14, "unweighted_fail": 0, "weighted_equal": 3, "weighted_fail": 0}
+Unlabeled 4 {"hadamard_equal": 31, "total": 165, "unweighted_fail": 0, "weighted_equal": 5, "weighted_fail": 0}
+Unlabeled 5 {"hadamard_equal": 117, "total": 14480, "unweighted_fail": 1, "weighted_equal": 7, "weighted_fail": 0}
+Cyclic 6 {"hadamard_equal": 4, "total": 99, "unweighted_fail": 0, "weighted_equal": 4, "weighted_fail": 0}
+Cyclic 7 {"hadamard_equal": 2, "total": 389, "unweighted_fail": 3, "weighted_equal": 2, "weighted_fail": 0}
+Cyclic 8 {"hadamard_equal": 4, "total": 28527, "unweighted_fail": 4, "weighted_equal": 4, "weighted_fail": 0}

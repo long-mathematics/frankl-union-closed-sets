@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,top=.96in,bottom=.94in,left=1.10in,right=1.10in,headheight=14pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{173752}
+\definecolor{teal}{HTML}{09685E}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Frankl's conjecture at density 91/256}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}UNION-CLOSED FAMILIES}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}RESEARCH DRAFT \quad 10 DECEMBER 2026}
+\fancyfoot[C]{\small\color{ink}\thepage}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ff}{\widehat f}
+\newcommand{\sect}[1]{\subsection*{\color{teal}#1}}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{1em}
+\raggedbottom
+\begin{document}
+\noindent{\LARGE\bfseries\color{ink} Frankl's conjecture at density 91/256}\par
+\smallskip
+\noindent{\large Antipodal sets, quadratic rounding and parity}\par
+\medskip
+\noindent\textbf{Status.} Proof draft for independent review. The argument gives an explicit density threshold. It leaves the unrestricted conjecture open.
+
+\begin{thm}\label{main}
+Let $\F$ be a finite union-closed family with nonempty union $[n]$. If
+$|\F|\ge (91/256)2^n$, some element belongs to at least half the members.
+\end{thm}
+Karpas proved a density threshold of $1/2-c$ for an absolute $c>0$ \cite{K}. The argument below uses his cover bound and a separate sharp isoperimetric theorem of Ellis and Leader \cite{EL}. The key is to apply the latter twice, to the intersection and union of a set with its antipode. We then use the parity of an integer-valued quadratic to show that the odd levels cannot carry too much Fourier mass.
+
+\sect{1. A Boolean inequality}
+Use the uniform measure on $\{-1,1\}^n$. For $f$ with values in $\{-1,1\}$ let $\ff(S)=\E[f(x)\prod_{i\in S}x_i]$ and let
+\[
+ I(f)=\sum_i\Pr(f(x)\ne f(x^{\oplus i}))=\sum_S |S|\ff(S)^2,\qquad
+ B=\sum_i|\ff(\{i\})|.
+\]
+Here $x^{\oplus i}$ reverses bit $i$. For a set $A$, we use $I(A)=I(2\mathbf1_A-1)$, the number of edges leaving $A$ divided by $2^{n-1}$.
+\begin{thm}\label{bool}
+If $0<|\E f|\le 37/128$ and $I(f)+B\le2$, then $I(f)=2$ and $B=0$.
+\end{thm}
+\noindent\textit{Proof of Theorem 2, first part.}
+Negating $f$ if necessary, take $\E f=-m$ with $0<m\le37/128$. Write $a_i=|\ff(\{i\})|$. Parseval and the hypothesis give
+\begin{equation}\label{tail}
+ \sum_{|S|\ge3}(|S|-2)\ff(S)^2+\sum_i a_i(1-a_i)\le2m^2.
+\end{equation}
+Each $a_i\le1-m$ by conditioning on bit $i$, hence $mB\le 2m^2$ and $B\le2m\le37/64$. As $B(1-B)\le 2m^2\le 2(37/128)^2$, we have $B<1/2$ (the interval $[1/2,37/64]$ is excluded). Consequently
+\begin{equation}\label{nu}
+ \nu:=\Pr(f(x)\ne f(-x))=\sum_{|S|\ \mathrm{odd}}\ff(S)^2\le2m^2.
+\end{equation}
+Indeed $a_i^2\le a_i(1-a_i)$, and the equality follows by taking the squared norm of $(f(x)-f(-x))/2$.
+
+Put $A=\{f=1\}$ and $-A=\{-x:x\in A\}$. Both $C=A\cap(-A)$ and $D=A\cup(-A)$ are antipodal. Their respective densities are
+\[
+ c=\frac{1-m-\nu}{2},\qquad d=\frac{1-m+\nu}{2}.
+\]
+Thus $0\le c\le d\le1/2$. Edge boundary is submodular, as is seen on each edge separately. Hence
+\begin{equation}\label{sub}
+ 2I(f)= I(A)+I(-A)\ \ge\ I(C)+I(D).
+\end{equation}
+We will show that the right side is at least $4$, forcing $I(f)=2$ and $B=0$.
+
+\newpage
+\sect{2. Rounding the even part}
+The next two sections prove the strengthened estimate
+\begin{equation}\label{improved}
+                          \nu\le1/8 .
+\end{equation}
+Suppose instead that $\nu>1/8$. Then $1/4<m\le37/128$ by \eqref{nu}. The even part $G(x)=(f(x)+f(-x))/2$ is integer-valued. Its even Fourier coefficients are those of $f$, and its odd coefficients vanish. Subtracting $\nu$ from \eqref{tail} and using $a_i(1-2a_i)\ge0$ gives
+\begin{equation}\label{R}
+ R=R(G):=\sum_{\substack{|S|\ge4\\|S|\ {\rm even}}}
+           \frac{|S|-2}{2}\ff(S)^2\le m^2-\nu/2<R_*:=345/16384 .
+\end{equation}
+
+\noindent\textbf{Rounding estimates.} The following facts apply to any integer-valued even function $G$. For each unordered pair $e$ write $\epsilon_e$ for the distance of $\widehat G(e)$ to the nearest multiple of $1/4$. The mixed derivative $D_eG=(G_{++}-G_{+-}-G_{-+}+G_{--})/4$, formed by fixing the two bits, takes values on this grid. Its mean is $\widehat G(e)$. Parseval gives
+\begin{equation}\label{var}
+ r_e:=\sum_{S\supsetneq e}\widehat G(S)^2
+   =\operatorname{Var}(D_eG)\ge\epsilon_e(1/4-\epsilon_e).
+\end{equation}
+Indeed the product of the differences from the two grid points bracketing the mean is nonnegative. For $W=\sum_e\epsilon_e^2$ and any $b\le1/8$ with $\epsilon_e\le b$ for all $e$, we have
+\begin{equation}\label{w}
+ W\le\sum_{|S|\ge4}\widehat G(S)^2
+ \sum_{e\subset S}\frac{\epsilon_e}{1/4-\epsilon_e}
+ \le\frac{R\sqrt{6W}}{1/4-b}.
+\end{equation}
+Use \eqref{var}, then Cauchy--Schwarz and $\sqrt{\binom{k}{2}}\le(k-2)\sqrt6/2$ for $k\ge4$. In particular if $R\le b(1/4-b)$, then \eqref{var} ensures $\epsilon_e\le b$ and \eqref{w} gives $W\le6b^2$.
+
+Round the constant and quadratic coefficients of $G$ to the nearest quarter and discard the remaining terms. For the resulting $Q$, writing $\tau$ for the distance of $\E G$ to the nearest quarter, we have
+\begin{equation}\label{error}
+                 \E(G-Q)^2\le \tau^2+W+R.
+\end{equation}
+If the left side is less than $1/16$, then $Q$ is integer-valued. Indeed in bits $z_i=(1-x_i)/2$ the polynomial $4Q$ modulo four is a constant plus a linear form with even coefficients. An odd constant costs at least $1/16$ everywhere. An even constant gives either integers everywhere or strict half-integers on at least half the cube. If $Q$ is integer-valued then $\E(G-Q)^2\ge|\E(G-Q)|=\tau$.
+
+\noindent\textbf{A parity bound for the original $G$.} We claim
+\begin{equation}\label{par}
+                       \E(G-Q)^2\ge 1/4-\nu .
+\end{equation}
+If $Q$ is integral, its polynomial in the $z_i$ has integral coefficients. Thus the probability that $Q$ is even is zero or at least $1/4$, since $1+Q$ modulo two has degree at most two. For a nonzero binary polynomial, fix all bits outside a monomial of maximal degree. Its coefficient stays nonzero, so some assignment of the remaining bits gives one.
+\newpage
+Here $\Pr(G\text{ even})=\nu\in(1/8,1/4)$, proving \eqref{par} for integral $Q$. Strict half-integers on at least half the cube cost at least $1/8$. In the remaining case $4Q$ is odd. Its residue modulo four is $\sigma\chi_L$ for some sign $\sigma$ and character $\chi_L(x)=\prod_{i\in L} x_i$, by the preceding linear form. The nearest integer $Q_0=Q-\sigma\chi_L/4$ still has degree at most two modulo two in the $z_i$. Indeed its coefficients are integers by Boolean inversion, and terms of degree $k\ge3$ from $\chi_L/4$ are multiples of $2^{k-2}$. Hence
+\[
+ \E(G-Q)^2\ge1/16+\tfrac12\Pr(G\ne Q_0)
+ \ge1/16+\tfrac12(1/4-\nu)\ge1/4-\nu .
+\]
+Together \eqref{R}, \eqref{error} and \eqref{par} imply
+\begin{equation}\label{lower}
+ W\ge1/4-2(37/128)^2-(5/128)^2+R
+       =1333/16384+R .
+\end{equation}
+
+\sect{3. Quartic coefficients and the sum of the rounding errors}
+All finite decimals are exact. We first show $|\widehat G(S)|\le.093$ for $|S|=4$. If $x=|\widehat G(S)|>.093$, subtract from $G$ the indicator that all four bits of $S$ agree, multiplied by the sign of $\widehat G(S)$. This indicator has coefficient $1/8$ at each even subset of $S$ and zero elsewhere. The new even function $G'$ is integral with
+\[
+ R'=R(G')=R-x/4+1/64<.01344,\qquad \tau'=3/8-m.
+\]
+When $m\ge.28$, \eqref{w} with $b=.079$ and \eqref{error} give squared error at most $.095^2+6(.079)^2+.01344<1/16$. When $m<.28$, use $R'<.28^2-1/16-.093/4+1/64=.008275$, $b=.04$ and $\tau'\le1/8$ for the same conclusion. But then the error is at least $\tau'\ge11/128>1/16$. This proves the claimed bound.
+
+Put $M=.093^2$. We next prove
+\begin{equation}\label{gram}
+                     \sum_e r_e^2\le 3R^2+3MR.
+\end{equation}
+For an even set $S$ of size $k\ge4$, let $v_S(e)=2\mathbf1_{\{e\subset S\}}/(k-2)$ and $w_S=(k-2)\widehat G(S)^2/2$. Thus $r=\sum_S w_S v_S$ and $\sum_S w_S=R$. Distinct vectors have inner product at most three. In fact if $k\le l$ are the two sizes, the product is $4\binom{|S\cap T|}2/((k-2)(l-2))$. For $l=k$ use $|S\cap T|\le k-1$, and for $l>k$ use $l\ge k+2$. Squared norms are six for $k=4$ and at most $15/4$ for $k\ge6$. In the first case $w_S\le M$, and in the second $w_S\le R_*<4M$. The excess over $3R^2$ is therefore at most $3M\sum_S w_S$.
+
+For disjoint pairs $e,e'$ we have $r_e+r_{e'}\le R+M$, since only the quartic on $e\cup e'$ can be counted twice with weight below two. Thus pairs with $r_e>.01486$ pairwise intersect, as $R_*+M<2(.01486)$. Such a graph is a star or a triangle. At most four such edges occur, since $\sum_{j\ne i}r_{\{i,j\}}\le3R$ by $k-1\le3(k-2)/2$ for $k\ge4$.
+\newpage
+If $r_e\le.01486$, \eqref{var} gives $\epsilon_e\le.0974$ and $\epsilon_e^2\le43r_e^2$, since $43(.25-.0974)^2>1$. In general
+\[
+ \epsilon_e^2-43r_e^2
+ \le \epsilon_e^2\big(1-43(1/4-\epsilon_e)^2\big)
+ \le 1/64-43/4096 .
+\]
+For the last step the expression is increasing wherever its second factor is positive. Summing and using \eqref{gram} gives
+\[
+ W\le129R(R+M)+4(1/64-43/4096)<1333/16384+R.
+\]
+The last comparison follows by convexity and substitution of $R=0,R_*$. At $R_*$ the upper bound is below $.10121$ and the right side exceeds $.1024$. This contradicts \eqref{lower} and proves \eqref{improved}.
+
+\sect{4. The boundary estimate}
+Let $F(x)$ denote the influence of the initial binary segment of density $x$ in a cube of sufficiently large dimension, for dyadic $x$. This is unchanged by adding free bits. Splitting by the leading bit gives
+\[
+ F(x)=2x+\tfrac12 F(2x)\quad(0\le x\le1/2),\qquad F(1-x)=F(x).
+\]
+Ellis and Leader \cite[Theorem 2]{EL} show that any antipodal set of density $x\le1/2$ has influence at least
+\[
+                              g(x)=2x+F(x).
+\]
+For clarity, their minimizing family is the union of a binary segment of density $x/2$ and its antipode. The segments fix the first two leading bits oppositely, so there are no edges between them. Their combined influence is $2F(x/2)=2x+F(x)$.
+
+Iterating the recursion gives the continuous extension
+\[
+ F(x)=\sum_{j\ge0}2^{1-j}\operatorname{dist}(2^jx,\mathbb Z).
+\]
+This is twice the Takagi function. We have $g(x)\ge2$ for $1/3\le x\le1/2$. Indeed, extend $g(y)=2y+F(y)$ to $[0,1]$. For $y\ge1/2$ the first term gives $F(y)\ge2(1-y)$. For $1/3\le x\le1/2$, two iterations give $g(x)-2=(g(4x-1)-2)/4$. Iterate until reaching $[1/2,1]$, treating the fixed point $1/3$ directly.
+
+If $c\ge1/3$ we are done. Otherwise $c+d\ge91/128$ and $d-c\le1/8$ by \eqref{improved}, so
+\[
+ 75/256\le c\le86/256,\qquad 182/256-c\le d\le c+32/256 .
+\]
+Use only the first eight terms of the series, giving a piecewise linear lower bound $g_8$ for $g$ with breakpoints on the grid of step $1/256$. All vertices of this region cut by the two coordinate grids are grid points, since the two oblique lines meet at $(75,107)/256$. Put
+\[
+ H(i)=256g_8(i/256)=2i+2\sum_{k=1}^8\min(i\bmod 2^k,\,2^k-(i\bmod 2^k)).
+\]
+For $L(i)=\min_{182-i\le j\le i+32} H(j)$ the whole check is as follows.
+\[
+\small\begin{array}{c|rrrrrrrrrrrr}
+ i&75&76&77&78&79&80&81&82&83&84&85&86\\ \hline
+ H(i)&470&472&478&480&482&480&490&496&502&504&510&512\\
+ L(i)&554&552&550&544&544&544&542&536&534&528&522&512
+\end{array}
+\]
+Each column sums to at least $1024$. Hence $g(c)+g(d)\ge4$ by linear interpolation on every grid cell intersected with the region. This proves Theorem~\ref{bool} by \eqref{sub}.\hfill$\square$
+\newpage
+\sect{5. Application to union closure}
+We may adjoin $\varnothing$, since this only makes the conclusion stronger. For $n=1$ the result is immediate. Let $\cH$ consist of the complements of members of $\F$, use $x_i=1$ for membership, put $f=2\mathbf1_{\cH}-1$, and write $\beta=|\cH|/2^n$. In a counterexample all $b_i=\ff(\{i\})$ are positive.
+
+Let $I_i^+,I_i^-$ be the fractions of $i$-edges on which $f$ rises or falls in the increasing direction. Then $b_i=I_i^+-I_i^-$, so $I(f)+B=2\sum_i I_i^+$. Each missing set in $\cH$ has at most one immediate superset in $\cH$ by intersection closure. Under complementation the missing sets with such a superset are precisely the upper shadow of $\F$ outside $\F$. By Karpas \cite[Theorem 1.3]{K} there are at most $2^{n-1}$ of these. It follows that
+\[
+                  I(f)+B\le \min\{2,4(1-\beta)\}.
+\]
+For $91/256\le\beta<1/2$, Theorem~\ref{bool} forces $B=0$, impossible. For $\beta\ge1/2$, Parseval gives $I(f)+B\ge8\beta(1-\beta)+\sum_i b_i(1-b_i)>4(1-\beta)$, since all $b_i>0$ and none equals one for $n\ge2$. This proves Theorem~\ref{main}.\hfill$\square$
+
+\sect{6. What persists below the threshold?}
+The cover bound is independent of the density. For a putative counterexample, orient all coordinates as in Section 5 and keep the actual sign of the Boolean function. With $m=1-2\beta>0$ one still has \eqref{tail} and $B\le2m$. The proof uses $B<1/2$ only to remove the singleton contribution in passing to \eqref{nu} and \eqref{R}. For example, the same removal works throughout $0<m<1/3$, since no $a_i$ can lie in $[1/2,1-m]$ when $m(1-m)>2m^2$.
+
+The scalar boundary comparison alone has a genuine limitation. Consider the feasible parameters $c=1/4$, $d=5/12$ at density $1/3$. They have $m=1/3$ and $\nu=1/6<2m^2$, but $g(c)+g(d)=3/2+13/6<4$. These numbers merely test a relaxation. No set family is asserted to realize them. Even after imposing $\nu\le1/8$, the values $c=9/32$, $d=13/32$ give $g(c)+g(d)<4$. Further progress must either retain other information about the two antipodal sets or sharpen the arithmetic estimates.
+
+For a check on the end cases, at density $1/4$ a Boolean set defined by equality of the first three bits has zero singleton coefficients and influence $3/2$. Thus the unconditional Boolean inequality of Theorem~\ref{bool} cannot extend to every density. The underlying union-closed example satisfies Frankl with equality.
+\vspace{-5pt}
+\begingroup\small
+\begin{thebibliography}{2}
+\setlength{\itemsep}{0pt}
+\bibitem{EL} D. Ellis and I. Leader, \href{https://arxiv.org/abs/1609.04270}{\emph{An isoperimetric inequality for antipodal subsets of the discrete cube}}, Theorem 2.
+\bibitem{K} I. Karpas, \href{https://arxiv.org/abs/1708.01434}{\emph{Two results on union-closed families}}, Theorems 1.3 and 1.4.
+\end{thebibliography}
+\endgroup
+\end{document}

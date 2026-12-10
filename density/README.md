@@ -1,0 +1,40 @@
+# Boolean cube density, determinants and union roots
+
+The [density manuscript](frankl_density.pdf) gives a proof draft of Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
+
+$$
+|\mathcal F|\ge \frac{17}{48}\,2^n.
+$$
+
+The argument controls the odd Fourier levels by rounding the even part of a Boolean function to a quadratic polynomial. It applies antipodal isoperimetry to both the intersection and the union of a set with its antipode. The two external inputs are [Karpas, Theorem 1.3](https://arxiv.org/abs/1708.01434) and [Ellis and Leader, Theorem 2](https://arxiv.org/abs/1609.04270). The final inequality follows by recursion on a continuous triangle. No enumeration is needed for this proof.
+
+The [source](frankl_density.tex) and the [alternate proof at density 91/256](alternate/proof91.pdf) ([source](alternate/proof91.tex)) are available for independent review. The alternate proof uses a finite interpolation table. For related work see the [December 2026 dense-family argument and review](https://www.gokhanmergen.com/agentic-information-theory/problems/union-closed-sets-conjecture.html).
+
+## Determinants and union roots
+
+Write $N=|\mathcal F|$ and let $d$ be the largest number of members containing a single element. The following notes assume $\varnothing\in\mathcal F$.
+
+* [Determinants, union entropy and finite convolution roots](frankl_determinants_and_union_roots.md) defines a Gram determinant $\Delta$ using the Möbius function and the sizes of the fibers of union. The upper bound $\Delta\le1$ holds at all densities. The proposed lower bound $\Delta\ge N^{N-2d}$ would imply Frankl’s conjecture. The note establishes it for up-sets with the empty set added. A five-cycle defeats the simpler unweighted estimate.
+* [The half-density argument](frankl_determinant_half_cube.md) proves the determinant lower bound for $N\ge2^{n-1}$. The general lower bound remains open.
+* [Uniform union roots](frankl_uniform_union_roots.md) studies when the union of $k$ independent samples from a common law is uniform on the family. For $k\ge3$ this forces each atomistic principal ideal to be Boolean. Sections 9–12 develop the consequences for pairs of ideals. The separate construction in Part I concerns the frequency of an entire minimal member and requires independent review.
+
+## Reproduce the checks
+
+Run these commands in this directory with Bash, Python 3.10 or newer, and GCC with C++17. Leave Python assertions enabled. Each comparison is silent on success.
+
+```bash
+set -euo pipefail
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+python3 verify_density.py | diff -u density_checks.json -
+python3 alternate/verify91.py | diff -u alternate/proof91checks.json -
+g++ -std=c++17 -O3 check_boolean_5.cpp -o "$work/check_boolean_5"
+"$work/check_boolean_5" | diff -u boolean_5.csv -
+python3 frankl_determinant_check.py --cyclic | diff -u determinants.txt -
+```
+
+* [Exact arithmetic](verify_density.py) checks the constants and tests the recursion at [66,049 rational grid points](density_checks.json). The grid is a regression test. The [alternate verifier](alternate/verify91.py) reproduces the [finite table](alternate/proof91checks.json).
+* [Five-bit enumeration](check_boolean_5.cpp) checks all 1,610,324,760 functions in the mean range of Theorem 2 up to negating the output. The [counts](boolean_5.csv) use 16 times the sum of influence and absolute singleton coefficients. All 720 equality cases have vanishing singleton coefficients.
+* [The determinant checker](frankl_determinant_check.py) enumerates families up to relabeling through five points, then families invariant under a fixed cycle on six, seven and eight points. The [census](determinants.txt) records zero failures of the proposed weighted inequality in those classes. Omitting `--cyclic` runs only the first seven output lines.
+
+To rebuild the two manuscripts with Tectonic, run `tectonic frankl_density.tex` and `(cd alternate && tectonic proof91.tex)`.
