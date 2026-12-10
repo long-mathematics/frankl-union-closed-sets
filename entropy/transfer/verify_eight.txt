@@ -1,0 +1,2 @@
+2950 endpoint or stationary values, maximum 118417429459/500000000000
+PASS. Frequency coefficient > .25144, linear correction > 9.5215

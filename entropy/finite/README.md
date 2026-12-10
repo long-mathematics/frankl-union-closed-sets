@@ -1,17 +1,55 @@
-# Excluding 111 members by conditional entropy
+# Minimum counterexample size
+
+[Extended proof](extended/finite_plus.md) · [Full draft, Chapter 5](../frankl_entropy_extensions.pdf) · [C++17 search](extended/finite_plus.cpp) · [Combined log](extended/finite_plus.log) · [Audit and replay](extended/check_finite.py)
+
+Choose a counterexample minimizing first the number $m$ of distinct members, then the number $n$ of distinct nonzero incidence columns. Its size is odd, $m\ge 2n+1$. Neither of the external computations below is reproduced here.
+
+| External starting point | Odd sizes excluded at the minimum | Consequence |
+| --- | --- | --- |
+| Vučković and Živković, *The 12-Element Case of Frankl’s Conjecture*, IPSI BgD Transactions on Internet Research 13 (2017), no. 1, 65–71 | Through 99 for $n\ge13$ | **$m\ge101$** |
+| [Koňařík and Teska, p. 6](https://www.dml.cz/manakin/handle/10338.dmlcz/152929) and [Koňařík’s thesis, Theorem 2.7.1](https://hdl.handle.net/11025/57294) reporting the fourteen-element result | Through 115 for $n\ge15$ | **$m\ge117$** |
+
+With the second input the only remaining candidate at $m=117$ for the minimum is $n=15$. This does not establish existence, or constrain every possible 117-set family to that dimension.
+
+## Extended verification
+
+The [sparse-family computations](../../sparse/README.md) cover $n=13,14$ through $m=93$ and $n\ge15$ through $m=107$. Section 3 of [Entropy and coordinate deletion](../deletion/frankl_general.pdf) proves the two-residual-pair condition used in the strengthened search. [The five-trace argument](extended/two_edges.md) describes directions with exactly two such pairs. This last restriction is independent of the finite exclusion.
+
+The extended log contains 87 invocations, including all 72 parts at $(m,n)=(115,15)$. The checker audits the run parameters, shared prefixes, disjoint parts, totals and log hash. Only counts after depth three are summed over parts. Selected totals are shown below.
+
+| $m$ | $n$ | Fourth profiles tested | Passed at depth four | Completed fifth profiles |
+| ---: | ---: | ---: | ---: | ---: |
+| 99 | 13 | 55,510,150 | 8,219,863 | 0 |
+| 113 | 15 | 131,269,666 | 27,064,218 | 0 |
+| 115 | 15 | 495,286,108 | 110,902,101 | 0 |
+| 117 | 16 | 29,253,433 | 6,132,745 | 0 |
+
+Run from the repository root. The default checks the log and reruns one small case. The last command rebuilds the executable and compares every extended invocation against the log. It is substantially more expensive. Set `CXX` to use another compiler with signed 128-bit support. Use the same executable for all parts of a group.
+
+```bash
+python3 entropy/finite/extended/check_finite.py --logs-only
+python3 entropy/finite/extended/check_finite.py
+python3 entropy/finite/extended/check_finite.py --replay --jobs 6
+```
+
+To repeat the underlying sparse exclusions as well, follow [the original finite replay](../../sparse/README.md). The earlier Appendix C runs below provide separate checks with different pruning. Their counts should be compared with their own verifiers.
+
+### Open case on a workstation
+
+The following runs the remaining $(m,n)=(117,15)$ test in 256 parts with 16 workers. Adjust the worker count to suit the host. An unresolved profile describes a necessary condition and does not establish that a realizing family exists.
+
+```bash
+g++ -O3 -march=native -std=c++17 entropy/finite/extended/finite_plus.cpp -o /tmp/frankl-extended
+python3 sparse/parallel.py 15 117 --parts 256 -j 16 --exe /tmp/frankl-extended
+```
+
+## Earlier Appendix C computation
 
 [Appendix C, pp. 18–24](../frankl_entropy.pdf) · [Proof source](extra.tex) · [Coverage and replay script](check_receipts.py)
 
-Choose a counterexample minimizing first the number $m$ of distinct members, then the number $n$ of distinct nonzero incidence columns. It has odd size $m\ge2n+1$ and maximum frequency $(m-1)/2$. Two external ground-set results give different starting points for the search.
+These runs give $m\ge97$ under the twelve-element theorem and $m\ge113$ under the fourteen-element result.
 
-| External result | Required search | Conclusion |
-| --- | --- | --- |
-| Vučković and Živković, *The 12-Element Case of Frankl’s Conjecture*, IPSI BgD Transactions on Internet Research 13 (2017), no. 1, 65–71 | $n\ge13$, odd $m\le95$ | $m\ge97$ |
-| [Koňařík and Teska, *Franklova hypotéza*, p. 6](https://www.dml.cz/manakin/bitstream/handle/10338.dmlcz/152929/PokrokyMFA_70-2025-1_1.pdf) reporting the fourteen-element result | $n\ge15$, odd $m\le111$ | $m\ge113$ |
-
-The fourteen-element computation is needed only for the second conclusion. Neither external computation is reproduced here. A lower bound on the size of a hypothetical counterexample leaves its existence open.
-
-## What the search counts
+### What the earlier search counts
 
 Remove the full union and the $n$ largest avoiding members. Appendix C proves that at least five pairs of rows differ only at each coordinate and at least two such pairs remain after removal. A profile counts the remaining rows in each cell of a prefix of at most five greedily chosen coordinates. The search rejects profiles using necessary conditions. A surviving profile alone would not establish a counterexample.
 
@@ -26,7 +64,7 @@ Remove the full union and the $n$ largest avoiding members. Appendix C proves th
 | 15 | 111 | 67,633,044 | 17,580,295 | 0 |
 | 16 | 111 | 681,710 | 138,218 | 0 |
 
-## Replay
+### Replay of the earlier runs
 
 Run these commands from the repository root. The first checks the recorded runs. The second compiles both C++17 programs into a temporary directory and repeats the full search, with up to six concurrent processes. Set `CXX` to select a compiler supporting signed 128-bit integers. The default is `g++`. The full search is substantially more expensive than the short checks.
 

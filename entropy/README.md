@@ -4,6 +4,8 @@
 
 For a finite union-closed family with nonempty union, let $m$ count distinct members and $p_*$ denote the maximum element frequency as a fraction of $m$. The empty set counts if present. The size cutoffs below use natural logarithms. There is no restriction on the size of the ground set.
 
+[Counting distinct unions and comparing entropy bounds](frankl_entropy_extensions.pdf) · [LaTeX](frankl_entropy_extensions.tex) · [Coordinate deletion](deletion/README.md) · [Change of input law](transfer/README.md)
+
 ## Strict frequency guarantees
 
 Read each half of the table independently. Each row applies to every smaller family.
@@ -18,7 +20,9 @@ Read each half of the table independently. Each row applies to every smaller fam
 | 45 | $10^{19}$ | .416 | 470 | $10^{204}$ | .387 |
 | 60 | $10^{26}$ | .410 | 692 | $10^{300}$ | .3855 |
 
-Sections 2–8 combine the [Chase–Lovett scalar inequality](https://arxiv.org/abs/2211.11689) with a change of measure on both inputs and outputs. For a weighted incidence score $S$, take input probabilities proportional to $e^{-LS}$ and compare the union law with weights $e^{Ax-Bx^2}$, where $x$ is the score centered at its tilted mean. The least joint occurrence probability enters both the two-coordinate entropy gain and the bound on the second moment.
+The [overlap argument](deletion/quadratic.md) adds $p_*>.405$ through $\ln m\le75$ and $p_*>.4001$ through $\ln m\le105$. For the unbounded range, the [transfer note](transfer/README.md) states precisely which external certificate inequalities it uses to obtain $p_*>.3850915633$.
+
+Sections 2–8 of the weighted-pairs paper combine the [Chase–Lovett scalar inequality](https://arxiv.org/abs/2211.11689) with a change of measure on both inputs and outputs. For a weighted incidence score $S$, take input probabilities proportional to $e^{-LS}$ and compare the union law with weights $e^{Ax-Bx^2}$, where $x$ is the score centered at its tilted mean. The least joint occurrence probability enters both the two-coordinate entropy gain and the bound on the second moment.
 
 | Argument | What the verifier checks |
 | --- | --- |
@@ -32,12 +36,12 @@ Section 1 gives [a limitation of Rényi entropy](frequency/renyi-obstruction.md)
 
 Identify equal nonzero incidence columns, leaving $n$ points. In a counterexample, removing the full union and the largest member avoiding each point leaves $N=m-n-1$ rows.
 
-- Section 6 gives $m\ge7n+2$ when $9\le\ln N\le40$ and $m\ge6n+2$ when $9\le\ln N\le106$. Both ranges have a lower cutoff. See [the sparse-family results](../sparse/README.md) for linear estimates without these cutoffs.
-- Appendix B proves $\liminf m/n>12.29$ subject to the two edge hypotheses stated in [the proof](asymptotic/proof.md). It concerns a sequence with $n\to\infty$ and gives no effective threshold.
-- Appendix C gives [97 or 113 members](finite/README.md), depending on the external ground-set theorem. The integer search requires neither the asymptotic argument nor an optimization solver.
+- [Coordinate deletion](deletion/README.md) covers $N\le e^{105}$ and Section 6 of the weighted-pairs paper covers $9\le\ln N\le106$. Together these imply $m\ge6n+2$ for $N\le e^{106}$. The stronger $m\ge7n+2$ holds on $9\le\ln N\le40$.
+- [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
+- [The finite computations](finite/README.md) give at least 101 or 117 members depending on the external ground-set result. Appendix C gives the earlier 97 and 113 bounds. Neither computation depends on the transfer argument.
 
 ## Verification and typesetting
 
-From the repository root run `bash entropy/check.sh`. The script compares all Python arithmetic outputs with the stored records, checks the 19 finite receipts and runs both C++ verifiers for $16\le n\le18$ at their respective endpoints under the undefined-behavior sanitizer. Use Python 3.10 or later with assertions enabled and GCC with C++17 support. See [full replay](finite/README.md) to repeat all exclusions.
+Run `bash entropy/check.sh` from the repository root with Python 3.10 or later, assertions enabled and a C++17 compiler with signed 128-bit integers. It checks the original certificates and the additional arithmetic, audits 19 earlier and 87 extended search records, and compiles and runs selected finite cases. For the [external price checks](transfer/README.md), append the path to the pinned compressed certificate. See [full replay instructions](finite/README.md) for the separate large searches.
 
-Build the paper in this directory with two passes of `xelatex -halt-on-error frankl_entropy.tex`. The source uses P052, Lato and Latin Modern Math. The numerical checks use only the Python standard library and the indicated C++ compiler. They certify the finite inequalities in the proofs. The analytic arguments remain subject to independent mathematical review.
+Build either paper in this directory with two passes of `xelatex -halt-on-error` on its LaTeX source. The weighted-pairs paper uses P052, Lato and Latin Modern Math. These are research drafts. Arithmetic certificates check the stated inequalities and finite cases. Independent review of the analytic reductions remains necessary.

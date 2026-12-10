@@ -1,0 +1,2 @@
+External hash and price sums verified.
+Scalar comparisons verified. Q = 444005986200297/1152989436500000 and linear factor = 708983450299703/132488732049703

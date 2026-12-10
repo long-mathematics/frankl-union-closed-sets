@@ -1,0 +1,5 @@
+PASS r >= 5 s >= 2 through 2459/200 rate 5/12 boxes 185
+PASS r >= 5 s >= 0 through 237/20 rate 7/12 boxes 99
+PASS r >= 4 s >= 0 through 10283/1000 rate 2/3 boxes 67
+PASS r >= 3 s >= 0 through 8377/1000 rate 3/4 boxes 34
+PASS r >= 2 s >= 0 through 6981/1000 rate 1 boxes 27

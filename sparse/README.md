@@ -1,8 +1,8 @@
 # Sparse union-closed families
 
-For the 97- and 113-member bounds, see [the finite search using residual edges](../entropy/finite/README.md). The [entropy paper](../entropy/frankl_entropy.pdf) also gives $m\ge7n+2$ when $9\le\ln(m-n-1)\le40$ and $m\ge6n+2$ when $9\le\ln(m-n-1)\le106$. Both conclusions concern separating counterexamples.
+For the 101- and 117-member bounds, see [the finite search using residual edges](../entropy/finite/README.md). The [entropy paper](../entropy/frankl_entropy.pdf) also gives $m\ge7n+2$ when $9\le\ln(m-n-1)\le40$ and $m\ge6n+2$ when $9\le\ln(m-n-1)\le106$. Both conclusions concern separating counterexamples.
 
-Start with the [manuscript](frankl_sparse.pdf) or its [LaTeX source](frankl_sparse.tex) for the finite search, the independent-input argument and the first coupled bound. The [endpoint proof](Slim.md) sharpens the coupled coefficient in the manuscript. The [frequency argument](frequency/README.md) and [height argument](height.md) can be read independently.
+Start with the [manuscript](frankl_sparse.pdf) or its [LaTeX source](frankl_sparse.tex) for the finite search, the independent-input argument and the first coupled bound. [The transfer argument](../entropy/transfer/README.md) gives $m>5.351290596n+1$ subject to the external prices and comparisons stated there. The [endpoint proof](Slim.md) sharpens the coupled coefficient in the manuscript. The [frequency argument](frequency/README.md) and [height argument](height.md) can be read independently.
 
 Here $m$ counts members including the empty set when present, $n$ counts distinct nonzero incidence columns, and $p$ denotes the maximum frequency fraction. In the manuscript $q$ is a residual absence count. The residual size is $N=m-n-1$.
 
@@ -13,6 +13,7 @@ Here $m$ counts members including the empty set when present, $n$ counts distinc
 | $m>R_*n$ for a counterexample, with $R_*=5.269317422027741805\ldots$ | [Endpoint proof](Slim.md). Uses independent inputs through $N=2^{54}$ and [BB](https://zenodo.org/records/23645724) in the unbounded range. | [Slim.cpp](Slim.cpp), [parameters](endpoint/parameters.py), [log](logs/slim.log) |
 | $m>(1+2000000/468459)n$ | [Theorem 3](frankl_sparse.pdf) and [details](Sharp.md). Uses [Jiang](https://arxiv.org/abs/2609.08291) in the unbounded range. | [Sharp.cpp](Sharp.cpp), [log](logs/sharp.log) |
 | $m>(3+\sqrt5)n$ | [Independent-input proof](Boundary.md) using [Chase–Lovett](https://arxiv.org/abs/2211.11689) | [Boundary.cpp](Boundary.cpp), [log](logs/boundary.log) |
+| $m\ge101$ using twelve elements, or $m\ge117$ using fourteen | [Two residual pairs](../entropy/finite/extended/finite_plus.md) | [Search coverage](../entropy/finite/README.md) |
 | $m\ge97$ using twelve elements, or $m\ge113$ using fourteen | [Appendix C](../entropy/frankl_entropy.pdf) | [Full replay and inputs](../entropy/finite/README.md) |
 | $m\ge95$, or $m\ge109$ with the additional fourteen-element result | [Theorem 1, part 1](frankl_sparse.pdf) | [finite.cpp](finite.cpp), [parallel launcher](parallel.py), [run records](logs/) |
 | $p>0.4001$ for $m\le30\,000$ | [Two-coordinate rank test](frequency/README.md) using Chase–Lovett alone | [Exact arithmetic](frequency/check.py) |
@@ -50,10 +51,11 @@ The first command after compilation is only needed for the 95 result. The other 
 
 The standalone positional arguments of `finite` are the smallest and largest n, the smallest odd m, the upper limit on m, and the maximum depth. Two optional arguments specify a zero-based shard number and the total number of shards. The supplied program supports $13\le n\le60$, $m\le120$ and depths 3 through 6. Exit code 0 and a final PASS indicate exclusion. Exit code 1 prints a surviving histogram, which need not be realizable. Exit code 2 means invalid bounds. A failure to complete is inconclusive.
 
-For the strengthened searches at 109 and 111, use the [two new verifiers](../entropy/finite/README.md). If a branch survives, the masks after `P=` are the residual counts in ascending integer-mask order. The columns are selected greedily. For a realization test place n, m and P in the format of `milp/example.json`, with the minimal and greedy flags enabled. See the [model instructions](milp/README.md) for LP generation, CPLEX XML or plain-text solution reading, and verification by direct set operations. Commercial solver runs are optional and are not part of the proofs. The example tests the input format and model size.
+For the additional searches through 115, use the [extended verifier and earlier checks](../entropy/finite/README.md). If a branch survives, the masks after `P=` are the residual counts in ascending integer-mask order. The columns are selected greedily. For a realization test place n, m and P in the format of `milp/example.json`, with the minimal and greedy flags enabled. See the [model instructions](milp/README.md) for LP generation, CPLEX XML or plain-text solution reading, and verification by direct set operations. Commercial solver runs are optional and are not part of the proofs. The example tests the input format and model size.
 
 ## Additional arguments
 
+- The [directional estimates](../entropy/deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the same two edge assumptions used in Appendix B.
 - [Appendix B of the entropy paper](../entropy/asymptotic/proof.md) gives $\liminf m/n>12.29$ for sequences with $n\to\infty$, at least five pairs in every direction and at least two residual pairs in every direction. This uses stronger hypotheses than the arguments below.
 - [Projection by unit edges](notes/edge_mixture.md) and [conditioning on edge directions](notes/edge_conditioned.md) give a stronger asymptotic restriction. For a sequence of separating counterexamples with $n\to\infty$, $m/n\to c<\infty$ and a residual edge in a fraction of directions tending to one, the second argument gives $c>7.1$. The edge hypothesis is essential to this deduction.
 - [Height and matching counts](height.md) gives necessary conditions for a smallest counterexample with a fixed height cap. The [MILP](milp/README.md) includes the height option and the stronger matching bounds. It can also be used without minimality.

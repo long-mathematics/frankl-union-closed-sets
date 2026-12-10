@@ -6,52 +6,54 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 Let $m$ count distinct sets and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-## Bounds for general families
+[Counting distinct unions and comparing entropy bounds](entropy/frankl_entropy_extensions.pdf) · [Point frequencies in unions of linear hypergraphs](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
-| Question | Bound in the drafts | Proof and checks |
+## Restrictions on a counterexample
+
+| Question | Bound in the drafts | Proof and verification |
 | --- | --- | --- |
-| How many members must a counterexample have? | **At least 97** using the twelve-element theorem, or **at least 113** using the reported fourteen-element result | [Appendix C](entropy/frankl_entropy.pdf) · [Search and external inputs](entropy/finite/README.md) |
-| How large a frequency can we guarantee? | $p>0.403$ through $e^{90}$ members, $p>0.400$ through $10^{46}$, and $p>0.390$ through $10^{100}$ | [Frequency table and verifiers](entropy/README.md) |
-| How sparse can a counterexample be? | $m>5.26931742202774\ldots\,n$ | [Exact coefficient](sparse/Slim.md) · [Scalar inputs](sparse/endpoint/README.md) |
+| How many sets? | **At least 101** using the twelve-element theorem, or **at least 117** using the reported fourteen-element result | [Search, inputs and logs](entropy/finite/README.md) |
+| What frequency is guaranteed? | $p>0.403$ through $e^{90}$ sets, $p>0.4001$ through $e^{105}$, $p>0.400$ through $10^{46}$ and $p>0.390$ through $10^{100}$ | [Frequency table](entropy/README.md) · [Overlap estimate](entropy/deletion/quadratic.md) |
+| How sparse can the family be? | $m>5.26931742202774\ldots\,n$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
 | How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Proof guide](density/README.md) |
-| What happens on fifteen elements? | If all nonempty members have size at least six, a counterexample needs six-sets meeting in five, with no common endpoint for all such pairs. | [Fiber argument](sparse/Fibers15.md) · [Enumeration](sparse/fibers15.py) |
+| What happens on fifteen elements? | If every nonempty member has size at least six, a counterexample needs six-sets meeting in five, with no common endpoint for all such pairs. | [Fiber argument](sparse/Fibers15.md) · [Enumeration](sparse/fibers15.py) |
 
-The size bounds are exclusions. No counterexample is known here. In the largest search at $(n,m)=(15,111)$, the verifier examined 67,633,044 four-coordinate profiles. Of these, 17,580,295 passed the four-coordinate tests. Every attempted fifth split was excluded before completion.
+Choose a counterexample minimizing $m$ first and $n$ second. With the [fourteen-element input](entropy/finite/README.md), the first unresolved pair is **$(m,n)=(117,15)$**. This is a lower bound. No example is known here. At $(115,15)$ the search examined 495,286,108 four-coordinate profiles. Exactly 110,902,101 passed the fourth-level tests. Every fifth split was pruned before completion. The [archived search](entropy/finite/extended/finite_plus.log) includes all 72 parts of this case.
 
 ### Entropy after deleting large sets
 
-[Entropy and weighted pairs in union-closed families](entropy/frankl_entropy.pdf) compares a tilted input distribution with a quadratic exponential law for the union. Reading two rarely co-occurring elements first can improve the entropy lower bound. When all pairs overlap substantially, the second moment of the union gives a stronger restriction. The paper also gives [counterexamples to fixed-order Rényi entropy growth](entropy/frequency/renyi-obstruction.md) for nonuniform laws.
-
-In a separating counterexample, remove the full union and the largest member avoiding each element. Write $N=m-n-1$ for the number of remaining sets. With natural logarithms, the [residual estimates](entropy/README.md) give
+Remove the full union and the largest member avoiding each element from a separating counterexample. Let $N=m-n-1$ be the number of remaining sets. Combining the [coordinate deletion](entropy/deletion/README.md) and [weighted pair](entropy/frankl_entropy.pdf) estimates gives
 
 $$
-9\le\ln N\le40\implies m\ge7n+2,\qquad
-9\le\ln N\le106\implies m\ge6n+2.
+N\le e^{106}\implies m\ge6n+2,\qquad
+9\le\ln N\le40\implies m\ge7n+2.
 $$
 
-A [separate asymptotic argument](entropy/asymptotic/proof.md) gives $\liminf m/n>12.29$ for sequences of separating counterexamples with $n\to\infty$, **provided** each direction has at least five pairs differing only in that coordinate and at least two such pairs among the remaining sets. Appendix C proves those edge counts for a counterexample minimizing first $m$, then $n$. The asymptotic statement supplies no finite cutoff.
+The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>12.295$ for sequences of separating counterexamples with $n\to\infty$ **provided** each direction has at least five pairs differing only at that coordinate, including two pairs among the remaining sets. [Section 3 of the deletion paper](entropy/deletion/frankl_general.pdf) establishes these conditions at a lexicographic minimum. The asymptotic result supplies no finite cutoff.
+
+The [change of input law](entropy/transfer/README.md) uses componentwise comparisons in [Astronage’s entropy certificate](https://hexagonmath.org/pdf/2612.00374v1). Subject to those external inputs, the draft obtains $p>0.3850915633$ without a size cutoff and an additional $0.075\ln\ln m/\ln m$ when $\ln m\ge90$. The new arithmetic checks cover the transfer calculations. The external comparisons and the extension to nonuniform laws require separate review.
 
 ## Unions of linear generators
 
-[Point frequencies in unions of linear generators](generators/frankl_generators.pdf) considers distinct $k$-element generators, any two meeting in at most one point, with every point in exactly three generators. Choose uniformly among **distinct unions**, including the empty union. Let $p_v$ be the probability of seeing point $v$ and $\bar p$ the mean over points.
+Distinct generators in a linear system meet in at most one point. Count each distinct union once, including the empty union. Write $k$ for a common generator size and $D$ for the maximum number of generators containing a point.
 
-| Scope | Hypothesis | Guarantee |
-| --- | --- | --- |
-| Mean over points | $k\ge3$ | $\bar p\ge1111/2182>0.5091$ |
-| Mean over points | $k\ge4$ | $\bar p>0.5297$ |
-| Every point | $k\ge13$ | $p_v>0.578$ |
-| Every point | $k\ge15$ | $p_v>0.8117$ |
-| Every point | $k\ge3$ and incidence girth at least 14 | $p_v>0.5182$ |
+The [projection argument](generators/frankl_linear_generators.pdf) gives more than half the unions at **each point of degree $D$** in these ranges. Other points may have smaller degrees.
 
-The mean bounds already imply Frankl’s conclusion. They also quantify how many points exceed half. If a fraction $a$ of points exceeds half, the upper bound $p_v<7/8$ gives $a>\tfrac83(\bar p-1/2)$ whenever $\bar p>1/2$. At $k=8$, more than half the points must occur in more than half the unions.
+| Maximum degree $D$ | 2 | 3 | 4 | 5 |
+| --- | ---: | ---: | ---: | ---: |
+| Sufficient uniform size $k$ | $\ge3$ | $\ge8$ | $\ge24$ | $\ge64$ |
 
-![Guaranteed share of points above half in linear degree-three systems, from over 2.4% at k=3 to over 50.9% at k=8 and all points for k at least 13.](generators/bounds.svg)
+At $D=3$ the fraction is at least $0.52182368$ for $k\ge8$ and at least $0.83591146$ for $k\ge15$. The [proof and tables](generators/README.md) include mixed generator sizes and sharper bounds in some regular cases.
 
-The chart uses the mean bounds through $k=12$ and the individual bound thereafter. See the [proofs, parameter tables and comparison with prior work](generators/README.md). For every fixed common point degree $d\ge2$, the individual frequencies converge uniformly to $1-2^{-d}$ as $k\to\infty$ under linearity.
+If every point has the same degree, a mean above half already proves Frankl’s conclusion. In degree three the [seven-point count](generators/dualgen/cubic.md) and [entropy comparison](generators/dualgen/dual.md) give mean at least $1111/2182$ for $k\ge3$ and above $0.5297$ for $k\ge4$. In degree four the [two-law entropy argument](generators/prediction/generators.md) gives mean above $0.5315$ at $k=5$ and above $0.5122$ for $k\ge6$.
+
+![Guaranteed share of points above half in regular degree-three systems, from over 2.4% at size three to all points at size eight and above.](generators/bounds.svg)
+
+The [chart](generators/plot_bounds.py) converts the degree-three mean bounds into lower bounds on the share of points above half through size seven. From size eight the individual estimate gives 100% directly. The [girth-14 theorem](generators/girth14/proof.md) separately gives every point frequency above $0.5182$ in regular degree three for $k\ge3$ under its incidence-girth condition.
 
 ## Reproduce the checks
 
-Run from the repository root with Bash, Python 3.10 or later and GCC supporting C++17 and signed 128-bit integers. Leave Python assertions enabled.
+Run from the repository root with Bash, Python 3.10 or later and GCC supporting C++17 and signed 128-bit integers. Keep Python assertions enabled.
 
 ```bash
 bash generators/check.sh
@@ -60,10 +62,11 @@ bash sparse/check.sh
 python3 density/verify_density.py
 ```
 
-The short checks replay the arithmetic certificates, validate archived search totals, and repeat selected finite cases. The [full size search](entropy/finite/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) have separate instructions. The finite size bounds use external ground-set results. The repository does not reproduce those computations.
+The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
 
 ## Further results and methods
 
+- [Entropy and weighted pairs](entropy/README.md) includes [obstructions to fixed-order Rényi entropy growth](entropy/frequency/renyi-obstruction.md) for nonuniform laws.
 - [Sparse families](sparse/README.md) includes the independent bound $3+\sqrt5$, the coupled coefficient, and the [rank correction](sparse/endpoint/README.md) of order $1/\log m$. The unbounded range of the coupled proof uses the Bhattacharjee–Bhattacharya scalar certificate.
 - [Height and coordinate deletion](sparse/height.md) and the [optional mixed-integer model](sparse/milp/README.md) study additional structural restrictions. The proof checks require no commercial optimizer.
 - [Density, determinants and uniform union roots](density/README.md) develops an alternative formulation via Möbius inversion.

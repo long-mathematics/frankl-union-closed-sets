@@ -1,0 +1,1498 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.9in,bottom=.9in,headheight=15pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs,hyperref}
+\ifdefined\XeTeXpdffile\renewcommand{\rmdefault}{lmr}\fi
+\definecolor{ink}{HTML}{14324B}
+\definecolor{jade}{HTML}{006B62}
+\definecolor{grey}{HTML}{526477}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={Counting distinct unions for union-closed families}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Counting distinct unions}
+\fancyhead[R]{\small\sffamily\color{grey}Union-closed families}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research draft \quad 10 December 2026}
+\fancyfoot[R]{\sffamily\color{jade}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{3pt}}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{13pt plus 1pt minus 2pt}{6pt}{\color{ink}\Large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}{10pt plus 1pt minus 2pt}{4pt}{\color{jade}\sffamily\bfseries}}
+\makeatother
+\widowpenalty=7000\clubpenalty=7000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\real}[1]{#1}
+\def\LTcaptype{none}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{9pt plus 1pt minus 2pt}{8pt}{\color{ink}\huge\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{12pt plus 1pt minus 2pt}{5pt}{\color{jade}\large\bfseries}}
+\makeatother
+\begin{document}
+\thispagestyle{first}\begingroup\setlength{\parskip}{3pt}\renewcommand{\arraystretch}{1.02}
+{\sffamily\bfseries\color{jade}EXTREMAL COMBINATORICS \hfill RESEARCH DRAFT}\par
+\vspace{9pt}
+{\fontsize{26}{30}\selectfont\bfseries\color{ink} Counting distinct unions\\and comparing entropy bounds\par}
+\vspace{5pt}
+{\large\color{grey}Further results on Frankl's union-closed sets conjecture}\par
+\vspace{7pt}
+\noindent\textcolor{jade}{\rule{\linewidth}{1.1pt}}\par
+A finite union-closed family with nonempty union should have a point in at least half its members. We prove results for several generator classes and give stronger restrictions on a possible counterexample. The general conjecture remains open in this work.
+
+\medskip\textbf{\color{jade}Generators.}
+For linear generators, distinct generators intersect in at most one point. In maximum degree three the projection method gives a lower bound for \emph{each point of degree three}. For regular systems a separate entropy comparison bounds the \emph{mean} of the point frequencies. All fractions count distinct unions including the empty union.
+\begin{center}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Point degrees & Uniform size & Lower bound & Scope\\\midrule
+At most three & $\ge8$ & $0.52182368$ & Each degree-three point\\
+At most three & $\ge 15$ & $0.83591146$ & Each degree-three point\\
+Exactly three & $4$ & $0.51135$ & Mean over points\\
+Exactly three & $\ge 5$ & $0.5307$ & Mean over points\\
+Exactly four & $5$ & $0.5315$ & Mean over points\\
+Exactly four & $\ge 6$ & $0.5122$ & Mean over points\\
+\bottomrule
+\end{tabular}
+\end{center}
+Chapters 1--4 give the proofs and the extensions to nonuniform sizes. There is no incidence-girth hypothesis for the table.
+
+\medskip\textbf{\color{jade}General families.}
+Let $m$ count members and $n$ count distinct nonzero columns. Chapters 5--8 use the baseline proofs included with this note. Assuming the published twelve-element computation, the finite exclusions give $m\ge101$ for a counterexample. With the reported fourteen-element computation they give $m\ge117$. The first unresolved minimum in that case is $(m,n)=(117,15)$. No example is known here.
+
+The frequency bound exceeds $.4001$ for $m\le e^{105}$. For separating counterexamples the inequality $m>6n+1$ extends to $m-n-1\le e^{105}$. A stronger asymptotic estimate requires explicit directional edge hypotheses.
+
+\medskip\textbf{\color{jade}External numerical input.}
+Chapters 9--11 use componentwise estimates from Astronage's preprint. Subject to those estimates the proposed bounds include a maximum frequency above $.3850915633$ and $m>5.351290596n+1$ for a counterexample. We give arithmetic checks for our additions. The external computations and formal proofs have not been independently reproduced here.
+\par\endgroup\newpage
+\section*{Guide to the proofs}
+\vspace{4pt}
+\subsection*{Generator families}
+\noindent\hyperref[chapter1]{\makebox[2em][l]{1}Projections and mixed sizes}\dotfill\pageref{chapter1}\par
+\noindent\hyperref[chapter2]{\makebox[2em][l]{2}The degree-three bound from size eight}\dotfill\pageref{chapter2}\par
+\noindent\hyperref[chapter3]{\makebox[2em][l]{3}Counting generators under two laws}\dotfill\pageref{chapter3}\par
+\noindent\hyperref[chapter4]{\makebox[2em][l]{4}Mixed sizes at large girth}\dotfill\pageref{chapter4}\par
+\subsection*{Restrictions on a counterexample}
+\noindent\hyperref[chapter5]{\makebox[2em][l]{5}Finite exclusions using residual pairs}\dotfill\pageref{chapter5}\par
+\noindent\hyperref[chapter6]{\makebox[2em][l]{6}When exactly two pairs survive}\dotfill\pageref{chapter6}\par
+\noindent\hyperref[chapter7]{\makebox[2em][l]{7}A quadratic entropy test}\dotfill\pageref{chapter7}\par
+\noindent\hyperref[chapter8]{\makebox[2em][l]{8}Linear bounds from directional edges}\dotfill\pageref{chapter8}\par
+\subsection*{Transfer of the entropy certificate}
+\noindent\hyperref[chapter9]{\makebox[2em][l]{9}A change of input law}\dotfill\pageref{chapter9}\par
+\noindent\hyperref[chapter10]{\makebox[2em][l]{10}Changing the marginal threshold}\dotfill\pageref{chapter10}\par
+\noindent\hyperref[chapter11]{\makebox[2em][l]{11}Cartesian powers and collisions}\dotfill\pageref{chapter11}\par
+
+\vspace{15pt}
+\noindent\textcolor{jade}{\rule{\linewidth}{.7pt}}\par
+\textbf{How to read this draft.} The chapters are organized as independent notes. Equation numbers, notation and named parameters are local. In particular the maximum frequency in a general union-closed family, the mean frequency for generators, and a numerical cap in the transfer argument play different roles.
+
+\textbf{Supporting material.} The repository contains the two earlier manuscripts, proofs in Markdown, rational prediction tables, verification programs and run logs. The comparison with Davis uses the linked repository at a pinned revision. Specific uses of outside results are identified in the chapters that need them.
+
+\textbf{Verification status.} The mathematical arguments are research drafts for independent review. The verifiers check the specified arithmetic and finite searches. They do not certify the mathematical reductions. No claim of priority is intended.
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 1}\par\section*{Projections and mixed sizes}\phantomsection\label{chapter1}
+Let \(V\) be finite and nonempty, and let \(\mathcal A\) be a collection of nonempty generators with union \(V\). We count \textbf{distinct unions}, including the empty union. Write \(\mathcal F\) for the resulting family and \(p_v\) for the fraction of its members containing \(v\). Removing the empty union only raises these fractions. The generators are \textbf{linear} if each pair of distinct generators meets in at most one point. The degree of a point is the number of generators containing it. We impose no further restriction on the lengths of cycles.
+
+\textbf{Theorem 1.} For linear generators of maximum degree \(D\), every point of degree \(D\) satisfies the following strict lower bounds. In each line one may increase both size endpoints by the same arbitrary integer \(t\ge0\). In particular, a row with equal endpoints applies to every uniform size at least the given size.
+
+\[
+\begin{array}{c|rr|r}
+ D & \text{smallest size} & \text{largest size} & p_v\text{ exceeds}\\ \hline
+ 2&3&3&.5283\\
+ 3&10&10&.5352\\
+ 3&11&11&.6385\\
+ 3&12&12&.7167\\
+ 3&13&13&.7705\\
+ 3&14&14&.8055\\
+ 3&15&15&.8276\\
+ 3&16&16&.8416\\ \hline
+ 3&11&14&.5081\\
+ 3&12&18&.5315\\
+ 3&13&25&.5086\\
+ 3&14&33&.5156\\
+ 4&29&31&.5059\\
+ 5&74&74&.5621
+\end{array}
+\]
+
+The question comes from \href{https://github.com/1337isnot1337/solved-conjectures/tree/59ce1092a81f2fa8a6bb0f371c577007a6cbeae6/results/frankl-generator-families}{Davis, \emph{Frankl's union-closed sets conjecture, two classes of generating families}}. In degree three his high-girth note gives \(p_v\ge.657\) for linear uniform generators of size at least 15, and \(p_v\ge.518208\) for uniform sizes at least three with incidence girth at least 16. We use the canonical description of a union by all the generators it contains. The proof below counts the distinct images of projections that delete parts of several generators. The proof is elementary.
+
+\subsection{Clearing all generators through a point}\label{clearing-all-generators-through-a-point}
+
+Represent a uniform union by its \textbf{canonical} binary vector, which marks every generator contained in it. The vector is uniform over the canonical vectors. At a point \(z\), clear all incident marks and leave all other marks unchanged. The new vector is still canonical. Indeed \(z\) disappears, so no cleared generator is contained, and no previously unmarked generator can become contained.
+
+Suppose \(z\) has degree at most \(D-1\). Given any extendible prescription for the other marks, the all-zero prescription at \(z\) is possible. It has conditional probability at least \(2^{1-D}\). This argument continues to hold with any further restrictions preserved when clearing this star. In particular a requirement that some fixed set fail to be contained is preserved.
+
+Put \(b=1-2^{1-D}\). If the points of \(T\) have degree at most \(D-1\) and no generator contains two of them, the chance of covering \(T\) is at most \(b^{|T|}\). Reveal their coverage successively. Clearing the next star leaves previous successes unchanged. This works even after conditioning on any list of previous failures to cover other sets. Hence for \(r\) test sets of size at least \(h\), each separately satisfying these assumptions, the chance of covering at least one is at most \[
+ C(r,h)=1-(1-b^h)^r.
+\] There is no disjointness requirement between test sets. Conditioning events of zero mass need no estimate.
+
+\subsection{Counting projected images}\label{counting-projected-images}
+
+First fix sizes in \([s,L]\) and a point \(v\) of degree \(d\le D\). Write \(e_1,\ldots,e_d\) for its incident generators and \(P_i=e_i\setminus\{v\}\). The \(P_i\) are pairwise disjoint. Removing all \(e_i\) generates exactly the family \(\mathcal F_0\) of unions missing \(v\).
+
+For each subset \(I\subseteq[d]\) of size \(i\ge1\), project \(\mathcal F_0\) off \(\bigcup_{j\in I}P_j\) by deleting those coordinates. For every distinct projected row add \(\bigcup_{j\in I}e_j\). This gives distinct members of \(\mathcal F\) containing \(v\). Keep only those that contain no other generator incident with \(v\). The retained lists for different \(I\) are disjoint.
+
+The projected family is generated by projections of the remaining generators. For \(j\notin I\) the set \(P_j\) was untouched. Its points have projected degree at most \(D-1\), and no remaining generator meets it twice. Thus a fraction at least \((1-b^{s-1})^{d-i}\) of the projected rows survives the last test. This estimate uses the uniform distribution on \textbf{distinct projected rows}.
+
+\subsection{How much can one deletion cost?}\label{how-much-can-one-deletion-cost}
+
+Delete the \(i\) groups of coordinates one group at a time. Within group \(j\), in the order of deletion, each remaining generator has size at least \(s-j\), since it meets each removed incident generator at most once. At a point \(y\) yet to be deleted in this group, all incident generators still have size at least \(s-j+1\). Their number \(r\) is at most \(D-1\).
+
+The fraction of rows lost when deleting \(y\) is exactly the fraction of lower endpoints of pairs differing just at \(y\). Given that \(y\) is absent, a row is such an endpoint if and only if it covers the rest of at least one of the \(r\) generators. Indeed if the upper row can be generated, some generator through \(y\) must be used. Conversely adding that generator suffices. The conditional family is generated by deleting those \(r\) generators. Linearity gives the hypotheses of the clearing argument for each of the \(r\) tests, so the conditional probability is at most \(C(r,s-j)\).
+
+Let \(Z_{s,r}\) bound the absence probability of a degree-\(r\) point for all linear systems with sizes in \([s,L]\) and maximum degree \(D\). Use \(Z_{s,0}=1\). The deletion therefore loses a fraction at most \[
+ u_{s-j}=\max_{1\le r<D} Z_{s-j,r}C(r,s-j).
+\] One can retain duplicate projected singletons as indexed generators, since they still intersect in at most one point. Equivalently merge them when using the induction. We only use groups for which \(s-j\ge1\).
+
+\subsection{The recursion and the simultaneous shift}\label{the-recursion-and-the-simultaneous-shift}
+
+Fix a cutoff \(a\ge1\). Because there are at most \(L-1\) points per group, the preceding disjoint counts, divided by \(|\mathcal F_0|\), prove by induction on \(s\) that one may use \[
+ Z_{s,d}=\left[1+
+ \sum_{i=1}^{\min(d,s-a)}
+ \binom di (1-b^{s-1})^{d-i}
+ \prod_{j=1}^i (1-u_{s-j})^{L-1}
+ \right]^{-1}. \tag{P}
+\] An empty sum is zero. In proving a lower bound on \(|\mathcal F|\) we may omit any of the lists. No structural property is assumed of the projected distributions beyond the generator conditions.
+
+To cover \([s+t,L+t]\) with the same numbers, induct on \(s\) simultaneously for every \(t\ge0\). It suffices that \[
+ \frac{C(r,a+1)}{C(r,a)}\le \frac{L-1}{L}\qquad (1\le r<D).
+\] Indeed \(C(r,h+1)/C(r,h)\) decreases with \(h\). For \(f(z)=1-(1-z)^r\), the elasticity \(zf'(z)/f(z)\) equals \(r\) divided by \(\sum_{j=0}^{r-1}(1-z)^{-j}\), so \(f(bz)/f(z)\) increases with \(z\). Each one-step shift reduces the loss bound by at least the corresponding factor. By concavity of \(\ln(1-u)\), \((1-u')^{L+t}\ge(1-u)^{L+t-1}\) if \(u'\le (L+t-1)u/(L+t)\). Here the stepwise loss estimate uses the same numerical bounds, valid for all shifts at smaller values of \(s\) by induction. Thus the longer groups cost no more than the unshifted ones. The final avoidance factors only improve.
+
+The short verifier \texttt{verify\_projection.py} uses \(a=1\) for \(D=2,3\) and \(a=9,25\) for \(D=4,5\) respectively. It checks the shift test and (P) with rational arithmetic, rounding absence bounds up (also the bounds on \(u\) for \(D=5\)) and intermediate products down on a grid of step \(10^{-14}\). For example \(D=3\), \(s=L=10\) gives \(p_v\ge.53523041059202\). For \(s=L=15\) it gives \(p_v\ge.82762152962690\).
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 2}\par\section*{The degree-three bound from size eight}\phantomsection\label{chapter2}
+\textbf{Theorem 2.} Let \(\mathcal H\) be a finite linear \(k\)-uniform hypergraph of maximum degree at most three. Linearity means that two different generators meet in at most one point. Let \(\mathcal F\) consist of all distinct unions of generators, including the empty union. For \(k\ge8\), every point of degree three belongs to more than half the members of \(\mathcal F\).
+
+The following lower bounds are for individual points of degree three. The numbers are rounded down.
+
+\begingroup\small
+\begin{center}\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\) & \(a_{k-3}\) & \(a_{k-2}\) & \(a_{k-1}\) & Frequency fraction \\
+\midrule
+
+8 & 0.70507150 & 0.79837421 & 0.86162084 & 0.52182368 \\
+9 & 0.79837421 & 0.86162084 & 0.90586718 & 0.61328234 \\
+10 & 0.86162084 & 0.90586718 & 0.93615497 & 0.68518446 \\
+11 & 0.90584005 & 0.93602085 & 0.95660946 & 0.73868410 \\
+12 & 0.93582742 & 0.95643659 & 0.97022524 & 0.77691898 \\
+13 & 0.95622658 & 0.97008606 & 0.97926372 & 0.80373210 \\
+14 & 0.96992135 & 0.97917427 & 0.98535491 & 0.82255388 \\
+15 & 0.97906816 & 0.98530396 & 0.98952274 & 0.83591146 \\
+\bottomrule\end{tabular}\end{center}
+\endgroup
+
+\subsection{Deleting points and counting coverage}\label{deleting-points-and-counting-coverage}
+
+Write \(\pi_S\) for projection deleting the points of \(S\) and identifying duplicate rows. Projecting a family of all unions gives the family of all unions of the projected generators. Empty generators and duplicate singletons may be discarded. Projection preserves linearity and cannot increase degrees.
+
+Fix \(k\). We will bound the fraction of rows surviving projection off one point \(y\) in an auxiliary system whose generators have sizes between \(s\) and \(k\), and whose maximum degree is at most three. The point \(y\) has degree at most two, and each generator through \(y\) has size at least \(s+1\). Denote a valid lower bound on this fraction by \(a_s\). Take \(a_0=1/2\), since deletion of one bit can merge at most two rows into one. We build the other \(a_s\) in increasing order.
+
+Here is the local counting estimate used throughout. In a family of all unions, let \(P\) be a set of \(p\) points such that each point has degree at most two and no current generator meets \(P\) twice. We may impose the condition that some specified subsets \textbf{outside} \(P\) are not fully covered. Let \(\mathcal L\) denote the qualifying rows. For \(S\subseteq P\) put \(T_S=|\pi_S\mathcal L|\). The number of rows of \(\mathcal L\) containing \(P\) is at most
+
+\[
+\sum_{S\subseteq P}2^{-p-|S|}T_S. \tag{1}
+\]
+
+To prove this, choose \(z\in P\) and require that all of \(P\setminus\{z\}\) be present. Among rows satisfying these conditions let \(L,H\) count those omitting and containing \(z\), and let \(C\) count pairs differing just at \(z\). For each row containing \(z\), fix a representation as a union and remove the generators through \(z\) from that representation. The resulting row still contains \(P\setminus\{z\}\) and still satisfies the avoidance conditions. Each resulting row \(W\) has at most three preimages, one for each nonempty subset of at most two incident generators. If \(W\cup\{z\}\) is a member, some incident generator is contained in \(W\cup\{z\}\). In this case there are at most two distinct preimages. Indeed, adding that generator along with the other one gives the same union as adding the other alone. Thus
+
+\[
+H\le3L-C,\qquad H\le\tfrac12(L+H)+\tfrac14(L+H-C).
+\]
+
+The second term on the right uses the count after projecting off \(z\). The other requirements concern only retained points and therefore commute with this projection. Iterating the bound proves (1). In particular the proportion containing \(P\) is at most \(b^p\), where \(b=3/4\). This also holds after requiring that another disjoint set is not fully covered.
+
+For the stronger version, take a reference size \(N>0\). Suppose \(|\mathcal L|\le zN\), and the unrestricted family before the avoidance conditions has size at most \(tN\) \textbf{after} projecting off all of \(P\). Suppose also that in that unrestricted family each successive projection off one point of \(P\), in any order, retains at least a fraction \(A>0\). Applying this to the remaining points after first deleting \(S\) gives
+
+\[
+T_S\le N\min\{z,t/A^{p-|S|}\}.
+\]
+
+Consequently the coverage count in (1), divided by \(N\), is at most
+
+\[
+F_{p,A}(t,z)=\sum_{i=0}^p\binom pi 2^{-p-i}\min\{z,t/A^{p-i}\}. \tag{2}
+\]
+
+This function is increasing and jointly concave in \((t,z)\), with change at most \(b^p\) times the change in \(z\) when \(t\) is fixed. When \(A\ge2/3\), it is nonincreasing in \(p\). Indeed,
+
+\[
+F_{p+1,A}(t,z)=\tfrac14 F_{p,A}(t,z)+\tfrac12 F_{p,A}(t/A,z)
+\le\left(\tfrac14+\tfrac1{2A}\right)F_{p,A}(t,z).
+\]
+
+Define a second function
+
+\[
+J_{p,A}(\lambda)=\min_{A^p\le t\le1}\{\lambda t-F_{p,A}(t,1)\}. \tag{3}
+\]
+
+The minimum is attained at some \(A^j\) for \(0\le j\le p\), by piecewise linearity.
+
+\subsection{Computing the survival bounds}\label{computing-the-survival-bounds}
+
+For \(s\ge1\) let \(N\) count rows missing \(y\), let \(Y\) count rows containing it and let \(M\) count pairs differing only at \(y\). The lost fraction is \(M/(N+Y)\). The \(N\) rows form the union family obtained by discarding all generators through \(y\). Denote their exteriors, with \(y\) removed, by \(P_i\) and put \(p_i=|P_i|\in[s,k-1]\). They are pairwise disjoint. The remaining generators meet each \(P_i\) in at most one point, and each point of \(P_i\) now has degree at most two.
+
+An absent row is the lower endpoint of a pair exactly when it contains at least one \(P_i\). By the basic coverage estimate, first for one exterior and then for the other subject to avoiding the first, \(M/N\le q=1-(1-b^s)^2\). Also \(Y\ge M\). Hence
+
+\[
+\frac{M}{N+Y}\le \frac{q}{1+q}. \tag{4}
+\]
+
+This suffices whenever \(A=a_{s-1}<2/3\). Otherwise put \(C=a_{\max(0,s-2)}\). Let \(t_iN\) count distinct projections of the \(N\) rows off \(P_i\). During this projection every remaining generator has size at least \(s-1\) and one through the next point still has size at least \(s\). Indeed it meets \(P_i\) only at that next point. Thus every step retains at least fraction \(A\) and \(t_i\ge A^{p_i}\). The same argument for projecting off a second exterior after the first gives survival at least \(C\) per step. The bound \(a_0\) needs no size assumption.
+
+Write \(f(t)=F_{s,A}(t,1)\). With just one incident generator, \(Y=t_1N\) and \(M/N\le f(t_1)\) by (2). For degree zero the loss is zero. Suppose now there are two generators, and set \(t=(t_1+t_2)/2\).
+
+\textbf{Upper bound on \(M\).} Let \(q_i\) be the proportion of the \(N\) rows containing \(P_i\). For either ordering \(i,j\) of the two indices we have
+
+\[
+q_i\le f(t_i),\qquad
+M/N\le q_i+F_{s,A}(t_j,1-q_i).
+\]
+
+For the second bound use (2) on \(P_j\) with the condition of avoiding \(P_i\). The unrestricted projections bound all the conditioned projection counts. Replacing \(p_i,p_j\) by \(s\) is valid since \(A\ge2/3\). Put \(\bar q=(q_1+q_2)/2\). By concavity, \(\bar q\le(f(t_1)+f(t_2))/2\le f(t)\). Average the two orders and use joint concavity in both arguments to obtain
+
+\[
+\begin{aligned}
+M/N
+&\le \bar q+\tfrac12 F_{s,A}(t_2,1-q_1)+\tfrac12 F_{s,A}(t_1,1-q_2)\\
+&\le \bar q+F_{s,A}(t,1-\bar q)\\
+&\le f(t)+F_{s,A}(t,1-f(t)).
+\end{aligned}\tag{5}
+\]
+
+Here \(u+F_{s,A}(t,1-u)\) is nondecreasing in \(u\) by the bound on changes in the second variable.
+
+\textbf{Lower bound on \(Y\).} Put \(wN\) equal to the count after projecting off both exteriors. Adding the generator through \(P_i\) to the absent rows gives \(t_iN\) distinct rows. Among them at most \(t_iN F_{p_j,C}(w/t_i,1)\) also contain \(P_j\), by (2) in the projected family. Count the rows containing just the specified exterior among the two, then add the \(wN\) rows obtained by adding both generators. These three classes are disjoint. Assigning half of \(wN\) to each index, and using \(w/t_i\ge C^{p_j}\), gives
+
+\[
+Y/N\ge Dt,\qquad
+D=2+2\min_{s\le p\le k-1}J_{p,C}(1/2). \tag{6}
+\]
+
+Thus a second upper bound for the lost fraction, valid for all degrees at most two, is the maximum over \(A^{k-1}\le t\le1\) of
+
+\[
+\max\left\{\frac{f(t)}{1+t},
+\frac{f(t)+F_{s,A}(t,1-f(t))}{1+Dt}\right\}. \tag{7}
+\]
+
+Use the smaller of (4) and (7) when the latter is available, subtract from one and round down to eight decimal places to define \(a_s\). To maximize (7), first split the interval at the powers \(A^j\) for \(0\le j\le k-1\). On each segment \(f\) is affine. Split again at any interior solutions of \(1-f(t)=t/A^j\) for \(0\le j\le s\). On the resulting segments both ratios have affine numerators and positive affine denominators, so their maxima are at endpoints.
+
+\subsection{The three generators at the specified point}\label{the-three-generators-at-the-specified-point}
+
+Return to the original \(k\)-uniform system and take a point \(v\) of degree three. Put \(p=k-1\), and let \(P_1,P_2,P_3\) be the three exteriors. For \(I\subseteq\{1,2,3\}\) let \(T_I\) count distinct projections of the rows missing \(v\) off \(\bigcup_{i\in I}P_i\). Write \(N=T_\varnothing\). For nonempty \(I\), adding back the generators indexed by \(I\) gives \(T_I\) rows containing \(v\). Keep only the rows in which \textbf{exactly} the exteriors indexed by \(I\) are fully present. This makes the classes disjoint.
+
+For \(j\notin I\), put \(t=T_{I\cup\{j\}}/T_I\). The same size argument as above gives \(t\ge a_{k-|I|-1}^p\). The loss from requiring that \(P_j\) be absent as a full subset is at most
+
+\[
+T_I F_{p,a_{k-|I|-1}}(t,1)
+\]
+
+by (2). Sum these losses over the remaining indices to obtain a valid lower bound on the retained count.
+
+Distribute the entire triple count equally over the three pairs. Each pair together with its share of the triple therefore contributes at least \(R_2 T_I\) for
+
+\[
+R_2=1+J_{p,a_{k-3}}(1/3).
+\]
+
+Distribute these pair contributions equally over their two constituent singletons. Each singleton together with its shares now contributes at least \(R_1T_I\), where
+
+\[
+R_1=1+2J_{p,a_{k-2}}(R_2/2).
+\]
+
+Since each singleton count is at least \(Na_{k-1}^p\) and \(R_1>0\) in the computed range, the number of rows containing \(v\) divided by \(N\) is at least \(L=3R_1a_{k-1}^p\). Its frequency fraction is at least \(L/(1+L)\).
+
+Run \texttt{python3\ every\_point.py} to reproduce the table. The verifier uses rational arithmetic throughout. The log records the outcome.
+
+\subsection{Large uniformity}\label{large-uniformity}
+
+For \(k\ge16\) the preceding projection theorem gives the stronger quantitative result \(p_v>.8416\), which in particular extends the size-15 bound to all larger uniform sizes. The following elementary check suffices for the half-frequency conclusion alone.
+
+For \(k\ge16\) the basic estimate suffices. Keep just the three singleton classes. Each projection step in a first exterior loses at most \(2b^p\) by (4) with \(s=p\). Avoiding the other two exteriors retains at least \((1-b^p)^2\). Thus the odds in favor of \(v\) are at least
+
+\[
+3(1-2b^p)^p(1-b^p)^2\ge3\bigl(1-2(p+1)b^p\bigr)>1.
+\]
+
+The final inequality holds at \(p=15\) and \((p+1)b^p\) decreases thereafter. This completes the proof.
+
+\subsection{Layer allocation in arbitrary maximum degree}\label{layer-allocation-in-arbitrary-maximum-degree}
+
+The preceding proof has a version for maximum degree \(D\). Write \(b=1-2^{1-D}\) and \(c=b-1/2\). For sizes between \(k\) and \(K\) we obtain the following strict bounds on \textbf{every degree-\(D\) point}. Unlike the shifted table in Chapter 1, these particular rows stand individually.
+
+\[
+\begin{array}{c|rr|r}
+ D&k&K&\text{frequency exceeds}\\ \hline
+ 3&9&13&.5065\\
+ 3&10&19&.5057\\
+ 3&11&27&.5049\\
+ 4&24&24&.5246\\
+ 4&24&25&.5062\\
+ 4&25&31&.5213\\
+ 4&26&38&.5313\\
+ 5&64&65&.5608\\
+ 5&66&73&.6741\\
+ 5&64&69&.5220\\
+ 5&65&79&.5317
+\end{array}
+\]
+
+Combining this with Chapter 1 gives uniform thresholds \(24\) for maximum degree four and \(64\) for maximum degree five. At degree four, use \(24\), then \(25\) through \(28\), then the shifted range starting at \(29\). At degree five use \(64\) through \(73\) here, then the shifted bound starting at \(74\).
+
+\subsubsection{General coverage estimate}\label{general-coverage-estimate}
+
+In the proof of (1) a point \(z\) now has at most \(D-1\) incident generators. A preimage is specified by a nonempty subset of them. When \(W\cup\{z\}\) belongs, one generator is redundant as soon as any other one is added. Hence such a \(W\) has at most \(2^{D-2}\) preimages. With the same \(H,L,C\) as before this gives \[
+ H\le (2^{D-1}-1)L-(2^{D-2}-1)C
+ \quad\Longrightarrow\quad H\le\tfrac12(L+H)+c(L+H-C).
+\] Iterating gives (2) with \(2^{-p-i}\) replaced by \(2^{-(p-i)}c^i\). Use this new \(F\) also in (3). The Lipschitz bound in \(z\) is \(b^p\). Monotonicity in \(p\) holds when \(c+1/(2A)\le1\), by the same one-step recurrence.
+
+\subsubsection{Accounting for all incident generators}\label{accounting-for-all-incident-generators}
+
+Define \(a_s\) as before for sizes \([s,K]\), maximum degree \(D\) and a point \(y\) of degree \(r\le D-1\) with incident sizes at least \(s+1\). Take \(a_0=1/2\). The crude loss bound is \(q/(1+q)\) with \(q=1-(1-b^s)^{D-1}\). To improve it when \(A=a_{s-1}\ge1/(3-2b)\), use the following calculation for each \(1\le r<D\).
+
+Write \(t\) for the average of the \(r\) singleton projection ratios \(t_i\) and keep \(N,M,Y\) as above. Put \(f_0(t)=0\) and \[
+ f_h(t)=f_{h-1}(t)+F_{s,A}(t,1-f_{h-1}(t)).
+\] Then \(M/N\le f_r(t)\). Indeed inspect the \(r\) exteriors in uniform random order. At step \(h\) condition the count for the next exterior on avoiding all the preceding ones. For any fixed ordering, if their covered fraction so far is \(u\), the new total is at most \(u+F_{s,A}(t_i,1-u)\). Average by joint concavity. The average of \(t_i\) at this step is \(t\), even when \(t_i\) is dependent on \(u\). Monotonicity of the sum in \(u\) proves the assertion by induction.
+
+For a nonempty subset \(I\) of the incident generators, let \(T_I\) be the projected count as before. To bound \(Y\) from below, start with \(R_r=1\). For \(j=r-1,\ldots,1\) set \[
+ B_j=a_{\max(0,s-j-1)},\qquad
+ R_j=\max\left\{0,1+(r-j)\min_{s\le p<K}J_{p,B_j}\left(\frac{R_{j+1}}{j+1}\right)\right\}.
+\] In fact after \(j\) exteriors are removed, projecting off the next exterior retains at least \(B_j\) per step, by the size argument used for (6). For \(|I|=j\) subtract the coverage upper bound for each extension \(I\cup\{i\}\), adding back a share \(1/(j+1)\) of its allocated count \(R_{j+1}T_{I\cup\{i\}}\). The definition of \(J\) bounds this net contribution from below for each extension. Each larger subset has exactly \(j+1\) parents, so there is no duplicate charge. Nonnegativity permits clipping at zero. Summing the singleton contributions gives \(Y/N\ge rR_1t\).
+
+We may therefore use the maximum of \(f_r(t)/(1+rR_1t)\) over \(r\) and \(0\le t\le1\) as a second loss bound. Subtract the smaller loss bound from one to get \(a_s\). For the original target with minimum size \(k\) use \(r=D\), \(s=k-1\) and \textbf{replace} \(B_j\) by \(a_{\max(0,s-j)}\), since the system now starts with minimum size \(s+1\). With all \(a\) values already computed, the final odds are at least \(DR_1 a_{k-1}^{K-1}\).
+
+\subsubsection{Integer implementation}\label{integer-implementation}
+
+The script \texttt{verify\_degree.py} covers \([0,1]\) by 400 equal intervals. It evaluates the nondecreasing numerator at the upper endpoint and the denominator at the lower endpoint. For \(F\), index terms by \(j=p-i\) so each summand is a positive weight times \(\min(z,t/A^j)\). For \(A\le1\) the ratios \(t/A^j\) are increasing in \(j\), hence \(F\) is the minimum over cuts of a prefix times \(t\) plus a suffix times \(z\). The verifier rounds both coefficients up on the \(10^{-14}\) grid. The recursion for \(f_h\) is increasing in its previous value before rounding. It therefore remains safe to substitute an upper bound and then round the new coverage term up. When evaluating \(J\) at its possible minimizing knots \(A^j\), round the linear payment down and the coverage argument up. All \(R_j\), survival bounds and reported frequencies are rounded down.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 3}\par\section*{Counting generators under two laws}\phantomsection\label{chapter3}
+\textbf{Theorem 3.} Suppose the generators are linear and \(k\)-uniform and each point has degree \(d\). The \textbf{mean} \(P=|V|^{-1}\sum_{v\in V}p_v\) satisfies \[
+\begin{array}{c|c|c|c}
+ d& k& P\text{ exceeds}&\text{upper estimate used}\\ \hline
+ 3&4&.51135&\text{local prediction}\\
+ 3&\ge5&.5307&\text{Shearer}\\
+ 4&5&.5315&\text{local prediction}\\
+ 4&\ge6&.5122&\text{Shearer}
+\end{array}
+\] Every line implies that some point occurs in more than half the unions. With symmetry transitive on points the bound holds at every point. The change in the numerical bounds at \(k=6\) reflects a change in the estimate. We make no monotonicity claim about actual frequencies.
+
+Write \(g=|\mathcal A|\), \(m=|\mathcal F|\). The quantity to compare is \(J=(\ln m)/g\). The lower bound uses a random subcollection of generators selected independently. Its union need not be uniform. The upper bound uses a uniform union and chooses one representation of it. All entropies in this section are in nats.
+
+\subsection{Lower bound from ambiguity}\label{lower-bound-from-ambiguity}
+
+Choose a random selection vector \(I\) of independent Bernoulli bits of parameter \(x\), and let \(U\) be its union. Since \(U\) is a function of \(I\), \[
+ \ln m\ge H(U)=g h(x)-H(I\mid U).
+\] Here \(h\) is binary entropy. Apply the chain rule for \(I\) in a uniformly random order independent of \(I\). At a generator \(e\), condition on the order, the union and every earlier indicator. A bit is ambiguous if both values are still possible. Outside the ambiguous observations its conditional entropy is zero.
+
+For a local state \(G\), defined below, let \(a_i\) bound the conditional probability that the bit equals \(i\) and is ambiguous. The mean conditional entropy within that state is at most \[
+ F(a_0,a_1)=(a_0+a_1)\ln(a_0+a_1)-a_0\ln a_0-a_1\ln a_1,
+\] with \(0\ln0=0\). To see this, average the conditional probabilities over the ambiguous observations only and use concavity of \(h\). Then use that \(F\) is increasing in each argument. Thus we can bound the ambiguous masses under coarse conditioning while defining the ambiguity using full information.
+
+Retain \(k_0\le k\) fixed points of \(e\). The \(D=d-1\) other generators through each of these points form its star. By linearity the \(k_0\) stars are disjoint. At each star record \((l,r)\), the numbers of later generators and of selected earlier generators. Let \(G\) be the multiset of these pairs and let \(m_c\) be the multiplicity of each pair \(c\). Set \(u=\sum_G(D-l)\), \(v=\sum_G r\) and \(n=k_0D\). The probability of this state is \[
+ \Pr(G)=\frac{k_0!}{\prod_c m_c!}\,
+ \frac{x^v(1-x)^{u-v}}{(n+1)\binom nu}
+ \prod_{(l,r)\in G}\binom Dl\binom{D-l}{r}.
+\] Indeed the relative rank of \(e\) among the relevant bits is uniform and its predecessors at that rank are a uniform subset. Within a state we may first condition on which points have which counts. The bounds used below are invariant under this assignment.
+
+If \(I_e=0\) is ambiguous, each retained point without an earlier selection has to be covered by a later selection. Thus \[
+ a_0=(1-x)\prod_{(l,0)\in G}\big(1-(1-x)^l\big)
+\] is an upper bound. The trivial choice \(a_1=x\) already gives useful results at large sizes. The next lemma improves it using the exterior points of the late candidates. In summary, \[
+ J\ge h(x)-\sum_G\Pr(G) F(a_0,a_1). \tag{L}
+\] The lemma below writes \(k\) for \(k_0\). If actual generators are larger, use just the retained stars and at least \(k_0-1\) exterior points per candidate. All other, unexamined selection bits can be left independent for this probability bound. Failure at a retained star is still sufficient to preclude ambiguity.
+
+\subsection{The ambiguous mass for a selected generator}\label{the-ambiguous-mass-for-a-selected-generator}
+
+Let the generators be a linear \(k\)-uniform hypergraph of point degree \(d\ge2\). Thus two distinct generators meet in at most one point. Set \(D=d-1\). Select each generator independently with probability \(x\in(0,1)\) and order them independently and uniformly. Write \(U\) for the selected union.
+
+At a generator \(e\), a bit is \textbf{ambiguous} if both values of its selection indicator can occur given the order, \(U\) and all earlier indicators. For each point of \(e\) the other \(D\) incident generators form its star. The \(k\) stars are disjoint. In each star record the pair \((l,r)\) of counts of future neighbors and earlier selected neighbors. Call the list of these counts \(G\). Let \(v=\sum r\).
+
+\textbf{Lemma.} The function \texttt{a1(G,k,d,x)} bounds from above
+
+\[
+\Pr(e\text{ selected and ambiguous}\mid G).
+\]
+
+The argument permits any nonnegative integer cap on the number of mixed groups retained in the calculation. A cap of three suffices to retain them all at \(k=4\).
+
+\textbf{Proof.} We work conditional on \(G\) and on \(e\) being selected. We do not condition on the realized union or the complete earlier history in this calculation. Ambiguity itself is defined using that finer information.
+
+A star with \((l,r)=(0,0)\) makes the selected bit unambiguous. Otherwise list the stars with \(r=0\) in increasing order of \(l\), breaking ties by a fixed ordering of the points independent of the neighbor identities. Write \(s_1,\ldots,s_J\) for their future counts.
+
+For \(1\le j\le J\), consider the event on which
+
+\begin{itemize}
+\tightlist
+\item
+  every preceding listed star has at least one future selection,
+\item
+  all \(s_j\) candidates in the current star are unselected, and
+\item
+  each such candidate has some point outside \(e\) missing from \(U\).
+\end{itemize}
+
+These events are disjoint. Each precludes ambiguity, since omitting \(e\) would leave the current point uncovered unless a future candidate were added, and adding any candidate would enlarge the union.
+
+\subsubsection{Exposing the preceding stars}\label{exposing-the-preceding-stars}
+
+Inspect the future positions of each preceding listed star in independent random order, stopping at the first selection. A star with \(s\) future positions contributes probability \((1-x)^a x\) for \(a\) failures followed by a selection, \(0\le a<s\). The probabilities are used without normalization, so they include the requirement that the star succeed.
+
+For the \(j\)th term there are \(m=v+j-1\) known positive indicators among the neighbors of \(e\). Some stars contain a \textbf{mixed group} of known signs. An initially covered star contributes the pair \((p,z)=(r,D-l-r)\) if both entries are positive. Each successfully inspected star contributes \((1,D-s+a)\) when the second entry is positive.
+
+Given the counts, the positions of the known signs are exchangeable within each star and independently permutable between stars. This follows from invariance of the random order and independent selection under separate relabelings of the stars. The extra inspection order is independent and has the same invariance. Consequently, conditional on the identities of the \(p+z\) known positions in a mixed group, its positive positions are a uniform \(p\)-subset. These assignments are independent across groups. All unexposed selection bits remain independent Bernoulli variables. This counting argument averages over the orders and signs within each local state.
+
+Choose a sublist \(\mathcal B\) of mixed groups using only the counts. The code takes the first groups in lexicographic order up to the cap, breaking ties independently of sign identities. Expose the other known signs fully. At most \(k-1\) stars can supply mixed groups when testing the current star.
+
+\subsubsection{Bounding the mean coverage probability}\label{bounding-the-mean-coverage-probability}
+
+Condition also on all current candidates being unselected. This costs \((1-x)^{s_j}\). For a fixed candidate \(f\), let \(c_f\) be the probability that all points of \(f\setminus e\) are in \(U\), after fixing the signs in the retained groups and before exposing the remaining independent selections. Put
+
+\[
+b=1-(1-x)^D,\qquad c=b^{\max(0,k-1-m)}.
+\]
+
+Each of the \(m\) known positive neighbors meets \(f\) in at most one point. Moreover, the other generators incident to distinct exterior points of \(f\) are disjoint as collections of generators, by linearity. Each exterior point without a forced positive therefore has coverage probability at most \(b\), independently over these points. This gives \(c_f\le c\) for every assignment of the retained signs.
+
+For a second bound, average over their assignments. The known positives outside the retained groups number \(m-\sum_{(p,z)\in\mathcal B}p\). Choose
+
+\[
+h=\max\left(0,k-1-m+\sum_{(p,z)\in\mathcal B}p\right)
+\]
+
+exterior points free of those positives. This choice can be made before revealing signs in the retained groups. Covering these \(h\) points is necessary for covering all the exterior points.
+
+Label the groups by \(i\), with counts \((p_i,z_i)\). For each chosen point \(y\), let \(T_y\) record which retained groups have a known position meeting \(y\). Two members of the same group meet at their common point on \(e\), so at most one can meet \(y\). Each member meets \(f\) at most once. Hence
+
+\[
+|T_y|\le D,\qquad \#\{y:i\in T_y\}\le p_i+z_i.
+\]
+
+For an upper bound on coverage, replace unretained known zeros at these points by fresh independent Bernoulli variables. The \(D-|T_y|\) remaining positions per point are now independent trials, disjoint across points. For any subset \(S\) of the \(h\) points write \(n_i(S)=\#\{y\in S:i\in T_y\}\). The chance that \(S\) is entirely uncovered in this enlarged model is
+
+\[
+(1-x)^{D|S|-\sum_i n_i(S)}
+\prod_i \frac{\binom{p_i+z_i-n_i(S)}{p_i}}
+                   {\binom{p_i+z_i}{p_i}} .
+\]
+
+By inclusion--exclusion, summing these expressions with signs \((-1)^{|S|}\) gives the probability that all \(h\) points are covered. Maximize over all multisets of \(h\) masks \(T_y\) satisfying the two displayed restrictions. Their order is immaterial. The maximum is an upper bound on \(\mathbb E c_f\) for every candidate, even if some enumerated patterns are unrealizable. Write \(\bar c\) for the smaller of this maximum and \(c\). For no retained groups we may use \(\bar c=c\).
+
+\subsubsection{Combining the candidates}\label{combining-the-candidates}
+
+Once the retained signs are fixed, the events that candidates have missing exterior points are decreasing events of the remaining independent trials. Harris's inequality bounds their intersection probability from below by \(\prod_f(1-c_f)\). For two decreasing functions this follows by conditioning on one bit at a time, since their conditional means are ordered the same way, and then by induction. Iterate for intersections. To average this bound we need no independence between the \(c_f\). Since each \(c_f\le c\), expand the product using \(1-c_f=(1-c)+(c-c_f)\) and keep the constant and linear terms. For \(s=s_j\) this yields
+
+\[
+\mathbb E\prod_f(1-c_f)
+\ \ge\ (1-c)^s+s(1-c)^{s-1}(c-\bar c).
+\]
+
+We can also use the union bound \(1-s\bar c\) for the same conditional probability. The implementation takes the larger of the two estimates.
+
+Use \(0^0=1\) in this polynomial expression. Multiply by \((1-x)^s\) and the preceding inspection probabilities and sum over inspection outcomes and over \(j\). The result is a lower bound \(L\) on the probability of the disjoint events conditional on \(G\) and selection of \(e\). The desired one-mass is at most \(x(1-L)\). This is the value returned by \texttt{a1}. \(\square\)
+
+In particular, at \(d=3\) each mixed group consists of one positive and one negative. The enumeration uses at most three such pairs when \(k=4\). Retaining the individual star counts in \(G\) is important because the same total number of previous selections can give different numbers of mixed pairs.
+
+\subsection{Upper bound from incidence counts}\label{upper-bound-from-incidence-counts}
+
+Choose a uniform union and a deterministic representation \(C\), a subset of the generators with that union. Its entropy is \(\ln m\) by injectivity. The \(d\) bits at each point are all zero exactly when the point is missing. Their entropy is at most \(h(p_v)+p_v\ln(2^d-1)\), by first revealing whether the vector is zero. Summing the entropies of these vectors counts each bit at least \(k\) times in the chain rule, since restricting the preceding history cannot reduce conditional entropy. As \(gk=d|V|\), concavity gives \[
+ J\le \frac{h(P)+P\ln(2^d-1)}d. \tag{H}
+\] This upper bound increases up to \(P=1-2^{-d}\). For the two unbounded ranges in Theorem 3 use \(k_0=5\) or \(6\) in (L) and (H) at the proposed threshold.
+
+\subsection{A sharper upper bound from predicting the next bit}\label{a-sharper-upper-bound-from-predicting-the-next-bit}
+
+Choose \(C\) inclusion-minimal, breaking ties deterministically. Every selected generator has a private point. Reveal \(C\) in a uniformly random order independent of \(C\). For the bit \(b=C_e\) of a generator \(e\), let \(s\) be the sorted tuple of the \(k\) counts of selected neighbors in its respective stars. The type \((s,b)\) has \(0\in s\) if \(b=1\). Write \(n_j\) for the multiplicity of \(j\) in \(s\).
+
+At prediction time only earlier choices are visible. Record the sorted tuple \(c\) of pairs of numbers of earlier ones and earlier zeros in each star. For a star with total \(t\) ones the multiplicity of the history \((i,j)\) is \(\binom ti\binom{d-1-t}j\). Multiply across the stars, aggregate after sorting, and divide by \[
+ (1+k(d-1))\binom{k(d-1)}{\sum(i+j)}.
+\] This gives the exact history law for any fixed type because the order is random and the neighbor sets are disjoint. Let \(q_c\in(0,1)\) be any prediction for \(b=1\), and set \[
+ L(s,b)=\mathbb E_{c\mid s}\big[-b\ln q_c-(1-b)\ln(1-q_c)\big].
+\] The entropy chain rule and nonnegativity of relative entropy give \(J\le\mathbb E L(s,b)\) for a uniformly chosen \(e\) and union. This holds for every prediction table, regardless of how it was obtained.
+
+For \(1\le i<d\) set \[
+ A_i=b(d-i)n_{i-1}-(1-b)i n_i,\qquad Z=-(1-b)n_0/k .
+\] Then \(\mathbb E A_i=0\). Each point with \(i\) selected neighbors contributes \(i(d-i)\) on its selected incidences and \(-i(d-i)\) on the other incidences. Also \(\mathbb E Z=P-1\) by counting absent points. Hence if \(P\le p\), then for arbitrary prices \(a_i\) and \(w\ge0\), \[
+ J\le \max_{(s,b)}\left(L(s,b)-\sum_{i=1}^{d-1}a_i A_i-wZ\right)+w(p-1). \tag{U}
+\] The maximum runs over all the types specified above, even if some cannot occur.
+
+\newpage\subsection{Rational certificates}\label{rational-certificates}
+
+The files \texttt{k4.json} and \texttt{k5.json} give predictions and prices scaled by \(10^8\). Histories are indexed by first appearance when generating sorted tuples \(s\) in lexicographic order. Start with the empty history and extend it one star at a time, looping over accumulated histories in insertion order and then over \(i,j\) in increasing order, sorting after each extension. After all the predictions the files give \(a_1,\ldots,a_{d-1},w\). The checker enumerates 25 types and 126 histories for \((k,d)=(4,3)\), and 91 types and 2,002 histories for \((5,4)\).
+
+For reference, these are the results rounded \textbf{outwards}. Here \(p\) is the threshold being ruled out and \(x\) is the Bernoulli parameter. The last line is an independent simpler check with \(a_1=x\).
+
+\[
+\begin{array}{rr|rr|rr}
+ d& k_0& p&x&\text{lower bound on }J&\text{upper if }P\le p\\\hline
+ 3&4&.51135&.308&.53479234&.53477825\\
+ 3&5&.5307&.332&.57474079&.57465185\\
+ 4&5&.5315&.254&.48779012&.48771800\\
+ 4&6&.5122&.273&.52006220&.51997820\\
+ 3&15&.765&.450&.67798253&.67795632
+\end{array}
+\]
+
+Each lower bound exceeds its upper bound, proving the claims. The verifier \texttt{verify\_generators.py} uses \texttt{twins.py} for the mixed groups. Logarithms are enclosed by reducing to \(1\le z\le2\) and summing the first 21 terms of the odd-power series for \(2\operatorname{arctanh}((z-1)/(z+1))\). After multiplication by \(10^{18}\) each term is rounded down and the remaining tail is less than one unit. Adding 22 units gives an upper bound for each reduced logarithm, including \(\ln 2\). Optimization was used to find the tables. Only their rounded entries and the finite inequalities are needed to verify them.
+
+\subsection{Combining the ranges}\label{combining-the-ranges}
+
+\textbf{Corollary.} Let all generators have the same size, let distinct generators meet in at most one point, and let each point belong to exactly three generators. Then Frankl's conjecture holds without an incidence-girth assumption.
+
+For \(k\ge4\) use Theorem 3. For \(k\le3\) the incidence graph is subcubic. By \href{https://arxiv.org/pdf/1212.4175}{Bruhn, Charbit, Schaudt and Telle, Theorem 12}, on the point side some vertex occurs in at most half of the maximal independent sets. The correspondence recalled at the beginning of the next chapter identifies these occurrences with absences from unions, proving the corollary. This last step does not give a strict improvement over one half.
+
+The every-point argument also gives an existence result for uniform size \(k\ge8\) with point degrees \textbf{at most} three. If the maximum degree is three, apply the preceding chapter. If it is two, apply Theorem 1. In degree one the generators are disjoint and each point occurs in exactly half the unions.
+
+\subsection{Two consequences for growing degrees}\label{two-consequences-for-growing-degrees}
+
+The two counting methods have different strengths when sizes and degrees grow. Here are general sufficient conditions. Write \(D\) for the maximum degree, \(d_v\) for the degree at \(v\), and \(b=1-2^{1-D}\) as in Chapter 1.
+
+\textbf{A bound at each point.} For sizes \([s,L]\) with \(s>D\) put \[
+ \epsilon=(L-1)(D-1)\sum_{j=1}^{D} b^{s-j}+D b^{s-1}.
+\] For any \(v\) of degree \(d\) and \(\epsilon<1\), \[
+ 1-\frac{2^{-d}}{1-\epsilon}\le p_v\le1-2^{-d}.
+\] Indeed use the deletion argument of Chapter 1 with the trivial absence bound one. The loss in group \(j\) is bounded above by \((L-1)(D-1)b^{s-j}\) by the union bound. The final avoidance test loses at most \(D b^{s-1}\). Thus each of the \(2^d\) disjoint lists has size at least \((1-\epsilon)|\mathcal F_0|\). The upper bound follows by clearing the entire star of \(v\). In particular all point frequencies approach their upper bounds uniformly if \(LD^2 b^{s-D}\to0\). For fixed \(D\) and \(s=L\to\infty\) the error is exponentially small.
+
+\textbf{An entropy criterion for existence.} In any linear system with \(g\) generators of minimum size \(s\), take \(x\in(0,1)\) and \(B=1-(1-x)^{D-1}\). For nonnegative weights \(y_v\) with \(\sum_{v\in e} y_v\ge1\) for every generator, a sufficient condition for some point to exceed frequency \(p\le1/2\) is \[
+ h(x)-F((1-x)B^s,x)>
+ \frac1g\sum_v y_v\{h(p)+p\ln(2^{d_v}-1)\}. \tag{W}
+\] Here \(F\) is the binary entropy perspective in (L). For the lower bound, a generator omitted by independent sampling can be contained in the union with conditional probability at most \(B^s\), since the stars at its points are disjoint. Conditioning each selection bit only on containment of its generator bounds its residual entropy by this \(F\). For the upper bound apply the argument of (H) with the weights \(y_v\). The local bound is nondecreasing up to \(p=1/2\) at every positive degree. This proves (W).
+
+For uniform size \(k\) take \(y_v=1/k\) and let \(\bar d=gk/|V|\). Direct use of concavity, without a pointwise upper hypothesis, gives \[
+ h(x)-F((1-x)B^k,x)\le\frac{\ln m}{g}\le
+ \frac{\ln 2}{\bar d}+\widehat P\ln 2,\qquad
+ \widehat P=\frac{\sum_v d_v p_v}{\sum_v d_v}.
+\] Consider sequences with \(\bar d\to\infty\) and \(\liminf (\ln k)/D\ge\alpha>0\). For any fixed \(x<\min(1/2,1-e^{-\alpha})\), we have \(k(1-x)^{D-1}\to\infty\) and hence \(B^k\to0\). Letting \(x\) increase to the endpoint gives \[
+ \liminf\widehat P\ge
+ \frac{h(\min(1/2,1-e^{-\alpha}))}{\ln 2}.
+\] In particular let \(x_0\) solve \(h(x_0)=(\ln 2)/2\) in \((0,1/2)\). Still assuming \(\bar d\to\infty\), when the lower limit of \(k^{1/D}\) exceeds \(1/(1-x_0)\simeq1.12363\), some point exceeds half for every sufficiently late system. This existence condition allows unequal degrees. It does not provide the every-point conclusion of the projection method.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 4}\par\section*{Mixed sizes at large girth}\phantomsection\label{chapter4}
+\textbf{Claim.} Let a finite nonempty set of points and a family of generators have bipartite incidence graph of girth at least 16. Each point belongs to exactly three generators, and each generator has between three and nine points inclusive. Among the distinct unions, including the empty union, \textbf{some point occurs with frequency at least 0.5005}. If the sorted triple of incident generator sizes is the same at every point, the bound holds at every point.
+
+This adapts \href{https://github.com/1337isnot1337/solved-conjectures/blob/59ce1092a81f2fa8a6bb0f371c577007a6cbeae6/results/frankl-generator-families/HIGH-GIRTH.md}{Davis's high-girth argument}. The extra step keeps track of which triples of sizes can occur under the hypothesis that no point reaches the target frequency. In particular one need not bound the frequency at an arbitrarily chosen point for the mixed-size conclusion.
+
+For any union, its missing points and the generators it contains form a maximal independent set of the incidence graph. Conversely, each maximal independent set contains every generator missing all its selected points, and every unselected point must be covered by a selected generator. Hence these maps are inverse, and frequency is the unoccupied probability for a uniform maximal independent set.
+
+Fix a point as root. Its radius-seven ball is a tree, as any extra edge would yield a cycle of length at most 15. Condition on any extendible occupancy assignment at distance seven or farther. Each boundary vertex is occupied, unoccupied and already dominated from outside, or unoccupied and requiring its parent. These three states give the three unit vectors of branch counts \((a,b,c)\) respectively. At interior vertices the same classes count choices on the descendant subtree, with domination from children in the second class. Independence and domination give
+
+\[
+ a=\prod_i(b_i+c_i),\qquad b=\prod_i(a_i+b_i)-\prod_i b_i,
+ \qquad c=\prod_i b_i.
+\]
+
+At distance six the nonzero triples are \((1,0,0),(0,1,0),(1,0,1)\). At distance five, in coordinates \((r,s)=((b+c)/(a+b),b/(a+b))\), the possibilities are \((1,0),(1/2,1/2),(1,1)\). These seed all the generator messages at that distance. Above that level put \((x,y)=(\prod_i r_i,\prod_i s_i)\). The message to the parent is
+
+\[
+  T(x,y)=\left(\frac{1}{x+1-y},\frac{1-y}{x+1-y}\right).
+\]
+
+At the root there is no parent, so we seek a lower bound on \((1-y)/(x+1-y)\).
+
+Let \(P\) be a list of allowed point profiles, each a sorted triple of sizes. For each size \(k\) present in \(P\), keep a convex polygon \(A_k\) enclosing all messages from a generator of size \(k\) to its parent. Start with the seed triangle. Repeat the following pair of operations twice.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For a point whose parent generator has size \(k\), for each allowed profile containing \(k\) delete one copy of \(k\). For the two remaining entries \(i,j\), take coordinatewise products from \(A_i,A_j\) and apply \(T\). Enclose the union of these possibilities by a convex polygon \(B_k\).
+\item
+  For each generator of size \(k\), take coordinatewise products of \(k-1\) messages from \(B_k\) and apply \(T\), giving the next enclosure \(A_k\).
+\end{enumerate}
+
+The final polygons concern the three children of the root. For any profile \((i,j,k)\) compute the root bound from \(A_i,A_j,A_k\). Delete all profiles certified to meet the target. In a hypothetical counterexample to the claimed existence, none of the deleted profiles could occur, since the bound survives averaging over the conditioned exterior. Recompute with the smaller list. For a constant profile, when that profile is deleted the bound applies at every point.
+
+\textbf{Integer verification.} Run \texttt{python3\ trees.py} with assertions enabled. Each polygon stores vertices in units of \(1/100000\). Coordinatewise products are separately affine, so it suffices to enclose products of vertices. The map \(T\) sends any convex combination into the convex hull of the images since its affine denominator is positive on the vertices and reweights the combination proportionally to that denominator. Each generated rational point is enclosed by all four corners of its grid cell before taking a convex hull. The script checks denominator positivity. A hull is obtained by splitting each side of a baseline at a point of maximum signed height and recursing on the two outside regions. Remaining points lie inside the resulting triangle or on its boundary. At the root the target test is affine in \((x,y)\) after clearing the positive denominator. Vertices dominated in both coordinates may be skipped since increasing either coordinate can only lower the bound. The reported integer bounds round down in millionths.
+
+For target 500500 the sizes of the lists before the successive deletions are 84, 83, 82, 79, 75, 71, 68, 65, 61, 57, 53, 50, 46, 40, 35, 27, 18, 11, 3.
+
+\textbf{Larger range.} With girth at least 20, the same conclusions hold for sizes three through fourteen with target frequency 0.500001. The radius-nine ball is now a tree. When the radius-seven calculation cannot remove any profile, condition on occupancy at distance nine or farther instead, start from the same seed triangle at distance seven, and apply the pair of operations three times. This fallback is used only in the second verification. The 364 profiles are removed in 51 steps.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 5}\par\section*{Finite exclusions using residual pairs}\phantomsection\label{chapter5}
+This addendum extends the finite verification of Theorem 1(1) of the sparse-family manuscript. It uses the prefix entropy inequality, integer output losses, fixed-partner projection test and greedy coordinate rule proved there. The additional input is the \textbf{two residual pairs} conclusion in Section 3 of the general note. We describe every change in the necessary conditions and the pruning in finite\_plus.cpp.
+
+\subsection{Scope and notation}\label{scope-and-notation}
+
+Choose a counterexample minimizing first the number \(m\) of members and then the number \(n\) of distinct nonzero columns. First discard zero columns and identify equal columns, preserving distinct rows and their union closure. Its size is odd, \(m=2t+1\), and the maximum frequency is \(t\). Removing the union and the \(n\) maximal members \(M_i\) avoiding their respective elements leaves a residual family \(E\) of \(N=m-n-1\) rows. Every column has at most \(k=t-n\) ones in \(E\). Put \(q=N-k=t\). The residual family need not be union-closed. For every bit \(i\) it contains at least two distinct pairs of rows differing only at \(i\).
+
+At depth \(a\) let \(P_i\) count the residual rows whose first \(a\) bits have mask \(i\). Let \(F_i\) count the corresponding rows in the full family and write \(Z_c=\sum_{i\lor j=c}P_iP_j\). The selected coordinates are maximal columns. The only corrections to \(F_i=P_i\) are \(n+1-a\) extra rows at the all-ones mask and one at each mask missing a single bit. Define the uncorrected budget
+
+\[
+B_a=\sum_c Z_c\log F_c-\Phi q\sum_i P_i\log P_i,
+\qquad \Phi=\frac{1+\sqrt5}{2}.
+\]
+
+All logarithms are natural. A positive \(Z_c\) with \(F_c=0\) is impossible. The suffix gain below is subtracted from this budget when testing a profile. The original diagonal and zero-cell losses remain in force. The separate projection test is unchanged.
+
+\subsection{Sharper lower bound on the suffix gain}\label{sharper-lower-bound-on-the-suffix-gain}
+
+As in the manuscript, starting with all coordinates, repeatedly delete one of the remaining suffix bits with the fewest edges among the \emph{distinct projected residual rows}. Read the deletions backwards for the entropy calculation. Just before deletion suppose \(s\) suffix bits are retained and there are \(N-j\) distinct rows. The chosen bit has \(d\) edges, so after deletion \(j\) increases to \(j+d\). The original residual pairs still give edges in the chosen direction, though multiple pairs can project to the same edge.
+
+\subsubsection{An edge cap from all prefix cells}\label{an-edge-cap-from-all-prefix-cells}
+
+Put \(V(0)=V(1)=0\) and for \(u\ge2\) let
+
+\[
+V(u)=\max_{1\le r\le u/2}\bigl(V(r)+V(u-r)+r\bigr).
+\]
+
+Any \(u\) distinct cube vertices span at most \(V(u)\) edges. Split on a nonconstant bit and observe that at most the size of the smaller side can cross the split. This proves the claim by induction. Define
+
+\[
+D(0)=0,\qquad
+D(p)=\max_{1\le u\le p}\bigl(V(u)-u\bigr)\quad(p>0).
+\]
+
+If a nonempty prefix cell held \(p\) residual rows originally and now has \(u\) distinct rows, its suffix edges number at most \(u+D(p)\). The same bound works inside a \textbf{parent} cell when the next prefix bit has not yet been assigned. That bit is retained in the projected rows, and counting its edges too only increases the upper bound. Thus, using the known counts \(R_i\) of either the current profile or its parent, put \(C=\sum_iD(R_i)\). Averaging over suffix directions gives
+
+\[
+1\le d\le\min\left(k,\left\lfloor\frac{N-j}{2}\right\rfloor,
+\left\lfloor\frac{N-j+C}{s}\right\rfloor\right).
+\]
+
+When \(s=2\), also require \(N-j\le L_2=\sum_i\min(R_i,4)\), replacing \(4\) by \(8\) when using the parent. For \(s=1\) the test uses \(N-j\le2^{a+1}\).
+
+\subsubsection{Two edges with the same projection}\label{two-edges-with-the-same-projection}
+
+A split class with \(u\) absent and \(v\) present original rows contributes
+
+\[
+H(u,v)=(u+v)\log(u+v)-u\log u-v\log v
+\]
+
+to the sum of bit entropies over rows. Let \(b'\) be the total absent count in the \(d\) split classes. As proved in the manuscript, their contribution to the suffix gain is at least
+
+\[
+(2-\Phi)(q-b')_+\sum_{\rm split}H(u,v).
+\]
+
+For \(d\ge2\), \(d\le b'\le j+d\). Indeed the excess of original rows over projected classes after the deletion is \(j+d\), and every split class has at least one present row. By monotonicity in \(v\) and concavity in \(u\),
+
+\[
+\sum_{\rm split}H(u,v)\ge 2(d-1)\log 2+H(b'-d+1,1).
+\]
+
+For \(d=1\), both original residual edges project to the unique edge. The two absent endpoints are distinct, as are the two present endpoints. Thus \(u,v\ge2\) and \(j\ge2\). Since \(u+v-1\le j+1\) we obtain
+
+\[
+2\le b'\le j,\qquad H(u,v)\ge H(b',2).
+\]
+
+For either case minimize the resulting product at the two endpoints of the interval for \(b'\), truncating the upper endpoint at \(q\). This is valid because the entropy factor is increasing and concave, so its product with \(q-b'\) is concave up to \(q\) and the bound vanishes thereafter.
+
+The routine \texttt{more} takes the minimum over allowed \(d\) of this charge plus the bound for \((s-1,j+d)\). It starts at \((n-a,0)\), returns zero once \(j\ge q\), and for \(s=0\) requires \(N-j\le2^a\) if \(j<q\). The only profile parameters in the recurrence are \(a,C,L_2\). Hence the same table can be used for all profiles sharing these values at fixed \(m,n\).
+
+\begingroup\small\subsection{Pruning a split}\label{pruning-a-split}
+
+Let \(x_i\) be the number of ones of the new bit in cell \(i\). We have \(0\le x_i\le P_i\) and \(\sum_i x_i\le k\). For an unordered pair of input masks write \(K_{ij}\) for the cost of the refinement in the manuscript, including both orders when \(i\ne j\). These costs include integer output losses. They are nonnegative, and their sum plus the child's suffix gain cannot exceed \(B_a\). The child's suffix bound is first computed using the known parent counts. Write \(B\) for the remaining budget.
+
+At \(a=3,4\) use \(\lambda=12\). At the earlier levels use \(\lambda=0\). Every feasible choice satisfies
+
+\[
+\sum_{i\le j} K_{ij}+\lambda\sum_i x_i\le B+\lambda k.
+\]
+
+Thus \(12\) is simply a pruning parameter. Its validity uses only nonnegativity. The following two relaxations use lower bounds on the left side.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Reserve a cost for each output mask.} For distinct positive masks \(i,j\) of nonempty input cells put \(c=i\lor j\). Once \(x_c=t'\) is given, the two target capacities are fixed. Compute \(A_{ij}(t')\) as the minimum cost for that pair over all \(x_i,x_j\) in their individual ranges, keeping \(x_c=t'\) if \(c\) is an input. It is always safe to substitute zero. Charge the sum of these minima at \(c\) when assigning \(x_c\). A target with \(P_c=0\) has \(x_c=0\) fixed from the start. Once both inputs have been assigned, charge only the difference between the actual cost and the reserved amount. The difference is nonnegative. The order of decreasing popcount ensures the target is assigned by then.
+\item
+  \textbf{Relax independently at depth four.} The preliminary test \texttt{quick} replaces each such pair cost by \(\min_{t'}A_{ij}(t')\). For fixed \(x_0\) add \(K_{00}\) and sum, over nonempty positive cells \(i\), the minimum of \(K_{ii}+K_{0i}+\lambda x_i\) over the individual range of \(x_i\). Include \(\lambda x_0\). If this exceeds \(B+\lambda k\) for every allowed \(x_0\) the entire profile can be skipped.
+\end{itemize}
+
+The recursive split uses the first relaxation, adding the amount reserved at \(i\) to the individual minimum for \(i\) while that cell is unassigned. The two relaxations are separate tests. No pair is charged twice. As in the earlier code, the child profile receives its own independent test when completely specified.
+
+\subsubsection{Arithmetic and caching}\label{arithmetic-and-caching}
+
+The logarithm enclosures, scale \(10^9\) and rounding directions are as in the manuscript. For a pair of distinct masks the program takes the maximum of zero and the rounded lower bound. It computes each remaining charge by subtracting the stored minimum from that \textbf{same} rounded cost, so nonnegativity of the difference holds for the integer computation too.
+
+In \texttt{adv}, after swapping the inputs if necessary, the cache key consists of \(P_i,P_j\), the target capacities \(f,g\) and whether \(c=i\). If \(c=i\), then \(t'\) is determined. It is \(g\) when \(f+g=P_i\), \(g-1\) when \(f+g=P_i+1\), and \(P_i+1-f\) in the all-ones case. The all-ones excess is always greater than one in the search range. If any of the four integer keys is at least \(28\) the routine uses zero. At depth four, the preliminary test is skipped for cells of size at least \(22\). Its caches distinguish ordinary, single-missing-bit and all-ones targets and are reset between parameter pairs.
+
+The program accepts \(13\le n\le60\), odd \(51\le m\le119\), and depth five. With \(k>0\) all prefix counts are at most \(q\le59\) and \(N\le105\). In particular \(-N\le C\le2N\), since \(V(u)\le u\log_2(u)/2\) by induction in its recurrence. The largest partial assignment has sixteen old masks. At most \(136\) unordered pair terms occur with the infeasibility sentinel \(10^{16}\), so even their sum fits a signed 64-bit integer. Products in the logarithm series and the zero-cell comparison use signed 128-bit integers.
+
+\par\endgroup\newpage\begingroup\small\setlength{\parskip}{3pt}\subsection{Replay and interpretation}\label{replay-and-interpretation}
+
+From \texttt{entropy/finite/extended}, build with a compiler supporting C++17 and signed 128-bit integers. Each run must print \texttt{PASS} and exit successfully. A line beginning \texttt{UNRESOLVED} would describe a histogram surviving the tests. It would establish no counterexample.
+
+\begingroup\footnotesize\begin{verbatim}
+g++ -std=c++17 -O3 finite_plus.cpp -o finite_plus
+./finite_plus 13 14 95 95 5
+./finite_plus 13 13 97 97 5
+./finite_plus 14 48 97 97 5
+./finite_plus 13 13 99 99 5 0 2
+./finite_plus 13 13 99 99 5 1 2
+./finite_plus 14 49 99 99 5
+./finite_plus 15 15 109 109 5
+./finite_plus 15 15 111 111 5
+./finite_plus 16 56 109 113 5
+./finite_plus 15 15 113 113 5 0 4
+./finite_plus 15 15 113 113 5 1 4
+./finite_plus 15 15 113 113 5 2 4
+./finite_plus 15 15 113 113 5 3 4
+./finite_plus 16 57 115 115 5
+python3 ../../../sparse/parallel.py 15 115 --parts 72 -j 9 --exe ./finite_plus
+./finite_plus 16 58 117 117 5
+\end{verbatim}
+\endgroup
+
+The runs at \((13,99)\), \((15,113)\) and \((15,115)\) partition the surviving depth-three profiles by their zero-based serial numbers modulo two, four and 72 respectively. The 72 parts used a build with the extra flag \texttt{-march=native}. Run all parts of each group with one executable to ensure consistent ordering. Count the common depths once and sum the disjoint counts from depth four onwards. The combined log \texttt{finite\_plus.log} records all 87 invocations. Use \texttt{python3 check\_finite.py --replay -j 4} for a full replay. Below are selected counts of complete profiles tested and accepted. A final \(0/0\) means all fifth splits were pruned before completion.
+
+\begingroup\small
+\begin{center}\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+\(n\) & \(m\) & Depth 2 & Depth 3 & Depth 4 & Depth 5 \\
+\midrule
+
+13 & 95 & 65/54 & 18559/6350 & 4435356/568399 & 0/0 \\
+13 & 97 & 65/54 & 23848/8583 & 12121890/1626662 & 0/0 \\
+13 & 99 & 78/65 & 39169/15020 & 55510150/8219863 & 0/0 \\
+15 & 109 & 77/65 & 29667/9223 & 4939258/742620 & 0/0 \\
+15 & 111 & 91/77 & 53099/18275 & 55791776/10746459 & 0/0 \\
+15 & 113 & 92/77 & 66434/24058 & 131269666/27064218 & 0/0 \\
+15 & 115 & 107/92 & 102224/39603 & 495286108/110902101 & 0/0 \\
+16 & 117 & 91/77 & 51475/16558 & 29253433/6132745 & 0/0 \\
+\bottomrule\end{tabular}\end{center}
+\endgroup
+
+For the baseline conclusion, use the twelve-element theorem and the earlier search through \(m=93\). At \(m=95\) the earlier search already covers \(n\ge15\), independently of the fourteen-element theorem. The extra runs cover \(n=13,14\) there, \(13\le n\le48\) at \(m=97\) and \(13\le n\le49\) at \(m=99\). Hence a counterexample has at least \textbf{101 members}.
+
+With the additional \href{https://www.dml.cz/manakin/bitstream/handle/10338.dmlcz/152929/PokrokyMFA_70-2025-1_1.pdf}{fourteen-element result reported by Koňařík and Teska}, use the manuscript's earlier exclusion through \(m=107\). The additional runs cover \(15\le n\le56\) at each of \(m=109,111,113\). The full set of runs at \(m=115\) covers \(15\le n\le57\). Hence under that input a counterexample has at least \textbf{117 members}. The last run rules out \(16\le n\le58\) at \(m=117\) under the same minimality assumptions. If a counterexample with \(117\) members exists, the minimum number of distinct nonzero columns among such counterexamples is exactly \(15\). The case \((15,117)\) remains undecided by these calculations.
+
+In both conclusions we use \(m\ge2n+1\) and oddness at the minimum. The code skips \(k\le0\) since \(k<0\) is impossible and \(k=0\) would force all \(N\ge n\) distinct residual rows to be empty. The external ground-set computations play the same roles as in the manuscript. This addendum does not independently verify them.
+
+
+\par\endgroup\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 6}\par\section*{When exactly two pairs survive}\phantomsection\label{chapter6}
+We give a further restriction under the same lexicographic minimality hypothesis as in the finite search. This section is independent of the numerical exclusion. Take \(m=2t+1\) and write \(f_j\) for the frequency of \(j\), \(f_{jk}\) for the joint count and \(\delta_j=t-f_j\). The notation \(r_i,s_i,M_i,E\) is as in the finite argument. The order on points is inclusion of incidence columns.
+
+\textbf{Proposition.} If \(s_i=2\), then \(r_i=5\). There are two distinct points \(z,w\) of frequency \(t\), both different from \(i\), and sets \(B\subsetneq C\) omitting \(i,z,w\) such that the complete list of lower endpoints of the \(i\)-pairs is \[
+ B,\quad C,\quad T_z=M_z\setminus\{i\},\quad
+ T_w=M_w\setminus\{i\},\quad M_i.
+\] In this list \(C\) is a proper subset of both \(T_z,T_w\), which are incomparable. The projection deleting \(i\) has exactly two points of frequency at least half, namely \(z,w\). Every member \(A\) omitting \(i\) satisfies \[
+ A\setminus B\ \in\ \{\varnothing, C\setminus B,T_z\setminus B,
+                         T_w\setminus B,M_i\setminus B\}.
+\] Every one of the five traces occurs. For every \(y\in C\setminus B\), \[
+ z\in A\text{ or }w\in A\quad\Longrightarrow\quad
+ i\in A\text{ or }y\in A
+ \qquad(A\in\mathcal F),
+\] and \[
+ f_{zw}\ge f_{iy}+3+\delta_i+\delta_y .
+\]
+
+\textbf{Proof.} By Section 3 of \emph{Entropy and coordinate deletion}, \(5\le r_i\) and \(\lfloor r_i/2\rfloor\le s_i\), so \(r_i=5\). Let \(\mathcal P\) be the lower endpoints and \(j_i(u)\) the number containing \(u\). The projected family \(\mathcal G\) obtained by deleting \(i\) has size \(2(t-2)\), and the frequency of \(u\ne i\) in it is \(t-\delta_u-j_i(u)\). By the projection and deletion argument in that section, \(\min_{u\ne i}(\delta_u+j_i(u))\ge2\) and each minimizer has \(j_i(u)\ge2\). Minimality forces equality, so every point reaching half has \(j_i(u)=2\) and \(\delta_u=0\).
+
+There must be at least two such points. If \(z\) were the only one, delete an inclusion-minimal member containing \(z\) from \(\mathcal G\). Closure survives since any union producing this member would use a submember containing \(z\). The remaining family has a nonempty member, and every frequency is at most \(t-3\), a contradiction.
+
+For each point \(z\) attaining half, three pairs omit \(z\). The distinguished pair starting at \(M_i\) contains \(z\), since \(j_i(z)>0\). A nondistinguished pair has its lower endpoint in \(E\) and an upper endpoint either in \(E\) or of the form \(M_u\). An upper endpoint \(M_u\) omitting \(z\) requires the column of \(z\) to lie below \(u\). Since \(f_z=t\), separation forces \(u=z\). Thus both residual pairs omit \(z\), and a third ends at \(M_z\). There are only two nondistinguished pairs outside the residual family. Hence there are exactly two winners \(z,w\), with the indicated endpoints.
+
+The two residual lower endpoints omit both winners. Their union is again a lower endpoint omitting both, and therefore is one of the two. This orders them as \(B\subsetneq C\). As \(C\) omits \(i,z,w\), it lies in \(T_z\cap T_w\). Each of \(T_z,T_w\) contains the opposite winner by separation and equal frequency. For \(A\) omitting \(i\), taking unions with the pair at \(B\) gives \(A\cup B\in\mathcal P\). Since \(B\) lies in all five lower endpoints, this proves the trace statement. All five traces are distinct.
+
+In particular \(B\) is the only possible value of \(A\cup B\) omitting a fixed \(y\in C\setminus B\). This proves the implication. Among the rows meeting \(\{i,y\}\), at least \(B\cup\{i\}, C, C\cup\{i\}\) miss both winners. Hence \(f_i+f_y-f_{iy}\ge 2t-f_{zw}+3\), as required.
+
+\subsection{A bound for any chosen prefix}\label{a-bound-for-any-chosen-prefix}
+
+Let \(a\) maximal columns be the prefix, \(P_J\) the residual counts by mask, and \(D\) the full mask. Let \(I\) consist of the prefix bits with full-family frequency \(t\). Put \(u=P_D\), \(v_j=P_{D\setminus\{j\}}\), and let \(h\) count directions outside the prefix with \(s_i=2\). Then \[
+ 2h\le 2u+\sum_{j\in I}v_j,\qquad
+ h\le 2u+\sum_{j\in I}v_j-\max_{j\in I}v_j
+\] with maximum zero for the empty index set. For each such direction mark its two rows \(T_z,T_w\). A mark for a prefix winner \(j\) lies in its single-missing-bit cell and is unique there since \(M_j\setminus\{i\}\) determines \(i\). A mark for any other winner has full mask. Any full-mask row carries at most two marks. Indeed a collision \(M_z\setminus\{i\}=M_v\setminus\{k\}\) of distinct marks has \(z\ne v\) and \(i\ne k\). Each winner belongs to the other winner's maximal avoiding row, forcing \(k=z\) and \(i=v\). This accounts for the first inequality. Omit one fixed prefix winner from the count and at least one mark per direction remains. Omitting a largest cell yields the second inequality.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 7}\par\section*{A quadratic entropy test}\phantomsection\label{chapter7}
+All section and equation references in this chapter are to the accompanying baseline paper on entropy and coordinate deletion, unless specified otherwise. We extend the bounds in its Sections 1 and 2 by including the second moment of the union's score in the test function. In the frequency problem take \(E=\mathcal F\), with no restriction on the ground set, and suppose the maximum frequency fraction is at most \(P\). In the linear bound take \(E\) as in Section 2 and suppose a separating counterexample satisfies \(m\le6n+1\). The maximum residual frequency fraction is then at most \(.4\). In either case set \(N=|E|\) and \(H=\ln N\).
+
+We exclude all three intervals below in the frequency problem. The linear bound uses only the last interval, with \(P=.4001\) as a common upper bound. The parameters \(L,\Gamma\) are fixed on each interval.
+
+\[
+\begin{array}{c|c|c|c|r}
+P & H & L & \Gamma & \text{final boxes}\\ \hline
+.41 &[45,53]&23&21.5&1265\\
+.405 &[60,75]&35&13.5&2128\\
+.4001 &[90,105]&60&7.6&3513
+\end{array}
+\]
+
+The key extra information is the second moment of the overlap of two independent inputs. A small overlap moment improves the quadratic test. A large moment forces two active columns to occur together infrequently, which improves the entropy estimate when these columns are revealed first.
+
+\subsubsection{A pair of columns}\label{a-pair-of-columns}
+
+Use the notation and tilted law of Section 1, with the indicated \(L\). Thus \(X,X'\) are independent with law \(\nu\), \(Z=X\cup X'\), \(S(A)=\sum_{i\in A}w_i\), \(x=S-p\), \(\mathbb E_\nu x=0\), and every column with \(w_i>0\) has marginal \(p\). Call these columns active. As before \(d=D(\nu\Vert U_0)\le L(P-p)\), with \(U_0\) uniform on \(E\). Use \(c=.38196\), \(u=1-c\).
+
+In all ranges \(p>.35\). Otherwise let \(H_0\) be the lower endpoint of the interval and take \(f=0\) in (1.3). We get
+
+\[
+u\ln\left(\frac{|\mathcal F|}{N}\right)\ge H(c-p)-(1-p)d
+\ge H_0(c-p)-L(1-p)(P-p)
+\ge H_0(c-.35)-.65 L(P-.35).
+\]
+
+The quadratic in the middle decreases on \([0,.35]\) in each case. The last expression is positive in the first two ranges, whereas \(|\mathcal F|/N=1\). In the last range it exceeds \(1.1u\), whereas \(|\mathcal F|/N\le 2+1/N<3\).
+
+Write \(d_{ij}=\Pr(i,j\in X)\) and \(\tau=\min_{i,j}d_{ij}\) over active indices, allowing equal indices. Choose a minimizing pair, put \(s=1-2p+\tau\) and \(q=1-p\). The distributions of the two input bits and the two output bits in the order \(00,01,10,11\) are
+
+\[
+a=(s,p-\tau,p-\tau,\tau),
+\qquad
+b=(s^2,q^2-s^2,q^2-s^2,1-2q^2+s^2).
+\]
+
+If the indices coincide, the two-bit observation simply repeats one bit. Revealing this pair first, and applying the conditional chain rule argument for (1.1) on all other coordinates, gives
+
+\[
+\mathcal H(Z)\ge \frac{1-p}{u}(H-d)+\Delta,
+\qquad
+\Delta=\mathcal H(b)-\frac{1-p}{u}\mathcal H(a)\ge0.
+\]
+
+The last inequality follows by applying (1.1) to the pair alone. Thus we may add \(\Delta\) to the exponent on the left of (1.3).
+
+\subsubsection{The overlap moment}\label{the-overlap-moment}
+
+Write \(D=p(1-p)\), \(T=S(X\cap X')\), \(a_+=\mathbb E_\nu\max(x,0)\) and \(v=\mathbb E_\nu x^2\). Then \(\mathbb E T=p^2\). Two estimates for \(\mathbb E T^2\) will be combined. First, \(\tau\le d_{ij}\le p\) gives \(d_{ij}^2\le(p+\tau)d_{ij}-p\tau\) on the active indices. Consequently
+
+\[
+\mathbb E T^2=\sum_{i,j}w_iw_jd_{ij}^2
+\le p^3-\tau D.
+\tag{C.1}
+\]
+
+For the second estimate let \(k=p^2-\tau\) and define
+
+\[
+R(p,\tau)=p^3-2\tau p^2+\tau^2-2(p^2-\tau)^2-(p-2p^2+\tau)^2.
+\]
+
+We need the second estimate only when \(\tau\le.08\), so assume this and note \(k>0\). The matrix \(H_0=(d_{ij}-\tau)\) on the active indices is entrywise nonnegative and positive semidefinite. Indeed it is the covariance matrix of the input bits plus \(k\) times the all-ones matrix. Write
+
+\[
+u_i=\sum_j w_j(d_{ij}-\tau)
+=k+\mathbb E[\mathbf1_{\{i\in X\}}x(X)].
+\]
+
+Set \(\theta_i=1\) if \(u_i\le k\) and \(\theta_i=k/u_i\) otherwise. Form \(K\) by multiplying the \(i\)th row and column of \(H_0\) by \(\sqrt{w_i\theta_i}\) for each \(i\). Then \(K\) is positive semidefinite and each eigenvalue is at most \(k\). To see the upper bound use the positive vector \(z_i=\sqrt{w_i/\theta_i}\). We have \((Kz)_i/z_i=\theta_i u_i\le k\), so conjugation by the diagonal matrix of \(z\) gives a nonnegative matrix with row sums at most \(k\). Its eigenvalues have modulus at most \(k\).
+
+The trace of \(K\) is at most \(p-\tau\). Since \(p-\tau\ge2k\), the sum of squares of the eigenvalues is at most \(2k^2+(p-\tau-2k)^2\). Indeed the vector with entries \(k,k,p-\tau-2k\) in decreasing order has its first and first two partial sums at least as large as those for the eigenvalues, and its total dominates their total. Apply convexity of the square under weak majorization, padding either list by zeros.
+
+We can undo the scaling in the sum of squares. Since \(1-\theta_i\theta_j\le(1-\theta_i)+(1-\theta_j)\) and \(0\le d_{ij}-\tau\le p\), we have
+
+\[
+\begin{aligned}
+\sum_{i,j}w_iw_j(d_{ij}-\tau)^2-\operatorname{tr}K^2
+&\le2p\sum_i w_i(1-\theta_i)u_i\\
+&=2p\sum_i w_i(u_i-k)_+\\
+&\le2p\,\mathbb E[S(X)\max(x(X),0)]\\
+&\le2p(pa_++v).
+\end{aligned}
+\]
+
+Using \(\sum_{i,j}w_iw_jd_{ij}=p^2\) now yields
+
+\[
+\mathbb E T^2\le p^3-R(p,\tau)+2p(pa_++v).
+\tag{C.2}
+\]
+
+We use the elementary estimate
+
+\[
+\Delta+30\max\{\tau p(1-p),R(p,\tau)\}\ge 4.9p-1.592
+\qquad(.35\le p\le.41,\ 0\le\tau\le p).
+\tag{C.3}
+\]
+
+For \(\tau\ge.08\) the first term in the maximum alone suffices, since \(30\cdot.08\cdot.35\cdot.65>4.9\cdot.41-1.592\). The remaining rectangle is verified below.
+
+As \(\mathbb E[T\mid X]=pS(X)\) and \(x(Z)=p+x(X)+x(X')-T\), we obtain
+
+\[
+\mathbb E x(Z)=D,
+\qquad
+\mathbb E x(Z)^2=p^2-2p^3+(2-4p)v+\mathbb E T^2 .
+\]
+
+Use the quadratic \(f_0=25x-30x^2\). By (C.1), (C.2) and (C.3), \(\Delta+30(p^3-\mathbb E T^2)\) is at least \(4.9p-1.592-60p(pa_++v)\). When \(\tau\ge.08\), (C.1) suffices by itself. This quantity \(\Delta+30(p^3-\mathbb E T^2)\) is also nonnegative by (C.1). Consequently
+
+\[
+\Delta+\mathbb E f_0(Z)\ge
+(25-30p)D-30(2-4p)v+\bigl(4.9p-1.592-60p(pa_++v)\bigr)_+ .
+\tag{C.4}
+\]
+
+\subsubsection{Bounding the terms of the test}\label{bounding-the-terms-of-the-test}
+
+For \(V=Lx(X)\) we have \(\mathbb EV=0\) and \(\mathbb E e^V=e^d\). The following bounds use only these identities and the range of \(x\),
+
+\[
+a_+\le A=\frac1L\min\big\{d+1,5(e^d-1+.006)\big\},
+\qquad
+v\le B=\min\left\{A,\frac{p^2(e^d-1)}{Lp-1}\right\}.
+\tag{C.5}
+\]
+
+Indeed \(\Pr(V>z)\le\min(1,e^{d-z})\) for \(z\ge0\). Integration gives the first bound on \(a_+\). The second follows from \(.1|z|\le e^z-1-z+.006\) and \(\mathbb E|V|=2\mathbb E V_+\). The scalar estimate follows by maximizing on each half-line, giving the values \(1.1\ln(1.1)-.1\) and \(.9\ln(.9)+.1\), both below \(.006\) by the cubic upper bounds for the logarithms. Next, \(-p\le x\le1-p\) and \(\mathbb E_\nu x=0\) give \(v\le(1-p)a_++pa_+\). Finally \((e^z-1-z)/z^2\) increases by its integral representation in Section 1. Evaluating it at \(-Lp\) and discarding \(e^{-Lp}\) in the numerator gives the other bound on \(v\).
+
+For \(-.41\le x\le.65\) we use
+
+\[
+e^{25x-30x^2}\le 1+25x+\Gamma(e^{-Lx}-1+Lx).
+\tag{C.6}
+\]
+
+Put \(x_0=.05\) for \(L=23,35\) and \(x_0=.02\) for \(L=60\). For \(x\le x_0\) it suffices to bound \(e^{25x}\) on the left. The ratio of the exponential remainders is at most \(25^2 e^{(25+L)x_0}/L^2\) by the same integral representation. For \(x_0\le x\le.65\) the checker discards the positive term \(\Gamma e^{-Lx}\) and checks the inequality on intervals of length \(1/5000\). The quadratic is maximized at the closest point to \(25/60\) in each interval, enclosed by rounding that point in both directions.
+
+In the frequency problem use \(f=f_0\). In the residual problem, where \(L=60\), change \(f\) to \(-8\) only on the removed rows with \(S\ge.99\). Their output probability is at most
+
+\[
+\exp(2d-60(.99-2p))\le\exp(-60(.99-2P))<1/70000
+\]
+
+by Markov applied to \(\exp(60(x(X)+x(X')))\). Since \(f_0\le6\), the loss in (C.4) is below \(.001\). At most \(100\) removed rows have \(S<.99\), by the weight sum as in Section 2. Thus all removed rows contribute at most \((1+e^{-90})e^{-8}+100e^{6-90}<.001\) to the right of (1.3).
+
+It follows from (C.6), \(\mathbb E_{U_0}x\le P-p\) and \(\mathbb E_{U_0}e^{-Lx}=e^{-d}\) that in either case a necessary inequality is
+
+\[
+\begin{aligned}
+\exp\bigg(&\frac{H(c-p)-(1-p)d}{u}
+ +(25-30p)D-30(2-4p)B-.001\\
+&+\bigl(4.9p-1.592-60p(pA+B)\bigr)_+\bigg)\\
+&\le1+25(P-p)+\Gamma\bigl(L(P-p)-1+e^{-d}\bigr)+.001.
+\end{aligned}
+\tag{C.7}
+\]
+
+\subsubsection{Verification}\label{verification}
+
+Run \texttt{python3\ -IB\ verify\_quadratic.py} with Python 3.10 or later. The checker uses only standard-library integer arithmetic, at scale \(10^{18}\). It verifies (C.3) in 31,827 boxes, verifies (C.6) and the numerical constants, and refutes (C.7) in the box counts of the table above. The final calculation covers \(.35\le p\le P\), \(0\le d\le L(P-p)\) and the indicated \(H\) interval simultaneously. In bounding \(H(c-p)\) from below it takes the smaller value at the two endpoints of the \(H\) interval.
+
+For (C.3), bound each contribution \(-y\ln y\) of the output from below at the endpoints of its interval by concavity. Bound each input contribution from above by its tangent at a grid point near the interval midpoint. In the spectral expression \(R(p,\tau)\), \(p^2-\tau\) is positive on the tested rectangle and \(p-2p^2+\tau\) decreases with \(p\). All zero probabilities use the continuous value. The routine for \(-\ln y\) reduces the argument by powers of two to \([1/2,1]\), then sums the first twenty terms of \(2\sum_{j\ge0} t^{2j+1}/(2j+1)\) with \(t=(1-y)/(1+y)\). For \(t\le1/3\) the tail is less than one unit at the working scale. Rounding down \(t\) and its square costs at most one and two units respectively. The recurrence for odd powers keeps the error below three units because \(1+2/3+3/9<3\). Each doubled term after division loses at most eight units. Combining at most thirty series therefore loses less than 5,000 units. The exponential routine is the one used in Section 2.
+
+For (C.7) write \([p_1,p_2]\) and \([d_1,d_2]\) for a box. The bounds for \(A,B\) in (C.5) use \(d_2\), with \(p_2\) in the numerator of the variance term and \(p_1\) in its denominator. In (C.4) use that \(p(1-p)\) increases throughout this range. All remaining terms take outward bounds at the appropriate endpoints. The check stops only at a strict exclusion or an empty box.
+
+Combined with the earlier ranges in Sections 1--2 and Appendices A--B, this gives \(p_*>.41\) through \(e^{53}\) members, \(p_*>.405\) through \(e^{75}\), and \(p_*>.4001\) through \(e^{105}>10^{45}\). The residual bound \(m>6n+1\) extends through \(N\le e^{105}\).
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 8}\par\section*{Linear bounds from directional edges}\phantomsection\label{chapter8}
+Let \(\mathcal F\) be a union-closed family of \(m\) sets with ground set \(U=[n]\). Assume its incidence columns are distinct and nonzero and every point occurs in fewer than \(m/2\) members. Let \[
+ M_i=\bigcup\{A\in\mathcal F:i\notin A\},\qquad
+ E=\mathcal F\setminus\bigl(\{U\}\cup\{M_i:i\in U\}\bigr).
+\] An \(i\)-edge consists of two members differing just at \(i\). Write \(r_i\) for the number of such edges and \(s_i\) for the number with both endpoints in \(E\).
+
+\textbf{Theorem.} For every sequence of these families with \(n\to\infty\) satisfying the indicated lower bounds in every direction, the following strict inequalities hold.
+
+\begingroup\small
+\begin{center}\begin{tabular}{@{}rrr@{}}
+\toprule
+\(r_i\) at least & \(s_i\) at least & \(\liminf m/n\) exceeds \\
+\midrule
+
+5 & 2 & 12.295 \\
+5 & 0 & 11.850 \\
+4 & 0 & 10.283 \\
+3 & 0 & 8.377 \\
+2 & 0 & 6.981 \\
+\bottomrule\end{tabular}\end{center}
+\endgroup
+
+The zeroes in the second column mean that no residual-edge hypothesis is required. All statements are asymptotic. The first line uses the two conditions proved separately under simultaneous size and ground-set minimality.
+
+We use base-two logarithms and binary entropy \(h_2\). For any random row \(W\) and fixed coordinate order, write \(q_W(i)=\Pr(i\notin W)\) and \(e_W(i)\) for the conditional entropy of the bit at \(i\) given the preceding bits. For independent copies \(W,W'\), \[
+ \log m\ge H(W\cup W')\ge\Phi\sum_i q_W(i)e_W(i),
+ \qquad \Phi=(1+\sqrt5)/2. \tag{1}
+\] This follows by conditioning on both input histories at each coordinate and applying \href{https://arxiv.org/pdf/2211.11689}{Chase and Lovett, Corollary 3.2}. The inputs can be supported on arbitrary subfamilies of \(\mathcal F\).
+
+\subsection{Choosing and removing rows}\label{choosing-and-removing-rows}
+
+Pass to a subsequence along which \(m/n\) tends to a finite lower limit \(c\). The case of infinite lower limit is immediate. Order points by inclusion of incidence columns, and let \(D_i\) be the principal down-set of \(i\). We have \(M_i=U\setminus D_i\). These \(n\) members are distinct, and a maximal point is present in all but one of the \(n+1\) removed rows. Thus \(m>2n\), and by domination every point occurs in at most \(m/2-n\) members of \(E\). Applying (1) to the uniform law on \(E\) and using \(H(W)=\log n+O(1)\) gives \[
+ c\ge 3+\sqrt5.
+\]
+
+Fix a line of the theorem with hypotheses \(r_i\ge r\), \(s_i\ge s\) and set \(k=r-1\). In each direction there is a distinguished edge starting at \(M_i\), obtained by taking unions with any \(i\)-edge. Every other \(i\)-edge has lower endpoint in \(E\), and an upper endpoint outside \(E\) must equal some \(M_z\) with \(z\ne i\). Indeed a lower endpoint \(M_z\) for \(z\ne i\) would have a strict extension still missing \(z\), and an edge ending at \(U\) starts at \(M_i\).
+
+Choose \(k\) nondistinguished edges in each direction, including at least \(s\) internal to \(E\). Temporarily discard each chosen edge ending at an \(M_z\) incident to at most \(\sqrt n\) chosen edges of this kind. The retained edges have only \(O(\sqrt n)\) endpoints outside \(E\). Write \(h_i\) for the number discarded in direction \(i\). Pass to a further subsequence with \(n^{-1}\sum_i h_i\to h\in[0,k-s]\).
+
+The discarded lower endpoints \(B_{i,z}=M_z\setminus\{i\}\) have multiplicity at most two. In a collision \[
+ D_z\cup\{i\}=D_w\cup\{j\},\qquad i\notin D_z,\quad j\notin D_w,
+\] distinct edges require \(i\ne j\) and \(z\ne w\). We have \(j\in D_z\). If \(z\ne j\), then \(z\in D_w\), giving \(D_z\subseteq D_w\) and contradicting \(j\notin D_w\). Hence \(z=j\) and likewise \(w=i\). Select \(\lfloor\sum_i h_i/2\rfloor\) distinct such rows and call the resulting set \(P\). A maximal point \(a\) can be absent from \(B_{i,z}\) only if \(a=i\) or \(a=z\), hence from at most \(k+\sqrt n\) of these rows. By domination, every point occurs in at most \[
+ m/2-yn+o(n)\quad\text{members of }E\setminus P,\qquad y=1+h/2. \tag{2}
+\] In particular (1) on \(E\setminus P\) gives \(c\ge(3+\sqrt5)y\), since \(y\le 3<c\).
+
+Write \(V\) for all endpoints of all chosen edges, before discarding. Put \[
+ f(0)=0,\quad f(1)=1,\quad f(2)=3/2,\quad f(3)=2,\quad f(4)=7/3,
+ \qquad \rho=\max_{1\le j\le k-s}\frac{f(k)-f(k-j)}j.
+\] For any set of cube vertices containing at least \(a_i\le4\) edges in each direction \(i\), its size is at least \(\sum_i f(a_i)\). Compress it downwards one coordinate at a time until stable. Such a compression preserves size and the number of edges parallel to its direction. It cannot reduce other edge counts, since two adjacent fibres are replaced by initial segments of their respective sizes, maximizing their intersection. The process terminates by decreasing total set size. In the resulting down-set the number of \(i\)-edges equals the number of sets containing \(i\). Each such set \(S\) contributes \(1/|S|\) to \(i\). With one, two or three such sets the total contribution is at least \(1,3/2,2\) respectively. With four, there are either three pairs through \(i\) or a triple with its two pairs through \(i\), in addition to the singleton. This gives at least \(7/3\).
+
+Apply this count to all chosen edges and then just the retained ones. The former have at most \(n\) endpoints outside \(E\), the latter only \(o(n)\). Consequently \[
+ \frac{|V\cap E|}{n}\ge f(k)-\min(\rho h,1)-o(1).
+\] Set \[
+ b=f(k)-\min(\rho h,1)-h/2,\qquad L=c-y-b.
+\] When \(b\le0\), the bound \(c\ge(3+\sqrt5)y\) already suffices, as checked below. Otherwise choose \(\mathcal A\subseteq(V\cap E)\setminus P\) of size \((b+o(1))n\) and write \(\mathcal Y=E\setminus(P\cup\mathcal A)\). Since \(y+b\le 10/3\), we have \(L>0\) and \(|\mathcal Y|=(L+o(1))n\). For each row \(T\in\mathcal A\), choose a direction \(v(T)\) of a chosen edge incident to it. No direction is assigned more than \(2k\) times.
+
+\subsection{Projections and tournament scores}\label{projections-and-tournament-scores}
+
+Take \(T\) uniform on \(\mathcal A\) and \(Y\) independently uniform on \(\mathcal Y\). Set \[
+ p_i=\Pr(i\in T),\quad H=H(Y),\quad
+ x_T=H^{-1}\sum_{i\notin T} e_Y(i),\quad x=\mathbb E_T x_T,\quad
+ \pi_T=\Pr_Y(v(T)\in Y).
+\] Put \[
+ B=b/L,\quad Q_0=\frac12+\frac{y+b}{2L},\qquad X=\frac12-\frac{y}{2L}.
+\] By (2), uniformly in \(i\) and \(T\), \[
+ q_Y(i)\ge Q_0-B(1-p_i)-o(1),\qquad
+ \pi_T\le X+B/2-Bp_{v(T)}+o(1). \tag{3}
+\]
+
+For a fixed \(T\), abbreviate \(v=v(T)\). Conditional on \(v\notin Y\), the projection of \(Y\) outside \(T\) has at most \(r_v\) values. Taking unions with \(Y\) preserves the chosen edge, so \(Y\cup T\) is one of at most \(r_v\) endpoints of the prescribed orientation. Hence \[
+ x_T H\le H(Y\cup T)\le 1+\log r_v+\pi_T\log m. \tag{4}
+\] The first inequality follows by conditioning on fewer preceding bits outside \(T\).
+
+For any \(d\) cube vertices there are at most \(d\log d/2\) internal edges. Indeed for a uniform vertex the entropy of one bit conditioned on all others is twice the corresponding number of edges divided by \(d\). Their sum is at most \(\log d\). In particular \(\mathbb E_T r_v=O(\log n)\) and \(\mathbb E_T\log r_v=O(\log\log n)\). The number of squares in \(\mathcal F\) is at most \[
+ \frac14\sum_i r_i\log r_i\le\frac m8(\log m)^2=o(n^2),
+\] by applying the same bound to lower endpoints in each direction and counting each square twice. If \(v(T)\ne v(T')\) and neither assigned direction belongs to the opposite row, the four unions of endpoints give a square in those directions. The bounded number of assignments implies at most \(o(n^2)\) exceptional row pairs, including those with equal directions.
+
+Orient each pair of rows from \(T\) toward \(T'\) when \(v(T)\in T'\), choosing arbitrarily if both or neither direction is available. Let \(D_T\) be the resulting outdegree divided by \(|\mathcal A|\). Then \(\mathbb E_T(D_T-p_{v(T)})_+=o(1)\) and \(\mathbb E_T D_T=1/2+o(1)\). Equations (3) and (4) imply \(x\le X+o(1)\). Using (1) and (3) now gives \[
+ 1/\Phi\ge Q_0-BX,\qquad
+ (\sqrt5-2)L^2\ge y(L+b).
+\] Thus \(L>4y\), and the interval \([X-B/2,X+B/2]\) is contained in \((0,1)\) since \(y+b\le10/3\).
+
+For every fixed increasing convex function \(V\) on \([0,1]\) with bounded derivative we have the stronger estimate \[
+ \mathbb E_T V(\pi_T)\le\int_0^1 V(X+B/2-Bt)\,dt+o(1). \tag{5}
+\] Indeed replacing \(p_{v(T)}\) by \(D_T\) in the upper bound costs \(o(1)\) on average. In any tournament on \(a\) vertices the \(j\) highest outdegrees sum to at most \(j(a-j)+\binom j2\), the sum of the \(j\) highest degrees in a transitive tournament. Equality holds for \(j=a\). By convexity and majorization, the average of the convex function \(t\mapsto V(X+B/2-Bt)\) on the normalized degrees is at most its average on \(0,1/a,\ldots,(a-1)/a\). Take the limit of these Riemann sums.
+
+\subsection{Conditioning the entropy kernel on the assigned direction}\label{conditioning-the-entropy-kernel-on-the-assigned-direction}
+
+Use the constants \[
+ d=\sqrt5-2,\qquad D=.236068>d,\qquad G=.305.
+\] For \(0<r<1\) set \(\kappa(r)=2r-h_2(r^2)/h_2(r)\) and put \(\kappa(0)=\kappa(1)=0\). We need only \(\kappa(r)\le G\), verified below. Define a vector \[
+ \phi(r)_j=\frac{r(1-r^j)}{\sqrt{j(j+1)\ln2}},\qquad j\ge1 .
+\] Expanding the logarithm in the entropy gives \[
+ \langle\phi(r),\phi(s)\rangle=r h_2(s)+s h_2(r)-h_2(rs),
+ \qquad \|\phi(r)\|^2=\kappa(r)h_2(r).
+ \tag{6}
+\] These extend to the endpoints by continuity.
+
+For each fixed \(T\), reveal \(v\) first and retain the reference order on the other coordinates. Let \(Y^j\) have the law of \(Y\) conditional on \(Y_v=j\), for \(j=0,1\). We use each law only if its conditioning event has positive probability. For \(i\ne v\), let \(R_i^j\) denote the posterior probability of absence in this law. Write \[
+ q_i^j=\mathbb E R_i^j,\qquad
+ e_i^j=\mathbb E h_2(R_i^j)/H,\qquad
+ C_i^j=\mathbb E\phi(R_i^j)/\sqrt H .
+\] We have \(\sum_{i\ne v}e_i^j\le1\) by uniformity of the conditional law on a subset of \(\mathcal Y\), and \(\|C_i^j\|^2\le G e_i^j\) by Jensen. Put \(\ell=\log m/H=1+o(1)\). Applying (1) to two independent inputs from the same conditional law gives \[
+ \sum_{i\ne v}q_i^j e_i^j\le\ell/\Phi,\qquad
+ \sum_{i\ne v}\|C_i^j\|^2
+ \le(2-\Phi)\sum_{i\ne v}q_i^j e_i^j\le d\ell. \tag{7}
+\] For the second inequality use (6) and the scalar Chase--Lovett inequality with two independent copies of the posterior. This step keeps a smaller loss for the conditional laws than the uniform scalar bound \(G\).
+
+Now use one independent input from each conditional law. The same chain rule and (6) give \[
+ \sum_{i\ne v}(q_i^0 e_i^1+q_i^1 e_i^0)
+ \le\ell+\sum_{i\ne v}\langle C_i^0,C_i^1\rangle. \tag{8}
+\] Put \(\pi=\pi_T\) and \(z_T=\pi\sum_{i\notin T,\,i\ne v} e_i^1\), with \(z_T=0\) when \(\pi=0\). Moving bit \(v\) to the front increases its contribution by at most one bit and decreases all others by at most one bit in total. By the projection property the state-zero entropy outside \(T\) is at most \(\log r_v\) before normalization. It follows that \[
+ 0\le z_T\le\pi,\qquad
+ |z_T-x_T|\le(2+\log r_v)/H. \tag{9}
+\] By Cauchy--Schwarz the inner product in (8) is at most \(d\ell\). Its part outside \(T\) is \(O(\sqrt{\log r_v/H})\). Inside \(T\), (7) and \(\sum_{i\in T,\,i\ne v} e_i^1\le1-z_T/\pi\) give the bound \[
+ \sqrt{d\ell G}\,\sqrt{1-z_T/\pi}
+\] when \(\pi>0\). Thus up to an error tending to zero on average the inner product is bounded by \[
+ \min\{D,\sqrt{DG}\sqrt{1-z_T/\pi}\}.
+\]
+
+Multiply the two self-comparisons in (7) by \(2(1-\pi)^2,2\pi^2\) respectively and the mixed comparison (8) by \(2\pi(1-\pi)\). The left sides combine to twice the average absence probability weighted by normalized input entropies, up to \(O(1/H)\) from moving and omitting bit \(v\). At \(\pi=0,1\) the mixed term has zero weight. Average over \(T\) and insert (3) and (9) to obtain \[
+ 2Q_0-1-D
+ \le\mathbb E_T\left[
+  2Bz_T-2\pi(1-\pi)\left(D-\sqrt{DG}\sqrt{1-z_T/\pi}\right)_+
+ \right]+o(1). \tag{10}
+\] Here we may replace \(d\) by the slightly larger \(D\) in the self-comparisons since both have nonnegative weights.
+
+\subsection{Optimization and verification}\label{optimization-and-verification}
+
+For \(\pi>0\), maximize the integrand in (10) with \(0\le z_T/\pi\le1\). With \(r=z_T/\pi\) the penalty vanishes up to \(r=1-D/G\). Above that threshold the maximum is found by optimizing a quadratic in \(\sqrt{1-r}\). Including the boundary value and setting \(V_B(0)=0\) gives \[
+ V_B(\pi)=2B(1-D/G)\pi+
+ \frac{DG}{2B}\,\pi\,(2B/G-1+\pi)_+^2 . \tag{11}
+\] Since \(\pi\mapsto \pi(\pi-a)_+^2\) is convex and increasing for \(\pi\ge0\), so is \(V_B\). Apply (5). A necessary condition is \[
+ \frac{y+b}{L}\le D+
+ \frac1B\int_{X-B/2}^{X+B/2} V_B(t)\,dt. \tag{12}
+\] This is the only numerical restriction still needed.
+
+The file \textbf{verify\_linear.py} excludes (12) by rational interval arithmetic. For fixed \(t\), \(V_B(t)\) is increasing in \(B\) by its maximizing definition in (10). The verifier uses the upper endpoints for \(B\) and both limits of integration, comparing expectations via common uniform quantiles. For evaluation, put \(a=1-2B/G\). An antiderivative of \(t(t-a)_+^2\) is \((t-a)_+^4/4+a(t-a)_+^3/3\).
+
+The value of \(h\) at which \(b\) first vanishes is the larger of \(f(k)/(\rho+1/2)\) and \(2(f(k)-1)\). The range above this point is excluded by \(c\ge(3+\sqrt5)y\), equivalently \(c\ge(1+1/d)y\). In the remaining range bisect \([5,c_{\max}]\times[0,\min(k-s,h_{\rm stop})]\), where \(c_{\max}\) is the claimed threshold. On each box \(L\ge4y\) is already available, and a positive lower bound for the left-minus-right side of (12) excludes the box. The program returns a strict contradiction throughout the rectangle including the proposed endpoint.
+
+For completeness, the bound \(\kappa(r)\le .305\) through \(r=.7\) follows from \(\kappa(r)\le(2-\Phi)r\). For \(r=1-\epsilon\ge.999\) with \(r<1\), let \(A=1+\ln(1/\epsilon)\). In natural units \(h(r)\le\epsilon A\) and \(h(r^2)\ge(1+r)\epsilon(A-\ln2-2\epsilon)\). Since \(.305A>2(\ln2+2\epsilon)\), the ratio is at least \(2r-.305\). On \([.7,.999]\), the function \(h(r^2)\) is concave by its second derivative \(2\ln((1-r^2)/r^2)-4/(1-r^2)\). So is \((2r-.305)h(r)\) since \(h'<0\) and \(h''<0\) there. Compare the chord of the first function to the tangent of the second at each midpoint on the mesh of width \(.001\). \textbf{verify\_kernel.py} checks the two endpoints on all 299 intervals, enclosing logarithms by the positive odd-power series in \((z-1)/(z+1)\) after reduction to \(1\le z\le2\).
+
+Run both checks with standard Python 3.10 or later.
+
+\begingroup\footnotesize\begin{verbatim}
+python3 -IB verify_kernel.py
+python3 -IB verify_linear.py
+\end{verbatim}
+\endgroup
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 9}\par\section*{A change of input law}\phantomsection\label{chapter9}
+This argument uses the componentwise numerical comparisons in \href{https://hexagonmath.org/pdf/2612.00374v1}{Asaka Astronage, \emph{A strict 38.50905\% frequency bound for union-closed families}, v1, 4 December 2026}, especially Lemma 5.1. We denote this paper by {[}A{]}. Its theorem for the uniform law alone would be insufficient. The transfer to other laws and the consequences below are research arguments and have no Lean verification here. All logarithms are natural.
+
+Let \(\mathcal F\) be a finite union-closed family with a nonempty member. Let \(m=|\mathcal F|\), and let \(n\) count distinct nonzero incidence columns. We may keep just one representative of each, without changing the number of members or the largest frequency. Put \[
+ \begin{gathered} P=.3850905,\qquad \lambda_0=90002082342,\quad A_0=110686260904,\quad K=725000,\\
+ \lambda=\lambda_0+K,\quad A=A_0+K,\quad \eta=\frac{176400}{A+176400},\quad
+ Q=\frac P{1-\eta}=.385091113712295\ldots.\end{gathered}
+\]
+
+Subject to the external numerical inputs stated below, we obtain the following consequences.
+
+\begin{itemize}
+\tightlist
+\item
+  The largest frequency is strictly greater than \(Q\).
+\item
+  For \(H=\ln m\ge90\), it is strictly greater than \(Q+.075\ln H/H\).
+\item
+  In a counterexample let \(E\) be the residual family obtained by deleting the full union and the \(n\) maximal avoiding rows. For \(H=\ln|E|\ge90\), the largest frequency in \(E\) exceeds \(Q+.075\ln H/H\). Therefore \[
+   m>\left(1+\frac{1}{1-2Q-.15\ln H/H}\right)n+1 .
+  \] Combining with the finite residual bound \(m>6n+1\) for \(\ln|E|\le90\) in the accompanying draft gives, for every counterexample, \[
+   m>\left(1+\frac1{1-2Q}\right)n+1
+   = (5.351273571202\ldots)n+1 .
+  \] These statements need no conditions on the numbers of edges in individual directions.
+\end{itemize}
+
+\subsection{Transfer}\label{transfer}
+
+Let \(\mathcal G\) be any nonempty finite union-closed family. Let \(U\) be uniform on \(\mathcal G\) and let \(\rho\) be any law supported in \(\mathcal G\) with largest occurrence marginal at most \(P\). Write \(\Delta=D(\rho\Vert U)=\ln|\mathcal G|-\mathcal H(\rho)\), using \(\mathcal H\) for entropy, and let \(D_0=D(\rho\vee\rho\Vert U)\), where the two inputs are independent.
+
+\textbf{Transfer inequality.} \[
+ \lambda D_0+176400\,\mathcal H(\rho)\le A\Delta. \tag{T}
+\]
+
+To derive this, apply the construction of {[}A, §§2--5{]} with the one-sided input law \(\rho\). In {[}A{]} the bits are absences except in the insertion argument. Here \(n_H,n_M,E_L\) denote the numbers of high and middle bits and total entropy of low bits. The three groups are determined anew by conditional entropies under \(\rho\). We detail the dependence on the law, since several protocols are summed with different prices.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For a fixed reading order and any coupling of \(\rho\) with itself, the sum of expected binary output entropies conditional on the two histories is at most the entropy of the actual union. Thus output minus input in {[}A, (1){]} is at most \(\Delta\) for a full protocol. For the independent protocol it is at most \(\Delta-D_0\). These bounds use union closure of \(\mathcal G\). The right side in the entropy identity {[}A, (2){]} becomes \(\mathcal H(\rho)\).
+\item
+  For each fixed cut, sample a common prefix \(K\) according to \(\rho\) and couple the two continuations with the required conditional marginals. The output has exactly the same prefix. Adding \(\mathcal H(K)\) to the expected conditional output entropy gives the full output entropy, at most \(\ln|\mathcal G|\). Adding the same amount to the expected input suffix entropy gives \(\mathcal H(\rho)\). Thus the averaged suffix budget increases by at most \(\Delta\) per cut, including cuts averaged over a stage. This does not require a common upper bound on the individual fibre deficits.
+\item
+  In {[}A, §3.1{]}, take \(S\) to be the full projection of \(\mathcal G\) and \(T\) the projection of the \(\rho\) sample. One may insert into an absent position whenever a positive-probability trace differs there alone. The simultaneous insertion proof in {[}A, Lemma 3.1{]} still works because every union of such traces belongs to \(S\), including when the union has zero probability under the original input. Equivalently one can use all positions addable in \(S\), which can only increase the gain for nonnegative biases. For the smaller collection the conditional addability formula \(Q_u-\mathbb E[\mathbf1_{Q_t=1}\mid K_u]\) remains exact. Now \[
+   \ln |S|-\mathcal H(T)
+   \le \mathcal H(\rho)-\mathcal H(T)+\Delta.
+  \] The first difference is the unread entropy. Consequently {[}A, (5){]} and each averaged capped insertion inequality acquire at most one additive \(\Delta\).
+\item
+  All remaining inequalities apply to the new one-sided laws without extra cost. In detail, the group input ranges follow from monotonicity under conditioning. The transition construction and {[}A, Lemma 2.1{]} preserve the chosen marginals and covariance bounds by conditional expectation. Only positive-mass histories are needed. Independent rounding, conditional Jensen, the martingale property and same-stage monotonicities use the conditional rates under this law. The auxiliary products still have the same first and product moments in every high stage for each coordinate. The mean absence bound is \(1-P\), so {[}A, (11){]} and the low comparison {[}A, Lemma 4.1{]} hold, including after recombination of the prefix fibres. The identity for the sum of the three input entropies is used with \(\mathcal H(\rho)\) throughout. The final column argument {[}A, (13)--(15){]} is unnormalized and has no separate cost for the input-file equality named ``entropy''.
+\end{enumerate}
+
+The only multipliers charged for these changes are the following raw sums from {[}A, Table 2 and (14){]}.
+
+\begingroup\small
+\begin{center}\footnotesize\setlength{\tabcolsep}{4pt}\begin{tabular}{@{}llrl@{}}
+\toprule
+Protocol & JSON keys & Total price & Extra budget\\
+\midrule
+
+Independent & meshUcurve & 90002082342 & price $\times$ \((\Delta-D_0)\) \\
+Spectral & mesh & 9997917658 & price $\times$ \(\Delta\) \\
+Shared-prefix cuts & affineBudget, insideBudget & 10260782439 & price $\times$ \(\Delta\) \\
+Insertion & adaptiveCharge & 425478465 & price $\times$ \(\Delta\) \\
+\bottomrule\end{tabular}\end{center}
+\endgroup
+
+The 8,886 tail entries supply lower bounds inside the 79 cut budgets. The two middle-kernel prices sum to the same total cut price. They incur no further charge, as explained in {[}A, proof of Lemma 5.1, pp.~9--10{]}. The low blend compares two lower bounds on the same scalar quantity. Hence the zero on the right of {[}A, (13){]} is replaced by \(A_0\Delta-\lambda_0 D_0\). The lower estimates on its left remain unchanged. Specifically we use the external componentwise table bounds, kernel and interpolation comparisons, price groupings and column sums of {[}A, Lemma 5.1{]}, together with its low estimate. Retain the nonnegative term \(B_V V\) in {[}A, (14){]}, where \(B_V=10260782439-8530124712=1730657727\) and \(V\) is the sum over low coordinates of the positive parts of \(L_1(2s e_i-U_i)\), with \(s=1-P\) and \(L_1\) as in {[}A, Lemma 4.1{]}. The coefficient of the sum \(U_L=\sum U_i\) in (14) is nonpositive. Substituting \(U_L=2 E_L\) as in {[}A{]} thus gives a lower bound \(9998 E_L+B_V V\). After integration of (15), the two raw floors are \(14666333\) summed over the 122 high columns and \(120776\) in the middle column. Debiting \(64\) per column and using {[}A, (14){]} gives \[
+ \frac{14658525}{122}n_H+120712n_M+9998 E_L+B_V V
+ \le A_0\Delta-\lambda_0 D_0.
+\]
+
+\textbf{Using the independent output a second time.} Put \(H_*=\mathcal H(\rho)-E_L\). In the chain rule for two independent samples, conditioning each union bit on both input histories gives the lower bound \(U_i\) from {[}A, Lemma 4.1{]} at each low position. For all other positions, \href{https://arxiv.org/pdf/2211.11689}{Chase and Lovett, Corollary 3.2} gives at least \(s e_i/.61804>.9949 e_i\) whenever the input entropy \(e_i\) is positive. Indeed their scalar comparison is \[
+ h(xy)\ge\frac{1+\sqrt5}{4}\big(yh(x)+xh(y)\big)
+\] for binary entropy \(h\) and conditional absence probabilities \(x,y\). Take independent histories of mean absence at least \(s\) and sum. By definition \(U_L\ge 2s E_L-V/L_1\). Hence \[
+ \ln|\mathcal G|-D_0\ge .9949 H_*+2s E_L-V/L_1,
+ \qquad
+ D_0-.0051 H_*+.229819 E_L-V/L_1\le\Delta.
+\] Multiply the last inequality by \(K\) and add it to the priced comparison. Since conditioning can only lower entropy, \(H_*\le(n_H+n_M)h(P)<.667(n_H+n_M)\) when the count is positive. Indeed \(-\ln P<.95428\) and \(-\ln(1-P)<.48629\). Thus the coefficient on \(H_*\) is at least \[
+ \frac{14658525}{122\cdot .667}-.0051K>176400.
+\] Also \(9998+.229819K>176400\) and \(B_V-K/L_1>0\). Dropping the surplus gives (T).
+
+\subsection{Uniform consequence}\label{uniform-consequence}
+
+First include the empty set in \(\mathcal F\), adjoining it if necessary. This only decreases occurrence frequencies. If the largest uniform frequency in this enlarged family were at most \(Q\), then \(\rho=(1-\eta)U+\eta\delta_{\varnothing}\) would have all occurrence probabilities at most \(P\). By strict concavity, \[
+ \mathcal H(\rho)>(1-\eta)\ln|\mathcal G|,\qquad
+ \Delta<\eta\ln|\mathcal G|,
+ \qquad \mathcal G=\mathcal F\cup\{\varnothing\}.
+\] This contradicts (T), since \(176400(1-\eta)=A\eta\).
+
+\subsection{Full and residual families}\label{full-and-residual-families}
+
+For the full case put \(E=\mathcal F\). For the residual case assume a counterexample and use the stated deletion. In both cases put \[
+ N=|E|,\quad H=\ln N\ge90,\quad \ell=\ln H,\quad
+ \delta=.075\ell/H,\quad q=Q+\delta<.389,\quad
+ \mathcal G=\mathcal F\cup\{\varnothing\}.
+\] Write \(R=(|\mathcal G|-N)/N\), \(r=\ln(1+R)\). Suppose for contradiction the uniform law \(U_E\) on \(E\) has largest marginal at most \(q\).
+
+Order incidence columns by their supports in \(\mathcal F\). Each column is dominated by a maximal one. For a residual family, each maximal column occurs in exactly \(n\) of the deleted rows. Indeed the maximal avoiding row \(M_i\) omits just those columns dominated by \(i\). The \(M_i\) are distinct by separation. The total frequency count of any maximal column is at most \((m-1)/2\), so its count in \(E\) is at most \((N-n)/2\). In either case, for any \(p\) no larger than the largest uniform frequency on \(E\) we have \[
+ R\le 1-2p+2e^{-H}.
+\]
+
+For \(L>0\) choose weights \(w\) in the probability simplex on the maximal columns to minimize \(\mathbb E_{U_E}\exp(-L S)\), where \(S(B)=\sum_{i\in B}w_i\). Tilt \(U_E\) by \(\exp(-LS)\) to obtain \(\nu\). Put \(p=\mathbb E_\nu S\), \(x=S-p\), \(d=D(\nu\Vert U_E)\). Directional differentiation towards each simplex vertex gives marginal at most \(p\) there, with equality at each positive weight. Domination extends the bound to all columns. Consequently \[
+ \nu/U_E=e^{d-Lx},\qquad
+ 0\le d\le L\mathbb E_{U_E}x\le L(q-p).
+\] The second inequality follows by reversing the divergence. The maximal marginal \(p\) is continuous in \(L>0\). Indeed strict convexity in the vector of scores on \(E\) gives a unique minimizing score vector there. Compactness of the simplex and continuity of the objective then give continuity of this vector, hence of the tilted law and its largest marginal.
+
+Select \(30\le L\le L_*:=1.5 H/\ell\) as follows. At \(30\) stop if \(p\le Q\). Otherwise stop at any crossing \(p=Q\), or take \(L_*\) if there is none. Since \(\ell>4.49\) and \(H\ge90\), \(L_*\ge30\). At \(L>30\) we have \(p\ge Q\) and \(d\le L_*\delta=.1125\).
+
+In all cases \(p>.376\). Only \(L=30\) needs proof. By the independent union entropy comparison of \href{https://arxiv.org/pdf/2211.11689}{Chase and Lovett, Corollary 3.2} applied by the chain rule to \(\nu\), with \(c=.38196\), \(u=1-c\), one has \[
+ H+r\ge (1-p)(H-d)/u,\qquad
+ 0\le H(p-c)+(1-p)d+ur.
+\] For \(p\le.37\), the last right side is at most \(90(p-c)+30(.389-p)+.7u\), which is negative even at \(.37\). Now \(p>.37\) gives \(r<.233\). If \(p\le.376\), the upper bound \(90(p-c)+.63\cdot30(.389-p)+.233u\) is again negative. Hence \(R<.249\) and \(r<.223\).
+
+\subsection{A test on the diluted tilt}\label{a-test-on-the-diluted-tilt}
+
+Let \(\epsilon=\max(\eta,1-P/p)\), \(\rho=(1-\epsilon)\nu+\epsilon\delta_{\varnothing}\), \(y=(1-\epsilon)p\le P\). For independent \(X,X'\) of law \(\rho\), write \(Z=X\cup X'\). From (T), using \(\mathcal H(\rho)\ge(1-\epsilon)(H-d)\), we have \[
+ D_0-r\le 1.23\big(d+(\epsilon-\eta)H\big)+.23r. \tag{U}
+\] Indeed \((A+176400)/\lambda<1.23\) and \(\ln|\mathcal G|=H+r\).
+
+Use \(f=t\min(x,p)\) except on members of \(\mathcal G\setminus E\) with score at least \(.99\), where \(f=-2\). At most 101 members of \(\mathcal G\setminus E\) have lower score. These are possibly the empty set and the rows \(M_i\) with \(w_i>.01\). By relative entropy, \[
+ D_0-r\ge\mathbb E f(Z)-\ln B,\qquad B=N^{-1}\sum_{B'\in\mathcal G}e^{f(B')}.
+\] For \(t>0\) we have \[
+ \begin{aligned}
+ B&\le1+\left(t+\frac{e^{tp}-1-tp}{p-1/L}\right)(q-p)
+       +R e^{-2}+101e^{tp-H},\\
+ \mathbb E f(Z)&\ge t\left(2y-y^2-p-2e^{d-1}/L\right)-.002(tp+2).
+ \end{aligned} \tag{V}
+\] For the first, the ratio of \(e^{tx}-1-tx\) to \(e^{-Lx}-1+Lx\) increases with \(x\) by the integral remainder for the exponential. Use the ratio at \(p\) for \(x\le p\) and monotonicity of the upper bound beyond \(p\). Average using \(\mathbb E_{U_E}e^{-Lx}=e^{-d}\le1\) and \(\mathbb E_{U_E} x\le q-p\). For the second, all positive-weight marginals equal \(y\) under \(\rho\). The loss from clipping \(x(Z)\) at \(p\) is at most \(x(X)_++x(X')_+\) since \(S\) is subadditive. We have \(\mathbb E_\rho e^{Lx}\le e^d\) and \(a_+\le e^{a-1}\). Finally \[
+ \Pr(S(Z)\ge.99)\le e^{2d-L(.99-2p)}
+ \le e^{-30(.99-2\cdot.389)}<.002.
+\]
+
+If \(p\le Q\) then \(\epsilon=\eta\), \(q-p<.013\) and \(d\le.39\) by the choice of \(L\). Use \(t=5\). In (V) the fraction is below \(13\) since \(e^{5Q}<7\). The last two terms in the first line are below \(.035\) and \(.001\). Thus \(\ln B<.27\). The clipping loss inside parentheses is below \(.037\), and \(2y-y^2-p\ge p(1-p)-2\eta\), so \(\mathbb E f(Z)>.97\). These estimates give \(D_0-r>.70\), whereas (U) gives less than \(.54\).
+
+If \(p>Q\) then \(L=L_*\), \(d\le.1125\), \(q-p<\delta\), \(y=P\), and \(\epsilon-\eta\le\delta/P\). Use \(t=1.8\ell\). Since \(tp<.71\ell\), the two contributions to the first increment in (V) are at most \[
+ 1.8\cdot.075\ell^2/H<.032,\qquad
+ 2.85\cdot.075\ell H^{-.29}<.263.
+\] Both bounds decrease for \(H\ge90\). The remaining terms are less than \(.035\) and \(.001\), so \(\ln B<.332\). The clipping loss is below \(.028\), giving \(\mathbb E f(Z)>.204t-.004\). Thus \[
+ D_0-r>.204\cdot1.8\ell-.336,\qquad D_0-r<.19+.24\ell
+\] by (U). This contradicts \(\ell>4.49\). This proves the frequency bounds. The linear conclusions follow from the residual maximum being at most \((N-n)/(2N)\).
+
+\subsection{Reproduction and scope}\label{reproduction-and-scope}
+
+The companion script \texttt{verify\_prices.py} checks the elementary rational and exponential estimates by exact arithmetic. To check the price inventory too, supply the file \texttt{clock0905.json.gz} from the \href{https://github.com/Asaka-Astronage/frankl-3850905/tree/67375c795007517d947ea4bf97e092bfc8dc4fb9}{external repository at the pinned commit}, as specified in {[}A, §6{]}.
+
+\begingroup\footnotesize\begin{verbatim}
+python verify_prices.py /path/to/frankl-3850905/certificate/clock0905.json.gz
+\end{verbatim}
+\endgroup
+
+The script checks the SHA-256 of the decompressed file and sums the raw prices. It does not replay the external kernel, interpolation, or column checks. The external paper reports the status of its Lean proof and its review on pp.~12--13. Its public Lean theorem concerns uniform inputs. The nonuniform transfer above requires independent mathematical review.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 10}\par\section*{Changing the marginal threshold}\phantomsection\label{chapter10}
+This chapter strengthens the transfer inequality and updates the constants in Chapter 9. It uses the same external numerical input {[}A{]}, including the componentwise comparisons in {[}A, Lemma 5.1{]} and the one-variable estimate {[}A, (8){]}. For the change of the marginal threshold compare {[}A, §5.1{]}. The new price envelopes and parameter choices are checked in \texttt{verify\_boost2.py}. Its input is the unmodified \texttt{clock0905.json.gz} at \href{https://github.com/Asaka-Astronage/frankl-3850905/tree/67375c795007517d947ea4bf97e092bfc8dc4fb9}{the pinned revision}. It does not verify the original componentwise comparisons or replay Lean.
+
+Take \[
+ p_0=.3850905,\qquad \xi=.00000106,\qquad P=p_0+\xi=.38509156,
+ \qquad s=1-P,\qquad s_0=1-p_0.
+\] Keep the input law, protocol budgets and notation \(D_0,\Delta,n_H,n_M,E_L\) from the transfer argument, now assuming every occurrence probability at most \(P\). Use \[
+ \begin{gathered}
+ \lambda_0=90002082342,\quad A_0=110686260904,\quad K=800000,\\
+ \lambda=\lambda_0+K=90002882342,\quad A=A_0+K=110687060904.
+ \end{gathered}
+\] The strengthened transfer inequality is \[
+ \lambda D_0+900\,\mathcal H(\rho)\le A\Delta. \tag{T'}
+\] The larger admissible frequency cap compensates for the smaller entropy coefficient.
+
+\subsection{Cost of changing the marginal threshold in each column}\label{cost-of-changing-the-marginal-threshold-in-each-column}
+
+The certificate's local upper-bound multiplier for the first of {[}A, (11){]} at stage \(b\) and node \(x\) is \(u_{b0}(x)\), from prices keyed by \((\mathrm{row},b,i,0)\) where node \(i\) is \(x\). Missing prices are zero. Leave the kernel tables and their local inequalities in {[}A, (15){]} at the original parameter \(s_0\). For each one-sided rounded rate distribution \(\mu\) of mean at least \(s\), the symmetrized term for that local test integrates under \(\mu\otimes\mu\) to \[
+ (s_0-\mathbb E_\mu x)\mathbb E_\mu u_{b0}(x)
+ \le \xi\mathbb E_\mu u_{b0}(x).
+\] All the other local inequalities and moment cancellations remain unchanged.
+
+For each of the 122 high stages put \[
+ W_b=\min_{j=0,1,\ldots,200}\max_{x\text{ a node}}
+ \{u_{b0}(x)+10^9 j(x-s)\}.
+\] Every inner maximum is at least \(\mathbb E_\mu u_{b0}(x)\) because \(j\ge0\) and \(\mathbb E_\mu x\ge s\). The integer sum is \[
+ \sum_{b<122} W_b=13424770800501<122\cdot110040000000.
+\] Each high column has mass \(n_H/122\). For the middle column, direct nodewise checks give \(u_{122,0}(x)\le10^9(20+500x(1-x))\). Binary entropy satisfies \(h(x)\ge2.5x(1-x)\), since \(-\ln x\ge2(1-x)/(1+x)\) and \(1/(1+x)+1/(2-x)\ge4/3\). Rounding to neighboring nodes preserves the mean and cannot increase expected entropy by concavity. Thus \(\mathbb E_\mu h(x)\le.38\) in this column, which has mass \(n_M\). The total cost is at most \[
+ \xi(110040000000 n_H+96000000000 n_M).
+\] As in {[}A, §5.1{]}, this addresses the only threshold-dependent local term in the high and middle calculations.
+
+\subsection{A common guarantee in the low group}\label{a-common-guarantee-in-the-low-group}
+
+In the proof of {[}A, Lemma 4.1{]}, use \(t=3.2\), \(r=1.2\) for both covariance control levels \(\theta=1,.53\). To justify this choice, keep all pointwise functions and \(a=.115,b=.37,M=2.03,C=2.46,w=.09\) fixed. The only steps involving the selected parameters and the marginal bound are the estimates for \(\beta=(s-Cw)/M\), the use of \(0\le t\mathbb E f\le tMw\le1\) and the completion of the square in {[}A, p.~8{]}. Here \(s>Cw\), \(tMw<1\), and \[
+ r^2<1+2t(s-Cw)/M-t^2\theta/(4M^2)
+\] for both \(\theta\). Thus {[}A, (6){]} follows with the same \(L=(a/r+b)^{-2}\) for both levels. The guarantees are applied after recombining shared-prefix fibres. If \(U_L=\sum_{i\text{ low}}U_i\) is the independent output lower bound from {[}A, Lemma 4.1{]}, both the spectral and all cut protocols therefore have low output lower bound \[
+ V=\sum_{i\text{ low}}\max\{0,L(2s e_i-U_i)\}\ge\max\{0,L(2sE_L-U_L)\}.
+\]
+
+For clarity, the terms corresponding to the low part of {[}A, (14){]} are now obtained directly from the budgets. They are \[
+ S=\lambda_0 U_L+ (9997917658+10260782439)V-A_0 E_L.
+\] The independent, spectral and cut comparisons subtract their respective input prices times \(E_L\), and insertion charges another \(425478465 E_L\). The low-only blend comparison can be omitted, as it has no high or middle contribution. In particular \(S\) follows by pricing the actual lower bounds even though {[}A, (14){]} uses a different spectral guarantee. The unchanged high and middle comparisons, allowing the marginal cost above, give \[
+ \left(\frac{14658525}{122}-110040000000\xi\right)n_H
+ +(120712-96000000000\xi)n_M+ S+\lambda_0 D_0
+ \le A_0\Delta. \tag{1}
+\]
+
+\subsection{Combining with the independent comparison}\label{combining-with-the-independent-comparison}
+
+Write \(H_*=\mathcal H(\rho)-E_L\). By the scalar inequality of Chase and Lovett and the chain rule, the independent output entropy is at least \(.9949 H_*+U_L\) because \(s/.61804>.9949\). This gives \[
+ D_0-.0051 H_*+U_L-E_L\le\Delta.
+\] Multiply by \(K\) and add to (1). Since \((9997917658+10260782439)L\ge\lambda\), the low contribution satisfies \[
+ S+K(U_L-E_L)
+ \ge (2s\lambda-A)E_L\ge900 E_L.
+\] The last comparison is strict for \(E_L>0\), with equality when \(E_L=0\). In fact \(2s\lambda-A=3048.84553296\). For the two remaining coefficients use \(H_*\le.694(n_H+n_M)\). After subtracting \(.0051K\cdot.694\) the coefficients are at least \(2067669/3050\) and \(403012/25\), respectively. Both exceed \(900\cdot.694\). This proves (T').
+
+\subsection{Consequences}\label{consequences}
+
+Use \(\eta=900/(A+900)\) and \[
+ Q=\frac{P}{1-\eta}=\frac{12685908720809159}{32942577650000000}
+ =.38509156313119\ldots.
+\] The dilution, tilt and test-function proofs are unchanged after substituting \(900\) for the old floor, since \((A+900)/\lambda<1.23\), \(\eta<.000002\), \(P>.3850905\) and \(Q<.385092\). In particular, the unconditional-in-size linear coefficient under these external numerical assumptions becomes \[
+ 1+\frac1{1-2Q}=\frac{20256668929190841}{3785380104190841}=5.3512905894878\ldots.
+\]
+
+The rounding of the floors permits \(950\) in place of \(900\) throughout (T'), since \(.694\cdot950<2067669/3050\) and the other two comparisons have larger margins. The same proof gives the still stronger \[
+ Q_{950}=\frac{76115452359238129}{197655465900000000}>.3850915633,
+ \qquad 1+\frac1{1-2Q_{950}}>5.351290596 .
+\] The finite correction \(.075\ln H/H\) remains valid with \(Q_{950}\) because the same three strict comparisons for \(\eta,Q,(A+950)/\lambda\) continue to hold. We use the more conservative floor 900 in the separate Cartesian-power calculation below to illustrate a general method.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 11}\par\section*{Cartesian powers and collisions}\phantomsection\label{chapter11}
+Here we give a further consequence of (T'). The first part gives a general formula for diluting a law on a Cartesian power. The main point of the argument is the larger asymptotic correction from counting clusters of sets that agree on almost all of the weight. We retain the external assumptions of the preceding transfer proof.
+
+\subsection{Tensorization with the empty set}\label{tensorization-with-the-empty-set}
+
+Write \(b=900\) and keep \(P,A,\lambda\) from (T'). Let \(e_*\) be the smaller root of \[
+ (A+b)e-b-\lambda e^2=0,\qquad
+ p_*=P/(1-e_*)=0.38509156313119169901\ldots .
+\] Throughout this section \(p_*\) denotes this constant. For a random set \(X\) supported on a finite union-closed \(\mathcal G\) containing the empty set, let \(p\) be its maximum marginal. Write \(U\) for the uniform law, \(J=\ln |\mathcal G|\), and \(Z=X\cup X'\) for an independent copy \(X'\). When \(p\ge P\) write \(a=P/p\), \(e=1-a\). Then \[
+\begin{aligned}
+ \lambda a^2 D(Z\Vert U)&\le C(p)J+K(p)D(X\Vert U),\\
+ C(p)&=(A+b)e-b-\lambda e^2,\\
+ K(p)&=(A+b)a-2\lambda ae.
+\end{aligned} \tag{1}
+\] Here and below, divergence applied to a random variable means divergence of its law.
+
+Indeed on \(j\) disjoint copies of the ground set take the product law of \(X\) with probability \(a\) and the all-empty tuple otherwise. Each marginal is at most \(P\). The entropy of this mixture is at least \(aj\mathcal H(X)\). Its independent union is a mixture of products of \(Z\), products of \(X\), and the empty tuple with respective weights \(a^2,2ae,e^2\). Its entropy is at most the weighted sum of the three entropies plus \(\ln 3\), the cost of revealing the component. Apply (T') on \(\mathcal G^j\), divide by \(j\), and let \(j\) tend to infinity. This gives (1). The single random choice governing the whole tuple makes the entropy cost per copy vanish.
+
+For \(X\) uniform, (T') itself rules out \(p\le P\) when \(J>0\). On \(P<p\le p_*\) the right side of (1) is nonpositive, and the left side is positive because \(2p-p^2>p\). Adjoin the empty set first if necessary, which only reduces the uniform frequencies. This proves \textbf{the maximum frequency fraction is strictly greater than \(p_*\) for every finite union-closed family with nonempty union}.
+
+\subsection{A six-cluster estimate}\label{a-six-cluster-estimate}
+
+Consider any sequence of random subsets \(X\), with a probability vector \(w\) on their respective ground sets. Write \(S(B)=\sum_{i\in B}w_i\) and \(d_w(B,B')=S(B\mathbin{\triangle} B')\). Assume that each positive-weight coordinate has the same marginal \(p\), that \(p\to p_*\), and that \(S(X)-p\to0\) in probability. If \(X'\) is an independent copy, then for any \(r\to0\) with \(r>0\), \[
+ \limsup\Pr(d_w(X,X')\le r)\le .237117 . \tag{2}
+\]
+
+Restrict to rows with \(|S-p|\le o(1)\), choosing the tolerance slowly enough to discard \(o(1)\) probability. Keep their original masses. Repeatedly choose a remaining center whose closed ball of radius \(r\) has largest remaining mass. For \(k=1,\ldots,\lfloor r^{-1/2}\rfloor\) the disjoint rings of distances in \((kr,(k+1)r]\) have total mass at most one. Choose one with mass \(o(1)\), retain its inner closed ball as a cluster, and discard the ring. Remove both from further consideration. Stop after six clusters or when no mass remains.
+
+Each cluster has diameter \(o(1)\), and its distance from later rows exceeds \(r\). Sort the six cluster masses in decreasing order, padding by zeros, and take a subsequence on which they converge to \(x_1,\ldots,x_6\). Every final remaining ball of radius \(r\) has mass at most the smallest cluster mass, by the six maximizing choices. Hence the probability in (2) is bounded in the limit by \[
+ F(x)=\sum_{i=1}^6 x_i^2+x_6\left(1-\sum_{i=1}^6 x_i\right).
+\]
+
+The incidence patterns of the centers give the following linear constraints, \[
+\begin{array}{rlrl}
+ x_1&\le p_*, &x_1+x_2&\le 1-p_*,\\
+ x_2+x_3&\le p_*, &x_1+x_3+x_4&\le 1-p_*,\\
+ x_4+x_5+x_6&\le p_*, &x_2+x_3+x_4+x_5&\le 1-p_*,\\
+ &&x_3+x_4+x_5+x_6&\le 1-p_*.
+\end{array} \tag{3}
+\] To justify using centers, sample a coordinate with law \(w\). The expected mass of rows in clusters disagreeing with their center at that coordinate is \(o(1)\). Thus any pattern event of probability bounded below contains a positive-weight coordinate with disagreement mass \(o(1)\). The masses of clusters whose centers contain it sum to at most \(p+o(1)\) and those omitting it to at most \(1-p+o(1)\). If needed, use repeated centers of zero cluster mass.
+
+Among the first \(j\) centers, membership of the sampled coordinate has expected count \(jp_*+o(1)\). For \(j=1,3,6\) the count is at least \(1,2,3\) respectively with probability bounded below. For \(j=2,5,6\) it is at most \(0,1,2\) respectively with probability bounded below. Taking the lightest possible clusters gives six of the inequalities. For the remaining one, the expected count in centers \(2,3,4\) is \(3p_*+o(1)<2(1-p_*)\). Thus with probability bounded below the coordinate is absent from center 1 and at most one of the other three contains it. This proves (3).
+
+Apply the original incidence constraints to the first six centers. Two further constraints are disjunctions. Give the six membership bits weights \((3,2,1,1,1,0)\). Their expected weighted sum is \(8p_*+o(1)>3\), so with probability bounded below the sum reaches four. A coordinate in this event gives \[
+ x_1+x_5\le p_*\quad\text{or}\quad x_2+x_4+x_5\le p_*.
+\] Indeed a hit on the first center needs one more among the next four, and without it a hit on the second and two more among the next three are needed. Similarly the weights \((5,3,2,1,1,1)\) have expected sum \(13p_*+o(1)>5\). Reaching six gives \[
+ x_1+x_6\le p_*\quad\text{or}\quad x_2+x_3+x_6\le p_*\quad\text{or}\quad x_2+x_4+x_5+x_6\le p_* .
+\]
+
+Since the first alternative involving \(x_1+x_5\) implies the one involving \(x_1+x_6\), four branches suffice. The exact arithmetic in \textbf{verify\_clusters.py} gives \(F\le355675381067/1500000000000<.237117\) even with \(p_*\) rounded up to \(.385092\) and \(1-p_*\) up to \(.614909\) on the right. The other constraints are \(x_1\ge\cdots\ge x_6\ge0\) and \(\sum x_i\le1\). To see that the verification suffices, on a face of dimension at least two there is a nonzero tangent direction with sixth component zero. Along that direction \(F\) is strictly convex, so its maximum cannot be in the relative interior. Intersect every five independent facet hyperplanes with the polytope. The resulting segments include every edge and all vertices. Check both endpoints and any interior maximum of the restricted quadratic. This proves (2).
+
+\subsection{The logarithmic correction}\label{the-logarithmic-correction}
+
+For either the full family or the residual family \(E\) of a counterexample as in the transfer argument, write \(N=|E|\), \(H=\ln N\) and \(M\) for the largest uniform frequency fraction in \(E\). In the full-family case no counterexample assumption is needed. For every sequence with \(H\to\infty\) we obtain \[
+ \liminf \frac{H}{\ln H}(M-p_*)>.23888 . \tag{4}
+\] Consequently, for any sequence of separating counterexamples with \(n\to\infty\), putting \(H=\ln(m-n-1)\), \[
+ \liminf \frac{H}{\ln H}
+ \left(\frac{m-1}{n}-1-\frac{1}{1-2p_*}\right)>9.0458 . \tag{5}
+\] Unlike the explicit \(.075\) estimate in the transfer argument, (4) does not give an effective starting size.
+
+\textbf{Proof.} It suffices to consider a subsequence with \(M\le p_*+O(\ell/H)\), where \(\ell=\ln H\). Put \(\mathcal G=\mathcal F\cup\{\varnothing\}\), so \(J=H+O(1)\), since \(N\ge(m-1)/2\) in the residual case. Use the minimizing exponential tilt on \(E\) from the transfer argument with \(L=H/\ell\). For this law \(X\) write \(p=\mathbb E S(X)\) and \(d=D(X\Vert U_E)\). Then \[
+ p\le M,\qquad d\le L(M-p),\qquad D(X\Vert U)=d+J-H=o(H).
+\] The case \(p\le P\) is impossible for large \(H\) by (T'). For \(P<p<p_*\) we have \(-C(p)\ge c_0(p_*-p)\) for an absolute \(c_0>0\) by differentiation. Discarding the nonnegative left side in (1) gives \[
+ H(p_*-p)\le O(1)+O(H/\ell)(p_*-p).
+\] Hence \((p_*-p)_+=O(1/H)\) in all cases, \(p=p_*+O(\ell/H)\), and \(d=O(1)\).
+
+Put \(x=S-p\). The tilt identities give \(\mathbb E_X e^{Lx}=e^d\) and \(\mathbb E_{U_E} e^{-Lx}=e^{-d}\). Since \(\mathbb E_X x=0\) and \(\mathbb E_{U_E}x\le M-p\), the inequality \(u_+\le e^{u-1}\) gives \[
+ \mathbb E_X |x|=O(\ell/H),\qquad
+ \mathbb E_{U_E}x_+=O(\ell/H).
+\] Consider the event \(B=\{p+1/\ell<S\le.95\}\). Under \(U\) this has probability \(O(\ell^2/H)\). Indeed Markov's inequality handles \(E\) and at most 21 extra rows have score at most \(.95\), since each removed \(M_i\) has score \(1-w_i\). On the other hand, \[
+ S(Z)=p+\tfrac12(x(X)+x(X')+d_w(X,X')) .
+\] With probability \(1-o(1)\) both absolute deviations are below \(1/\ell\) and \(S(Z)\le.95\). Applying (2) with \(r=4/\ell\) yields \(\Pr(Z\in B)\ge1-.237117-o(1)\). Relative entropy after projection to this event now gives \[
+ D(Z\Vert U)\ge(1-.237117-o(1))(\ell-2\ln\ell-O(1))-\ln 2 .
+\] This compares two distributions on the same family by a single event on the weighted size.
+
+Since \(C(p_*)=0\) and \(C'(p_*)=K(p_*)/p_*>0\), (1) gives \[
+ \liminf\frac{H}{\ell}(M-p_*)\ge
+ \frac{(1-.237117)\lambda(1-e_*)^2}{C'(p_*)}>.23888.
+\] The Taylor error is \(O(\ell^2/H)=o(1)\) before dividing by \(\ell\). Finally \(M\le (N-n)/(2N)\) in the residual case. The derivative of \(1+1/(1-2M)\) at \(p_*\) is \(2/(1-2p_*)^2\), giving (5) by convexity. The verifier checks the strict numerical comparisons by rational arithmetic.
+
+\subsection{Keeping the entropy deficit of the spectral protocol}\label{keeping-the-entropy-deficit-of-the-spectral-protocol}
+
+Let \(\lambda_s=9997917658\) and \(\theta=.53\). One can retain an extra nonnegative term in (T$^{\prime}$). For each law \(\rho\) as in (T$^{\prime}$) there is a coupling \((Y,Y')\) of two copies of \(\rho\) that is controlled at \(\theta\) in the sense of {[}A, §2{]}, with \[
+ \lambda D_0+\lambda_s D(Y\cup Y'\Vert U)+b\,\mathcal H(\rho)\le A\Delta .
+ \tag{S}
+\] Indeed in the full spectral protocol the histories start independently, each spectral transition preserves control at \(.53\) by {[}A, Lemma 2.1{]}, and the same holds for the low transitions of the modified proof. Averaging over reading orders or kernel choices made independently of the sampled input preserves control, since each coupling has the same marginal law. The sum of conditional output entropy lower bounds is at most the entropy of the actual output, using concavity for the averaging. Consequently its output minus input is bounded above by \(\Delta-D(Y\cup Y'\Vert U)\) in place of \(\Delta\). Its price is \(\lambda_s\) and no other price changes. This reasoning concerns the full spectral protocol alone, with no shared prefix.
+
+For the tensor construction let \(\rho_j=a\,\mathcal L(X)^{\otimes j}+e\delta_{\varnothing^j}\) and write \(W\) for the output from (S) on \(\mathcal G^j\). Relative entropy with respect to a product reference satisfies \[
+ D(W\Vert U^{\otimes j})\ge\sum_{i=1}^j D(W_i\Vert U).
+\] For each \(i\), \(W_i=Y_i\cup Y_i'\) where the two inputs are coupled with marginal \(\tau=a\,\mathcal L(X)+e\delta_\varnothing\) and control at \(\theta\). This follows by considering test functions depending on just block \(i\). Thus in (1) the left side can be increased by \(\lambda_s\) times any common lower bound for \(D(Y_i\cup Y_i'\Vert U)\) in all such couplings. This does not require choosing one tensor coupling consistently for different \(j\).
+
+Use this observation after obtaining \(p=p_*+O(\ell/H)\) and the score estimates in the proof of (4). In particular \(a\to1-e_*\) and \(e\to e_*\). For \(t>0\) the kernel \[
+ k_t(B,C)=e^{-t d_w(B,C)}
+\] is positive semidefinite with unit diagonal. For example, it is the product over coordinates of the two-state kernels with diagonal \(1\) and off-diagonal \(e^{-tw_i}\), hence a Gram matrix of tensor products. Write \(k_t(B,C)=\sum_r f_r(B)f_r(C)\). For any controlled coupling \((V,V')\) of marginal \(\tau\), summing the covariance inequalities over \(f_r\) gives \[
+ \mathbb E k_t(V,V')\le \theta+(1-\theta)\mathbb E_{\tau\otimes\tau}k_t.
+\] Take \(t=\sqrt{\ell}\). For independent copies of \(X\), the expectation of the kernel is at most \(\chi+o(1)\) by (2) at radius \(t^{-1/2}\), with \(\chi=.237117\). The kernel expectation for \(X\) against the empty set tends to zero since \(S(X)\to p_*>0\) in probability. Thus \[
+ \Pr(d_w(V,V')\le4/\ell)
+ \le e^{4t/\ell}\mathbb E k_t(V,V')
+ \le \theta+(1-\theta)(a^2\chi+e^2)+o(1).
+\] The chance either of the two scores is outside \([p-1/\ell,p+1/\ell]\) is at most \(2e+o(1)\). The same weighted-size event \(B\) as before therefore satisfies \[
+ \Pr(V\cup V'\in B)\ge \sigma-o(1),\qquad
+ \sigma=(1-\theta)(1-\chi-e_*^2)-2e_*.
+\] All errors are uniform in the coupling and \(j\). The entropy projection to \(B\) gives the lower bound \((\sigma-o(1))\ell\) for every block. The strengthened final comparison is \[
+ \liminf \frac{H}{\ell}(M-p_*)\ge
+ \frac{(1-\chi)\lambda(1-e_*)^2+\lambda_s\sigma}{C'(p_*)}>.25135 .
+\] It gives a corresponding linear correction strictly greater than \(9.518\).
+
+\newpage\subsection{Interpreting the correction}\label{interpreting-the-correction}
+
+The calculation is a general implication of a transfer inequality of the form (S). The derivative and the collision bound give a coefficient for any such input whose resulting threshold lies in the small interval used in the arithmetic and satisfies the stated sign conditions. In this numerical example the transfer constants are rounded conservatively. In fact the proof of (T') already permits replacing 900 by 950 since the smallest high-column floor exceeds \(950\cdot.694\). This gives a slightly larger constant threshold, so the liminf around the rounded threshold is itself infinite. The point of keeping the collision calculation is that it applies even at a limiting threshold with no slack. The explicit finite-size inequality in the transfer argument is the quantitative bound available without an unspecified asymptotic cutoff.
+
+\subsection{An optional eight-cluster refinement}\label{an-optional-eight-cluster-refinement}
+
+Using eight clusters retains the same six-variable enumeration. For the following check take the first six centers of the eight, and use all the incidence conditions above. Extract eight clusters, writing their sorted limiting masses \(x_1,\ldots,x_8\). Let \(T=1-\sum_{i=1}^6 x_i\). The resulting collision upper bound is \[
+ \sum_{i=1}^6 x_i^2+x_7^2+x_8(T-x_7).
+\] The last two terms are at most \(x_7 T\le x_6 T\) and also at most \(T^2\). When \(x_6\le T\le 2x_6\), improve their bound to \(x_6^2+(T-x_6)^2\). Indeed if \(x_7\le T/2\) then \(x_7T\le T^2/2\), and otherwise \(x_8\le T-x_7\) and the function \(z^2+(T-z)^2\) increases for \(z\ge T/2\).
+
+Apply the original incidence constraints to the first six centers. Two further constraints are disjunctions. Give the six membership bits weights \((3,2,1,1,1,0)\). Their expected weighted sum is \(8p_*+o(1)>3\), so with probability bounded below the sum reaches four. A coordinate in this event gives \[
+ x_1+x_5\le p_*\quad\text{or}\quad x_2+x_4+x_5\le p_*.
+\] Indeed a hit on the first center needs one more among the next four, and without it a hit on the second and two more among the next three are needed. Similarly the weights \((5,3,2,1,1,1)\) have expected sum \(13p_*+o(1)>5\). Reaching six gives \[
+ x_1+x_6\le p_*\quad\text{or}\quad x_2+x_3+x_6\le p_*\quad\text{or}\quad x_2+x_4+x_5+x_6\le p_* .
+\]
+
+In the verification, \(x_1+x_5\le p_*\) already implies \(x_1+x_6\le p_*\). This leaves four branches. In the first three use the bound \(x_6 T\). In the last, subdivide according to \(T\le x_6\), \(x_6\le T\le 2x_6\) and \(T\ge 2x_6\), using respectively \(T^2\), \(x_6^2+(T-x_6)^2\) and \(x_6T\). Each resulting quadratic is strictly convex along nonzero directions with sixth component zero, as needed in the edge enumeration. The checked maximum is \(118417429459/500000000000=.236834858918<.236835\).
+
+With \(\chi=.236835\) the spectral estimate gives a frequency coefficient above \(.25144\) and a ratio coefficient above \(9.5215\). These optional arithmetic checks are in \texttt{verify\_eight.py}. The same qualification about the rounded threshold applies.
+
+
+\end{document}

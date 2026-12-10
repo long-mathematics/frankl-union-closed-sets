@@ -1,0 +1,592 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.9in,bottom=.9in,headheight=15pt]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,booktabs,hyperref}
+\ifdefined\XeTeXpdffile\renewcommand{\rmdefault}{lmr}\fi
+\definecolor{ink}{HTML}{14324B}
+\definecolor{jade}{HTML}{006B62}
+\definecolor{grey}{HTML}{526477}
+\hypersetup{colorlinks=true,urlcolor=jade,linkcolor=jade,citecolor=jade,pdftitle={Point frequencies in unions of linear hypergraphs}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Point frequencies in linear hypergraphs}
+\fancyhead[R]{\small\sffamily\color{grey}Union-closed families}
+\fancyfoot[L]{\footnotesize\sffamily\color{grey}Research draft \quad 10 December 2026}
+\fancyfoot[R]{\sffamily\color{jade}\thepage}
+\fancypagestyle{first}{\fancyhead{}\renewcommand{\headrulewidth}{0pt}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\renewcommand{\arraystretch}{1.14}
+\newcommand{\tightlist}{\setlength{\itemsep}{3pt}\setlength{\parskip}{3pt}}
+\setcounter{secnumdepth}{-1}
+\makeatletter
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{13pt plus 1pt minus 2pt}{6pt}{\color{ink}\Large\bfseries}}
+\renewcommand{\subsubsection}{\@startsection{subsubsection}{3}{0pt}{10pt plus 1pt minus 2pt}{4pt}{\color{jade}\sffamily\bfseries}}
+\makeatother
+\widowpenalty=7000\clubpenalty=7000
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\newcommand{\real}[1]{#1}
+\def\LTcaptype{none}
+\setcounter{tocdepth}{1}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{9pt plus 1pt minus 2pt}{8pt}{\color{ink}\huge\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{12pt plus 1pt minus 2pt}{5pt}{\color{jade}\large\bfseries}}
+\makeatother
+\begin{document}
+\thispagestyle{first}
+{\sffamily\bfseries\color{jade}EXTREMAL COMBINATORICS \hfill RESEARCH DRAFT}\par
+\vspace{10pt}
+{\fontsize{25}{29}\selectfont\bfseries\color{ink} Point frequencies in unions\\of linear hypergraphs\par}
+\vspace{5pt}
+{\large\color{grey}Projection counts and a comparison of two entropy bounds}\par
+\vspace{8pt}
+\noindent\textcolor{jade}{\rule{\linewidth}{1.1pt}}\par
+Let $\mathcal A$ be a finite hypergraph with nonempty union. Suppose distinct edges meet in at most one point. Form every distinct union of edges, including the empty union, and choose one uniformly. We study the probability that a specified point belongs to it.
+
+\subsection*{Each point of maximum degree}
+If all edges have size $k$, the following sufficient conditions force every point of maximum degree $D$ to occur in more than half the unions. Other points may have smaller degrees. There is no incidence-girth assumption beyond linearity.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Maximum degree $D$ & 2 & 3 & 4 & 5 \\\midrule
+Sufficient lower bound on $k$ & 3 & 8 & 24 & 64 \\
+\bottomrule
+\end{tabular}
+\end{center}
+At maximum degree three, the bound is at least $0.52182368$ for $k\ge8$ and at least $0.83591146$ for $k\ge15$. We prove these results by projecting the family of unions missing the specified point. When projection merges many rows, a local counting inequality also limits how often that projection can contribute to overlapping classes of unions. The proof uses both effects. Chapters 1 and 2 include the numerical bounds and some ranges for unequal edge sizes.
+
+\subsection*{A point above half}
+For a regular hypergraph, Chapter 3 compares two laws on unions to bound the mean point frequency. The mean is strictly above half when the degree is three and $k\ge4$, and when the degree is four and $k\ge5$. Combined with the subcubic graph theorem, this gives Frankl's conclusion for all uniform linear systems of point degree three. Chapter 4 uses Davis's high-girth method for mixed edge sizes under a separate hypothesis.
+
+\subsection*{Scope and verification}
+These are sufficient conditions. The unrestricted conjecture is open in this work. The repository contains exact arithmetic verifiers, prediction tables and source files. The proofs require mathematical review. This paper is the generator portion of \emph{Counting distinct unions and comparing entropy bounds}. The remaining chapters of the longer draft are independent of these results.
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 1}\par\section*{Projections and mixed sizes}\phantomsection\label{chapter1}
+Let \(V\) be finite and nonempty, and let \(\mathcal A\) be a collection of nonempty generators with union \(V\). We count \textbf{distinct unions}, including the empty union. Write \(\mathcal F\) for the resulting family and \(p_v\) for the fraction of its members containing \(v\). Removing the empty union only raises these fractions. The generators are \textbf{linear} if each pair of distinct generators meets in at most one point. The degree of a point is the number of generators containing it. We impose no further restriction on the lengths of cycles.
+
+\textbf{Theorem 1.} For linear generators of maximum degree \(D\), every point of degree \(D\) satisfies the following strict lower bounds. In each line one may increase both size endpoints by the same arbitrary integer \(t\ge0\). In particular, a row with equal endpoints applies to every uniform size at least the given size.
+
+\[
+\begin{array}{c|rr|r}
+ D & \text{smallest size} & \text{largest size} & p_v\text{ exceeds}\\ \hline
+ 2&3&3&.5283\\
+ 3&10&10&.5352\\
+ 3&11&11&.6385\\
+ 3&12&12&.7167\\
+ 3&13&13&.7705\\
+ 3&14&14&.8055\\
+ 3&15&15&.8276\\
+ 3&16&16&.8416\\ \hline
+ 3&11&14&.5081\\
+ 3&12&18&.5315\\
+ 3&13&25&.5086\\
+ 3&14&33&.5156\\
+ 4&29&31&.5059\\
+ 5&74&74&.5621
+\end{array}
+\]
+
+The question comes from \href{https://github.com/1337isnot1337/solved-conjectures/tree/59ce1092a81f2fa8a6bb0f371c577007a6cbeae6/results/frankl-generator-families}{Davis, \emph{Frankl's union-closed sets conjecture, two classes of generating families}}. In degree three his high-girth note gives \(p_v\ge.657\) for linear uniform generators of size at least 15, and \(p_v\ge.518208\) for uniform sizes at least three with incidence girth at least 16. We use the canonical description of a union by all the generators it contains. The proof below counts the distinct images of projections that delete parts of several generators. The proof is elementary.
+
+\subsection{Clearing all generators through a point}\label{clearing-all-generators-through-a-point}
+
+Represent a uniform union by its \textbf{canonical} binary vector, which marks every generator contained in it. The vector is uniform over the canonical vectors. At a point \(z\), clear all incident marks and leave all other marks unchanged. The new vector is still canonical. Indeed \(z\) disappears, so no cleared generator is contained, and no previously unmarked generator can become contained.
+
+Suppose \(z\) has degree at most \(D-1\). Given any extendible prescription for the other marks, the all-zero prescription at \(z\) is possible. It has conditional probability at least \(2^{1-D}\). This argument continues to hold with any further restrictions preserved when clearing this star. In particular a requirement that some fixed set fail to be contained is preserved.
+
+Put \(b=1-2^{1-D}\). If the points of \(T\) have degree at most \(D-1\) and no generator contains two of them, the chance of covering \(T\) is at most \(b^{|T|}\). Reveal their coverage successively. Clearing the next star leaves previous successes unchanged. This works even after conditioning on any list of previous failures to cover other sets. Hence for \(r\) test sets of size at least \(h\), each separately satisfying these assumptions, the chance of covering at least one is at most \[
+ C(r,h)=1-(1-b^h)^r.
+\] There is no disjointness requirement between test sets. Conditioning events of zero mass need no estimate.
+
+\subsection{Counting projected images}\label{counting-projected-images}
+
+First fix sizes in \([s,L]\) and a point \(v\) of degree \(d\le D\). Write \(e_1,\ldots,e_d\) for its incident generators and \(P_i=e_i\setminus\{v\}\). The \(P_i\) are pairwise disjoint. Removing all \(e_i\) generates exactly the family \(\mathcal F_0\) of unions missing \(v\).
+
+For each subset \(I\subseteq[d]\) of size \(i\ge1\), project \(\mathcal F_0\) off \(\bigcup_{j\in I}P_j\) by deleting those coordinates. For every distinct projected row add \(\bigcup_{j\in I}e_j\). This gives distinct members of \(\mathcal F\) containing \(v\). Keep only those that contain no other generator incident with \(v\). The retained lists for different \(I\) are disjoint.
+
+The projected family is generated by projections of the remaining generators. For \(j\notin I\) the set \(P_j\) was untouched. Its points have projected degree at most \(D-1\), and no remaining generator meets it twice. Thus a fraction at least \((1-b^{s-1})^{d-i}\) of the projected rows survives the last test. This estimate uses the uniform distribution on \textbf{distinct projected rows}.
+
+\subsection{How much can one deletion cost?}\label{how-much-can-one-deletion-cost}
+
+Delete the \(i\) groups of coordinates one group at a time. Within group \(j\), in the order of deletion, each remaining generator has size at least \(s-j\), since it meets each removed incident generator at most once. At a point \(y\) yet to be deleted in this group, all incident generators still have size at least \(s-j+1\). Their number \(r\) is at most \(D-1\).
+
+The fraction of rows lost when deleting \(y\) is exactly the fraction of lower endpoints of pairs differing just at \(y\). Given that \(y\) is absent, a row is such an endpoint if and only if it covers the rest of at least one of the \(r\) generators. Indeed if the upper row can be generated, some generator through \(y\) must be used. Conversely adding that generator suffices. The conditional family is generated by deleting those \(r\) generators. Linearity gives the hypotheses of the clearing argument for each of the \(r\) tests, so the conditional probability is at most \(C(r,s-j)\).
+
+Let \(Z_{s,r}\) bound the absence probability of a degree-\(r\) point for all linear systems with sizes in \([s,L]\) and maximum degree \(D\). Use \(Z_{s,0}=1\). The deletion therefore loses a fraction at most \[
+ u_{s-j}=\max_{1\le r<D} Z_{s-j,r}C(r,s-j).
+\] One can retain duplicate projected singletons as indexed generators, since they still intersect in at most one point. Equivalently merge them when using the induction. We only use groups for which \(s-j\ge1\).
+
+\subsection{The recursion and the simultaneous shift}\label{the-recursion-and-the-simultaneous-shift}
+
+Fix a cutoff \(a\ge1\). Because there are at most \(L-1\) points per group, the preceding disjoint counts, divided by \(|\mathcal F_0|\), prove by induction on \(s\) that one may use \[
+ Z_{s,d}=\left[1+
+ \sum_{i=1}^{\min(d,s-a)}
+ \binom di (1-b^{s-1})^{d-i}
+ \prod_{j=1}^i (1-u_{s-j})^{L-1}
+ \right]^{-1}. \tag{P}
+\] An empty sum is zero. In proving a lower bound on \(|\mathcal F|\) we may omit any of the lists. No structural property is assumed of the projected distributions beyond the generator conditions.
+
+To cover \([s+t,L+t]\) with the same numbers, induct on \(s\) simultaneously for every \(t\ge0\). It suffices that \[
+ \frac{C(r,a+1)}{C(r,a)}\le \frac{L-1}{L}\qquad (1\le r<D).
+\] Indeed \(C(r,h+1)/C(r,h)\) decreases with \(h\). For \(f(z)=1-(1-z)^r\), the elasticity \(zf'(z)/f(z)\) equals \(r\) divided by \(\sum_{j=0}^{r-1}(1-z)^{-j}\), so \(f(bz)/f(z)\) increases with \(z\). Each one-step shift reduces the loss bound by at least the corresponding factor. By concavity of \(\ln(1-u)\), \((1-u')^{L+t}\ge(1-u)^{L+t-1}\) if \(u'\le (L+t-1)u/(L+t)\). Here the stepwise loss estimate uses the same numerical bounds, valid for all shifts at smaller values of \(s\) by induction. Thus the longer groups cost no more than the unshifted ones. The final avoidance factors only improve.
+
+The short verifier \texttt{verify\_projection.py} uses \(a=1\) for \(D=2,3\) and \(a=9,25\) for \(D=4,5\) respectively. It checks the shift test and (P) with rational arithmetic, rounding absence bounds up (also the bounds on \(u\) for \(D=5\)) and intermediate products down on a grid of step \(10^{-14}\). For example \(D=3\), \(s=L=10\) gives \(p_v\ge.53523041059202\). For \(s=L=15\) it gives \(p_v\ge.82762152962690\).
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 2}\par\section*{The degree-three bound from size eight}\phantomsection\label{chapter2}
+\textbf{Theorem 2.} Let \(\mathcal H\) be a finite linear \(k\)-uniform hypergraph of maximum degree at most three. Linearity means that two different generators meet in at most one point. Let \(\mathcal F\) consist of all distinct unions of generators, including the empty union. For \(k\ge8\), every point of degree three belongs to more than half the members of \(\mathcal F\).
+
+The following lower bounds are for individual points of degree three. The numbers are rounded down.
+
+\begingroup\small
+\begin{center}\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\(k\) & \(a_{k-3}\) & \(a_{k-2}\) & \(a_{k-1}\) & Frequency fraction \\
+\midrule
+
+8 & 0.70507150 & 0.79837421 & 0.86162084 & 0.52182368 \\
+9 & 0.79837421 & 0.86162084 & 0.90586718 & 0.61328234 \\
+10 & 0.86162084 & 0.90586718 & 0.93615497 & 0.68518446 \\
+11 & 0.90584005 & 0.93602085 & 0.95660946 & 0.73868410 \\
+12 & 0.93582742 & 0.95643659 & 0.97022524 & 0.77691898 \\
+13 & 0.95622658 & 0.97008606 & 0.97926372 & 0.80373210 \\
+14 & 0.96992135 & 0.97917427 & 0.98535491 & 0.82255388 \\
+15 & 0.97906816 & 0.98530396 & 0.98952274 & 0.83591146 \\
+\bottomrule\end{tabular}\end{center}
+\endgroup
+
+\subsection{Deleting points and counting coverage}\label{deleting-points-and-counting-coverage}
+
+Write \(\pi_S\) for projection deleting the points of \(S\) and identifying duplicate rows. Projecting a family of all unions gives the family of all unions of the projected generators. Empty generators and duplicate singletons may be discarded. Projection preserves linearity and cannot increase degrees.
+
+Fix \(k\). We will bound the fraction of rows surviving projection off one point \(y\) in an auxiliary system whose generators have sizes between \(s\) and \(k\), and whose maximum degree is at most three. The point \(y\) has degree at most two, and each generator through \(y\) has size at least \(s+1\). Denote a valid lower bound on this fraction by \(a_s\). Take \(a_0=1/2\), since deletion of one bit can merge at most two rows into one. We build the other \(a_s\) in increasing order.
+
+Here is the local counting estimate used throughout. In a family of all unions, let \(P\) be a set of \(p\) points such that each point has degree at most two and no current generator meets \(P\) twice. We may impose the condition that some specified subsets \textbf{outside} \(P\) are not fully covered. Let \(\mathcal L\) denote the qualifying rows. For \(S\subseteq P\) put \(T_S=|\pi_S\mathcal L|\). The number of rows of \(\mathcal L\) containing \(P\) is at most
+
+\[
+\sum_{S\subseteq P}2^{-p-|S|}T_S. \tag{1}
+\]
+
+To prove this, choose \(z\in P\) and require that all of \(P\setminus\{z\}\) be present. Among rows satisfying these conditions let \(L,H\) count those omitting and containing \(z\), and let \(C\) count pairs differing just at \(z\). For each row containing \(z\), fix a representation as a union and remove the generators through \(z\) from that representation. The resulting row still contains \(P\setminus\{z\}\) and still satisfies the avoidance conditions. Each resulting row \(W\) has at most three preimages, one for each nonempty subset of at most two incident generators. If \(W\cup\{z\}\) is a member, some incident generator is contained in \(W\cup\{z\}\). In this case there are at most two distinct preimages. Indeed, adding that generator along with the other one gives the same union as adding the other alone. Thus
+
+\[
+H\le3L-C,\qquad H\le\tfrac12(L+H)+\tfrac14(L+H-C).
+\]
+
+The second term on the right uses the count after projecting off \(z\). The other requirements concern only retained points and therefore commute with this projection. Iterating the bound proves (1). In particular the proportion containing \(P\) is at most \(b^p\), where \(b=3/4\). This also holds after requiring that another disjoint set is not fully covered.
+
+For the stronger version, take a reference size \(N>0\). Suppose \(|\mathcal L|\le zN\), and the unrestricted family before the avoidance conditions has size at most \(tN\) \textbf{after} projecting off all of \(P\). Suppose also that in that unrestricted family each successive projection off one point of \(P\), in any order, retains at least a fraction \(A>0\). Applying this to the remaining points after first deleting \(S\) gives
+
+\[
+T_S\le N\min\{z,t/A^{p-|S|}\}.
+\]
+
+Consequently the coverage count in (1), divided by \(N\), is at most
+
+\[
+F_{p,A}(t,z)=\sum_{i=0}^p\binom pi 2^{-p-i}\min\{z,t/A^{p-i}\}. \tag{2}
+\]
+
+This function is increasing and jointly concave in \((t,z)\), with change at most \(b^p\) times the change in \(z\) when \(t\) is fixed. When \(A\ge2/3\), it is nonincreasing in \(p\). Indeed,
+
+\[
+F_{p+1,A}(t,z)=\tfrac14 F_{p,A}(t,z)+\tfrac12 F_{p,A}(t/A,z)
+\le\left(\tfrac14+\tfrac1{2A}\right)F_{p,A}(t,z).
+\]
+
+Define a second function
+
+\[
+J_{p,A}(\lambda)=\min_{A^p\le t\le1}\{\lambda t-F_{p,A}(t,1)\}. \tag{3}
+\]
+
+The minimum is attained at some \(A^j\) for \(0\le j\le p\), by piecewise linearity.
+
+\subsection{Computing the survival bounds}\label{computing-the-survival-bounds}
+
+For \(s\ge1\) let \(N\) count rows missing \(y\), let \(Y\) count rows containing it and let \(M\) count pairs differing only at \(y\). The lost fraction is \(M/(N+Y)\). The \(N\) rows form the union family obtained by discarding all generators through \(y\). Denote their exteriors, with \(y\) removed, by \(P_i\) and put \(p_i=|P_i|\in[s,k-1]\). They are pairwise disjoint. The remaining generators meet each \(P_i\) in at most one point, and each point of \(P_i\) now has degree at most two.
+
+An absent row is the lower endpoint of a pair exactly when it contains at least one \(P_i\). By the basic coverage estimate, first for one exterior and then for the other subject to avoiding the first, \(M/N\le q=1-(1-b^s)^2\). Also \(Y\ge M\). Hence
+
+\[
+\frac{M}{N+Y}\le \frac{q}{1+q}. \tag{4}
+\]
+
+This suffices whenever \(A=a_{s-1}<2/3\). Otherwise put \(C=a_{\max(0,s-2)}\). Let \(t_iN\) count distinct projections of the \(N\) rows off \(P_i\). During this projection every remaining generator has size at least \(s-1\) and one through the next point still has size at least \(s\). Indeed it meets \(P_i\) only at that next point. Thus every step retains at least fraction \(A\) and \(t_i\ge A^{p_i}\). The same argument for projecting off a second exterior after the first gives survival at least \(C\) per step. The bound \(a_0\) needs no size assumption.
+
+Write \(f(t)=F_{s,A}(t,1)\). With just one incident generator, \(Y=t_1N\) and \(M/N\le f(t_1)\) by (2). For degree zero the loss is zero. Suppose now there are two generators, and set \(t=(t_1+t_2)/2\).
+
+\textbf{Upper bound on \(M\).} Let \(q_i\) be the proportion of the \(N\) rows containing \(P_i\). For either ordering \(i,j\) of the two indices we have
+
+\[
+q_i\le f(t_i),\qquad
+M/N\le q_i+F_{s,A}(t_j,1-q_i).
+\]
+
+For the second bound use (2) on \(P_j\) with the condition of avoiding \(P_i\). The unrestricted projections bound all the conditioned projection counts. Replacing \(p_i,p_j\) by \(s\) is valid since \(A\ge2/3\). Put \(\bar q=(q_1+q_2)/2\). By concavity, \(\bar q\le(f(t_1)+f(t_2))/2\le f(t)\). Average the two orders and use joint concavity in both arguments to obtain
+
+\[
+\begin{aligned}
+M/N
+&\le \bar q+\tfrac12 F_{s,A}(t_2,1-q_1)+\tfrac12 F_{s,A}(t_1,1-q_2)\\
+&\le \bar q+F_{s,A}(t,1-\bar q)\\
+&\le f(t)+F_{s,A}(t,1-f(t)).
+\end{aligned}\tag{5}
+\]
+
+Here \(u+F_{s,A}(t,1-u)\) is nondecreasing in \(u\) by the bound on changes in the second variable.
+
+\textbf{Lower bound on \(Y\).} Put \(wN\) equal to the count after projecting off both exteriors. Adding the generator through \(P_i\) to the absent rows gives \(t_iN\) distinct rows. Among them at most \(t_iN F_{p_j,C}(w/t_i,1)\) also contain \(P_j\), by (2) in the projected family. Count the rows containing just the specified exterior among the two, then add the \(wN\) rows obtained by adding both generators. These three classes are disjoint. Assigning half of \(wN\) to each index, and using \(w/t_i\ge C^{p_j}\), gives
+
+\[
+Y/N\ge Dt,\qquad
+D=2+2\min_{s\le p\le k-1}J_{p,C}(1/2). \tag{6}
+\]
+
+Thus a second upper bound for the lost fraction, valid for all degrees at most two, is the maximum over \(A^{k-1}\le t\le1\) of
+
+\[
+\max\left\{\frac{f(t)}{1+t},
+\frac{f(t)+F_{s,A}(t,1-f(t))}{1+Dt}\right\}. \tag{7}
+\]
+
+Use the smaller of (4) and (7) when the latter is available, subtract from one and round down to eight decimal places to define \(a_s\). To maximize (7), first split the interval at the powers \(A^j\) for \(0\le j\le k-1\). On each segment \(f\) is affine. Split again at any interior solutions of \(1-f(t)=t/A^j\) for \(0\le j\le s\). On the resulting segments both ratios have affine numerators and positive affine denominators, so their maxima are at endpoints.
+
+\subsection{The three generators at the specified point}\label{the-three-generators-at-the-specified-point}
+
+Return to the original \(k\)-uniform system and take a point \(v\) of degree three. Put \(p=k-1\), and let \(P_1,P_2,P_3\) be the three exteriors. For \(I\subseteq\{1,2,3\}\) let \(T_I\) count distinct projections of the rows missing \(v\) off \(\bigcup_{i\in I}P_i\). Write \(N=T_\varnothing\). For nonempty \(I\), adding back the generators indexed by \(I\) gives \(T_I\) rows containing \(v\). Keep only the rows in which \textbf{exactly} the exteriors indexed by \(I\) are fully present. This makes the classes disjoint.
+
+For \(j\notin I\), put \(t=T_{I\cup\{j\}}/T_I\). The same size argument as above gives \(t\ge a_{k-|I|-1}^p\). The loss from requiring that \(P_j\) be absent as a full subset is at most
+
+\[
+T_I F_{p,a_{k-|I|-1}}(t,1)
+\]
+
+by (2). Sum these losses over the remaining indices to obtain a valid lower bound on the retained count.
+
+Distribute the entire triple count equally over the three pairs. Each pair together with its share of the triple therefore contributes at least \(R_2 T_I\) for
+
+\[
+R_2=1+J_{p,a_{k-3}}(1/3).
+\]
+
+Distribute these pair contributions equally over their two constituent singletons. Each singleton together with its shares now contributes at least \(R_1T_I\), where
+
+\[
+R_1=1+2J_{p,a_{k-2}}(R_2/2).
+\]
+
+Since each singleton count is at least \(Na_{k-1}^p\) and \(R_1>0\) in the computed range, the number of rows containing \(v\) divided by \(N\) is at least \(L=3R_1a_{k-1}^p\). Its frequency fraction is at least \(L/(1+L)\).
+
+Run \texttt{python3\ every\_point.py} to reproduce the table. The verifier uses rational arithmetic throughout. The log records the outcome.
+
+\subsection{Large uniformity}\label{large-uniformity}
+
+For \(k\ge16\) the preceding projection theorem gives the stronger quantitative result \(p_v>.8416\), which in particular extends the size-15 bound to all larger uniform sizes. The following elementary check suffices for the half-frequency conclusion alone.
+
+For \(k\ge16\) the basic estimate suffices. Keep just the three singleton classes. Each projection step in a first exterior loses at most \(2b^p\) by (4) with \(s=p\). Avoiding the other two exteriors retains at least \((1-b^p)^2\). Thus the odds in favor of \(v\) are at least
+
+\[
+3(1-2b^p)^p(1-b^p)^2\ge3\bigl(1-2(p+1)b^p\bigr)>1.
+\]
+
+The final inequality holds at \(p=15\) and \((p+1)b^p\) decreases thereafter. This completes the proof.
+
+\subsection{Layer allocation in arbitrary maximum degree}\label{layer-allocation-in-arbitrary-maximum-degree}
+
+The preceding proof has a version for maximum degree \(D\). Write \(b=1-2^{1-D}\) and \(c=b-1/2\). For sizes between \(k\) and \(K\) we obtain the following strict bounds on \textbf{every degree-\(D\) point}. Unlike the shifted table in Chapter 1, these particular rows stand individually.
+
+\[
+\begin{array}{c|rr|r}
+ D&k&K&\text{frequency exceeds}\\ \hline
+ 3&9&13&.5065\\
+ 3&10&19&.5057\\
+ 3&11&27&.5049\\
+ 4&24&24&.5246\\
+ 4&24&25&.5062\\
+ 4&25&31&.5213\\
+ 4&26&38&.5313\\
+ 5&64&65&.5608\\
+ 5&66&73&.6741\\
+ 5&64&69&.5220\\
+ 5&65&79&.5317
+\end{array}
+\]
+
+Combining this with Chapter 1 gives uniform thresholds \(24\) for maximum degree four and \(64\) for maximum degree five. At degree four, use \(24\), then \(25\) through \(28\), then the shifted range starting at \(29\). At degree five use \(64\) through \(73\) here, then the shifted bound starting at \(74\).
+
+\subsubsection{General coverage estimate}\label{general-coverage-estimate}
+
+In the proof of (1) a point \(z\) now has at most \(D-1\) incident generators. A preimage is specified by a nonempty subset of them. When \(W\cup\{z\}\) belongs, one generator is redundant as soon as any other one is added. Hence such a \(W\) has at most \(2^{D-2}\) preimages. With the same \(H,L,C\) as before this gives \[
+ H\le (2^{D-1}-1)L-(2^{D-2}-1)C
+ \quad\Longrightarrow\quad H\le\tfrac12(L+H)+c(L+H-C).
+\] Iterating gives (2) with \(2^{-p-i}\) replaced by \(2^{-(p-i)}c^i\). Use this new \(F\) also in (3). The Lipschitz bound in \(z\) is \(b^p\). Monotonicity in \(p\) holds when \(c+1/(2A)\le1\), by the same one-step recurrence.
+
+\subsubsection{Accounting for all incident generators}\label{accounting-for-all-incident-generators}
+
+Define \(a_s\) as before for sizes \([s,K]\), maximum degree \(D\) and a point \(y\) of degree \(r\le D-1\) with incident sizes at least \(s+1\). Take \(a_0=1/2\). The crude loss bound is \(q/(1+q)\) with \(q=1-(1-b^s)^{D-1}\). To improve it when \(A=a_{s-1}\ge1/(3-2b)\), use the following calculation for each \(1\le r<D\).
+
+Write \(t\) for the average of the \(r\) singleton projection ratios \(t_i\) and keep \(N,M,Y\) as above. Put \(f_0(t)=0\) and \[
+ f_h(t)=f_{h-1}(t)+F_{s,A}(t,1-f_{h-1}(t)).
+\] Then \(M/N\le f_r(t)\). Indeed inspect the \(r\) exteriors in uniform random order. At step \(h\) condition the count for the next exterior on avoiding all the preceding ones. For any fixed ordering, if their covered fraction so far is \(u\), the new total is at most \(u+F_{s,A}(t_i,1-u)\). Average by joint concavity. The average of \(t_i\) at this step is \(t\), even when \(t_i\) is dependent on \(u\). Monotonicity of the sum in \(u\) proves the assertion by induction.
+
+For a nonempty subset \(I\) of the incident generators, let \(T_I\) be the projected count as before. To bound \(Y\) from below, start with \(R_r=1\). For \(j=r-1,\ldots,1\) set \[
+ B_j=a_{\max(0,s-j-1)},\qquad
+ R_j=\max\left\{0,1+(r-j)\min_{s\le p<K}J_{p,B_j}\left(\frac{R_{j+1}}{j+1}\right)\right\}.
+\] In fact after \(j\) exteriors are removed, projecting off the next exterior retains at least \(B_j\) per step, by the size argument used for (6). For \(|I|=j\) subtract the coverage upper bound for each extension \(I\cup\{i\}\), adding back a share \(1/(j+1)\) of its allocated count \(R_{j+1}T_{I\cup\{i\}}\). The definition of \(J\) bounds this net contribution from below for each extension. Each larger subset has exactly \(j+1\) parents, so there is no duplicate charge. Nonnegativity permits clipping at zero. Summing the singleton contributions gives \(Y/N\ge rR_1t\).
+
+We may therefore use the maximum of \(f_r(t)/(1+rR_1t)\) over \(r\) and \(0\le t\le1\) as a second loss bound. Subtract the smaller loss bound from one to get \(a_s\). For the original target with minimum size \(k\) use \(r=D\), \(s=k-1\) and \textbf{replace} \(B_j\) by \(a_{\max(0,s-j)}\), since the system now starts with minimum size \(s+1\). With all \(a\) values already computed, the final odds are at least \(DR_1 a_{k-1}^{K-1}\).
+
+\subsubsection{Integer implementation}\label{integer-implementation}
+
+The script \texttt{verify\_degree.py} covers \([0,1]\) by 400 equal intervals. It evaluates the nondecreasing numerator at the upper endpoint and the denominator at the lower endpoint. For \(F\), index terms by \(j=p-i\) so each summand is a positive weight times \(\min(z,t/A^j)\). For \(A\le1\) the ratios \(t/A^j\) are increasing in \(j\), hence \(F\) is the minimum over cuts of a prefix times \(t\) plus a suffix times \(z\). The verifier rounds both coefficients up on the \(10^{-14}\) grid. The recursion for \(f_h\) is increasing in its previous value before rounding. It therefore remains safe to substitute an upper bound and then round the new coverage term up. When evaluating \(J\) at its possible minimizing knots \(A^j\), round the linear payment down and the coverage argument up. All \(R_j\), survival bounds and reported frequencies are rounded down.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 3}\par\section*{Counting generators under two laws}\phantomsection\label{chapter3}
+\textbf{Theorem 3.} Suppose the generators are linear and \(k\)-uniform and each point has degree \(d\). The \textbf{mean} \(P=|V|^{-1}\sum_{v\in V}p_v\) satisfies \[
+\begin{array}{c|c|c|c}
+ d& k& P\text{ exceeds}&\text{upper estimate used}\\ \hline
+ 3&4&.51135&\text{local prediction}\\
+ 3&\ge5&.5307&\text{Shearer}\\
+ 4&5&.5315&\text{local prediction}\\
+ 4&\ge6&.5122&\text{Shearer}
+\end{array}
+\] Every line implies that some point occurs in more than half the unions. With symmetry transitive on points the bound holds at every point. The change in the numerical bounds at \(k=6\) reflects a change in the estimate. We make no monotonicity claim about actual frequencies.
+
+Write \(g=|\mathcal A|\), \(m=|\mathcal F|\). The quantity to compare is \(J=(\ln m)/g\). The lower bound uses a random subcollection of generators selected independently. Its union need not be uniform. The upper bound uses a uniform union and chooses one representation of it. All entropies in this section are in nats.
+
+\subsection{Lower bound from ambiguity}\label{lower-bound-from-ambiguity}
+
+Choose a random selection vector \(I\) of independent Bernoulli bits of parameter \(x\), and let \(U\) be its union. Since \(U\) is a function of \(I\), \[
+ \ln m\ge H(U)=g h(x)-H(I\mid U).
+\] Here \(h\) is binary entropy. Apply the chain rule for \(I\) in a uniformly random order independent of \(I\). At a generator \(e\), condition on the order, the union and every earlier indicator. A bit is ambiguous if both values are still possible. Outside the ambiguous observations its conditional entropy is zero.
+
+For a local state \(G\), defined below, let \(a_i\) bound the conditional probability that the bit equals \(i\) and is ambiguous. The mean conditional entropy within that state is at most \[
+ F(a_0,a_1)=(a_0+a_1)\ln(a_0+a_1)-a_0\ln a_0-a_1\ln a_1,
+\] with \(0\ln0=0\). To see this, average the conditional probabilities over the ambiguous observations only and use concavity of \(h\). Then use that \(F\) is increasing in each argument. Thus we can bound the ambiguous masses under coarse conditioning while defining the ambiguity using full information.
+
+Retain \(k_0\le k\) fixed points of \(e\). The \(D=d-1\) other generators through each of these points form its star. By linearity the \(k_0\) stars are disjoint. At each star record \((l,r)\), the numbers of later generators and of selected earlier generators. Let \(G\) be the multiset of these pairs and let \(m_c\) be the multiplicity of each pair \(c\). Set \(u=\sum_G(D-l)\), \(v=\sum_G r\) and \(n=k_0D\). The probability of this state is \[
+ \Pr(G)=\frac{k_0!}{\prod_c m_c!}\,
+ \frac{x^v(1-x)^{u-v}}{(n+1)\binom nu}
+ \prod_{(l,r)\in G}\binom Dl\binom{D-l}{r}.
+\] Indeed the relative rank of \(e\) among the relevant bits is uniform and its predecessors at that rank are a uniform subset. Within a state we may first condition on which points have which counts. The bounds used below are invariant under this assignment.
+
+If \(I_e=0\) is ambiguous, each retained point without an earlier selection has to be covered by a later selection. Thus \[
+ a_0=(1-x)\prod_{(l,0)\in G}\big(1-(1-x)^l\big)
+\] is an upper bound. The trivial choice \(a_1=x\) already gives useful results at large sizes. The next lemma improves it using the exterior points of the late candidates. In summary, \[
+ J\ge h(x)-\sum_G\Pr(G) F(a_0,a_1). \tag{L}
+\] The lemma below writes \(k\) for \(k_0\). If actual generators are larger, use just the retained stars and at least \(k_0-1\) exterior points per candidate. All other, unexamined selection bits can be left independent for this probability bound. Failure at a retained star is still sufficient to preclude ambiguity.
+
+\subsection{The ambiguous mass for a selected generator}\label{the-ambiguous-mass-for-a-selected-generator}
+
+Let the generators be a linear \(k\)-uniform hypergraph of point degree \(d\ge2\). Thus two distinct generators meet in at most one point. Set \(D=d-1\). Select each generator independently with probability \(x\in(0,1)\) and order them independently and uniformly. Write \(U\) for the selected union.
+
+At a generator \(e\), a bit is \textbf{ambiguous} if both values of its selection indicator can occur given the order, \(U\) and all earlier indicators. For each point of \(e\) the other \(D\) incident generators form its star. The \(k\) stars are disjoint. In each star record the pair \((l,r)\) of counts of future neighbors and earlier selected neighbors. Call the list of these counts \(G\). Let \(v=\sum r\).
+
+\textbf{Lemma.} The function \texttt{a1(G,k,d,x)} bounds from above
+
+\[
+\Pr(e\text{ selected and ambiguous}\mid G).
+\]
+
+The argument permits any nonnegative integer cap on the number of mixed groups retained in the calculation. A cap of three suffices to retain them all at \(k=4\).
+
+\textbf{Proof.} We work conditional on \(G\) and on \(e\) being selected. We do not condition on the realized union or the complete earlier history in this calculation. Ambiguity itself is defined using that finer information.
+
+A star with \((l,r)=(0,0)\) makes the selected bit unambiguous. Otherwise list the stars with \(r=0\) in increasing order of \(l\), breaking ties by a fixed ordering of the points independent of the neighbor identities. Write \(s_1,\ldots,s_J\) for their future counts.
+
+For \(1\le j\le J\), consider the event on which
+
+\begin{itemize}
+\tightlist
+\item
+  every preceding listed star has at least one future selection,
+\item
+  all \(s_j\) candidates in the current star are unselected, and
+\item
+  each such candidate has some point outside \(e\) missing from \(U\).
+\end{itemize}
+
+These events are disjoint. Each precludes ambiguity, since omitting \(e\) would leave the current point uncovered unless a future candidate were added, and adding any candidate would enlarge the union.
+
+\subsubsection{Exposing the preceding stars}\label{exposing-the-preceding-stars}
+
+Inspect the future positions of each preceding listed star in independent random order, stopping at the first selection. A star with \(s\) future positions contributes probability \((1-x)^a x\) for \(a\) failures followed by a selection, \(0\le a<s\). The probabilities are used without normalization, so they include the requirement that the star succeed.
+
+For the \(j\)th term there are \(m=v+j-1\) known positive indicators among the neighbors of \(e\). Some stars contain a \textbf{mixed group} of known signs. An initially covered star contributes the pair \((p,z)=(r,D-l-r)\) if both entries are positive. Each successfully inspected star contributes \((1,D-s+a)\) when the second entry is positive.
+
+Given the counts, the positions of the known signs are exchangeable within each star and independently permutable between stars. This follows from invariance of the random order and independent selection under separate relabelings of the stars. The extra inspection order is independent and has the same invariance. Consequently, conditional on the identities of the \(p+z\) known positions in a mixed group, its positive positions are a uniform \(p\)-subset. These assignments are independent across groups. All unexposed selection bits remain independent Bernoulli variables. This counting argument averages over the orders and signs within each local state.
+
+Choose a sublist \(\mathcal B\) of mixed groups using only the counts. The code takes the first groups in lexicographic order up to the cap, breaking ties independently of sign identities. Expose the other known signs fully. At most \(k-1\) stars can supply mixed groups when testing the current star.
+
+\subsubsection{Bounding the mean coverage probability}\label{bounding-the-mean-coverage-probability}
+
+Condition also on all current candidates being unselected. This costs \((1-x)^{s_j}\). For a fixed candidate \(f\), let \(c_f\) be the probability that all points of \(f\setminus e\) are in \(U\), after fixing the signs in the retained groups and before exposing the remaining independent selections. Put
+
+\[
+b=1-(1-x)^D,\qquad c=b^{\max(0,k-1-m)}.
+\]
+
+Each of the \(m\) known positive neighbors meets \(f\) in at most one point. Moreover, the other generators incident to distinct exterior points of \(f\) are disjoint as collections of generators, by linearity. Each exterior point without a forced positive therefore has coverage probability at most \(b\), independently over these points. This gives \(c_f\le c\) for every assignment of the retained signs.
+
+For a second bound, average over their assignments. The known positives outside the retained groups number \(m-\sum_{(p,z)\in\mathcal B}p\). Choose
+
+\[
+h=\max\left(0,k-1-m+\sum_{(p,z)\in\mathcal B}p\right)
+\]
+
+exterior points free of those positives. This choice can be made before revealing signs in the retained groups. Covering these \(h\) points is necessary for covering all the exterior points.
+
+Label the groups by \(i\), with counts \((p_i,z_i)\). For each chosen point \(y\), let \(T_y\) record which retained groups have a known position meeting \(y\). Two members of the same group meet at their common point on \(e\), so at most one can meet \(y\). Each member meets \(f\) at most once. Hence
+
+\[
+|T_y|\le D,\qquad \#\{y:i\in T_y\}\le p_i+z_i.
+\]
+
+For an upper bound on coverage, replace unretained known zeros at these points by fresh independent Bernoulli variables. The \(D-|T_y|\) remaining positions per point are now independent trials, disjoint across points. For any subset \(S\) of the \(h\) points write \(n_i(S)=\#\{y\in S:i\in T_y\}\). The chance that \(S\) is entirely uncovered in this enlarged model is
+
+\[
+(1-x)^{D|S|-\sum_i n_i(S)}
+\prod_i \frac{\binom{p_i+z_i-n_i(S)}{p_i}}
+                   {\binom{p_i+z_i}{p_i}} .
+\]
+
+By inclusion--exclusion, summing these expressions with signs \((-1)^{|S|}\) gives the probability that all \(h\) points are covered. Maximize over all multisets of \(h\) masks \(T_y\) satisfying the two displayed restrictions. Their order is immaterial. The maximum is an upper bound on \(\mathbb E c_f\) for every candidate, even if some enumerated patterns are unrealizable. Write \(\bar c\) for the smaller of this maximum and \(c\). For no retained groups we may use \(\bar c=c\).
+
+\subsubsection{Combining the candidates}\label{combining-the-candidates}
+
+Once the retained signs are fixed, the events that candidates have missing exterior points are decreasing events of the remaining independent trials. Harris's inequality bounds their intersection probability from below by \(\prod_f(1-c_f)\). For two decreasing functions this follows by conditioning on one bit at a time, since their conditional means are ordered the same way, and then by induction. Iterate for intersections. To average this bound we need no independence between the \(c_f\). Since each \(c_f\le c\), expand the product using \(1-c_f=(1-c)+(c-c_f)\) and keep the constant and linear terms. For \(s=s_j\) this yields
+
+\[
+\mathbb E\prod_f(1-c_f)
+\ \ge\ (1-c)^s+s(1-c)^{s-1}(c-\bar c).
+\]
+
+We can also use the union bound \(1-s\bar c\) for the same conditional probability. The implementation takes the larger of the two estimates.
+
+Use \(0^0=1\) in this polynomial expression. Multiply by \((1-x)^s\) and the preceding inspection probabilities and sum over inspection outcomes and over \(j\). The result is a lower bound \(L\) on the probability of the disjoint events conditional on \(G\) and selection of \(e\). The desired one-mass is at most \(x(1-L)\). This is the value returned by \texttt{a1}. \(\square\)
+
+In particular, at \(d=3\) each mixed group consists of one positive and one negative. The enumeration uses at most three such pairs when \(k=4\). Retaining the individual star counts in \(G\) is important because the same total number of previous selections can give different numbers of mixed pairs.
+
+\subsection{Upper bound from incidence counts}\label{upper-bound-from-incidence-counts}
+
+Choose a uniform union and a deterministic representation \(C\), a subset of the generators with that union. Its entropy is \(\ln m\) by injectivity. The \(d\) bits at each point are all zero exactly when the point is missing. Their entropy is at most \(h(p_v)+p_v\ln(2^d-1)\), by first revealing whether the vector is zero. Summing the entropies of these vectors counts each bit at least \(k\) times in the chain rule, since restricting the preceding history cannot reduce conditional entropy. As \(gk=d|V|\), concavity gives \[
+ J\le \frac{h(P)+P\ln(2^d-1)}d. \tag{H}
+\] This upper bound increases up to \(P=1-2^{-d}\). For the two unbounded ranges in Theorem 3 use \(k_0=5\) or \(6\) in (L) and (H) at the proposed threshold.
+
+\subsection{A sharper upper bound from predicting the next bit}\label{a-sharper-upper-bound-from-predicting-the-next-bit}
+
+Choose \(C\) inclusion-minimal, breaking ties deterministically. Every selected generator has a private point. Reveal \(C\) in a uniformly random order independent of \(C\). For the bit \(b=C_e\) of a generator \(e\), let \(s\) be the sorted tuple of the \(k\) counts of selected neighbors in its respective stars. The type \((s,b)\) has \(0\in s\) if \(b=1\). Write \(n_j\) for the multiplicity of \(j\) in \(s\).
+
+At prediction time only earlier choices are visible. Record the sorted tuple \(c\) of pairs of numbers of earlier ones and earlier zeros in each star. For a star with total \(t\) ones the multiplicity of the history \((i,j)\) is \(\binom ti\binom{d-1-t}j\). Multiply across the stars, aggregate after sorting, and divide by \[
+ (1+k(d-1))\binom{k(d-1)}{\sum(i+j)}.
+\] This gives the exact history law for any fixed type because the order is random and the neighbor sets are disjoint. Let \(q_c\in(0,1)\) be any prediction for \(b=1\), and set \[
+ L(s,b)=\mathbb E_{c\mid s}\big[-b\ln q_c-(1-b)\ln(1-q_c)\big].
+\] The entropy chain rule and nonnegativity of relative entropy give \(J\le\mathbb E L(s,b)\) for a uniformly chosen \(e\) and union. This holds for every prediction table, regardless of how it was obtained.
+
+For \(1\le i<d\) set \[
+ A_i=b(d-i)n_{i-1}-(1-b)i n_i,\qquad Z=-(1-b)n_0/k .
+\] Then \(\mathbb E A_i=0\). Each point with \(i\) selected neighbors contributes \(i(d-i)\) on its selected incidences and \(-i(d-i)\) on the other incidences. Also \(\mathbb E Z=P-1\) by counting absent points. Hence if \(P\le p\), then for arbitrary prices \(a_i\) and \(w\ge0\), \[
+ J\le \max_{(s,b)}\left(L(s,b)-\sum_{i=1}^{d-1}a_i A_i-wZ\right)+w(p-1). \tag{U}
+\] The maximum runs over all the types specified above, even if some cannot occur.
+
+\newpage\subsection{Rational certificates}\label{rational-certificates}
+
+The files \texttt{k4.json} and \texttt{k5.json} give predictions and prices scaled by \(10^8\). Histories are indexed by first appearance when generating sorted tuples \(s\) in lexicographic order. Start with the empty history and extend it one star at a time, looping over accumulated histories in insertion order and then over \(i,j\) in increasing order, sorting after each extension. After all the predictions the files give \(a_1,\ldots,a_{d-1},w\). The checker enumerates 25 types and 126 histories for \((k,d)=(4,3)\), and 91 types and 2,002 histories for \((5,4)\).
+
+For reference, these are the results rounded \textbf{outwards}. Here \(p\) is the threshold being ruled out and \(x\) is the Bernoulli parameter. The last line is an independent simpler check with \(a_1=x\).
+
+\[
+\begin{array}{rr|rr|rr}
+ d& k_0& p&x&\text{lower bound on }J&\text{upper if }P\le p\\\hline
+ 3&4&.51135&.308&.53479234&.53477825\\
+ 3&5&.5307&.332&.57474079&.57465185\\
+ 4&5&.5315&.254&.48779012&.48771800\\
+ 4&6&.5122&.273&.52006220&.51997820\\
+ 3&15&.765&.450&.67798253&.67795632
+\end{array}
+\]
+
+Each lower bound exceeds its upper bound, proving the claims. The verifier \texttt{verify\_generators.py} uses \texttt{twins.py} for the mixed groups. Logarithms are enclosed by reducing to \(1\le z\le2\) and summing the first 21 terms of the odd-power series for \(2\operatorname{arctanh}((z-1)/(z+1))\). After multiplication by \(10^{18}\) each term is rounded down and the remaining tail is less than one unit. Adding 22 units gives an upper bound for each reduced logarithm, including \(\ln 2\). Optimization was used to find the tables. Only their rounded entries and the finite inequalities are needed to verify them.
+
+\subsection{Combining the ranges}\label{combining-the-ranges}
+
+\textbf{Corollary.} Let all generators have the same size, let distinct generators meet in at most one point, and let each point belong to exactly three generators. Then Frankl's conjecture holds without an incidence-girth assumption.
+
+For \(k\ge4\) use Theorem 3. For \(k\le3\) the incidence graph is subcubic. By \href{https://arxiv.org/pdf/1212.4175}{Bruhn, Charbit, Schaudt and Telle, Theorem 12}, on the point side some vertex occurs in at most half of the maximal independent sets. The correspondence recalled at the beginning of the next chapter identifies these occurrences with absences from unions, proving the corollary. This last step does not give a strict improvement over one half.
+
+The every-point argument also gives an existence result for uniform size \(k\ge8\) with point degrees \textbf{at most} three. If the maximum degree is three, apply the preceding chapter. If it is two, apply Theorem 1. In degree one the generators are disjoint and each point occurs in exactly half the unions.
+
+\subsection{Two consequences for growing degrees}\label{two-consequences-for-growing-degrees}
+
+The two counting methods have different strengths when sizes and degrees grow. Here are general sufficient conditions. Write \(D\) for the maximum degree, \(d_v\) for the degree at \(v\), and \(b=1-2^{1-D}\) as in Chapter 1.
+
+\textbf{A bound at each point.} For sizes \([s,L]\) with \(s>D\) put \[
+ \epsilon=(L-1)(D-1)\sum_{j=1}^{D} b^{s-j}+D b^{s-1}.
+\] For any \(v\) of degree \(d\) and \(\epsilon<1\), \[
+ 1-\frac{2^{-d}}{1-\epsilon}\le p_v\le1-2^{-d}.
+\] Indeed use the deletion argument of Chapter 1 with the trivial absence bound one. The loss in group \(j\) is bounded above by \((L-1)(D-1)b^{s-j}\) by the union bound. The final avoidance test loses at most \(D b^{s-1}\). Thus each of the \(2^d\) disjoint lists has size at least \((1-\epsilon)|\mathcal F_0|\). The upper bound follows by clearing the entire star of \(v\). In particular all point frequencies approach their upper bounds uniformly if \(LD^2 b^{s-D}\to0\). For fixed \(D\) and \(s=L\to\infty\) the error is exponentially small.
+
+\textbf{An entropy criterion for existence.} In any linear system with \(g\) generators of minimum size \(s\), take \(x\in(0,1)\) and \(B=1-(1-x)^{D-1}\). For nonnegative weights \(y_v\) with \(\sum_{v\in e} y_v\ge1\) for every generator, a sufficient condition for some point to exceed frequency \(p\le1/2\) is \[
+ h(x)-F((1-x)B^s,x)>
+ \frac1g\sum_v y_v\{h(p)+p\ln(2^{d_v}-1)\}. \tag{W}
+\] Here \(F\) is the binary entropy perspective in (L). For the lower bound, a generator omitted by independent sampling can be contained in the union with conditional probability at most \(B^s\), since the stars at its points are disjoint. Conditioning each selection bit only on containment of its generator bounds its residual entropy by this \(F\). For the upper bound apply the argument of (H) with the weights \(y_v\). The local bound is nondecreasing up to \(p=1/2\) at every positive degree. This proves (W).
+
+For uniform size \(k\) take \(y_v=1/k\) and let \(\bar d=gk/|V|\). Direct use of concavity, without a pointwise upper hypothesis, gives \[
+ h(x)-F((1-x)B^k,x)\le\frac{\ln m}{g}\le
+ \frac{\ln 2}{\bar d}+\widehat P\ln 2,\qquad
+ \widehat P=\frac{\sum_v d_v p_v}{\sum_v d_v}.
+\] Consider sequences with \(\bar d\to\infty\) and \(\liminf (\ln k)/D\ge\alpha>0\). For any fixed \(x<\min(1/2,1-e^{-\alpha})\), we have \(k(1-x)^{D-1}\to\infty\) and hence \(B^k\to0\). Letting \(x\) increase to the endpoint gives \[
+ \liminf\widehat P\ge
+ \frac{h(\min(1/2,1-e^{-\alpha}))}{\ln 2}.
+\] In particular let \(x_0\) solve \(h(x_0)=(\ln 2)/2\) in \((0,1/2)\). Still assuming \(\bar d\to\infty\), when the lower limit of \(k^{1/D}\) exceeds \(1/(1-x_0)\simeq1.12363\), some point exceeds half for every sufficiently late system. This existence condition allows unequal degrees. It does not provide the every-point conclusion of the projection method.
+
+
+\clearpage
+{\sffamily\bfseries\color{jade}CHAPTER 4}\par\section*{Mixed sizes at large girth}\phantomsection\label{chapter4}
+\textbf{Claim.} Let a finite nonempty set of points and a family of generators have bipartite incidence graph of girth at least 16. Each point belongs to exactly three generators, and each generator has between three and nine points inclusive. Among the distinct unions, including the empty union, \textbf{some point occurs with frequency at least 0.5005}. If the sorted triple of incident generator sizes is the same at every point, the bound holds at every point.
+
+This adapts \href{https://github.com/1337isnot1337/solved-conjectures/blob/59ce1092a81f2fa8a6bb0f371c577007a6cbeae6/results/frankl-generator-families/HIGH-GIRTH.md}{Davis's high-girth argument}. The extra step keeps track of which triples of sizes can occur under the hypothesis that no point reaches the target frequency. In particular one need not bound the frequency at an arbitrarily chosen point for the mixed-size conclusion.
+
+For any union, its missing points and the generators it contains form a maximal independent set of the incidence graph. Conversely, each maximal independent set contains every generator missing all its selected points, and every unselected point must be covered by a selected generator. Hence these maps are inverse, and frequency is the unoccupied probability for a uniform maximal independent set.
+
+Fix a point as root. Its radius-seven ball is a tree, as any extra edge would yield a cycle of length at most 15. Condition on any extendible occupancy assignment at distance seven or farther. Each boundary vertex is occupied, unoccupied and already dominated from outside, or unoccupied and requiring its parent. These three states give the three unit vectors of branch counts \((a,b,c)\) respectively. At interior vertices the same classes count choices on the descendant subtree, with domination from children in the second class. Independence and domination give
+
+\[
+ a=\prod_i(b_i+c_i),\qquad b=\prod_i(a_i+b_i)-\prod_i b_i,
+ \qquad c=\prod_i b_i.
+\]
+
+At distance six the nonzero triples are \((1,0,0),(0,1,0),(1,0,1)\). At distance five, in coordinates \((r,s)=((b+c)/(a+b),b/(a+b))\), the possibilities are \((1,0),(1/2,1/2),(1,1)\). These seed all the generator messages at that distance. Above that level put \((x,y)=(\prod_i r_i,\prod_i s_i)\). The message to the parent is
+
+\[
+  T(x,y)=\left(\frac{1}{x+1-y},\frac{1-y}{x+1-y}\right).
+\]
+
+At the root there is no parent, so we seek a lower bound on \((1-y)/(x+1-y)\).
+
+Let \(P\) be a list of allowed point profiles, each a sorted triple of sizes. For each size \(k\) present in \(P\), keep a convex polygon \(A_k\) enclosing all messages from a generator of size \(k\) to its parent. Start with the seed triangle. Repeat the following pair of operations twice.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  For a point whose parent generator has size \(k\), for each allowed profile containing \(k\) delete one copy of \(k\). For the two remaining entries \(i,j\), take coordinatewise products from \(A_i,A_j\) and apply \(T\). Enclose the union of these possibilities by a convex polygon \(B_k\).
+\item
+  For each generator of size \(k\), take coordinatewise products of \(k-1\) messages from \(B_k\) and apply \(T\), giving the next enclosure \(A_k\).
+\end{enumerate}
+
+The final polygons concern the three children of the root. For any profile \((i,j,k)\) compute the root bound from \(A_i,A_j,A_k\). Delete all profiles certified to meet the target. In a hypothetical counterexample to the claimed existence, none of the deleted profiles could occur, since the bound survives averaging over the conditioned exterior. Recompute with the smaller list. For a constant profile, when that profile is deleted the bound applies at every point.
+
+\textbf{Integer verification.} Run \texttt{python3\ trees.py} with assertions enabled. Each polygon stores vertices in units of \(1/100000\). Coordinatewise products are separately affine, so it suffices to enclose products of vertices. The map \(T\) sends any convex combination into the convex hull of the images since its affine denominator is positive on the vertices and reweights the combination proportionally to that denominator. Each generated rational point is enclosed by all four corners of its grid cell before taking a convex hull. The script checks denominator positivity. A hull is obtained by splitting each side of a baseline at a point of maximum signed height and recursing on the two outside regions. Remaining points lie inside the resulting triangle or on its boundary. At the root the target test is affine in \((x,y)\) after clearing the positive denominator. Vertices dominated in both coordinates may be skipped since increasing either coordinate can only lower the bound. The reported integer bounds round down in millionths.
+
+For target 500500 the sizes of the lists before the successive deletions are 84, 83, 82, 79, 75, 71, 68, 65, 61, 57, 53, 50, 46, 40, 35, 27, 18, 11, 3.
+
+\textbf{Larger range.} With girth at least 20, the same conclusions hold for sizes three through fourteen with target frequency 0.500001. The radius-nine ball is now a tree. When the radius-seven calculation cannot remove any profile, condition on occupancy at distance nine or farther instead, start from the same seed triangle at distance seven, and apply the pair of operations three times. This fallback is used only in the second verification. The 364 profiles are removed in 51 steps.
+
+
+\clearpage
+\end{document}

@@ -19,4 +19,7 @@ for size in 109 111; do
     diff -u "$temp/expected" "$temp/actual"
     echo "Passed m=$size for 16 <= n <= 18"
 done
-echo 'Short checks passed. Use finite/check_receipts.py --replay for the full search.'
+python3 -IB finite/extended/check_finite.py
+bash deletion/check.sh
+bash transfer/check.sh "$@"
+echo 'Entropy checks passed. The full finite search has a separate replay command.'

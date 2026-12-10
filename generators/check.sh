@@ -11,4 +11,9 @@ check_result dualgen/verify_cubic.py dualgen/verification_cubic.txt
 check_result dualgen/verify_dual.py dualgen/verification.txt
 check_result check_root.py verification.txt
 check_result girth14/verify.py girth14/verification.txt
+check_result projection/every_point.py projection/every_point.log
+check_result projection/verify_projection.py projection/verify_projection.txt
+check_result projection/verify_degree.py projection/verify_degree.txt
+check_result prediction/verify_generators.py prediction/verify_generators.txt
+check_result mixed/trees.py mixed/trees.txt
 check_result plot_bounds.py bounds.svg
