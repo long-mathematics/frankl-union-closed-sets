@@ -1,6 +1,6 @@
 # Two entropy bounds with overlapping generators
 
-Let $e_1,\ldots,e_g$ be nonempty finite sets, $g>0$, and let $\mathcal F$ consist of their distinct unions, including the empty union. Write $N=|\mathcal F|$, $I_v=\{i:v\in e_i\}$ and $p_v=\Pr(v\in U)$ for uniform $U\in\mathcal F$. Logs are natural. An arm at generator $i$ and point $v$ means the set $I_v\setminus\{i\}$ of other generators through $v$.
+Let $e_1,\ldots,e_g$ be nonempty finite sets, $g>0$, and let $\mathcal F$ consist of their distinct unions, including the empty union. Write $N=|\mathcal F|$, $`I_v=\{i:v\in e_i\}`$ and $p_v=\Pr(v\in U)$ for uniform $U\in\mathcal F$. Logs are natural. An arm at generator $i$ and point $v$ means the set $`I_v\setminus\{i\}`$ of other generators through $v$.
 
 **Theorem.** Suppose nonnegative weights $w_v$ satisfy
 
@@ -34,7 +34,7 @@ $$
 
 It is determined by the union, so $\log N\ge H(R)=H(T)-H(T\mid R)$.
 
-Decode the bits of $T$ in increasing order of independent uniform priorities. At index $i$, condition on its priority $u$. Let $H$ record earlier bits and which indices were seen. Given $H$, let $q^*$ be the probability that no arm $I_v\setminus\{i\}$, $v\in e_i$, is wholly in $T$. This event is independent of $T_i$ conditional on $H$. Using just $R_i$ from the decoder's side information can only increase the conditional entropy. Its value at this history, averaged over $R_i$, is
+Decode the bits of $T$ in increasing order of independent uniform priorities. At index $i$, condition on its priority $u$. Let $H$ record earlier bits and which indices were seen. Given $H$, let $q^*$ be the probability that no arm $`I_v\setminus\{i\}`$, $v\in e_i$, is wholly in $T$. This event is independent of $T_i$ conditional on $H$. Using just $R_i$ from the decoder's side information can only increase the conditional entropy. Its value at this history, averaged over $R_i$, is
 
 $$
  F(t_i q^*,1-t_i),\qquad F(x,y)=(x+y)\log(x+y)-x\log x-y\log y.
@@ -43,7 +43,7 @@ $$
 Indeed $R_i=1$ forces $T_i=1$. For $R_i=0$ the joint masses are $t_iq^*$ and $1-t_i$.
 
 Choose any nonnegative numbers $\alpha_{iv}$ on incidences satisfying
-$\sum_{v\in e_i\cap e_j}\alpha_{iv}\le1$ for all $j\ne i$. Use only positive exponents in products. Write $f_{iv}(H)$ for the conditional probability that arm $I_v\setminus\{i\}$ is incomplete. Given the history, unseen bits are independent. Finner's inequality gives
+$\sum_{v\in e_i\cap e_j}\alpha_{iv}\le1$ for all $j\ne i$. Use only positive exponents in products. Write $f_{iv}(H)$ for the conditional probability that arm $`I_v\setminus\{i\}`$ is incomplete. Given the history, unseen bits are independent. Finner's inequality gives
 
 $$
  q^*\le\prod_{v\in e_i} f_{iv}(H)^{\alpha_{iv}}.
@@ -53,21 +53,21 @@ The form used here bounds the expected product of nonnegative factors raised to 
 
 Use $F(x,y)\le1.582x^{2/3}y^{1/3}$, proved below. At fixed $u$ each outside index independently has status earlier zero, earlier one, or unseen. A second application of Finner, now to $f_{iv}^{2/3}$ as functions of these statuses, yields
 
-$$
- \log N\ge \sum_i\left[h(t_i)-1.582\,t_i^{2/3}(1-t_i)^{1/3}
+```math
+\log N\ge \sum_i\left[h(t_i)-1.582\,t_i^{2/3}(1-t_i)^{1/3}
  \int_0^1\prod_{v\in e_i}(\mathbb E[f_{iv}^{2/3}\mid u])^{\alpha_{iv}}\,du\right]. \tag{1}
-$$
+```
 
 Here $h(t)=F(t,1-t)$. This bound has no size, regularity or linearity hypothesis.
 
-For the theorem choose $t_i=t$, $\alpha_{iv}=r w_v$, and $n=d-1$. An earlier zero in the arm gives $f_{iv}=1$. Otherwise, with $j$ earlier ones, $f_{iv}=1-t^{n-j}$. Thus the integral in (1) is $\int_0^1 m_n(u)^r\,du$, with
+For the theorem choose $t_i=t$, $\alpha_{iv}=r w_v$, and $n=d-1$. An earlier zero in the arm gives $f_{iv}=1$. Otherwise, with $j$ earlier ones, $f_{iv}=1-t^{n-j}$. Thus the integral in (1) is $`\int_0^1 m_n(u)^r\,du`$, with
 
 $$
  m_n(u)=1-(1-u(1-t))^n+
  \sum_{j=0}^{n-1}\binom nj(ut)^j(1-u)^{n-j}(1-t^{n-j})^{2/3}.
 $$
 
-For the bound on $F$, the derivative of $F(x,1)/x^{2/3}$ has the sign of $G(x)=x\log(1+1/x)-2\log(1+x)$. Since $G''(x)=(2x-1)/(x(x+1)^2)$, $G'$ decreases from positive infinity to a negative value, then increases to zero. Also $G(0+)=0$ and $G(\infty)=-\infty$. The unique positive root $x_*$ lies in $(.19099,.191)$. At this maximum the numerator is $3\log(1+x_*)$, so the ratio is at most $3\log(1.191)/.19099^{2/3}<1.582$. Homogeneity and continuity finish the proof.
+For the bound on $F$, the derivative of $F(x,1)/x^{2/3}$ has the sign of $G(x)=x\log(1+1/x)-2\log(1+x)$. Since $G''(x)=(2x-1)/(x(x+1)^2)$, $G'$ decreases from positive infinity to a negative value, then increases to zero. Also $G(0+)=0$ and $G(\infty)=-\infty$. The unique positive root $`x_*`$ lies in $`(.19099,.191)`$. At this maximum the numerator is $`3\log(1+x_*)`$, so the ratio is at most $3\log(1.191)/.19099^{2/3}<1.582$. Homogeneity and continuity finish the proof.
 
 ## A matching upper estimate without regularity
 
@@ -99,9 +99,9 @@ $$
 
 Its second moment $M_j^z$ uses squared entries. At these fixed $C,u$,
 
-$$
- \operatorname{Var}(Z)\le \frac1r\sum_v w_v\operatorname{Var}(Z_v).
-$$
+```math
+\mathop{\mathrm{Var}}\nolimits(Z)\le \frac1r\sum_v w_v\mathop{\mathrm{Var}}\nolimits(Z_v).
+```
 
 To see this, expand each score in the orthonormal product basis of the other indices' independent indicators of being earlier, using the constant and standardized centered indicator at each coordinate. A nonconstant basis term has nonempty support $A$, so the total weight of scores that can contribute to it is at most $1/r$, by choosing any index in $A$ and using the pairwise load bound. Weighted Cauchy–Schwarz bounds the squared coefficient of the sum by $1/r$ times the weighted sum of squared coefficients. Sum over nonconstant terms. Endpoints of the priority interval have no effect on integrals.
 
@@ -136,15 +136,15 @@ The latter maximum exceeds $A_0$ in every row. Comparing (1) and (2) gives the d
 
 ## Checking the comparisons
 
-Run `python3 verify.py` beside `scores.json`. Each row contains $d,r,K,1000t$ and then $K$ tables of scores multiplied by 1000, with pairs $(a,b)$ in lexicographic order. The verifier uses rational arithmetic, rounding cube roots upward and integrating polynomials exactly. For the lower bound, each rounded coefficient in the expression for $m_n$ multiplies a nonnegative function on $[0,1]$. Exponentials in the upper bound use the Taylor polynomial through degree 38 and an absolute geometric tail. Logarithms use reduction by powers of two and the series for $2\operatorname{atanh}((x-1)/(x+1))$ through degree 39 with a geometric remainder. The computations verify strict inequalities for the last column. The conditions on the weights are sufficient conditions. They need not hold for an arbitrary irreducible generating family.
+Run `python3 verify.py` beside `scores.json`. Each row contains $d,r,K,1000t$ and then $K$ tables of scores multiplied by 1000, with pairs $(a,b)$ in lexicographic order. The verifier uses rational arithmetic, rounding cube roots upward and integrating polynomials exactly. For the lower bound, each rounded coefficient in the expression for $m_n$ multiplies a nonnegative function on $[0,1]$. Exponentials in the upper bound use the Taylor polynomial through degree 38 and an absolute geometric tail. Logarithms use reduction by powers of two and the series for $`2\mathop{\mathrm{atanh}}\nolimits((x-1)/(x+1))`$ through degree 39 with a geometric remainder. The computations verify strict inequalities for the last column. The conditions on the weights are sufficient conditions. They need not hold for an arbitrary irreducible generating family.
 
 ## A nonlinear example
 
 Use the 23 indices in $\mathbb Z/23\mathbb Z$. Let the ground points be all translates of the four triples
 
-$$
- \{0,1,3\},\quad \{0,1,6\},\quad \{0,2,10\},\quad \{0,4,11\}.
-$$
+```math
+\{0,1,3\},\quad \{0,1,6\},\quad \{0,2,10\},\quad \{0,4,11\}.
+```
 
 Generator $e_i$ consists of the ground points whose triple contains $i$. The four orbits are distinct, each with 23 members, and $|e_i|=12$. All generators are irreducible by equal size and distinctness. Each point belongs to three generators. Among the twelve within-triple distances on the 23-cycle, distances 1 and 2 occur twice each, distance 9 is absent and the other eight distances occur once. Therefore two generators can meet in zero, one or two points. No points have identical incidence columns.
 

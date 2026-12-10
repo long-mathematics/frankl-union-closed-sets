@@ -4,14 +4,14 @@ All section and equation references in this chapter are to the [paper on entropy
 
 We exclude all three intervals below in the frequency problem. The linear bound uses only the last interval, with $P=.4001$ as a common upper bound. The parameters $L,\Gamma$ are fixed on each interval.
 
-$$
+```math
 \begin{array}{c|c|c|c|r}
 P & H & L & \Gamma & \text{final boxes}\\ \hline
-.41 &[45,53]&23&21.5&1265\\
-.405 &[60,75]&35&13.5&2128\\
+.41 &[45,53]&23&21.5&1265\\[0pt]
+.405 &[60,75]&35&13.5&2128\\[0pt]
 .4001 &[90,105]&60&7.6&3513
 \end{array}
-$$
+```
 
 The key extra information is the second moment of the overlap of two independent inputs. A small overlap moment improves the quadratic test. A large moment forces two active columns to occur together infrequently, which improves the entropy estimate when these columns are revealed first.
 
@@ -65,26 +65,26 @@ $$
 
 We need the second estimate only when $\tau\le.08$, so assume this and note $k>0$. The matrix $H_0=(d_{ij}-\tau)$ on the active indices is entrywise nonnegative and positive semidefinite. Indeed it is the covariance matrix of the input bits plus $k$ times the all-ones matrix. Write
 
-$$
+```math
 u_i=\sum_j w_j(d_{ij}-\tau)
 =k+\mathbb E[\mathbf1_{\{i\in X\}}x(X)].
-$$
+```
 
-Set $\theta_i=1$ if $u_i\le k$ and $\theta_i=k/u_i$ otherwise. Form $K$ by multiplying the $i$th row and column of $H_0$ by $\sqrt{w_i\theta_i}$ for each $i$. Then $K$ is positive semidefinite and each eigenvalue is at most $k$. To see the upper bound use the positive vector $z_i=\sqrt{w_i/\theta_i}$. We have $(Kz)_i/z_i=\theta_i u_i\le k$, so conjugation by the diagonal matrix of $z$ gives a nonnegative matrix with row sums at most $k$. Its eigenvalues have modulus at most $k$.
+Set $\theta_i=1$ if $u_i\le k$ and $\theta_i=k/u_i$ otherwise. Form $K$ by multiplying the $`i`$ th row and column of $H_0$ by $\sqrt{w_i\theta_i}$ for each $`i`$. Then $K$ is positive semidefinite and each eigenvalue is at most $k$. To see the upper bound use the positive vector $z_i=\sqrt{w_i/\theta_i}$. We have $(Kz)_i/z_i=\theta_i u_i\le k$, so conjugation by the diagonal matrix of $z$ gives a nonnegative matrix with row sums at most $k$. Its eigenvalues have modulus at most $k$.
 
 The trace of $K$ is at most $p-\tau$. Since $p-\tau\ge2k$, the sum of squares of the eigenvalues is at most $2k^2+(p-\tau-2k)^2$. Indeed the vector with entries $k,k,p-\tau-2k$ in decreasing order has its first and first two partial sums at least as large as those for the eigenvalues, and its total dominates their total. Apply convexity of the square under weak majorization, padding either list by zeros.
 
 We can undo the scaling in the sum of squares. Since $1-\theta_i\theta_j\le(1-\theta_i)+(1-\theta_j)$ and $0\le d_{ij}-\tau\le p$, we have
 
-$$
+```math
 \begin{aligned}
-\sum_{i,j}w_iw_j(d_{ij}-\tau)^2-\operatorname{tr}K^2
-&\le2p\sum_i w_i(1-\theta_i)u_i\\
-&=2p\sum_i w_i(u_i-k)_+\\
-&\le2p\,\mathbb E[S(X)\max(x(X),0)]\\
+\sum_{i,j}w_iw_j(d_{ij}-\tau)^2-\mathop{\mathrm{tr}}\nolimits K^2
+&\le2p\sum_i w_i(1-\theta_i)u_i\\[0pt]
+&=2p\sum_i w_i(u_i-k)_+\\[0pt]
+&\le2p\,\mathbb E[S(X)\max(x(X),0)]\\[0pt]
 &\le2p(pa_++v).
 \end{aligned}
-$$
+```
 
 Using $\sum_{i,j}w_iw_jd_{ij}=p^2$ now yields
 
@@ -95,11 +95,11 @@ $$
 
 We use the elementary estimate
 
-$$
+```math
 \Delta+30\max\{\tau p(1-p),R(p,\tau)\}\ge 4.9p-1.592
 \qquad(.35\le p\le.41,\ 0\le\tau\le p).
 \tag{C.3}
-$$
+```
 
 For $\tau\ge.08$ the first term in the maximum alone suffices, since $30\cdot.08\cdot.35\cdot.65>4.9\cdot.41-1.592$. The remaining rectangle is verified below.
 
@@ -123,12 +123,12 @@ $$
 
 For $V=Lx(X)$ we have $\mathbb EV=0$ and $\mathbb E e^V=e^d$. The following bounds use only these identities and the range of $x$,
 
-$$
+```math
 a_+\le A=\frac1L\min\big\{d+1,5(e^d-1+.006)\big\},
 \qquad
 v\le B=\min\left\{A,\frac{p^2(e^d-1)}{Lp-1}\right\}.
 \tag{C.5}
-$$
+```
 
 Indeed $\Pr(V>z)\le\min(1,e^{d-z})$ for $z\ge0$. Integration gives the first bound on $a_+$. The second follows from $.1|z|\le e^z-1-z+.006$ and $\mathbb E|V|=2\mathbb E V_+$. The scalar estimate follows by maximizing on each half-line, giving the values $1.1\ln(1.1)-.1$ and $.9\ln(.9)+.1$, both below $.006$ by the cubic upper bounds for the logarithms. Next, $-p\le x\le1-p$ and $\mathbb E_\nu x=0$ give $v\le(1-p)a_++pa_+$. Finally $(e^z-1-z)/z^2$ increases by its integral representation in Section 1. Evaluating it at $-Lp$ and discarding $e^{-Lp}$ in the numerator gives the other bound on $v$.
 
@@ -169,4 +169,4 @@ For (C.3), bound each contribution $-y\ln y$ of the output from below at the end
 
 For (C.7) write $[p_1,p_2]$ and $[d_1,d_2]$ for a box. The bounds for $A,B$ in (C.5) use $d_2$, with $p_2$ in the numerator of the variance term and $p_1$ in its denominator. In (C.4) use that $p(1-p)$ increases throughout this range. All remaining terms take outward bounds at the appropriate endpoints. The check stops only at a strict exclusion or an empty box.
 
-Combined with the earlier ranges in Sections 1–2 and Appendices A–B, this gives $p_*>.41$ through $e^{53}$ members, $p_*>.405$ through $e^{75}$, and $p_*>.4001$ through $e^{105}>10^{45}$. The residual bound $m>6n+1$ extends through $N\le e^{105}$.
+Combined with the earlier ranges in Sections 1–2 and Appendices A–B, this gives $`p_*>.41`$ through $`e^{53}`$ members, $`p_*>.405`$ through $e^{75}$, and $p_*>.4001$ through $e^{105}>10^{45}$. The residual bound $m>6n+1$ extends through $N\le e^{105}$.

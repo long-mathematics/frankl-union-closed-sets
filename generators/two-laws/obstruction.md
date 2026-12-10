@@ -4,27 +4,27 @@ There is a precise obstruction even if one computes the output entropy **exactly
 
 ## The obstruction
 
-Let $n\ge48$, $\mathcal F=\{\varnothing\}\cup\{A\subseteq[n]:|A|\ge3\}$ and $m=2^n-n(n+1)/2$. The irreducibles are all triples. The family itself satisfies Frankl strictly. At each coordinate the number of sets containing it is $2^{n-1}-n$, which exceeds $m/2$ by $n(n-3)/4$.
+Let $n\ge48$, $`\mathcal F=\{\varnothing\}\cup\{A\subseteq[n]:|A|\ge3\}`$ and $m=2^n-n(n+1)/2$. The irreducibles are all triples. The family itself satisfies Frankl strictly. At each coordinate the number of sets containing it is $2^{n-1}-n$, which exceeds $m/2$ by $n(n-3)/4$.
 
 Let $H_*$ be the largest entropy of a law on this family with each point frequency at most $1/2-1/m$. This even uses the full integer rounding for even $m$. For odd $m$ the cap used here is stronger than the integer constraint, making the obstruction stronger.
 
 **Theorem.** Suppose $Z_1,\ldots,Z_s$ are independent random members of $\mathcal F$, and $Q$ is the law of their union. If $H(Q)\ge H_*$, there is a *single* index $j$ such that
 
-$$
- \Pr(Z_j=e)>0.46\,\Pr(Z_j=\varnothing)>0
+```math
+\Pr(Z_j=e)>0.46\,\Pr(Z_j=\varnothing)>0
  \qquad\text{for every triple }e.
  \tag{1}
-$$
+```
 
 In particular, for $n=48$ one block must be able to produce all $17{,}296$ irreducibles. This rules out every proper partition of the generators into independent blocks, even when the choices inside each block have arbitrary dependence. It also applies to overlapping lists of generators. It does not exclude adaptive choices, mixing dependent laws, or comparing entropy after imposing extra restrictions on the uniform distribution.
 
 ### Near-maximal entropy controls each atom
 
-Let $U$ denote the uniform law on $\mathcal F$. Write $S=|A|$, $b=n(n+1)/2$, $\mu=\mathbb E_U S$, $\sigma^2=\operatorname{Var}_U S$ and $a=\mu-n/2+n/m$. We have
+Let $U$ denote the uniform law on $\mathcal F$. Write $S=|A|$, $b=n(n+1)/2$, $\mu=\mathbb E_U S$, $`\sigma^2=\mathop{\mathrm{Var}}\nolimits_U S`$ and $a=\mu-n/2+n/m$. We have
 
-$$
- 0<a\le n(b+2)/(2m),\qquad \sigma^2\ge n/8.
-$$
+```math
+0\lt a\le n(b+2)/(2m),\qquad \sigma^2\ge n/8.
+```
 
 Indeed the full cube has mean $n/2$ and variance $n/4$. Removing $b$ sets changes the mean by at most $nb/(2m)$, and removes at most $bn^2/4$ from the sum of the squared deviations about $n/2$. Thus $\sigma^2\ge n/4-bn^2/(4m)-(nb/(2m))^2$. For $n\ge48$ we have $m\ge 2^{n-1}$ and $n(b+2)/m<1/16$. These coarse bounds imply the claims.
 
@@ -54,10 +54,10 @@ $$
 
 Fix a four-set $T$ with its four triples. If all their weights in all blocks were at most $0.35$, then the normalized probability $Q(T)/Q(\varnothing)$ from outcomes with exactly two nonempty blocks producing different triples would be at least
 
-$$
- \sum_{\{e,f\}\subseteq\binom{T}{3}}\sum_j w_{je}(W_f-w_{jf})
+```math
+\sum_{\{e,f\}\subseteq\binom{T}{3}}\sum_j w_{je}(W_f-w_{jf})
  >6(0.68)(0.68-0.35)>R_0.
-$$
+```
 
 This is impossible. Fix any one block $j$ for the next step and write $x_e=w_{je}$ for the four triples. The ratio for the other blocks to produce precisely $f$, relative to all of them being empty, is at least $s(x_f)=(r-x_f)/(1+x_f)$ by the product formula. The events in which block $j$ gives $e$ and the other blocks give a different $f$ are disjoint. Therefore
 
@@ -82,7 +82,7 @@ Thus for each fixed block on any four-set, the four weights are either all below
 
 ## A dependent law that avoids the obstruction
 
-Here the exact uniform law has a simple conditional construction. With probability $1/m$ output the empty set. Otherwise choose the first three elements $i<j<k$ of the output, assigning the triple unconditional probability $2^{n-k}/m$. Force this triple, and for each $\ell>k$ independently add $\{i,j,\ell\}$ with probability $1/2$. Every nonempty member has one such initial triple and is obtained with probability $1/m$.
+Here the exact uniform law has a simple conditional construction. With probability $1/m$ output the empty set. Otherwise choose the first three elements $i<j<k$ of the output, assigning the triple unconditional probability $2^{n-k}/m$. Force this triple, and for each $\ell>k$ independently add $`\{i,j,\ell\}`$ with probability $1/2$. Every nonempty member has one such initial triple and is obtained with probability $1/m$.
 
 The dependence needed in this example can therefore be introduced by a single random choice of a triple before using independent bits. An arbitrary family may have very few individually addable points after that first choice. The construction supplies no general bound on how much information the initial choice must carry.
 

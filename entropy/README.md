@@ -30,7 +30,7 @@ Read each half of the table independently. Each row applies to every smaller fam
 | 45 | $10^{19}$ | .416 | 470 | $10^{204}$ | .387 |
 | 60 | $10^{26}$ | .410 | 692 | $10^{300}$ | .3855 |
 
-The [overlap argument](deletion/quadratic.md) adds $p_*>.405$ through $\ln m\le75$ and $p_*>.4001$ through $\ln m\le105$. For the unbounded range, the [transfer note](transfer/README.md) states precisely which external certificate inequalities it uses to obtain $p_*>.3850915633$.
+The [overlap argument](deletion/quadratic.md) adds $`p_*>.405`$ through $`\ln m\le75`$ and $`p_*>.4001`$ through $\ln m\le105$. For the unbounded range, the [transfer note](transfer/README.md) states precisely which external certificate inequalities it uses to obtain $p_*>.3850915633$.
 
 Yang and Zhang’s preprint reports $p_*>.38880$ without a size cutoff. The table gives a higher guarantee over its ranges through $\ln m\le300$. [Yang and Zhang, 10 December 2026](https://hexagonmath.org/2612.01098v1)
 

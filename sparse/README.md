@@ -10,14 +10,14 @@ Here $m$ counts members including the empty set when present, $n$ counts distinc
 
 | Result | Proof | Verification |
 | --- | --- | --- |
-| $m>R_*n$ for a counterexample, with $R_*=5.269317422027741805\ldots$ | [Endpoint proof](Slim.md). Uses independent inputs through $N=2^{54}$ and [BB](https://zenodo.org/records/23645724) in the unbounded range. | [Slim.cpp](Slim.cpp), [parameters](endpoint/parameters.py), [log](logs/slim.log) |
+| $`m>R_*n`$ for a counterexample, with $`R_*=5.269317422027741805\ldots`$ | [Endpoint proof](Slim.md). Uses independent inputs through $N=2^{54}$ and [BB](https://zenodo.org/records/23645724) in the unbounded range. | [Slim.cpp](Slim.cpp), [parameters](endpoint/parameters.py), [log](logs/slim.log) |
 | $m>(1+2000000/468459)n$ | [Theorem 3](frankl_sparse.pdf) and [details](Sharp.md). Uses [Jiang](https://arxiv.org/abs/2609.08291) in the unbounded range. | [Sharp.cpp](Sharp.cpp), [log](logs/sharp.log) |
 | $m>(3+\sqrt5)n$ | [Independent-input proof](Boundary.md) using [Chase–Lovett](https://arxiv.org/abs/2211.11689) | [Boundary.cpp](Boundary.cpp), [log](logs/boundary.log) |
 | $m\ge135$ in general, $m\ge137$ for $n\le16$ and $m\ge143$ for $n=15$, assuming the fourteen-point theorem | [Rank counts and entropy](../entropy/finite/rank-entropy/frankl_rank_entropy.pdf) | [Proof guide and replay](../entropy/finite/rank-entropy/README.md) |
 | $m\ge101$ using twelve elements, or $m\ge117$ using fourteen | [Two residual pairs](../entropy/finite/extended/finite_plus.md) | [Search coverage](../entropy/finite/README.md) |
 | $m\ge97$ using twelve elements, or $m\ge113$ using fourteen | [Appendix C](../entropy/frankl_entropy.pdf) | [Full replay and inputs](../entropy/finite/README.md) |
 | $m\ge95$, or $m\ge109$ with the additional fourteen-element result | [Theorem 1, part 1](frankl_sparse.pdf) | [finite.cpp](finite.cpp), [parallel launcher](parallel.py), [run records](logs/) |
-| $p>0.4001$ for $m\le30\,000$ | [Two-coordinate rank test](frequency/README.md) using Chase–Lovett alone | [Exact arithmetic](frequency/check.py) |
+| $p>0.4001$ for $`m\le30\,000`$ | [Two-coordinate rank test](frequency/README.md) using Chase–Lovett alone | [Exact arithmetic](frequency/check.py) |
 | At least 21 members of sizes 3 to 5 for a separating counterexample on fifteen points, or 30 with the fourteen-point theorem | [Rank counts, pp. 10–11](../entropy/finite/rank-entropy/frankl_rank_entropy.pdf#page=10) | [Interval certificates](../entropy/finite/rank-entropy/intervals.txt) |
 | Six-set restriction by the direct fiber argument | [Six-set intersections](Fibers15.md) | [fibers15.py](fibers15.py) |
 

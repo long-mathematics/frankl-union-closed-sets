@@ -2,11 +2,11 @@
 
 Let $\mathcal F$ be a finite union-closed family of $m$ distinct sets with union $[n]$ and distinct incidence columns. Suppose every column occurs in fewer than $m/2$ sets. Put
 
-$$
- M_i=\bigcup_{A\in\mathcal F,\ i\notin A} A,\qquad
+```math
+M_i=\bigcup_{A\in\mathcal F,\ i\notin A} A,\qquad
  \mathcal S=\{[n]\}\cup\{M_i:i\in[n]\},\qquad
  \mathcal E=\mathcal F\setminus\mathcal S .
-$$
+```
 
 An $i$-edge consists of two members differing exactly at $i$. Let $r_i$ count all $i$-edges and $s_i$ those with both endpoints in $\mathcal E$.
 
@@ -38,33 +38,33 @@ $$
 
 We use two bounds on the diagonal,
 
-$$
- \|K(t)\|^2=2t h(t)-h(t^2)
+```math
+\|K(t)\|^2=2t h(t)-h(t^2)
  \le \min\{(2-\Phi)t,\gamma\}h(t),\qquad \gamma=.305. \tag{1}
-$$
+```
 
 The first is Chase–Lovett. A short certificate for the second appears below.
 
 For any random member $W$ and fixed reveal order write $R_i$ for the conditional absence probability of $i$ given the preceding bits, $q_i=\mathbb E R_i$ and $e_i=\mathbb E h(R_i)$. Let $U(W)$ denote the concatenation over $i$ of the vectors $\mathbb E K(R_i)$. Coordinates of this vector are grouped into blocks indexed by $i$. For an independent copy $W'$ we condition the union bit on both past input histories. These determine the past union bits, so the chain rule gives
 
-$$
- D:=\log m\ \ge H(W\cup W')\ge 2\sum_i q_i e_i - \|U(W)\|^2 .
-$$
+```math
+D:=\log m\ \ge H(W\cup W')\ge 2\sum_i q_i e_i - \|U(W)\|^2 .
+```
 
 Cauchy–Schwarz and (1) give the block bounds
 
-$$
- \|U_i(W)\|^2\le (2-\Phi) q_i e_i,
+```math
+\|U_i(W)\|^2\le (2-\Phi) q_i e_i,
  \qquad \|U_i(W)\|^2\le\gamma e_i .
-$$
+```
 
 It follows that
 
-$$
- \sum_i q_i e_i\le D/\Phi,
+```math
+\sum_i q_i e_i\le D/\Phi,
  \qquad \|U(W)\|^2\le(\sqrt5-2)D\le\lambda D,
  \qquad \lambda=.236068. \tag{2}
-$$
+```
 
 The crucial point is that the last bound applies independently to each conditional input law on the family, in any reveal order.
 
@@ -76,7 +76,7 @@ The distinguished $i$-edge has lower endpoint $M_i$ and exists by taking unions 
 
 In each direction select four nondistinguished edges, at least two entirely in $\mathcal E$. Consider the undirected graph on their endpoints. Let $d_0=\lceil\log n\rceil$ and $r=\lfloor\sqrt{\log n}\rfloor$. Call a vertex of degree exceeding $d_0$ a hub. There are $O(n/d_0)=o(n)$ hubs. In the graph induced by nonhubs measure distance to the set of all nonhub vertices $M_z$. Unreachable vertices have infinite distance.
 
-Choose an integer $j\in[r,2r]$ so that only $O(n/r)=o(n)$ nonhub edges cross from distance $\le j$ to distance $>j$. Such a choice exists since each edge crosses at most one of these cuts. Call the two groups near and far. Discard every direction having a crossing edge, losing $o(n)$ directions. Assign each remaining edge with a nonhub endpoint to that endpoint's group and assign edges between hubs to the far group. A hub can occur in both vertex counts, at a total cost of $o(n)$.
+Choose an integer $j\in[r,2r]$ so that only $O(n/r)=o(n)$ nonhub edges cross from distance $\le j$ to distance $`>j`$. Such a choice exists since each edge crosses at most one of these cuts. Call the two groups near and far. Discard every direction having a crossing edge, losing $o(n)$ directions. Assign each remaining edge with a nonhub endpoint to that endpoint's group and assign edges between hubs to the far group. A hub can occur in both vertex counts, at a total cost of $o(n)$.
 
 **Near rows have a uniform incidence estimate.** For any maximal column $a$, a near nonhub row missing $a$ is reachable in at most $2r$ steps from $M_a$ or from an endpoint of one of the at most four selected $a$-edges. Indeed only $M_a$ among the sources can miss $a$, and only an $a$-edge changes this bit. In the nonhub graph these balls have size $O((d_0+1)^{2r+1})=o(n)$ uniformly in $a$. Consequently any collection of near nonhub rows loses at most $o(n)$ occurrences of each maximal column relative to full incidence.
 
@@ -88,16 +88,16 @@ $$
 
 To see this, compress each coordinate down until a downset is reached. In its own direction a compression preserves the number of edges. For another direction the edge count between two fibres is their intersection size, which cannot decrease when both fibres become initial segments. In the downset count each nonempty set $S$ with weight $1/|S|$ on each of its points. A point on at least $j$ edges belongs to at least $j$ sets. For $j\le3$ the singleton and the required pairs give the bound. For $j=4$ use either three pairs or a triple and two pairs, in addition to the singleton.
 
-For a retained direction let $k$ count its far edges, $u$ its near edges entirely in $\mathcal E$, and $t$ its near edges ending at some $M_z$. Thus $k+u+t=4$ and $0\le t\le2$. Pass to subsequences on which their empirical joint law converges, with expectation denoted by $\mathbb E_*$, and let $b=\mathbb E_* f(k)$. Let the number of near nonhub rows in $\mathcal E$ divided by $n$ tend to $d$. Compressing each group separately and ignoring the $o(n)$ hubs shows
+For a retained direction let $k$ count its far edges, $u$ its near edges entirely in $\mathcal E$, and $t$ its near edges ending at some $M_z$. Thus $k+u+t=4$ and $0\le t\le2$. Pass to subsequences on which their empirical joint law converges, with expectation denoted by $`\mathbb E_*`$, and let $`b=\mathbb E_* f(k)`$. Let the number of near nonhub rows in $\mathcal E$ divided by $n$ tend to $d$. Compressing each group separately and ignoring the $o(n)$ hubs shows
 
-$$
- d\ge\mathbb E_* f(u),\qquad
+```math
+d\ge\mathbb E_* f(u),\qquad
  \#\{\text{far nonhub endpoints in }\mathcal E\}\ge (b-o(1))n.
-$$
+```
 
 Here every nonhub endpoint outside $\mathcal E$ is near by definition.
 
-Also $d\ge\mathbb E_* t/2$. Indeed a lower endpoint of an edge ending at $M_z$ has the form $M_z\setminus\{i\}$, and it occurs at most twice among all such edges. If two descriptions coincide then $D_z\cup\{i\}=D_w\cup\{j\}$ with $i\ne j$, $z\ne w$, $i\notin D_z$, $j\notin D_w$. Now $j\in D_z$, and if $z\ne j$ then $z\in D_w$, forcing $D_z\subseteq D_w$, a contradiction. Thus $z=j$, and likewise $w=i$, giving at most one partner. The lower endpoints which are hubs account for $o(n)$ distinct rows.
+Also $d\ge\mathbb E_* t/2$. Indeed a lower endpoint of an edge ending at $M_z$ has the form $`M_z\setminus\{i\}`$, and it occurs at most twice among all such edges. If two descriptions coincide then $`D_z\cup\{i\}=D_w\cup\{j\}`$ with $i\ne j$, $z\ne w$, $i\notin D_z$, $j\notin D_w$. Now $j\in D_z$, and if $z\ne j$ then $z\in D_w$, forcing $D_z\subseteq D_w$, a contradiction. Thus $z=j$, and likewise $w=i$, giving at most one partner. The lower endpoints which are hubs account for $o(n)$ distinct rows.
 
 For all twelve possible profiles the following inequalities hold by direct substitution,
 
@@ -107,10 +107,10 @@ $$
 
 Consequently $1+d\ge y$, where
 
-$$
- y=\max\left\{\frac52-b,\frac{25-6b}{11}\right\},
+```math
+y=\max\left\{\frac52-b,\frac{25-6b}{11}\right\},
  \qquad 0\le b\le\frac73. \tag{3}
-$$
+```
 
 Remove $\mathcal S$ together with $(y-1+o(1))n$ near nonhub rows of $\mathcal E$. The incidence estimate and domination show that every column has at most $(c/2-y+o(1))n$ occurrences in the remaining rows, uniformly. Take $\mathcal A$ to consist of $(b+o(1))n$ far nonhub endpoints in $\mathcal E$. Write $\mathcal Y$ for all remaining rows outside $\mathcal A$ and $L=c-y-b$. Then $|\mathcal Y|=(L+o(1))n$ and $L>0$ since $y+b\le10/3$.
 
@@ -152,10 +152,10 @@ Here $H(Y)/D\to1$ and the final upper bound follows from (2). In particular $Q(X
 
 For any increasing convex continuously differentiable $g$ on $[0,1]$ we now have
 
-$$
- \limsup\mathbb E_T g(\pi_T)
+```math
+\limsup\mathbb E_T g(\pi_T)
  \le \int_0^1 g(X+B/2-Bz)\,dz. \tag{7}
-$$
+```
 
 Indeed $X\pm B/2$ belong to $[0,1]$ since $c>7.5>2(y+b)$. Equation (4) and the mean bound on invalid pairs allow replacement of $\pi_T$ by $X+B/2-Ba_T$ in an upper bound with vanishing error. In a tournament of order $N$ the sum of the largest $j$ outdegrees is at most $j(N-j)+\binom j2$, the sum of the largest $j$ entries of $(0,1,\ldots,N-1)$. The totals agree. By convexity and majorization the average of $g(X+B/2-Ba_T)$ is bounded by the corresponding Riemann sum on these equally spaced scores. This proves (7).
 
@@ -172,12 +172,12 @@ $$
 
 The first inequality follows by projection. For the second, the reordered entropy outside $T$ and excluding $v$ is at least $Dx_T-3$. Subtract the contribution from branch zero and use $H(Y_1)\le D$.
 
-On $T^c$ the cross inner product is at most $\sqrt{\gamma\log r_v\,\lambda D}$ by (1)–(2), with negligible expectation after division by $D$. On $T$ it is at most $\sqrt{\lambda D\,\gamma E_1(T)}$. With $\delta_T=(3+\log r_v)/D$, the latter contributes at most
+On $T^c$ the cross inner product is at most $`\sqrt{\gamma\log r_v\,\lambda D}`$ by (1)–(2), with negligible expectation after division by $D$. On $T$ it is at most $`\sqrt{\lambda D\,\gamma E_1(T)}`$. With $\delta_T=(3+\log r_v)/D$, the latter contributes at most
 
-$$
- 2\sqrt{\lambda\gamma\,\pi(1-\pi)^2(\pi-x_T+\delta_T)}
+```math
+2\sqrt{\lambda\gamma\,\pi(1-\pi)^2(\pi-x_T+\delta_T)}
  \ \le\ a(\pi-x_T+\delta_T)+\frac{\lambda\gamma}{a}\pi(1-\pi)^2
-$$
+```
 
 to the normalized squared norm, for any $a>0$. The omitted bit costs $O(1/D)$ and $\mathbb E_T\delta_T=o(1)$. Including the two diagonal terms, the averaged normalized loss is at most
 

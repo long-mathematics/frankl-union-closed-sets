@@ -1,6 +1,6 @@
 # Coordinate deletion at bounded height
 
-For a union-closed family $\mathcal H$ of distinct nonempty sets, let $h(\mathcal H)$ count **members** of a longest strict chain. We ask for a coordinate in **strictly more** than half the members. Adjoining the empty set gives the usual at-least-half question on $\mathcal F=\mathcal H\cup\{\varnothing\}$. It increases the height by one. In this note $n$ counts ground elements after identification of equal columns.
+For a union-closed family $\mathcal H$ of distinct nonempty sets, let $h(\mathcal H)$ count **members** of a longest strict chain. We ask for a coordinate in **strictly more** than half the members. Adjoining the empty set gives the usual at-least-half question on $`\mathcal F=\mathcal H\cup\{\varnothing\}`$. It increases the height by one. In this note $n$ counts ground elements after identification of equal columns.
 
 [Chenxiao Tian, arXiv:2608.25147v1](https://arxiv.org/abs/2608.25147) proves the strict result through height four and studies a minimal height-five counterexample. See in particular Proposition 2.5 and Section 6. Subsequent manuscripts include [Haoran Wang](https://aixiv.online/abs/2610.01315) and [Shunpei Shimizu](https://zenodo.org/records/23244603) on height five. Shimizu reports a Lean verification. We have not rebuilt that formalization. The argument below works with an arbitrary height cap and uses neither height-five claim.
 
@@ -10,10 +10,10 @@ Fix a cap $h$ for which an empty-set-free counterexample exists. Minimize first 
 
 The usual family $\mathcal F$ now has $m=2t+1$ members and fails Frankl's conclusion. The [linear argument](Slim.md) therefore strengthens the numerical constraint $2t+1\ge4n-1$ of Tian's Remark 2.6 to
 
-$$
+```math
 2t+1>R_*n,\qquad t\ge\left\lfloor\frac{R_*n+1}{2}\right\rfloor,\qquad
 R_*=1+\frac1{1-2C_*}=5.26931742202774\ldots .
-$$
+```
 
 This invokes the same external inputs as that argument. Independently, the [size exclusions](../entropy/finite/README.md) yield $t\ge48$ using the twelve-point theorem, and $t\ge56$ with the reported fourteen-point theorem. These deductions apply because the size and linear conclusions hold for arbitrary counterexamples. They do not require a least counterexample in the unrestricted problem to obey the height cap.
 
@@ -21,11 +21,11 @@ This invokes the same external inputs as that argument. Independently, the [size
 
 For each $i$ let $M_i$ be the union of all members omitting $i$. Set $U=\bigcup\mathcal F$ and
 
-$$
+```math
 E=\mathcal F\setminus\big(\{U\}\cup\{M_i:i\in U\}\big).
-$$
+```
 
-Let $r_i$ count pairs $A,A\cup\{i\}$ in $\mathcal F$ with $i\notin A$, and let $s_i$ count such pairs with **both** endpoints in $E$. We claim that for every $i$,
+Let $r_i$ count pairs $`A,A\cup\{i\}`$ in $\mathcal F$ with $i\notin A$, and let $s_i$ count such pairs with **both** endpoints in $E$. We claim that for every $i$,
 
 $$
 r_i\ge3,\qquad s_i\ge\lfloor r_i/2\rfloor.
@@ -45,12 +45,12 @@ $$
 
 This is the matching count in Tian's equation (6.8). Its left side in the second inequality counts pairs omitting $z$.
 
-**At most one pair omitting $z$ can have an endpoint outside $E$.** First, union with $M_i$ turns any $i$-pair into the distinguished pair $M_i,M_i\cup\{i\}$. Any pair ending at $U$ is this pair. A lower endpoint $M_k$ for $k\ne i$ is impossible because adjoining $i$ gives a strictly larger row still omitting $k$. Hence every other pair meeting the removed rows ends at some $M_k$, with $k\ne i$. If it omits $z$, every row containing $z$ contains $k$. By maximality of $z$ and separation this forces $k=z$. Finally, if both the distinguished pair and the pair ending at $M_z$ omit $z$, then
+**At most one pair omitting $z$ can have an endpoint outside $E$.** First, union with $M_i$ turns any $i$-pair into the distinguished pair $`M_i,M_i\cup\{i\}`$. Any pair ending at $U$ is this pair. A lower endpoint $M_k$ for $k\ne i$ is impossible because adjoining $i$ gives a strictly larger row still omitting $k$. Hence every other pair meeting the removed rows ends at some $M_k$, with $k\ne i$. If it omits $z$, every row containing $z$ contains $k$. By maximality of $z$ and separation this forces $k=z$. Finally, if both the distinguished pair and the pair ending at $M_z$ omit $z$, then
 
-$$
+```math
 M_z\setminus\{i\}\subseteq M_i,\qquad
 M_i\cup\{i\}\subseteq M_z .
-$$
+```
 
 Thus they coincide. This proves the assertion and yields $s_i\ge\lfloor r_i/2\rfloor+\delta_z$.
 
@@ -58,11 +58,11 @@ If $r_i$ is one or two, the strict majority inequality forces $\delta_z=j_i(z)=0
 
 For a counterexample to the ordinary at-least-half statement minimizing size and then ground set, one can apply the same argument directly, whether or not the empty set belongs. Minimality gives $m=2t+1$ and $D=t$ by removing a minimal member. The projected majority condition is $t-\delta_z-j_i(z)\ge(2t+1-r_i)/2$, equivalent by integrality to the strict inequality used above. This justifies the same constraints in the unrestricted minimal model.
 
-A residual pair $A,A\cup\{i\}$ has $A\ne\varnothing$. Choose $k$ missing from its upper endpoint. There is a strict chain
+A residual pair $`A,A\cup\{i\}`$ has $A\ne\varnothing$. Choose $k$ missing from its upper endpoint. There is a strict chain
 
-$$
+```math
 A\subsetneq A\cup\{i\}\subsetneq M_k\subsetneq U .
-$$
+```
 
 In particular the lower endpoint has at most $h-3$ nonempty members in a chain ending there. At height six it must occur within the first three levels.
 

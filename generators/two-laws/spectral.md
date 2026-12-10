@@ -4,40 +4,40 @@ Let the nonempty sets $e_1,\ldots,e_g$ generate $\mathcal F$, counting each dist
 
 Take **any** row-stochastic matrix $K$ with row $i$ supported on $e_i$. Draw $I$ uniformly in $[g]$ and then $V$ from row $I$. Write $\mu$ for the law of $V$, and discard zero-mass columns in the matrix calculation. The parameter used below is
 
-$$
- \delta=\sup_f \frac{\operatorname{Var}(\mathbb E[f(V)\mid I])}
-                        {\operatorname{Var}(f(V))}\in[0,1],
-$$
+```math
+\delta=\sup_f \frac{\mathop{\mathrm{Var}}\nolimits(\mathbb E[f(V)\mid I])}
+                        {\mathop{\mathrm{Var}}\nolimits(f(V))}\in[0,1],
+```
 
 over nonconstant $f$, with value zero if there are none. Equivalently it is the square of the second singular value of the matrix $K_{iv}/\sqrt{g\mu_v}$, with missing singular values taken as zero. Indeed this matrix represents conditional expectation in normalized coordinates. The constant functions give one singular pair of value one, and the orthogonal complements give the stated quotient. For generator size $k$, point degree $d$ and uniform rows, the matrix is the incidence matrix divided by $\sqrt{kd}$.
 
-For $A\in\mathcal F$ let $C(A)=\{i:e_i\subseteq A\}$, $a=\mu(A)$ and $c=|C(A)|/g$. Then
+For $A\in\mathcal F$ let $`C(A)=\{i:e_i\subseteq A\}`$, $a=\mu(A)$ and $c=|C(A)|/g$. Then
 
 $$
  c\le b(a):=\frac{\delta a}{1-a+\delta a}\quad(0\le a<1).
  \tag{1}
 $$
 
-In fact the conditional probability $Y=\Pr(V\in A\mid I)$ equals one on $\{I\in C(A)\}$. Its variance is at least $c(1-a)^2/(1-c)$ by applying Jensen on the complementary event, and at most $\delta a(1-a)$. For $a<1$ we have $c<1$. This proves (1), including $a=0$.
+In fact the conditional probability $Y=\Pr(V\in A\mid I)$ equals one on $`\{I\in C(A)\}`$. Its variance is at least $c(1-a)^2/(1-c)$ by applying Jensen on the complementary event, and at most $\delta a(1-a)$. For $a<1$ we have $c<1$. This proves (1), including $a=0$.
 
 ## A finite comparison
 
 Put $p_v=\Pr(v\in U)$ for a uniform union $U$ and $P=\sum_v\mu_v p_v$. Use natural logarithms. For an integer $t\ge1$ let
 
-$$
- d_v=|\{i:v\in e_i\}|,\quad
+```math
+d_v=|\{i:v\in e_i\}|,\quad
  q_t=\sum_v\mu_v(1-d_v/g)^t,\quad
  S(z)=\sum_{j=0}^{\lfloor g b(z)\rfloor}\binom gj .
-$$
+```
 
 For $0<\epsilon<q_t$ and $0<z<1$, the following two inequalities hold
 
-$$
- m\ \ge\ L=\frac{q_t-\epsilon}{1-\epsilon}\,b(1-\epsilon)^{-t},
+```math
+m\ \ge\ L=\frac{q_t-\epsilon}{1-\epsilon}\,b(1-\epsilon)^{-t},
  \qquad
  P\ge z\left(1-\frac{S(z)}{L}\right).
  \tag{2}
-$$
+```
 
 The same statement holds for sampling $t\le g$ distinct generators, using
 
@@ -50,7 +50,7 @@ $$
 
 The denominator in (3) is positive whenever the event below has positive probability. In the zero singular value case all positive-mass points occur in every generator, and $P=1-1/m\ge1/2$ directly.
 
-**First law.** Take $t$ independent uniform generator indices and write $X$ for their union. The expected missing mass $\mathbb E[1-\mu(X)]$ is $q_t$. The event $D=\{1-\mu(X)\ge\epsilon\}$ has probability at least $(q_t-\epsilon)/(1-\epsilon)$. Conditional on $D$, the index tuple is uniform on at least $g^t\Pr(D)$ tuples. For each resulting $X$, every index lies in $C(X)$, so the conditional entropy of the tuple given $X$ is at most $t\log(g b(1-\epsilon))$. The chain rule gives $\log m\ge H(X\mid D)\ge\log L$, where $H(X\mid D)$ means entropy under the event $D$. For sampling without replacement the same argument uses unordered $t$-subsets and gives (3).
+**First law.** Take $t$ independent uniform generator indices and write $X$ for their union. The expected missing mass $\mathbb E[1-\mu(X)]$ is $q_t$. The event $`D=\{1-\mu(X)\ge\epsilon\}`$ has probability at least $(q_t-\epsilon)/(1-\epsilon)$. Conditional on $D$, the index tuple is uniform on at least $g^t\Pr(D)$ tuples. For each resulting $X$, every index lies in $C(X)$, so the conditional entropy of the tuple given $X$ is at most $t\log(g b(1-\epsilon))$. The chain rule gives $\log m\ge H(X\mid D)\ge\log L$, where $H(X\mid D)$ means entropy under the event $D$. For sampling without replacement the same argument uses unordered $t$-subsets and gives (3).
 
 **Second law.** A uniform union conditioned on $\mu(U)\le z$ has entropy at most $\log S(z)$, since $C(U)$ determines $U$ and (1) bounds its size. Thus $\Pr(\mu(U)\le z)\le S(z)/m$. Taking expectations proves (2). In particular a strict counterexample must satisfy $L\le 2z S(z)/(2z-1)$ for all $z>1/2$. Strict violation suffices to prove that some point exceeds half.
 

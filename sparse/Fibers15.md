@@ -5,9 +5,9 @@
 The argument for minimum size seven is elementary. At minimum size six the only enumeration takes place on six points. This proposition leaves open the cases with minimum size three, four, or five, and size six when the graph has edges with no common endpoint.
 
 Choose a nonempty minimum member $A$. We can adjoin the empty set if necessary. For $R\subseteq U\setminus A$ let
-$$
+```math
 H_R=\{B\subseteq A:B\cup R\in\mathcal F\},\qquad r=|R|.
-$$
+```
 Every nonempty fiber $H_R$ is union-closed and contains $A$, since we may adjoin $A$ by union. For any $B\in H_R,C\in H_S$ we have $B\cup C\in H_{R\cup S}$. Write $f_j$ for the number of $j$-sets in the fiber at hand.
 
 For positive weights on the elements, give each member a score equal to its weight minus half the total ground-set weight. In a counterexample the sum of scores is at most minus half the ground-set weight, since each frequency is at most $(|\mathcal F|-1)/2$.
@@ -18,9 +18,9 @@ If the minimum nonempty size is at least eight, counting total incidences proves
 
 * At $r=1$ every member has $j\ge6$. At $r=2$ the score is $19+9f_6-f_5$. If $f_5\ge20$, two of their missing pairs meet, forcing $f_6\ge1$. Otherwise the score is already nonnegative.
 * At $r=3$, put $x=f_4$. Counting pairs of four-sets by their union gives $\binom{x}{2}\le10f_5+45f_6+2x$. For union size seven each four-set has at most four partners. Thus the score is at least
-$$
+```math
 27-3x+\frac{17}{45}\left(\binom{x}{2}-2x\right)>0.
-$$
+```
 * At $r=4$, put $x=f_3$. The pair bound is $\binom{x}{2}\le6f_4+15f_5+10f_6$. The score is at least $35-5x+(5/6)\binom{x}{2}>0$.
 * At $r=5$, put $x=f_2$. Here $\binom{x}{2}\le3f_3+3f_4$, so the score is at least $43-7x+\binom{x}{2}>0$.
 * At $r=6$, put $x=f_1\le7$. The score is at least $51-9x+\binom{x}{2}>0$. At $r=7$ it is at least $59-11-7>0$.
@@ -58,7 +58,7 @@ For a union trace of size five these observations force a five-set or the four-s
 For size six at most 45 pairs of four-traces and 15 mixed pairs charge the same trace. The score is at least 6 when there are only pairs of four-traces, and at least 9 when any mixed pair occurs. For sizes seven and eight at most 70 and 35 pairs charge each trace respectively. Their scores of at least 9 and 14 suffice. These counts follow by choosing two four-subsets covering the prescribed union, or a two-subset and a four-subset covering it.
 
 With $b$ bad traces the total score is consequently at least
-$$
+```math
 -2b+\frac18\binom b2\ge -17
-$$
+```
 for every integer $b\ge0$. A counterexample requires score at most $-18$, a contradiction.

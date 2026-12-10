@@ -19,21 +19,21 @@ A singleton is impossible since adjoining it injects members omitting its point 
 
 Identify equal columns, preserving closure, the number of rows, and the frequencies of the retained columns. Points within a triple have distinct columns, since otherwise the triple would shrink to a singleton or pair. Outside points differ from all its points on the triple itself. Thus both triples $S,T$ and their intersection survive. Work on the resulting $q$ points, with frequency cap $t=\lfloor(m-1)/2\rfloor$.
 
-For $S=\{u,v,w\}$ group the rows by their part outside $S$. Every occupied group contains a row with trace $S$ by union with $S$. More rows omit both $u,v$ than contain both, since the difference is $m-f_u-f_v>0$. Some group therefore has both the empty trace and the singleton $\{w\}$. The union $M$ of all members disjoint from $S$ is a member, and union with $M$ now gives $M\cup\{w\}$. Repeat for each singleton and take unions to obtain all eight $M\cup A$ with $A\subseteq S$. Likewise there is a cube for $T$.
+For $`S=\{u,v,w\}`$ group the rows by their part outside $S$. Every occupied group contains a row with trace $S$ by union with $S$. More rows omit both $u,v$ than contain both, since the difference is $m-f_u-f_v>0$. Some group therefore has both the empty trace and the singleton $`\{w\}`$. The union $M$ of all members disjoint from $S$ is a member, and union with $M$ now gives $`M\cup\{w\}`$. Repeat for each singleton and take unions to obtain all eight $M\cup A$ with $A\subseteq S$. Likewise there is a cube for $T$.
 
 ## Local computation
 
 Put $V=S\cup T$, $I=S\cap T$, and let $R$ be the remaining $r=q-6+k$ points. Project the family onto $R$ to obtain a union-closed family $\mathcal P$ containing $\varnothing$. For each $K\in\mathcal P$ set
-$$
+```math
 H_K=\{A\subseteq V:K\cup A\in\mathcal F\},\qquad w_K=|H_K|.
-$$
+```
 Each such fiber is union-closed, contains $V$, and is closed under adjoining either $S$ or $T$. Call the index pure if $\varnothing\in H_K$, equivalently $K\in\mathcal F$. Say the fiber contains an $S$-cube if it contains every $J\cup A$ for $A\subseteq S$ and some fixed $J\subseteq V\setminus S$. Define a $T$-cube similarly.
 
 Set
-$$
+```math
 D(H)=\sum_{A\in H}(a|A\cap I|+b|A\setminus I|-z),\qquad
 g(H)=sD(H)+L(|H|-\ell),\qquad W=ak+b(6-2k).
-$$
+```
 
 | $k$ | $a$ | $b$ | $z$ | $W$ | $s$ | $L$ | $\ell$ | $d_0$ | $d_*$ | $G$ |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -60,12 +60,12 @@ The total of $D$ outside the base is at most $B=Wt-zm-d_0$ by summing frequencie
 
 For each $i\in R$ let $Q_i$ be the union of all projected rows omitting $i$. It belongs to $\mathcal P$ because the empty projection occurs. A point $j$ is absent from $Q_i$ exactly when its column is contained in that of $i$. Thus the $Q_i$ and the top $R$ are $r+1$ distinct rows. Each maximal exterior point occurs in all except its own omission row.
 
-Suppose first $B<rd_*$. Each maximal exterior point occurs in a pure index, since otherwise its $r$ designated rows cost at least $rd_*$. The union $C$ of all pure indices is itself pure and contains every maximal exterior point. Unite all rows of each of the two cubes found above with $C\in\mathcal F$. The resulting cube indices contain $C$, so either index that is pure must equal $C$. Both indices are nonempty. If they coincide, that fiber has both types. Otherwise at least one is impure. The table shows in both cases that the distinct witness fibers contribute at least $G$ to the sum of $g$.
+Suppose first $`B\lt rd_*`$. Each maximal exterior point occurs in a pure index, since otherwise its $`r`$ designated rows cost at least $`rd_*`$. The union $C$ of all pure indices is itself pure and contains every maximal exterior point. Unite all rows of each of the two cubes found above with $C\in\mathcal F$. The resulting cube indices contain $C$, so either index that is pure must equal $C$. Both indices are nonempty. If they coincide, that fiber has both types. Otherwise at least one is impure. The table shows in both cases that the distinct witness fibers contribute at least $G$ to the sum of $g$.
 
 Fix a maximal exterior point $y$. Its indices include both witnesses. Summing $sD(H_K)+Lw_K=L\ell+g(H_K)$ over $K$ containing $y$ gives
-$$
+```math
 sB+Lt\ \ge\ L\ell r+G.
-$$
+```
 Thus $777t\ge345m+432r+1459$ for $k=1$, or $358t\ge162m+196r+487$ for $k=2$. Substituting $2t\le m-1$ and $r=q-6+k$ gives the stated inequalities.
 
 If $B\ge rd_*$, direct substitution gives $3m\ge235+138r$ for $k=1$, or $m\ge121+50r$ for $k=2$. Both imply the stated inequalities for $q\ge15$. Finally, at $q=15$ the two right sides are 12335 and 2822, exceeding $87\cdot141=12267$ and $17\cdot141=2397$ respectively.

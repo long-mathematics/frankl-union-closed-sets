@@ -35,9 +35,9 @@ $$
 
 Indeed the numerator before normalization counts occupied-root extensions, and the other term counts unoccupied-root extensions with at least one occupied child. Thus it suffices to show, for $\alpha=2591/2409$,
 
-$$
- \alpha\,\mathbb E\prod_j x_j+\mathbb E\prod_j y_j<1. \tag{2}
-$$
+```math
+\alpha\,\mathbb E\prod_j x_j+\mathbb E\prod_j y_j<1. \tag{2}
+```
 
 ## 2. Two different polygons
 
@@ -56,7 +56,7 @@ The first inclusion is immediate. For the second, after fixing the other branche
 
 ## 3. Exact verification of the dependent product estimate
 
-For $5\le k\le11$, the simple coordinate bounds suffice. Repeatedly condition on the pins in the other branches in (3), using nonnegativity. With $x_* = \max_Q x$ and $y_*=\max_Q y$, this gives $\mathbb E\prod x_j\le x_*^3$ and $\mathbb E\prod y_j\le y_*^3$. The rational calculation in `verify.py` yields $\alpha x_*^3+y_*^3<1$.
+For $5\le k\le11$, the simple coordinate bounds suffice. Repeatedly condition on the pins in the other branches in (3), using nonnegativity. With $x_* = \max_Q x$ and $`y_*=\max_Q y`$, this gives $`\mathbb E\prod x_j\le x_*^3`$ and $`\mathbb E\prod y_j\le y_*^3`$. The rational calculation in `verify.py` yields $`\alpha x_*^3+y_*^3<1`$.
 
 For $k=3,4$ the coupling between $x$ and $y$ is important. Replace each $Z_j$ by a random vertex of $P$ with conditional mean $Z_j$, using independent randomizations conditional on all pins and using only that branch's vector for the randomization. Multilinearity preserves (2)'s left side. Conditioning on the other two randomized labels still leaves the mean in $Q$ by (3) and convexity.
 
@@ -89,10 +89,10 @@ At distance five the second cone above gives the three normalized vertices $(1,1
 
 At distance three we get $x-y\le\tau$ and $y\ge(1-\tau)/2>9/20$. At distance two, $r-s\le2\tau$, and therefore $x\ge(1+2\tau)^{-1}$ and $y/x=1-s<4/5$. At distance one this implies
 
-$$
- r\ge (1+2\tau)^{-d}\ge e^{-2d\tau}>1/3,
- \qquad s\le(4/5)^d r<r/10.
-$$
+```math
+r\ge (1+2\tau)^{-d}\ge e^{-2d\tau}>1/3,
+ \qquad s\le(4/5)^d r\lt r/10.
+```
 
 Indeed $2d(3/4)^d<1$ at $d=11$ and decreases thereafter. Thus every vector in $Q$ has $y\le x<10/13$. The coordinate bounds from Section 3 now prove (2) since $(1+\alpha)(10/13)^3<1$. They even give frequency greater than $1197/2197$ for these sizes under the local hypotheses.
 

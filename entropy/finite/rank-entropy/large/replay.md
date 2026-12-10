@@ -5,10 +5,10 @@ Choose a counterexample to Frankl’s conjecture minimizing first the number $m$
 ## The small sizes
 
 By minimality $m=2t+1$ is odd, the maximum frequency is $t$, and $t\ge n$. Remove the union and the largest member avoiding each point. The remaining $N=2t-n$ distinct sets have all frequencies at most $t-n$. For $X,Y$ independent and uniform on these remaining sets, the [scalar inequality of Chase and Lovett, Corollary 3.2](https://arxiv.org/abs/2211.11689), applied along the entropy chain rule, gives
-$$
- \log m\ge H(X\cup Y)\ge\Phi\frac{t}{N}\log N,
+```math
+\log m\ge H(X\cup Y)\ge\Phi\frac{t}{N}\log N,
  \qquad \Phi=\frac{1+\sqrt5}{2}.
-$$
+```
 The upper bound uses union closure in the original family. For the lower bound, condition the next union bit on both input histories. Its conditional absence probability is the product of the two conditional absence probabilities. The scalar inequality and independence give at least $\Phi(t/N)$ times the corresponding conditional input entropy. Summing over bits gives the displayed estimate. If $n\ge19$ and $m\le49$, then $N\ge t\ge19$ and $n/t\ge19/24$, so $t/N\ge24/29$. Since $\Phi>29/18$ and $19^4>49^3$, the right side exceeds $\tfrac43\log19>\log49$, a contradiction.
 
 ## The finite verification
