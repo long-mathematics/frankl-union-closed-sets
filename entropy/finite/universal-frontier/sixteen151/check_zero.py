@@ -47,7 +47,7 @@ def check_solvers(solvers):
     return hashes.pop()
 
 
-def verify(rebuild):
+def verify(rebuild, use_packing=False):
     records = json.loads(gzip.decompress((HERE / "zero.json.gz").read_bytes()))
     if len(ORDERS) != 227 or len(set(ORDERS)) != len(ORDERS):
         raise ValueError("Unexpected partition count")
@@ -58,6 +58,12 @@ def verify(rebuild):
     if len(large) != 41 or any(capacity >= (m + 1)//2 for m in SIZES):
         raise ValueError("Large-star exclusion failed")
     covered = {m: large.copy() for m in SIZES}
+    packed = {m: set() for m in SIZES}
+    if use_packing:
+        sys.path.insert(0, str(HERE / "structure"))
+        from packing import screen
+        packed = {m: set(screen(16, m, 0)[1]) for m in SIZES}
+    packing_only = Counter()
     counts = Counter()
     with tempfile.TemporaryDirectory() as dest:
         path = Path(dest) / "group.cbf"
@@ -67,6 +73,10 @@ def verify(rebuild):
                 raise ValueError("Invalid size or empty/repeated group")
             if not set(ids) <= set(range(208)) or covered[m].intersection(ids):
                 raise ValueError("Invalid or repeated order")
+            if set(ids) <= packed[m]:
+                covered[m].update(ids)
+                packing_only[m] += 1
+                continue
             if len(ids) > 1:
                 check_marks(ids)
             if row.get("integer_presolve"):
@@ -96,10 +106,13 @@ def verify(rebuild):
         if covered[m] != set(range(208)):
             raise ValueError(f"Incomplete zero-triple coverage at {m} members")
         print(f"{m} members, zero triples: 41 large-star exclusions, {counts[m]} "
-              "models covering 167 orders, and 19 further fixed-order exclusions.")
+              f"models plus {packing_only[m]} packing-only groups covering 167 orders, "
+              "and 19 further fixed-order exclusions.")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--rebuild", action="store_true", help="regenerate the archived CBF inputs")
-    verify(parser.parse_args().rebuild)
+    parser.add_argument("--packing", action="store_true", help="use the exact packing test wherever it covers a whole group")
+    args = parser.parse_args()
+    verify(args.rebuild, args.packing)

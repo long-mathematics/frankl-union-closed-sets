@@ -20,11 +20,15 @@ For each size the models use its own $L$, degree caps and entropy bound. The **7
 
 MOSEK 12.0.1 and COPT 8.0.7 supplied floating-point conic infeasibility verdicts, using one solver thread per run. Coverage checkers require an explicit infeasibility verdict for each numerical exclusion. The archived input hashes allow reconstruction of the exact files that were solved. [New verification entry point](check.py)
 
+## Shorter checks
+
+The one-triple branch at each size can also be verified by splitting only on the size of the largest member disjoint from the triple. At 147 members this replaces 53 successful conic models with six cases, independently of the column order. For two through five triples, four archived price lists from the 149-member computation suffice for every odd size from 135 to 149 once the pair-count bounds are sharpened. Other integer inequalities screen orders and four-set placements before a solver starts. [Proofs, measured reductions and replay](structure/README.md)
+
 ## From the three odd sizes to the bound
 
 A counterexample on at most sixteen points was already known to have at least 143 members. For any $m$ tested here, a smaller-ground projection or subfamily of that projection has at most fifteen points and at most 147 members. The earlier fifteen-point bound of 153 and the theorem through fourteen points therefore supply the smaller-ground hypothesis in the rank and entropy proof. If introducing the empty set by replacing a minimal member, or subsequently compressing, merged columns, the result would itself be a smaller-ground counterexample of the same size. Thus the fixed-size models apply to any strict failure at the specified sizes. [Fixed-size normalization argument](../sixteen149/README.md#the-148--149--and-150-member-cases-on-at-most-sixteen-points) · [Rank and entropy proof](../../rank-entropy/rank.tex)
 
-A failure at even size $2h$ would have maximum point frequency at most $h-1$. Deleting an inclusion-minimal member preserves union closure and does not increase any frequency, giving a failure at size $2h-1$ on at most the same number of points. Therefore the three new odd exclusions cover 144, 146 and 148 as well. The earlier 149-member computation covers 149 and 150. Equivalently, any counterexample with at most 150 members would require **at least seventeen distinct nonzero incidence columns**. The universal lower bound is 141. [Remaining cases for universal 151](../README.md)
+A failure at even size $2h$ would have maximum point frequency at most $h-1$. Deleting an inclusion-minimal member preserves union closure and does not increase any frequency, giving a failure at size $2h-1$ on at most the same number of points. Therefore the three new odd exclusions cover 144, 146 and 148 as well. The earlier 149-member computation covers 149 and 150. Equivalently, any counterexample with at most 150 members would require **at least seventeen distinct nonzero incidence columns**. At seventeen points the methods also exclude 141 members, giving a lower bound of 143 on at most seventeen points. The universal lower bound is 141. [Seventeen-point verification](seventeen141/README.md) · [Remaining cases for universal 151](../README.md)
 
 ## Reproduction
 
@@ -33,4 +37,7 @@ Run the commands from this directory with Python assertions enabled. The default
 ```sh
 python3 -B check.py
 python -B check.py --rebuild
+python -B check.py --compact --rebuild
 ```
+
+The compact route uses exact packing for 10 whole zero-triple groups, integer cube certificates for one triple, and four common price lists for two through five triples. With `--rebuild` it regenerates 135 numerical inputs across the three new sizes. The original route regenerates 280. In both cases the four-set enumerations and all 18 size/triple-count combinations are checked.

@@ -50,7 +50,7 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 
 - [Coordinate deletion](deletion/README.md) covers $N\le e^{105}$ and Section 6 of the weighted-pairs paper covers $9\le\ln N\le106$. Together these imply $m\ge6n+2$ for $N\le e^{106}$. The stronger $m\ge7n+2$ holds on $9\le\ln N\le40$.
 - [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
-- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, the rank, prefix and compressed-order calculations give $m\ge141$ in general, $m\ge151$ for $n\le16$, and $m\ge153$ for $n=15$. [Sixteen-point bound and replay](finite/universal-frontier/sixteen151/README.md) · [Universal size bound and solver records](finite/universal-frontier/README.md) · [Integer rank certificates on fifteen points](finite/fifteen/integer-ranks/README.md) These bounds are independent of the transfer argument.
+- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, the rank, prefix and compressed-order calculations give $m\ge141$ in general, $m\ge143$ for $n\le17$, $m\ge151$ for $n\le16$, and $m\ge153$ for $n=15$. [Sixteen-point bound and replay](finite/universal-frontier/sixteen151/README.md) · [Universal size bound and solver records](finite/universal-frontier/README.md) · [Integer rank certificates on fifteen points](finite/fifteen/integer-ranks/README.md) These bounds are independent of the transfer argument.
 
 ## Recursive residual entropy and compression
 
