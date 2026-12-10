@@ -1,0 +1,20 @@
+  130   150 zero      lower bound in millionths 12391841
+  150   180 zero      lower bound in millionths 127586018
+  180   220 fives     lower bound in millionths 58803288
+  220   270 fives     lower bound in millionths 53800077
+  270   325 fives     lower bound in millionths 52293860
+  325   355 fives     lower bound in millionths 52377035
+  355   393 fives     lower bound in millionths 52159120
+  393   417 fives     lower bound in millionths 52443679
+  417   450 fives     lower bound in millionths 52641588
+  450   650 fives     lower bound in millionths 52466726
+  650   950 fives     lower bound in millionths 59025652
+  950  1600 fives     lower bound in millionths 76625821
+ 1600  5000 fives     lower bound in millionths 127267882
+ 5000 11588 fives     lower bound in millionths 544930547
+ 9000 32768 zero      lower bound in millionths 184300886382
+ 6400  9000 zero      lower bound in millionths 151866409
+ 5000  6400 minus_L   lower bound in millionths -6231713873
+ 5850  6232 zero      lower bound in millionths 119118462042
+ 5400  5850 minus_L   lower bound in millionths -5799788837
+At least 53 five-sets. Normalized family size at most 5815.

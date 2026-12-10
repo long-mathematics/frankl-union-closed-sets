@@ -9,6 +9,18 @@ The supplied Czech thesis states the theorem for every finite union-closed famil
 
 Neither supplied PDF contains the original case matrices and multipliers. Whether the Czech software applies the correct multiplier signs at every leaf requires those data. The independent proof checks positive integer combinations and exact variable bounds at its linear leaves. It has no dependency on Lemma 2.6.1.
 
+### Case coverage and a generalization of the anchored inequality
+
+The pruning in §§2.3–2.5 is sound at the level of integral counterexamples. An embedding of a previously excluded pattern in the same ground set extends to a relabeling of the ground. Every superfamily with that embedding is covered, so all its required rows cannot occur together in a counterexample. If inserting one row into the current pattern produces such an embedding, its indicator may be fixed to zero. Excluding all $s$-member uniform patterns of a given rank bounds their count by $s-1$. The analogous common-subset bound requires coverage of all patterns with the specified common subset and any additional stated rank restriction. In the recursive rule, the branch forbidding all the selected rows and one branch requiring each selected row cover every assignment. Recursion enlarges the required set of rows. These arguments justify induction on proved cases. The thesis gives the outline and its sequence of rank bounds. Reconstructing its actual lists of labelled representatives and leaf certificates would require the missing case files. Once ranks one through six are excluded, the top pays exactly for the empty set in the final average-size argument on fourteen points.
+
+The mechanism behind inequality (20) of the thesis gives a family of cuts for use in case searches. Let $x_V$ be the membership indicator of $V$, fix $\varnothing\ne B\subseteq A$, and take $C$ disjoint from $A$. Choose nonnegative weights $w_D$ on subsets $D\subseteq B$. Let $t=\sum_Dw_D$ and $h=\max_{i\in B}\sum_{D\subseteq B\setminus\{i\}}w_D$. For every union-closed family,
+
+$$
+\sum_{D\subseteq B} w_Dx_{C\cup D}\ \le\ h x_{A\cup C}+(t-h)x_{B\cup C}+h(1-x_A).
+$$
+
+If $B\cup C$ is absent, the union of the selected trace sets $D$ misses some $i\in B$, or no term was selected. Their total weight is at most $h$. If $B\cup C$ is present, the total is at most $t$. When $A$ is present, any selected term forces $A\cup C$ by closure. When $A$ is absent the last term supplies $h$. For unit weights on all $j$-subsets, the coefficients $h,t-h$ are $\binom{|B|-1}{j}$ and $\binom{|B|-1}{j-1}$ for $1\le j<|B|$. Taking $j=|B|-1$ recovers (20) for $|B|\ge2$. For instance, seven different two-point traces on a specified five-set force its full trace, since only six fit on four of its points. On a fixed minimum-four or minimum-five branch the weights can also distinguish points held fixed by the case symmetry. The numerical bounds reported here use their own archived inequalities. The runtime effect of adding this cut remains to be measured.
+
 ## Dependencies of the separate proof
 
 After adjoining the empty set and identifying identical nonzero incidence columns, any counterexample surviving the smaller-ground theorem is separating on exactly fourteen points. A singleton member forces its point to occur in at least half of the rows. For a pair member, union with the pair injects the rows missing both points into the rows containing both, so their frequencies sum to at least the number of rows. Minimum size seven or larger gives average size at least seven, since the top and empty set have average seven. The remaining minimum sizes are three, four, five and six.

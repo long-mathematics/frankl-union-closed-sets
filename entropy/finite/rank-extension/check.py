@@ -30,7 +30,7 @@ def caps(n, triples):
     return upper
 
 
-def model(n, m, triples, bases):
+def model(n, m, triples, bases, minimum_five=False):
     A = range(3, n - 1)
     residual = m - n - 2
     rows = rank.Rows()
@@ -52,6 +52,10 @@ def model(n, m, triples, bases):
     if n == 15:
         rows.add([(p, -1) for b in range(3, 6) for p in count_sets(b)], "small", bb=-30)
 
+    if minimum_five:
+        require(n == 15 and triples == 0 and not bases, "minimum-five scope")
+        rows.add([(p, 1) for p in count_sets(4)], "min5")
+
     for a in A:
         for b, table in cap.items():
             if b <= a:
@@ -71,7 +75,9 @@ def model(n, m, triples, bases):
 
     rows.add([(("cube", r), 1) for r in range(3, 8)], "cube-base")
     disjoint = [(p, b) for b in range(3, n - 2) for p in partners(3, b, b + 3)]
-    rows.add([(rank.F(3), 29)] + [(p, -1) for p, b in disjoint], "disjoint")
+    # In the minimum-five hypothesis there are no triple anchors.
+    disjoint_lower = 32 if minimum_five else 29
+    rows.add([(rank.F(3), disjoint_lower)] + [(p, -1) for p, b in disjoint], "disjoint")
     rows.add([(rank.F(3), 14*(n-3))] + [(p, b - (n-3)) for p, b in disjoint], "missing")
     if bases:
         require(n == 15 and len(bases) == triples and all(8 <= r <= 12 for r in bases), "bad cube sizes")
@@ -121,11 +127,12 @@ def inequality(n, rows, tag, residual):
     return rows[tuple(tag)]
 
 
-def verify(n, m, triples, bases, prices):
-    require(15 <= n <= 18 and 135 <= m <= 155 and m % 2 == 1 and 0 <= triples <= n//3,
+def verify(n, m, triples, bases, prices, minimum_five=False):
+    max_size = 511 if minimum_five else 155
+    require(15 <= n <= 18 and 135 <= m <= max_size and m % 2 == 1 and 0 <= triples <= n//3,
             "unsupported case")
     residual = m - n - 2
-    rows = model(n, m, triples, bases)
+    rows = model(n, m, triples, bases, minimum_five)
     combined = Counter()
     rhs = 0
     for tag, price in prices:
@@ -163,6 +170,14 @@ def main():
     for (n, m), count in sorted(counts.items()):
         scope = "complete" if (n, m) in full else "partial"
         print(f"{n} points, {m} members: {count} exact certificates ({scope})")
+    with gzip.open(HERE / "minimum-five.json.gz", "rt") as f:
+        minimum_five_proofs = json.load(f)
+    required_sizes = range(147, 245, 2)
+    require(set(minimum_five_proofs) == {str(m) for m in required_sizes},
+            "incomplete minimum-five range")
+    for m in required_sizes:
+        verify(15, m, 0, (), minimum_five_proofs[str(m)], minimum_five=True)
+    print("15 points, minimum size at least five: all 49 odd sizes from 147 to 243 excluded")
     print("All specified cases passed.")
 
 
