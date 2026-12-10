@@ -6,11 +6,11 @@ Let $m$ count distinct sets, including the empty set if present, and $n$ count d
 
 | Scope | Minimum number of members |
 | --- | ---: |
-| Any number of points | **137** |
+| Any number of points | **139** |
 | At most 16 points | **139** |
-| 15 points | **147** |
+| 15 points | **153** |
 
-For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The extension excludes 143 and 145 on 15 points, 137 on 16 points, and 135 in every remaining dimension. [Fixed-size extension and prefix replay](rank-extension/README.md)
+For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The extension excludes 143 and 145 on 15 points, 137 on 16 points, and 135 in every remaining dimension. The new integer rank-count certificates also exclude 147 and 149 on fifteen points. The marked-profile and conic computations exclude 151 on fifteen points, and the higher-dimensional search excludes the final 137-member cases on seventeen and eighteen points. [Universal coverage](universal-frontier/README.md) · [Exact rank replay](fifteen/integer-ranks/README.md) · [Previous fixed-size and prefix exclusions](rank-extension/README.md)
 
 On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. At least 55 members have sizes 3 through 6 using the fourteen-point theorem. The fifteen-point case remains open. [Results and remaining cases](fifteen/README.md)
 
@@ -23,6 +23,7 @@ Run the following from the repository root with Python 3.10 or later and `g++` s
 ```bash
 python3 entropy/finite/rank-entropy/replay.py
 python3 -B entropy/finite/rank-extension/check.py
+python3 -B entropy/finite/fifteen/integer-ranks/check.py
 ```
 
 ## Earlier prefix search with two residual pairs

@@ -1,0 +1,63 @@
+--- finite135.cpp
++++ prefix149.cpp
+@@ -64,14 +64,14 @@
+ // The table caches depth, edge offset C and two-bit capacity L2.
+ // If parent=true, use the coarser known profile one level up.
+ int Vedge[256],side[256];
+-ll table[9][768][128];
++ll table[9][768][150];
+ ll more(int a,bool parent=false){
+  int *R=P[a-parent];
+  int C=0,L2=0;
+  for(int i=0;i<(1<<(a-parent));i++){
+    C+=side[R[i]]; L2+=min(R[i],4<<parent);
+  }
+- assert(C>=-256 && C<512 && L2<128);
++ assert(C>=-256 && C<512 && L2<150);
+  ll& res=table[a][256+C][L2];
+  if(res)return res;
+  int q=N-k, minK=N-(1<<a);
+@@ -86,7 +86,7 @@
+      int b=min(q,j+d-(d==1));
+      ll h1=2*d*M[2],h2=2*(d-1)*M[2]+(b-d+2)*M[b-d+2]-(b-d+1)*H[b-d+1];
+      if(d==1){ h1=4*M[2]; h2=(b+2)*M[b+2]-b*H[b]-2*H[2]; }
+-     ll val=(min((q-max(2,d))*h1,(q-b)*h2)*381966)/1000000;
++     ll val=ll(wide(min((q-max(2,d))*h1,(q-b)*h2))*381966/1000000);
+      ans=min(ans,val+dp[j+d]);
+    }
+    next[j]=ans;
+@@ -139,14 +139,14 @@
+ bool run(int a);
+ ll ph[256][256];
+
+-ll loss[14401][136],diag[136][136];
++ll loss[14401][150],diag[75][150];
+ int f0[9][64],f1[9][64];
+ // Minimum entropy losses for uniform inputs with integer multiplicities.
+ // diag also uses the order and parity constraints for identical cells.
+ void inittab(){
+  ll logs[14402]={};for(int i=1;i<=14401;i++)logs[i]=lowerLog(i);
+
+- for(int f=1;f<=135;f++)for(int s=1;s<=min(f,67);s++){
++ for(int f=1;f<=149;f++)for(int s=1;s<=min(f,74);s++){
+    int count[256]={}; for(int i=0;i<s;i++)count[i]=1;
+    for(int ct=s;ct<s*s;ct+=2){
+      int z=-1;
+@@ -163,7 +163,7 @@
+  }
+  for(int u=1;u<=14400;u++){
+     ll high=logs[u]+2;
+-    for(int f=1;f<=135;f++){
++    for(int f=1;f<=149;f++){
+       int v=u/f,r=u%f;
+       loss[u][f]=max(0LL,u*(M[f]-high)+(v+1)*r*logs[v+1]+(v?(f-r)*v*logs[v]:0));
+     }
+@@ -344,7 +344,7 @@
+  int low=atoi(argv[1]),hi=atoi(argv[2]),mn=atoi(argv[3]),mx=atoi(argv[4]);
+  MAXD=atoi(argv[5]);
+  if(argc==8){shard=atoi(argv[6]);parts=atoi(argv[7]);}
+- if(low<13||low>hi||hi>67||mn<51||mn>mx||mx>135||!(mn%2)||
++ if(low<19||low>hi||hi>74||mn<137||mn>mx||mx>149||!(mn%2)||
+     MAXD!=5||shard<0||shard>=parts)return 2;
+  for(int i=1;i<B;i++){
+     H[i]=lowerLog(i)+2;

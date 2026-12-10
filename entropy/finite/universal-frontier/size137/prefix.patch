@@ -1,0 +1,20 @@
+--- finite135.cpp
++++ finite137.cpp
+@@ -142 +142 @@
+-ll loss[14401][136],diag[136][136];
++ll loss[14401][138],diag[138][138];
+@@ -149 +149 @@
+- for(int f=1;f<=135;f++)for(int s=1;s<=min(f,67);s++){
++ for(int f=1;f<=137;f++)for(int s=1;s<=min(f,68);s++){
+@@ -166 +166 @@
+-    for(int f=1;f<=135;f++){
++    for(int f=1;f<=137;f++){
+@@ -185 +185 @@
+-ll pre[9][64][136],restcost[9][64];
++ll pre[9][64][138],restcost[9][64];
+@@ -211 +211 @@
+-ll added[9][64][136],base[9];
++ll added[9][64][138],base[9];
+@@ -347 +347 @@
+- if(low<13||low>hi||hi>67||mn<51||mn>mx||mx>135||!(mn%2)||
++ if(low<13||low>hi||hi>68||mn<51||mn>mx||mx>137||!(mn%2)||

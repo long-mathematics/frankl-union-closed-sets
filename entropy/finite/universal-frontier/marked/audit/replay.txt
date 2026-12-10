@@ -1,0 +1,6 @@
+Gurobi status, variables, rows 2 1413 7178
+Gurobi status, variables, rows 2 1481 8101
+Gurobi status, variables, rows 3 1481 8357
+{"n": 17, "q4": null, "members": 137, "triples": 0, "index": 290, "parts": [2, 2, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], "fixed_marks": 2, "marked_profiles": 2, "closure_and_degrees": 3}
+CPLEX 22.2.0.0 1481 8357 infeasible
+MPS SHA-256 610b977351158ac857fea66c9c621506dcef133a36b79597bd5fa1a4deb74715

@@ -22,7 +22,7 @@ def cases():
                 yield k, b, j
 
 
-def encode(k, b, j):
+def encode(k, b, j, *, size=32, maximum=17):
     top = (1 << k) - 1
     p = 1 << (k - 2)
     t = 1 << (k - 1)
@@ -40,12 +40,12 @@ def encode(k, b, j):
         if union not in (first, second, top):
             formula.append([-first - 1, -second - 1, union + 1])
 
-    for mark, count in ((0, 15 - b), (p, b), (t, 17 - j), (t | p, j)):
+    for mark, count in ((0, size - maximum - b), (p, b), (t, maximum - j), (t | p, j)):
         constrain(CardEnc.equals, (a + 1 for a in range(mark, mark + p)), count)
 
     for i in range(k - 2):
         contains_i = [a for a in masks if a & (1 << i)]
-        constrain(CardEnc.atmost, (a + 1 for a in contains_i), 17)
+        constrain(CardEnc.atmost, (a + 1 for a in contains_i), maximum)
         constrain(CardEnc.atmost, (a + 1 for a in contains_i if not a & t), b)
         # The largest row omitting i includes both marks and the higher ordinary points.
         formula.append([a + 1 for a in masks if a & t and a & p and not a & (1 << i)
@@ -68,12 +68,13 @@ def encode(k, b, j):
     return formula
 
 
-def verify_case(case, directory, expected):
+def verify_case(case, directory, expected, *, size=32, maximum=17, stem=None):
     k, b, j = case
-    stem = f'q{k}-b{b}-j{j}'
+    if stem is None:
+        stem = f'q{k}-b{b}-j{j}'
     cnf = directory / f'{stem}.cnf'
     proof = directory / f'{stem}.drat'
-    encode(k, b, j).to_file(str(cnf))
+    encode(k, b, j, size=size, maximum=maximum).to_file(str(cnf))
     if sha256(cnf.read_bytes()).hexdigest() != expected[cnf.name]:
         raise RuntimeError(f'CNF digest mismatch for {stem}')
     with (directory / f'{stem}.solve.log').open('w') as log:
