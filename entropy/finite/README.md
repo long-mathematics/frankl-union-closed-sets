@@ -7,12 +7,12 @@ Let $m$ count distinct sets, including the empty set if present, and $n$ count d
 | Scope | Minimum number of members |
 | --- | ---: |
 | Any number of points | **141** |
-| At most 16 points | **143** |
+| At most 16 points | **151** |
 | 15 points | **153** |
 
 For each row, minimize $m$ and then $n$ within the specified range. The minimum is odd and $m\ge2n+1$. The [fixed-size certificates](rank-entropy/fixed.txt) exclude the odd candidates through 141 on 15 points, 135 on 16 points, and 133 on 17 and 18 points. The [prefix search](rank-entropy/large/replay.md) covers the remaining dimensions through 133. The extension excludes 143 and 145 on 15 points, 137 on 16 points, and 135 in every remaining dimension. The new integer rank-count certificates also exclude 147 and 149 on fifteen points. The marked-profile and conic computations exclude 151 on fifteen points, and the higher-dimensional search excludes the final 137-member cases on seventeen and eighteen points. At 139 members, grouped marked-order LPs and joint Gram matrices exclude sixteen through nineteen points. A separate prefix calculation covers every larger ground. The grouped constraints and disjoint-triple certificates also exclude 141 on sixteen points. [Sixteen points at 141](universal-frontier/grouped-cones/sixteen141/README.md) · [Nineteen-point exclusion](universal-frontier/grouped-cones/README.md) · [Sixteen-point exclusion](universal-frontier/sixteen/README.md) · [Seventeen- and eighteen-point exclusions](universal-frontier/size139/README.md) · [Universal coverage](universal-frontier/README.md) · [Exact rank replay](fifteen/integer-ranks/README.md) · [Previous fixed-size and prefix exclusions](rank-extension/README.md)
 
-At sixteen points and 149 members, the computer verification now covers every column order and every possible triple count. The adjacent sizes 148 and 150 are excluded on at most sixteen points. [Complete coverage and fixed-size argument](universal-frontier/sixteen149/README.md)
+The 16-point verification covers every triple count and every compressed order at 143, 145, 147 and 149 members. Together with the earlier lower bound and the even-size reduction, this excludes every size through 150 on at most sixteen points. [Proof and checks for 143, 145 and 147](universal-frontier/sixteen151/README.md) · [149-member check](universal-frontier/sixteen149/README.md)
 
 On fifteen points the [interval argument](rank-entropy/frankl_rank_entropy.pdf#page=10) also requires at least 30 members of sizes 3 to 5 combined. Without the fourteen-point theorem, the count is at least 21 for separating families. These counts concern the family after identifying equal columns. At least 55 members have sizes 3 through 6 using the fourteen-point theorem. The fifteen-point case remains open. [Results and remaining cases](fifteen/README.md)
 

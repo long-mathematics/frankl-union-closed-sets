@@ -1,4 +1,4 @@
-"""One unique triple on three isolated components in a 16-point, 149-member order."""
+"""One unique triple on three isolated components of a normalized 16-point order."""
 from collections import defaultdict, Counter
 from pathlib import Path
 import sys
@@ -19,12 +19,14 @@ def equal(terms, rhs=0):
     yield [(v,-c) for v,c in terms], -rhs
 
 
-def ineqs(parts, low, high, extra=()):
+def ineqs(parts, low, high, extra=(), *, members=149):
+    if members not in (143,145,147,149) or not 0 <= low <= high <= members-18:
+        raise ValueError("Expected a supported odd size and valid residual four-set interval.")
     assert sum(parts)==16 and parts.count(1)>=3 and max(parts)<=8
     group=Orbits(parts,TRIPLE)
     marks=marked_masks(parts)
     counts=Counter(m.bit_count() for m in marks)
-    base=extension.model(16,149,1,())
+    base=extension.model(16,members,1,())
     for a in range(3,17):
         base.eq([(rank.S(a),1)],'fixed-marks',a,bb=counts[a])
     yield from base.values()
@@ -71,12 +73,15 @@ def ineqs(parts, low, high, extra=()):
                 yield from equal([(rank.W(a,b,u),1)]+list(joint[a,b,u].items()))
     for size,copies,h,start,_ in group.groups:
         cg=sum(1<<(start+size*i)for i in range(copies));lg=cg*((1<<size)-2)
-        for mask,cap in ((cg,58),(lg,54)):
+        cap_max=(members-1)//2-16
+        for mask,cap in ((cg,cap_max),(lg,cap_max-4)):
             if mask:yield [(("orbit",s),(s&mask).bit_count())for s in active],mask.bit_count()*cap
 
-def export(path,index,low=0,high=131,extra=()):
+def export(path,index,low=0,high=None,extra=(), *, members=149):
+    if high is None:
+        high = members-18
     p=ORDERS[index]
-    return write_conic_model(path,16,149,ineqs(p,low,high,extra),mark_masks=marked_masks(p),scalar_psd=True)
+    return write_conic_model(path,16,members,ineqs(p,low,high,extra,members=members),mark_masks=marked_masks(p),scalar_psd=True)
 
 
 if __name__ == "__main__":
@@ -87,11 +92,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("index", type=int, choices=range(len(ORDERS)))
-    parser.add_argument("--four-counts", nargs=2, type=int, default=(0,131))
+    parser.add_argument("--members", type=int, choices=(143,145,147,149), default=149)
+    parser.add_argument("--four-counts", nargs=2, type=int)
     parser.add_argument("--avoidance", action="store_true")
     args = parser.parse_args()
     extra = list(hull_rows(rank))
     if args.avoidance:
         from avoidance import rows
         extra.extend(rows(args.index))
-    print(json.dumps(export(args.output, args.index, *args.four_counts, extra=extra)))
+    low, high = args.four_counts or (0, args.members-18)
+    print(json.dumps(export(args.output, args.index, low, high, extra=extra, members=args.members)))

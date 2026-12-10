@@ -27,7 +27,7 @@ Set $t=74$. Strict failure gives $f_i\le t$ for every point. The two-residual-ed
 
 A strict failure at **148** members would have maximum frequency at most 73. Adjoin an inclusion-maximal missing subset of the ground. Union with the new member gives either that member or one of its proper supersets, all already present. The resulting 149 members have maximum frequency at most 74. A strict failure at **150** members would also have maximum frequency at most 74. Removing an inclusion-minimal member preserves closure and yields a 149-member failure. Both operations preserve the ground-size bound. [Pulaj, Raymond and Theis, Proposition 2.1](https://arxiv.org/pdf/1512.00083#page=5)
 
-The odd sizes **143, 145 and 147** remain open on sixteen points. For example, adding two members at size 147 preserves strict failure at 149 only if their intersection avoids every point already of frequency 73. Adding successive maximal missing sets guarantees closure but supplies no such degree bound. The lower bound for a counterexample on at most sixteen points therefore remains 143. [Remaining universal cases](../README.md)
+The smaller odd sizes **143, 145 and 147** have since been checked directly. Together with the exclusions here they give a lower bound of **151 members on at most sixteen points**. [Three-size verification](../sixteen151/README.md) · [Remaining universal cases](../README.md)
 
 ## Reproduction
 

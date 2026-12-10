@@ -1,4 +1,4 @@
-"""Four-set union inequalities for every column order on 16 points at 149 members."""
+"""Four-set union inequalities for every column order on 16 points at 143, 145, 147 or 149 members."""
 import argparse
 import json
 from pathlib import Path
@@ -39,9 +39,15 @@ def count_rows(a, low, high):
         yield [(variable, -weight) for variable, weight in pairs] + [(rank.F(b), low)], 0
 
 
-def export(path, triples, indices, low=0, high=131, *, envelopes=True):
+def export(path, triples, indices, low=0, high=None, *, envelopes=True, members=149):
     """Export the common relaxation of a specified group of column orders."""
-    rows, known_marks = group_rows(16, 149, triples, indices, envelopes)
+    if members not in (143, 145, 147, 149):
+        raise ValueError("Unsupported member count")
+    if high is None:
+        high = members - 18
+    if not 0 <= low <= high <= members - 18:
+        raise ValueError("Four-set interval exceeds the residual family size")
+    rows, known_marks = group_rows(16, members, triples, indices, envelopes)
 
     def all_rows():
         yield from rows.values()
@@ -51,7 +57,7 @@ def export(path, triples, indices, low=0, high=131, *, envelopes=True):
             yield [(conditional(i, 4), 1), (conditional(i, 0), -high)], 0
             yield [(conditional(i, 4), -1), (conditional(i, 0), low)], 0
 
-    return write_conic_model(path, 16, 149, all_rows(), mark_masks=known_marks, scalar_psd=True)
+    return write_conic_model(path, 16, members, all_rows(), mark_masks=known_marks, scalar_psd=True)
 
 
 if __name__ == "__main__":
@@ -59,6 +65,7 @@ if __name__ == "__main__":
     parser.add_argument("output", type=Path)
     parser.add_argument("triples", type=int)
     parser.add_argument("indices", type=int, nargs="+")
-    parser.add_argument("--four-counts", type=int, nargs=2, default=(0, 131))
+    parser.add_argument("--members", type=int, choices=(143, 145, 147, 149), default=149)
+    parser.add_argument("--four-counts", type=int, nargs=2, default=(0, None))
     args = parser.parse_args()
-    print(json.dumps(export(args.output, args.triples, args.indices, *args.four_counts)))
+    print(json.dumps(export(args.output, args.triples, args.indices, *args.four_counts, members=args.members)))
