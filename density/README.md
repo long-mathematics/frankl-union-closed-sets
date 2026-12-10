@@ -18,6 +18,8 @@ Write $N=|\mathcal F|$ and let $d$ be the largest number of members containing a
 * [The half-density argument](frankl_determinant_half_cube.md) proves the determinant lower bound for $N\ge2^{n-1}$. The general lower bound remains open.
 * [Uniform union roots](frankl_uniform_union_roots.md) studies when the union of $k$ independent samples from a common law is uniform on the family. For $k\ge3$ this forces each atomistic principal ideal to be Boolean. Sections 9–12 develop the consequences for pairs of ideals. The separate construction in Part I concerns the frequency of an entire minimal member and requires independent review.
 
+The [determinant continuation](../entropy/face-compression/other-routes.md) proves a Möbius matching bound and gives a regular separating obstruction to the intermediate conditional-entropy comparison. The proposed main determinant lower bound is not disproved by that example.
+
 ## Reproduce the checks
 
 Run these commands in this directory with Bash, Python 3.10 or newer, and GCC with C++17. Leave Python assertions enabled. Each comparison is silent on success.

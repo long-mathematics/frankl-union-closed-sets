@@ -1,0 +1,13 @@
+determinant: m=88, n=24, d=55, E=0.009041771458; exact sign positive
+deletion: m=42, n=10, d=29; all ten projections increase maximum frequency
+face transport: 4221 finite instances
+face dimension 2: conditional coefficient 8.717784526
+face dimension 3: conditional coefficient 9.757388568
+face dimension 4: conditional coefficient 11.747325499
+face dimension 5: conditional coefficient 15.139146248
+face dimension 6: conditional coefficient 20.832451578
+face dimension 7: conditional coefficient 30.456128995
+face dimension 8: conditional coefficient 46.951894021
+face dimension 9: conditional coefficient 75.674445607
+face dimension 10: conditional coefficient 126.452680603
+coupling threshold at p=0.4: 0.039254982941 nats

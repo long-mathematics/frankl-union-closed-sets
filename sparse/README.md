@@ -55,6 +55,8 @@ For the additional searches through 115, use the [extended verifier and earlier 
 
 ## Additional arguments
 
+- [Directional witnesses and compression](../entropy/face-compression/compression.md) proves a sharp edge-count inequality, joint witness compression and moment tests, with a separate [recursive entropy and face-packing argument](../entropy/face-compression/recursive.md). The terminating structural alternative is open.
+
 - The [directional estimates](../entropy/deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the same two edge assumptions used in Appendix B.
 - [Appendix B of the entropy paper](../entropy/asymptotic/proof.md) gives $\liminf m/n>12.29$ for sequences with $n\to\infty$, at least five pairs in every direction and at least two residual pairs in every direction. This uses stronger hypotheses than the arguments below.
 - [Projection by unit edges](notes/edge_mixture.md) and [conditioning on edge directions](notes/edge_conditioned.md) give a stronger asymptotic restriction. For a sequence of separating counterexamples with $n\to\infty$, $m/n\to c<\infty$ and a residual edge in a fraction of directions tending to one, the second argument gives $c>7.1$. The edge hypothesis is essential to this deduction.

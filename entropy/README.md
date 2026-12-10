@@ -40,6 +40,10 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 - [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
 - [The finite computations](finite/README.md) give at least 101 or 117 members depending on the external ground-set result. Appendix C gives the earlier 97 and 113 bounds. Neither computation depends on the transfer argument.
 
+## Recursive residual entropy and compression
+
+The [face-or-compression notes](face-compression/README.md) preserve exact projection multiplicities, give higher-dimensional face entropy credits and quantitative clone-compression criteria, and record two independently reproducible finite obstructions. The full conjecture remains open. Run the separate Python verifier as described in that guide.
+
 ## Verification and typesetting
 
 Run `bash entropy/check.sh` from the repository root with Python 3.10 or later, assertions enabled and a C++17 compiler with signed 128-bit integers. It checks the original certificates and the additional arithmetic, audits 19 earlier and 87 extended search records, and compiles and runs selected finite cases. For the [external price checks](transfer/README.md), append the path to the pinned compressed certificate. See [full replay instructions](finite/README.md) for the separate large searches.

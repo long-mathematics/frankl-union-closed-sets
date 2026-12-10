@@ -33,6 +33,16 @@ The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>
 
 The [change of input law](entropy/transfer/README.md) uses componentwise comparisons in [Astronage’s entropy certificate](https://hexagonmath.org/pdf/2612.00374v1). Subject to those external inputs, the draft obtains $p>0.3850915633$ without a size cutoff and an additional $0.075\ln\ln m/\ln m$ when $\ln m\ge90$. The new arithmetic checks cover the transfer calculations. The external comparisons and the extension to nonuniform laws require separate review.
 
+### Recursive entropy and face-or-compression
+
+The [directional face and compression notes](entropy/face-compression/README.md) extend residual entropy to full Boolean faces and successive projections, keeping the actual fiber multiplicities. In a family with $m$ rows and $r_i$ edges in direction $i$, the sharp counting inequality is
+$
+\sum_{i:r_i>0}\frac{2r_i-1}{1+\log_2 r_i}\le m-1.
+$
+It yields bounded-multiplicity witness directions in sparse families. Multiple witnesses force clone classes outside one joint containment event, giving [frequency-improving projection and moment criteria](entropy/face-compression/compression.md). Exact residual affine-rank deficiency also permits compression in a regular counterexample. A [conditional face-packing bound](entropy/face-compression/recursive.md) gives $\liminf m/n\ge15.139146\ldots$ for regular separating counterexample sequences with disjoint five-dimensional residual faces covering every direction. The additional packing hypotheses are essential.
+
+The [determinant and coupling note](entropy/face-compression/other-routes.md) gives a Möbius matching bound, a regular-family obstruction to an auxiliary determinant-entropy inequality (not the main determinant target), and an entropy-profile criterion for strict self-coupling expansion. **A terminating face-or-compression theorem is still missing.** The new finite checks reproduce both obstruction examples without an optimizer.
+
 ## Unions of linear generators
 
 Count each distinct union of generators once, including the empty union. A system is **linear** if any two distinct generators meet in at most one point. A point is **abundant** if it occurs in at least half the unions.
@@ -81,6 +91,7 @@ bash generators/check.sh
 bash entropy/check.sh
 bash sparse/check.sh
 python3 density/verify_density.py
+python3 entropy/face-compression/verify.py
 ```
 
 The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
