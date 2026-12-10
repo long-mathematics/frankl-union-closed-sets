@@ -23,7 +23,7 @@ f00c5946673e847d393357c5ed812a3cee82d35f427f00923480baa6a34c2b53  ./deletion/ver
 3a22d2fe9ae5ffee0f4762656986c372b9da6b7f78e783e7912794f685d2fc79  ./deletion/verify_scalar.py
 14457b22f519a375f7b582f30dba0f6a0d8ec8a6c0c6a9ea23f391f8108a5400  ./finite/109.log
 f82c0b5b2b638fb9e0dad7b5a8a7c5bc8662207e215b9460c4fc5012e3a8dbf6  ./finite/111.log
-9f0ef090f71c90604f7c492135a56d53e58604854ee1265857e74647ec04010b  ./finite/README.md
+ed37b5fa8d56fcf7e4b0659eac9565a626d8feb17e8ca30e4483d5d65765d0d6  ./finite/README.md
 24c8c1140ca5a7f180fdd628a7999cd1900f79d4e141f7871fcf729b6ae1ed6f  ./finite/check_receipts.py
 8e00158aad280dbc6a14dab3fc96b08354c94e0408802de78e435aa10cb8fbb8  ./finite/extended/check_finite.py
 3908999f5c0e1fca1bfb952d6cdb5916c6ee2eacaf3cf0381f505256b65ccc31  ./finite/extended/finite_plus.cpp

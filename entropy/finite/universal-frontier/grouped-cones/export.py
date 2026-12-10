@@ -51,7 +51,7 @@ def orbit_bounds(rows, n, triples, shapes, marks, counts, ranks):
                  "hit-lo", a,b,e)
 
 
-def export(path, n, m, triples, indices, envelopes=False):
+def group_rows(n, m, triples, indices, envelopes=False):
     if not 15 <= n <= 21 or not 137 <= m <= 149 or not m % 2 or not 0 <= triples <= n//3:
         raise ValueError("expected a sub-151 frontier case")
     orders = list(partitions(n, n-3))
@@ -88,6 +88,11 @@ def export(path, n, m, triples, indices, envelopes=False):
         rows.add(hits + [(rank.S(b), -(k-4)*(n-b-1))], "leaves", b)
     fixed_ranks = {b for b in mark_ranks if all(c[b] == counts[0][b] for c in counts)}
     known_marks = [mark for mark in marks[0] if mark.bit_count() in fixed_ranks]
+    return rows, known_marks
+
+
+def export(path, n, m, triples, indices, envelopes=False):
+    rows, known_marks = group_rows(n, m, triples, indices, envelopes)
     return write_conic_model(path, n, m, rows.values(), mark_masks=known_marks, scalar_psd=True)
 
 
