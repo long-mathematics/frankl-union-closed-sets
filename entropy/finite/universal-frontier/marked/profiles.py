@@ -2,8 +2,8 @@
 
 import argparse
 from collections import Counter, defaultdict
-from itertools import groupby, combinations_with_replacement, product
-from math import comb, factorial
+from functools import cache
+from itertools import groupby
 from pathlib import Path
 import sys
 import json
@@ -14,58 +14,29 @@ FINITE = HERE.parents[1]
 sys.path.insert(0, str(FINITE / "rank-extension"))
 from discover import directions_on
 from check import model, rank, inequality, union_sizes
+from star_orders import center_mask, marked_masks, partitions, profiles
 
 
-def partitions(n, maximum):
-    if n == 0:
-        yield ()
-    for k in range(min(n, maximum), 0, -1):
-        for rest in partitions(n - k, k):
-            yield (k,) + rest
+@cache
+def linear_directions(n):
+    if n <= 18:
+        return directions_on(n, False)
+    lifted = set()
+    for source in (16, 17, 18):
+        for tag in directions_on(source, False):
+            if tag[0] == "en":
+                lifted.add((*tag, *(tag[-1],)*(n-source)))
+            else:
+                _, degree, *vec = tag
+                ranks = range(max(3, degree), min(n-2, n-degree)+1)
+                lifted.add((*tag, *(0,)*(len(ranks)-len(vec))))
+    return sorted(lifted)
 
 
-def marked_masks(parts):
-    n = sum(parts)
-    top = (1 << n) - 1
-    marks = [top]
-    offset = 0
-    for size in parts:
-        marks.append(top ^ (((1 << size) - 1) << offset))
-        marks.extend(top ^ (1 << bit) for bit in range(offset + 1, offset + size))
-        offset += size
-    return marks
-
-
-def profiles(parts):
-    groups = []
-    for k, copies in groupby(parts):
-        count = len(tuple(copies))
-        states = []
-        for configuration in combinations_with_replacement(range(k + 1), count):
-            orbit = factorial(count)
-            for state, repeat in Counter(configuration).items():
-                orbit //= factorial(repeat)
-            mask = 0
-            for i, state in enumerate(configuration):
-                if state:
-                    mask |= ((1 << state) - 1) << (i * k)
-                    orbit *= comb(k - 1, state - 1)
-            states.append((mask, orbit))
-        groups.append((k * count, states))
-    for combination in product(*(states for _, states in groups)):
-        mask = off = 0
-        weight = 1
-        for (length, _), (s, size) in zip(groups, combination):
-            mask |= s << off
-            off += length
-            weight *= size
-        yield mask, weight
-
-
-def solve(n, m, j, indices, limit, output, q4=None):
+def solve(n, m, j, indices, limit, output, q4=None, *, three_centers=False):
     residual = m - n - 2
     src = model(n, m, j, ())
-    tags = list(src) + directions_on(n, False)
+    tags = list(src) + linear_directions(n)
     active = [inequality(n, src, t, residual) for t in tags]
     if (n, m, j) == (15, 151, 0):
         four_terms = [(rank.F(4), 1), (rank.S(4), 1)]
@@ -110,6 +81,7 @@ def solve(n, m, j, indices, limit, output, q4=None):
                 idx = orders.index(parts)
                 marks = marked_masks(parts)
                 markset = set(marks)
+                centers = center_mask(parts)
                 counts = Counter(s.bit_count() for s in marks)
                 for a in range(3, n + 1):
                     x = variables[rank.S(a)]
@@ -124,6 +96,8 @@ def solve(n, m, j, indices, limit, output, q4=None):
                     "parts": parts,
                     "fixed_marks": master.Status,
                 }
+                if three_centers:
+                    record["three_centers"] = True
                 if master.Status == gp.GRB.OPTIMAL:
                     extra = []
                     pop = []
@@ -133,6 +107,8 @@ def solve(n, m, j, indices, limit, output, q4=None):
                     for s, w in profiles(parts):
                         a = s.bit_count()
                         if not 3 <= a <= n - 2 or s in markset or (a == 3 and not j):
+                            continue
+                        if three_centers and (s & centers).bit_count() < 3:
                             continue
                         x = master.addVar(ub=w)
                         pop.append(x)
@@ -240,9 +216,10 @@ def solve(n, m, j, indices, limit, output, q4=None):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("n", type=int, choices=range(15, 19))
+    parser.add_argument("n", type=int, choices=range(15, 20))
     parser.add_argument("m", type=int)
     parser.add_argument("j", type=int)
+    parser.add_argument("--three-centers", action="store_true", help="require every residual set to meet at least three stars")
     parser.add_argument("--index", type=int, nargs="+")
     parser.add_argument("--seconds", type=float, default=5)
     parser.add_argument("--four-count", type=int, choices=range(23, 33))
@@ -251,4 +228,4 @@ if __name__ == "__main__":
         parser.error("the four-set count split is implemented for (15,151,0)")
     if a.m % 2 != 1 or not 135 <= a.m <= 155 or not 0 <= a.j <= a.n // 3:
         parser.error("use an odd size in 135..155 and a possible disjoint triple count")
-    solve(a.n, a.m, a.j, a.index, a.seconds, sys.stdout, a.four_count)
+    solve(a.n, a.m, a.j, a.index, a.seconds, sys.stdout, a.four_count, three_centers=a.three_centers)

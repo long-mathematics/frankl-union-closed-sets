@@ -1,0 +1,842 @@
+[
+  {
+    "index": 258,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        4,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 711,
+      "zero_variables_removed": 857,
+      "linear_rows": 6345,
+      "psd_dimensions": [
+        13,
+        15,
+        14,
+        12,
+        11,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-258.cbf",
+        "sha256": "e3da23d5b611551d8dc21dc55363fd18fae863e7e4bbd85ff9bac4c8f949e813",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.966,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-258.cbf",
+        "sha256": "e3da23d5b611551d8dc21dc55363fd18fae863e7e4bbd85ff9bac4c8f949e813",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.481,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 259,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        4,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 576,
+      "zero_variables_removed": 893,
+      "linear_rows": 6041,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        12,
+        11,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-259.cbf",
+        "sha256": "9a1798bb9bb1c6d68a54fc7627881819f8c57fcfabb66d68dff236e7d54c0de5",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.004,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-259.cbf",
+        "sha256": "9a1798bb9bb1c6d68a54fc7627881819f8c57fcfabb66d68dff236e7d54c0de5",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 1.253,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 280,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 876,
+      "zero_variables_removed": 867,
+      "linear_rows": 6753,
+      "psd_dimensions": [
+        13,
+        15,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-280.cbf",
+        "sha256": "8bb1082dd4426665cc3c3527152b42d35250af81c90b6010a91f3208f306d286",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.476,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-280.cbf",
+        "sha256": "8bb1082dd4426665cc3c3527152b42d35250af81c90b6010a91f3208f306d286",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.451,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 281,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        3,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 781,
+      "zero_variables_removed": 867,
+      "linear_rows": 6503,
+      "psd_dimensions": [
+        13,
+        15,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-281.cbf",
+        "sha256": "78b6ad82cf48b1176c09c8312a7023ccd5efa7e2fc7f10f20b8ca4c650366a22",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.668,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-281.cbf",
+        "sha256": "78b6ad82cf48b1176c09c8312a7023ccd5efa7e2fc7f10f20b8ca4c650366a22",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.336,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 282,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 677,
+      "zero_variables_removed": 867,
+      "linear_rows": 6246,
+      "psd_dimensions": [
+        13,
+        15,
+        14,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-282.cbf",
+        "sha256": "136e6b721defd3ee132d0558013800f0098c1c33bced66935dea32b2e1fae64d",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.592,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-282.cbf",
+        "sha256": "136e6b721defd3ee132d0558013800f0098c1c33bced66935dea32b2e1fae64d",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.36,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 283,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 556,
+      "zero_variables_removed": 903,
+      "linear_rows": 6001,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        12,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-283.cbf",
+        "sha256": "46966924d820ecc627796c52ff735de4306d88156b693df0643ad6678bfbb9d3",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.122,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-283.cbf",
+        "sha256": "46966924d820ecc627796c52ff735de4306d88156b693df0643ad6678bfbb9d3",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.47,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 287,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 650,
+      "zero_variables_removed": 914,
+      "linear_rows": 6172,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-287.cbf",
+        "sha256": "b9f7058106ff466d03541f1967b619e0272accad789374ee0e1248c941655532",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 1.714,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-287.cbf",
+        "sha256": "b9f7058106ff466d03541f1967b619e0272accad789374ee0e1248c941655532",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 1.218,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 288,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 632,
+      "zero_variables_removed": 914,
+      "linear_rows": 6134,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-288.cbf",
+        "sha256": "e986cd6440e8fe323065890da3b3d7657656f3d377d2f658e46e431fff88e24c",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.719,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-288.cbf",
+        "sha256": "e986cd6440e8fe323065890da3b3d7657656f3d377d2f658e46e431fff88e24c",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 0.314,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 289,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 602,
+      "zero_variables_removed": 914,
+      "linear_rows": 6076,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-289.cbf",
+        "sha256": "f31c70e94ffa9b42e481d64d7c415fe0ab6dc27428b6a37ba67318badc5de031",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.989,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-289.cbf",
+        "sha256": "f31c70e94ffa9b42e481d64d7c415fe0ab6dc27428b6a37ba67318badc5de031",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 0.385,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 290,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 567,
+      "zero_variables_removed": 914,
+      "linear_rows": 6012,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-290.cbf",
+        "sha256": "6647752c036429c0c434549e0c0582d3884408477c6f0b1f808ea930fd760254",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.375,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-290.cbf",
+        "sha256": "6647752c036429c0c434549e0c0582d3884408477c6f0b1f808ea930fd760254",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 0.831,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 291,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 534,
+      "zero_variables_removed": 914,
+      "linear_rows": 5958,
+      "psd_dimensions": [
+        13,
+        14,
+        13,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-291.cbf",
+        "sha256": "e3976e771df095737a74308417efc1b3c1978de65497a549fb8a96ee207e86cf",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 2.387,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-291.cbf",
+        "sha256": "e3976e771df095737a74308417efc1b3c1978de65497a549fb8a96ee207e86cf",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "numerical",
+        "elapsed_seconds": 0.419,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  },
+  {
+    "index": 292,
+    "build": {
+      "points": 17,
+      "members": 139,
+      "triples": 0,
+      "parts": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "linear_count_variables": 475,
+      "zero_variables_removed": 950,
+      "linear_rows": 5845,
+      "psd_dimensions": [
+        13,
+        12,
+        12,
+        11,
+        10,
+        8,
+        6,
+        4,
+        2
+      ],
+      "exponential_cones": 14,
+      "objective": null
+    },
+    "solvers": [
+      {
+        "input": "case-292.cbf",
+        "sha256": "fc6c656ac817036d933d6fbaf7790300fe1a308e3df6cf070092ddf20d5c8b6c",
+        "solver": "mosek",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "12.0.1",
+        "status": "solsta.prim_infeas_cer",
+        "problem_status": "prosta.prim_infeas",
+        "termination": "rescode.trm_stall",
+        "elapsed_seconds": 1.493,
+        "cpu_affinity": [
+          0
+        ]
+      },
+      {
+        "input": "case-292.cbf",
+        "sha256": "fc6c656ac817036d933d6fbaf7790300fe1a308e3df6cf070092ddf20d5c8b6c",
+        "solver": "copt",
+        "threads": 1,
+        "seconds_limit": 20,
+        "version": "8.0.7",
+        "status": "infeasible",
+        "elapsed_seconds": 1.618,
+        "cpu_affinity": [
+          0
+        ]
+      }
+    ]
+  }
+]

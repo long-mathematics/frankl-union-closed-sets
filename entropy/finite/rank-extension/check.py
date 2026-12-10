@@ -129,7 +129,9 @@ def inequality(n, rows, tag, residual):
 
 def verify(n, m, triples, bases, prices, minimum_five=False):
     max_size = 511 if minimum_five else 155
-    require(15 <= n <= 18 and 135 <= m <= max_size and m % 2 == 1 and 0 <= triples <= n//3,
+    higher_frontier = 19 <= n <= 21 and 139 <= m <= 149 and not bases and not minimum_five
+    require((15 <= n <= 18 and 135 <= m <= max_size or higher_frontier)
+            and m % 2 == 1 and 0 <= triples <= n//3,
             "unsupported case")
     residual = m - n - 2
     rows = model(n, m, triples, bases, minimum_five)

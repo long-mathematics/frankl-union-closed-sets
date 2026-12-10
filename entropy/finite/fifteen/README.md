@@ -17,7 +17,7 @@ At 151 members the triples of a normalized minimum would be disjoint. Exact cert
 
 Methods from the small-family papers yield further restrictions on conditional point frequencies in larger families. [Sharp small-cell bounds adapted from Peng and Correia](small-families/README.md) · [Twice-omitting subfamilies](omission-fibres/README.md)
 
-The exact exclusions extend further in some branches. Two triples are excluded through size 155, three or four through 171, and five disjoint triples through 229, at the odd sizes covered by the normalization. These are restrictions at the specified sizes. The universal member bound is now 139. [Fixed-size case inventory](integer-ranks/README.md) · [Cross-dimension bounds](../README.md)
+The exact exclusions extend further in some branches. Two triples are excluded through size 155, three or four through 171, and five disjoint triples through 229, at the odd sizes covered by the normalization. These are restrictions at the specified sizes. The universal member bound is now 141. [Fixed-size case inventory](integer-ranks/README.md) · [Cross-dimension bounds](../README.md)
 
 ## Whole-family searches
 

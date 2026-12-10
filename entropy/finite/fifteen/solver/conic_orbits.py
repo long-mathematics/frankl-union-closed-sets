@@ -24,10 +24,10 @@ def components(parts):
     return result
 
 
-def orbit_rows(parts, rank, union_sizes):
+def orbit_rows(parts, rank, union_sizes, minimum=4, *, members=None, populations=None):
     n = sum(parts)
-    if n != 15 or tuple(sorted(parts, reverse=True)) != tuple(parts):
-        raise ValueError("expected a decreasing star partition of 15")
+    if not parts or not 15 <= n <= 21 or min(parts) < 1 or max(parts) > n-3 or tuple(sorted(parts, reverse=True)) != tuple(parts):
+        raise ValueError("expected a decreasing normalized star partition on 15 through 21 points")
     blocks = components(parts)
     top = (1 << n) - 1
     marks = {top}
@@ -50,9 +50,12 @@ def orbit_rows(parts, rank, union_sizes):
                 canonical |= ((1 << state) - 1) << (offset + j * size)
         return canonical
 
-    sizes = Counter(representative(mask) for mask in range(top + 1))
-    sizes.pop(None, None)
-    residuals = {s: w for s, w in sizes.items() if 4 <= s.bit_count() <= 13 and s not in marks}
+    if populations is None:
+        sizes = Counter(representative(mask) for mask in range(top + 1))
+        sizes.pop(None, None)
+    else:
+        sizes = dict(populations)
+    residuals = {s: w for s, w in sizes.items() if minimum <= s.bit_count() <= n-2 and s not in marks}
     rank_counts = defaultdict(list)
     joint_counts = defaultdict(list)
     arcs = set()
@@ -68,17 +71,35 @@ def orbit_rows(parts, rank, union_sizes):
             target = representative(s | mark)
             if target not in marks and target != s:
                 arcs.add((s, target))
+    if members is not None:
+        k = (members-1)//2 - n
+        for size, copies, offset in blocks:
+            centers = sum(1 << (offset+j*size) for j in range(copies))
+            leaves = centers * ((1 << size)-2)
+            for axes, cap in ((centers, k), (leaves, k-4)):
+                if axes:
+                    terms = [(("orbit", s), (s & axes).bit_count()) for s in residuals]
+                    yield ("degrees", axes), (terms, axes.bit_count()*cap)
+            for j in range(copies):
+                center = offset+j*size
+                for s in residuals:
+                    if s & (1 << center):
+                        for leaf in range(center+1, center+size):
+                            if not s & (1 << leaf):
+                                target = representative(s | (1 << leaf))
+                                if target not in marks:
+                                    arcs.add((s, target))
     for s, t in sorted(arcs):
         terms = [(("orbit", s), sizes[t])]
         if t in residuals:
             terms.append((("orbit", t), -sizes[s]))
         yield ("mark-union", s, t), (terms, 0)
-    for a in range(3, 14):
+    for a in range(3, n-1):
         terms = [(rank.F(a), 1), *rank_counts[a]]
         for sign in (1, -1):
             yield ("orbit-rank", a, sign), ([(key, sign * c) for key, c in terms], 0)
-        for b in range(3, 16):
-            for u in union_sizes(15, a, b):
+        for b in range(3, n+1):
+            for u in union_sizes(n, a, b):
                 terms = [(rank.W(a, b, u), 1), *joint_counts[a, b, u]]
                 for sign in (1, -1):
                     yield ("orbit-pairs", a, b, u, sign), ([(key, sign * c) for key, c in terms], 0)

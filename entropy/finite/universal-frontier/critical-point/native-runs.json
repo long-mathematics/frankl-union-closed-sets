@@ -1,0 +1,147 @@
+[
+  {
+    "points": 16,
+    "members": 149,
+    "zero_triples": true,
+    "all_coatoms": true,
+    "reduced": false,
+    "linear_count_variables": 1570,
+    "linear_rows": 8554,
+    "psd_blocks": [
+      23,
+      22,
+      21,
+      19,
+      16,
+      12,
+      8,
+      4
+    ],
+    "mosek": {
+      "input": "149.cbf",
+      "sha256": "beb726e50e49c2b36b0c45ee8d0b7408d278a428e169c826610c0724014e958b",
+      "solver": "mosek",
+      "threads": 1,
+      "seconds_limit": 35,
+      "version": "12.0.1",
+      "status": "solsta.optimal",
+      "problem_status": "prosta.prim_and_dual_feas",
+      "termination": "rescode.trm_stall",
+      "objective": 0.0,
+      "dual_objective": 3.6253767348171095e-06,
+      "elapsed_seconds": 4.821,
+      "cpu_affinity": [
+        3
+      ]
+    },
+    "copt": {
+      "input": "149.cbf",
+      "sha256": "beb726e50e49c2b36b0c45ee8d0b7408d278a428e169c826610c0724014e958b",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 35,
+      "version": "8.0.7",
+      "status": "numerical",
+      "elapsed_seconds": 0.247,
+      "cpu_affinity": [
+        3
+      ]
+    }
+  },
+  {
+    "points": 17,
+    "members": 139,
+    "zero_triples": true,
+    "all_coatoms": true,
+    "reduced": false,
+    "linear_count_variables": 1925,
+    "linear_rows": 10438,
+    "psd_blocks": [
+      25,
+      24,
+      23,
+      21,
+      18,
+      14,
+      10,
+      6,
+      2
+    ],
+    "mosek": {
+      "input": "17-139.cbf",
+      "sha256": "d25a247fa9f8d487643512652afe56fdadd1530ce83870b1db0c5531f24798a6",
+      "solver": "mosek",
+      "threads": 1,
+      "seconds_limit": 25,
+      "version": "12.0.1",
+      "status": "solsta.unknown",
+      "problem_status": "prosta.unknown",
+      "termination": "rescode.trm_stall",
+      "elapsed_seconds": 5.736,
+      "cpu_affinity": [
+        3
+      ]
+    },
+    "copt": {
+      "input": "17-139.cbf",
+      "sha256": "d25a247fa9f8d487643512652afe56fdadd1530ce83870b1db0c5531f24798a6",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 25,
+      "version": "8.0.7",
+      "status": "numerical",
+      "elapsed_seconds": 0.326,
+      "cpu_affinity": [
+        3
+      ]
+    }
+  },
+  {
+    "points": 17,
+    "members": 139,
+    "zero_triples": true,
+    "all_coatoms": true,
+    "reduced": true,
+    "linear_count_variables": 1462,
+    "linear_rows": 9882,
+    "psd_blocks": [
+      23,
+      24,
+      23,
+      21,
+      18,
+      14,
+      10,
+      6,
+      2
+    ],
+    "mosek": {
+      "input": "17-139-reduced.cbf",
+      "sha256": "99b83303e4eb612a9ca8a8ea444ddeb001d734b41d90592c21b8d766867daf2d",
+      "solver": "mosek",
+      "threads": 1,
+      "seconds_limit": 25,
+      "version": "12.0.1",
+      "status": "solsta.prim_infeas_cer",
+      "problem_status": "prosta.prim_infeas",
+      "termination": "rescode.trm_stall",
+      "elapsed_seconds": 7.554,
+      "cpu_affinity": [
+        3
+      ]
+    },
+    "copt": {
+      "input": "17-139-reduced.cbf",
+      "sha256": "99b83303e4eb612a9ca8a8ea444ddeb001d734b41d90592c21b8d766867daf2d",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 25,
+      "version": "8.0.7",
+      "status": "infeasible",
+      "elapsed_seconds": 4.721,
+      "cpu_affinity": [
+        3
+      ]
+    }
+  }
+]

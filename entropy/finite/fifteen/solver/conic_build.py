@@ -119,8 +119,6 @@ def sparse_expr(x, index, terms):
 
 
 def export(path, lo, hi, fixed, objective=None, marked=None, parts=()):
-    import mosek.fusion as mf
-
     if not 23 <= lo <= hi <= 32:
         raise ValueError("four-set count outside 23..32")
     if any(a not in RANKS or not 0 <= value <= L for a, value in fixed.items()):
@@ -140,8 +138,46 @@ def export(path, lo, hi, fixed, objective=None, marked=None, parts=()):
         if fixed.get(4, lo) != lo:
             raise ValueError("inconsistent fixed rank four")
         fixed = {**fixed, 4: lo}
-    index, rows, zeros = simplify(value for _, value in tagged_rows(lo, hi, fixed, marked, parts))
-    with mf.Model("frankl151") as model:
+    linear_rows = (value for _, value in tagged_rows(lo, hi, fixed, marked, parts))
+    build = write_conic_model(path, N, M, linear_rows, objective=objective, name="frankl151")
+    return {"members": M, "four_sets": [lo, hi], "fixed_residual": fixed, "fixed_marked": marked or {},
+            "star_orbits": list(parts), **build}
+
+
+def marked_basis(n, ell, mark_masks):
+    """Select independent marked vectors from their known integer Gram matrix."""
+    layers = defaultdict(list)
+    for mask in mark_masks:
+        b = mask.bit_count()
+        if ell <= b <= n-ell:
+            layers[b].append(mask)
+    ranks = sorted(layers)
+    products = {(b, c): sum(rank.gram(n, b, c, (s | t).bit_count(), ell)
+                           for s in layers[b] for t in layers[c])
+                for b in ranks for c in ranks}
+    reduced = {key: Fraction(val) for key, val in products.items()}
+    active = []
+    for i, b in enumerate(ranks):
+        pivot = reduced[b, b]
+        if pivot < 0:
+            raise ValueError("indefinite marked Gram matrix")
+        if not pivot:
+            continue
+        active.append(b)
+        for c in ranks[i+1:]:
+            for d in ranks[i+1:]:
+                reduced[c, d] -= reduced[c, b] * reduced[b, d] / pivot
+    return active, products
+
+
+def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False):
+    """Export rank-pair entropy and every harmonic Gram block on the selected ground."""
+    import mosek.fusion as mf
+
+    L = M - N - 2
+    ranks_in_model = range(3, N - 1)
+    index, rows, zeros = simplify(linear_rows)
+    with mf.Model(name) as model:
         x = model.variable("counts", len(index), mf.Domain.greaterThan(0.0))
         groups = defaultdict(list)
         for co, (lb, ub) in rows.items():
@@ -167,10 +203,17 @@ def export(path, lo, hi, fixed, objective=None, marked=None, parts=()):
             model.constraint(mf.Expr.mul(matrix, x), domain(rhs))
 
         dimensions = []
-        for ell in range(8):
-            ranks = [a for a in RANKS if ell <= a <= N - ell and rank.F(a) not in zeros]
-            dimensions.append(len(ranks))
-            block = model.variable(f"G{ell}", mf.Domain.inPSDCone(len(ranks)))
+        for ell in range(N // 2 + 1):
+            ranks = [a for a in ranks_in_model if ell <= a <= N - ell and rank.F(a) not in zeros]
+            marked_ranks, known_products = marked_basis(N, ell, mark_masks)
+            dimension = len(ranks) + len(marked_ranks)
+            dimensions.append(dimension)
+            if dimension == 0:
+                continue
+            if scalar_psd and dimension == 1:
+                block = model.variable(f"G{ell}", [1, 1], mf.Domain.greaterThan(0.0))
+            else:
+                block = model.variable(f"G{ell}", mf.Domain.inPSDCone(dimension))
             scales = {a: sqrt(rank.gram(N, a, a, a, ell)) for a in ranks}
             for i, a in enumerate(ranks):
                 for j, b in enumerate(ranks[:i+1]):
@@ -181,17 +224,30 @@ def export(path, lo, hi, fixed, objective=None, marked=None, parts=()):
                                                  sparse_expr(x, index, terms)),
                                      mf.Domain.equalsTo(0.0))
 
+            # Append independent vectors for the marked ranks. Their mutual inner
+            # products are constants, and the cross terms count actual partners W.
+            for i, b in enumerate(marked_ranks, start=len(ranks)):
+                norm = sqrt(rank.gram(N, b, b, b, ell))
+                for j, a in enumerate(ranks):
+                    terms = [(rank.W(a, b, u), rank.gram(N, a, b, u, ell) / (norm * scales[a] * L))
+                             for u in extension.union_sizes(N, a, b)]
+                    model.constraint(mf.Expr.sub(block.index(i, j), sparse_expr(x, index, terms)),
+                                     mf.Domain.equalsTo(0.0))
+                for j, c in enumerate(marked_ranks[:i-len(ranks)+1], start=len(ranks)):
+                    inner = known_products[b, c]
+                    other = sqrt(rank.gram(N, c, c, c, ell))
+                    model.constraint(block.index(i, j), mf.Domain.equalsTo(inner / (L * norm * other)))
         # The first two EXP coordinates are N_u/L and Y_u/L^2, respectively.
         # The third is -t_u, giving t_u >= (Y_u/L^2) log((Y_u/L^2)/(N_u/L)).
         # An identically zero numerator contributes zero to relative entropy.
         exps = []
-        for u in range(3, 16):
-            numerator = [(rank.k(a, b, u), 1 / L**2) for a in RANKS for b in RANKS
+        for u in range(3, N + 1):
+            numerator = [(rank.k(a, b, u), 1 / L**2) for a in ranks_in_model for b in ranks_in_model
                          if u in extension.union_sizes(N, a, b)]
             if not any(key in index for key, _ in numerator):
                 continue
             denominator = [(rank.S(u), 1 / L)]
-            if u in RANKS:
+            if u in ranks_in_model:
                 denominator.append((rank.F(u), 1 / L))
             z = model.variable(f"epigraph{u}", 1, mf.Domain.unbounded())
             model.constraint(mf.Expr.vstack(sparse_expr(x, index, denominator),
@@ -204,10 +260,10 @@ def export(path, lo, hi, fixed, objective=None, marked=None, parts=()):
             a, sign = objective
             model.objective(mf.ObjectiveSense.Minimize, sparse_expr(x, index, [(rank.F(a), sign)]))
         model.writeTask(str(path))
-    return {"members": M, "four_sets": [lo, hi], "fixed_residual": fixed, "fixed_marked": marked or {}, "star_orbits": list(parts),
-            "linear_count_variables": len(index), "zero_variables_removed": len(zeros),
+    return {"linear_count_variables": len(index), "zero_variables_removed": len(zeros),
             "linear_rows": sum(map(len, groups.values())), "psd_dimensions": dimensions,
             "exponential_cones": len(exps), "objective": objective}
+
 
 
 if __name__ == "__main__":

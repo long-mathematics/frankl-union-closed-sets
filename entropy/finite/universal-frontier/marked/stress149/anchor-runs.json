@@ -1,0 +1,678 @@
+{
+  "cases": [
+    {
+      "anchor": 61440,
+      "absent": [],
+      "build": {
+        "linear_count_variables": 770,
+        "zero_variables_removed": 707,
+        "linear_rows": 5703,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "24e10e2fea6e823a97f065c88285cbf070553107d36739ed42bb68eeee73a4c3",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.optimal",
+          "problem_status": "prosta.prim_and_dual_feas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 0.0,
+            "primal_psd_variable_violation": 1.8382574019007391e-16,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 4.81032556492245e-11,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 8.84191074831938e-10,
+            "dual_psd_variable_violation": 1.220579193272897e-12,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "a61440.cbf",
+          "sha256": "24e10e2fea6e823a97f065c88285cbf070553107d36739ed42bb68eeee73a4c3",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "optimal",
+          "objective": 0.0,
+          "elapsed_seconds": 0.337,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "a61440.cbf",
+          "sha256": "24e10e2fea6e823a97f065c88285cbf070553107d36739ed42bb68eeee73a4c3",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.unknown",
+          "problem_status": "prosta.unknown",
+          "termination": "rescode.trm_stall",
+          "elapsed_seconds": 0.722,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 57348,
+      "absent": [],
+      "build": {
+        "linear_count_variables": 847,
+        "zero_variables_removed": 708,
+        "linear_rows": 5943,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "004eabc049eec4362583a43f62b9dff6b76d0fb46efcf1c4faf487dace5801a7",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.prim_infeas_cer",
+          "problem_status": "prosta.prim_infeas",
+          "termination": "rescode.trm_stall",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 2.134023123672464e-16,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 0.0007950956685220929,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 4.636428374161909e-09,
+            "dual_psd_variable_violation": 1.4566126083082054e-13,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "a57348.cbf",
+          "sha256": "004eabc049eec4362583a43f62b9dff6b76d0fb46efcf1c4faf487dace5801a7",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "infeasible",
+          "elapsed_seconds": 0.416,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "a57348.cbf",
+          "sha256": "004eabc049eec4362583a43f62b9dff6b76d0fb46efcf1c4faf487dace5801a7",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.unknown",
+          "problem_status": "prosta.unknown",
+          "termination": "rescode.trm_stall",
+          "elapsed_seconds": 0.234,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 49164,
+      "absent": [],
+      "build": {
+        "linear_count_variables": 786,
+        "zero_variables_removed": 707,
+        "linear_rows": 5764,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "8529a5b93db8d050532f1d39bf855d1b4eb57fd9864bf0ebf82053998fdae78f",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.optimal",
+          "problem_status": "prosta.prim_and_dual_feas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 0.0,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": -6.752923417112507e-11,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 4.377960917937799e-10,
+            "dual_psd_variable_violation": 4.227729277772596e-13,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "a49164.cbf",
+          "sha256": "8529a5b93db8d050532f1d39bf855d1b4eb57fd9864bf0ebf82053998fdae78f",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "numerical",
+          "elapsed_seconds": 0.19,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "a49164.cbf",
+          "sha256": "8529a5b93db8d050532f1d39bf855d1b4eb57fd9864bf0ebf82053998fdae78f",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.unknown",
+          "problem_status": "prosta.unknown",
+          "termination": "rescode.trm_stall",
+          "elapsed_seconds": 0.791,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 49157,
+      "absent": [],
+      "build": {
+        "linear_count_variables": 696,
+        "zero_variables_removed": 710,
+        "linear_rows": 5549,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "727f840bf7d9c5cc17c380f59bc2971261951aeb43409f1a8214405e78bc1497",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.prim_infeas_cer",
+          "problem_status": "prosta.prim_infeas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 1.4502661553269972e-36,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 0.21651082736359734,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 1.5185075419310579e-13,
+            "dual_psd_variable_violation": 3.907985046680551e-14,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "a49157.cbf",
+          "sha256": "727f840bf7d9c5cc17c380f59bc2971261951aeb43409f1a8214405e78bc1497",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "numerical",
+          "elapsed_seconds": 0.127,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "a49157.cbf",
+          "sha256": "727f840bf7d9c5cc17c380f59bc2971261951aeb43409f1a8214405e78bc1497",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.unknown",
+          "problem_status": "prosta.unknown",
+          "termination": "rescode.trm_stall",
+          "elapsed_seconds": 0.26,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 32781,
+      "absent": [],
+      "build": {
+        "linear_count_variables": 708,
+        "zero_variables_removed": 708,
+        "linear_rows": 5585,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "5afc2f118c31c3969aea5f3cd46400dcd35a2b8d2573b42a5196bdc107e6636a",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.prim_infeas_cer",
+          "problem_status": "prosta.prim_infeas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 4.8149789353636406e-29,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 0.13564602080791371,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 7.047140648808181e-14,
+            "dual_psd_variable_violation": 2.1316282072803006e-14,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "a32781.cbf",
+          "sha256": "5afc2f118c31c3969aea5f3cd46400dcd35a2b8d2573b42a5196bdc107e6636a",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "infeasible",
+          "elapsed_seconds": 0.24,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "a32781.cbf",
+          "sha256": "5afc2f118c31c3969aea5f3cd46400dcd35a2b8d2573b42a5196bdc107e6636a",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.prim_infeas_cer",
+          "problem_status": "prosta.prim_infeas",
+          "termination": "rescode.ok",
+          "elapsed_seconds": 0.454,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 61440,
+      "absent": [
+        57348,
+        49157,
+        32781
+      ],
+      "build": {
+        "linear_count_variables": 757,
+        "zero_variables_removed": 720,
+        "linear_rows": 5687,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.optimal",
+          "problem_status": "prosta.prim_and_dual_feas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 0.0,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 6.233863935913765e-11,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 1.99322656667382e-09,
+            "dual_psd_variable_violation": 2.566391543723512e-12,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "x61440.cbf",
+          "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "numerical",
+          "elapsed_seconds": 0.112,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "x61440.cbf",
+          "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.unknown",
+          "problem_status": "prosta.unknown",
+          "termination": "rescode.trm_stall",
+          "elapsed_seconds": 0.257,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "anchor": 49164,
+      "absent": [
+        57348,
+        49157,
+        32781
+      ],
+      "build": {
+        "linear_count_variables": 769,
+        "zero_variables_removed": 724,
+        "linear_rows": 5738,
+        "psd_dimensions": [
+          12,
+          14,
+          13,
+          11,
+          10,
+          7,
+          5,
+          3,
+          1
+        ],
+        "exponential_cones": 13,
+        "objective": null
+      },
+      "solves": [
+        {
+          "sha256": "e20935005eb853b9458ca3690096d16f20e12690eda532a022a0151d3e3b1503",
+          "solver": "mosek",
+          "version": "12.0.1",
+          "threads": 1,
+          "seconds_limit": 8,
+          "solve_form": "primal",
+          "presolve": "off",
+          "status": "solsta.optimal",
+          "problem_status": "prosta.prim_and_dual_feas",
+          "termination": "rescode.ok",
+          "solution_info": {
+            "primal_objective": 0.0,
+            "primal_constraint_violation": 0.0,
+            "primal_variable_violation": 0.0,
+            "primal_psd_variable_violation": 0.0,
+            "primal_cone_violation": 0.0,
+            "primal_integrality_violation": 0.0,
+            "dual_objective": 1.2085587585888275e-12,
+            "dual_constraint_violation": 0.0,
+            "dual_variable_violation": 2.7171396019714666e-10,
+            "dual_psd_variable_violation": 5.542233338928781e-13,
+            "dual_cone_violation": 0.0
+          }
+        },
+        {
+          "input": "x49164.cbf",
+          "sha256": "e20935005eb853b9458ca3690096d16f20e12690eda532a022a0151d3e3b1503",
+          "solver": "copt",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "8.0.7",
+          "status": "optimal",
+          "objective": 0.0,
+          "elapsed_seconds": 0.355,
+          "cpu_affinity": [
+            2
+          ]
+        },
+        {
+          "input": "x49164.cbf",
+          "sha256": "e20935005eb853b9458ca3690096d16f20e12690eda532a022a0151d3e3b1503",
+          "solver": "mosek",
+          "threads": 1,
+          "seconds_limit": 12,
+          "version": "12.0.1",
+          "status": "solsta.optimal",
+          "problem_status": "prosta.prim_and_dual_feas",
+          "termination": "rescode.trm_stall",
+          "objective": 0.0,
+          "dual_objective": 1.2725298415006137e-06,
+          "elapsed_seconds": 0.97,
+          "cpu_affinity": [
+            2
+          ]
+        }
+      ]
+    }
+  ],
+  "additional_copt_trials_on_isolated_anchor": [
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "Presolve": 0
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "Dualize": 0
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "Dualize": 1
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "Presolve": 0,
+        "Dualize": 0
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "Presolve": 0,
+        "Dualize": 1
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "BarHomogeneous": 0
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "solver": "copt",
+      "version": "8.0.7",
+      "settings": {
+        "BarHomogeneous": 1
+      },
+      "threads": 1,
+      "seconds_limit": 5,
+      "sha256": "3c1bb5041bf58c86d91820dbe8b3792c9896ac8a685a38e8a86737fbe50201c8",
+      "status": "numerical"
+    },
+    {
+      "input": "obj5.cbf",
+      "sha256": "c490df098c2ad8bcd44009a7e33bd366eccac46acca2b19967c3cb8135edf75d",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 8,
+      "version": "8.0.7",
+      "status": "imprecise",
+      "elapsed_seconds": 0.328,
+      "cpu_affinity": [
+        2
+      ],
+      "objective_rank": 5
+    },
+    {
+      "input": "obj6.cbf",
+      "sha256": "fdd3ee11489eed5b7d32a75820ed093d54761b07ce7888e9aab77219ecc4ecde",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 8,
+      "version": "8.0.7",
+      "status": "imprecise",
+      "elapsed_seconds": 0.351,
+      "cpu_affinity": [
+        2
+      ],
+      "objective_rank": 6
+    },
+    {
+      "input": "obj7.cbf",
+      "sha256": "488d1a4cb4218ba2660a6750b628ae360dce6397950f80733f1777e9fec96267",
+      "solver": "copt",
+      "threads": 1,
+      "seconds_limit": 8,
+      "version": "8.0.7",
+      "status": "imprecise",
+      "elapsed_seconds": 0.349,
+      "cpu_affinity": [
+        2
+      ],
+      "objective_rank": 7
+    }
+  ]
+}
