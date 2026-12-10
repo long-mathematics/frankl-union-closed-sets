@@ -17,7 +17,7 @@ def read_runs(path):
     return json.loads(gzip.decompress(path.read_bytes()))
 
 
-def verify_record(row, n, m, path=None):
+def verify_record(row, n, m, path=None, *, both_engines=True):
     orders = list(partitions(n, n-3))
     # In a triple-free normalized minimum the smallest nonempty rank is four.
     capacity = 1 + sum(comb(7, a) for a in range(4, 8))
@@ -36,14 +36,14 @@ def verify_record(row, n, m, path=None):
                 if (s["solver"], s["status"]) == ("copt", "infeasible") or
                 (s["solver"], s["status"], s.get("problem_status")) ==
                 ("mosek", "solsta.prim_infeas_cer", "prosta.prim_infeas")}
-    if decisive != {"copt","mosek"}:
-        raise ValueError("Both engines must explicitly report infeasibility")
+    if not decisive or (both_engines and decisive != {"copt","mosek"}):
+        raise ValueError("Missing a required explicit infeasibility verdict")
     if path is not None:
         metadata = mixture(path, indices, n=n, m=m)
         if metadata != row["build"] or sha256(path.read_bytes()).hexdigest() not in digests:
             raise ValueError(f"Solver-input rebuild mismatch at {(n,m)}")
     print(f"{n} points, {m} members: {len(orders)-len(indices)} large-star exclusions, "
-          f"both solvers exclude the other {len(indices)} orders in one model.")
+          f"{', '.join(sorted(decisive))} excluded the other {len(indices)} orders in one model.")
 
 
 def verify(rebuild=False):

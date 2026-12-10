@@ -183,12 +183,12 @@ def mixture_layers(n, ell, mixture):
     return independent_layers(ranks, totals), known
 
 
-def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=()):
+def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=(), mark_moments=None):
     """Export rank-pair entropy and every harmonic Gram block on the selected ground."""
     import mosek.fusion as mf
 
-    if mark_mixture and mark_masks:
-        raise ValueError("Choose fixed marks or a mixture of marked orders")
+    if sum((bool(mark_mixture), bool(mark_masks), mark_moments is not None)) > 1:
+        raise ValueError("Choose one representation of the marked Gram matrix")
     L = M - N - 2
     ranks_in_model = range(3, N - 1)
     index, rows, zeros = simplify(linear_rows)
@@ -220,7 +220,9 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
         dimensions = []
         for ell in range(N // 2 + 1):
             ranks = [a for a in ranks_in_model if ell <= a <= N - ell and rank.F(a) not in zeros]
-            if mark_mixture:
+            if mark_moments is not None:
+                marked_ranks, variable_products = mark_moments(ell)
+            elif mark_mixture:
                 marked_ranks, variable_products = mixture_layers(N, ell, mark_mixture)
             else:
                 marked_ranks, known_products = marked_basis(N, ell, mark_masks)
@@ -253,9 +255,9 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                                      mf.Domain.equalsTo(0.0))
                 for j, c in enumerate(marked_ranks[:i-len(ranks)+1], start=len(ranks)):
                     other = sqrt(rank.gram(N, c, c, c, ell))
-                    if mark_mixture:
-                        # Exactly one selector equals 1 for an actual order. Each
-                        # mark-layer product therefore equals this linear expression.
+                    if mark_mixture or mark_moments is not None:
+                        # Each supplied linear form equals the marked inner product
+                        # on an actual family, using selectors or product moments.
                         terms = [(selector, products.get((b, c), 0) / (L * norm * other))
                                  for selector, products in variable_products]
                         entry = mf.Expr.sub(block.index(i, j), sparse_expr(x, index, terms))

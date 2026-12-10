@@ -177,7 +177,11 @@ def cube_rows(n, m, r):
 
 def rows(n, m, r):
     if (
-        not (n == 16 and m in (143, 145, 147, 149) or 17 <= n <= 20 and m in (141, 143))
+        not (
+            n == 16 and m in (143, 145, 147, 149)
+            or 17 <= n <= 20 and m in (141, 143, 145, 147, 149)
+            or n == 21 and m == 149
+        )
         or not 8 <= r <= n - 3
     ):
         raise ValueError("Outside the verified scope")

@@ -63,4 +63,4 @@ Q_{bn}=s_b,\quad
 \sum_c Q_{bc}=(n+1)s_b,\quad
 s_n=1,\quad \sum_b s_b=n+1 .
 $$
-For one order take $Q=ss^\mathsf T$; averaging proves each condition for mixtures. Substituting the table then supplies the entire marked block in the Gram theorem, using $O(n^2)$ moment variables. Additional valid relations can link these variables to residual-to-marked counts. The 18-point input in this directory uses explicit selectors, which impose the exact realizable first and second moments for its list of orders.
+For one order take $Q=ss^\mathsf T$; averaging proves each condition for mixtures. Substituting the table then supplies the entire marked block in the Gram theorem, using $O(n^2)$ moment variables. Additional valid relations can link these variables to residual-to-marked counts. The 18-point input in this directory uses explicit selectors, which impose the exact realizable first and second moments for its list of orders. The [order-free moment implementation and numerical comparison](../order-moments/README.md) also exclude all three 141-member triple-free cases.
