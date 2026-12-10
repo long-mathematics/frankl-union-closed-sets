@@ -1,6 +1,6 @@
-# A feasible fixed four-set count at 149 members
+# Testing four-set counts at 149 members
 
-**Both MOSEK 12.0.1 and COPT 8.0.7 found feasible aggregate counts with exactly 24 four-sets.** The test fixes 16 points, 149 members, zero triples, and the compressed column order consisting of two two-point stars and twelve singletons. This is partition 224. The numerical result identifies a specific obstruction to reaching the universal bound of 151 with this relaxation. Whether these aggregate counts can arise from an actual family remains open. [Earlier test of the same order](../mixed.md) · [Solver records](runs.json)
+**The 149-member, zero-triple case with two two-point stars and twelve isolated points is excluded on sixteen points.** This is partition 224. Seven integer certificates cover every possible number of four-sets. A separate numerical calculation fixes two actual four-sets and their union. The experiments below record why the earlier relaxation admitted feasible aggregate counts with exactly 24 four-sets in both MOSEK 12.0.1 and COPT 8.0.7. [Integer certificates](union-counts/README.md) · [Two-anchor exclusion](pair-anchor/README.md) · [Earlier model](../mixed.md) · [Original solver records](runs.json)
 
 Of the 149 rows, one is empty and 17 are marked. The marked ranks are 14 twice, 15 fourteen times, and 16 once. Thus the residual size is 131, and every four-set is residual. Let $q=F_4$. For every residual rank $a$ the count of ordered pairs whose second member is a four-set gives
 $$
