@@ -55,23 +55,23 @@ Remove $U$ and all $S_i$ to obtain $\mathcal E$. An undominated prefix coordinat
 ## Union closure with a quadratic number of rows per mask
 
 There is one binary $x_A$ for every subset $A\subseteq U$. For each nonempty $C$ and $i\in C$ introduce $0\le z_{C,i}\le1$ and impose
-$$
- z_{C,i}\ge x_C,\qquad z_{C,i}\ge z_{C\setminus\{j\},i}\quad(j\in C\setminus\{i\}).
-$$
+```math
+z_{C,i}\ge x_C,\qquad z_{C,i}\ge z_{C\setminus\{j\},i}\quad(j\in C\setminus\{i\}).
+```
 A selected subset of $C$ containing $i$ forces $z_{C,i}=1$ by induction. At depth zero add
-$$
- \sum_{i\in C}z_{C,i}\le |C|-1+x_C.
-$$
+```math
+\sum_{i\in C}z_{C,i}\le |C|-1+x_C.
+```
 If selected subsets cover a nonempty $C$, then $x_C=1$. In particular this applies to every pairwise union. Conversely, for any union-closed family, take $z_{C,i}$ to be one exactly when some selected subset of $C$ contains $i$. If $C$ is absent, the union of its selected subsets must miss some element, so the inequalities hold. The empty union imposes no condition.
 
 At positive cut depth replace the last inequality by
-$$
- p_{C,i}\ge0,\qquad \sum_{i\in C}p_{C,i}=1-x_C,\qquad p_{C,i}+z_{C,i}\le1.
-$$
+```math
+p_{C,i}\ge0,\qquad \sum_{i\in C}p_{C,i}=1-x_C,\qquad p_{C,i}+z_{C,i}\le1.
+```
 The variables $p$ can put unit mass on a missing element whenever $C$ is absent. For every nonempty $D\subseteq C$ of size at most the cut depth add
-$$
- x_{C\setminus D}\le x_C+\sum_{i\in D}p_{C,i}.
-$$
+```math
+x_{C\setminus D}\le x_C+\sum_{i\in D}p_{C,i}.
+```
 These inequalities hold for the witness just described. At depth one, summing two such inequalities and using the mass bound gives $x_{C-i}+x_{C-j}\le1+x_C$ for $i\ne j$. At depth $n$ the same argument covers arbitrary pairs with union $C$. The auxiliary variables can stay continuous.
 
 When the cap is below half, singletons and doubletons are forbidden. For a singleton, adjoining it injects the rows omitting its element into the rows containing it. For a doubleton, adjoining it injects rows missing both elements into rows containing both. In either case some frequency reaches half.
@@ -82,10 +82,10 @@ Following the empty-set-free convention in [Chenxiao Tian, *Frankl's Conjecture 
 
 For a cap $H$, introduce a nonnegative continuous variable $d_A$ for every subset of $U$ and impose
 
-$$
+```math
 d_{\varnothing}=0,\qquad
 d_A\ge d_{A\setminus\{i\}}+x_A\quad(i\in A),\qquad d_U\le H.
-$$
+```
 
 Along any path from the empty set to $U$ that adds one element at a time, $d_U$ bounds the number of selected nonempty sets visited. Every strict chain extends to such a path. Conversely, take $d_A$ to be the largest number visited on a path ending at $A$. These values satisfy every inequality whenever the height is at most $H$. The formulation is therefore exact for binary selections. It adds $2^n$ continuous variables and $n2^{n-1}+2$ constraints.
 
@@ -99,11 +99,11 @@ With `minimal=true`, write $m=2t+1$. The following are necessary conditions.
 
 1. At least three elements have degree $t$. For any two elements, remove one inclusion-minimal row containing each. Each removed row cannot be a union of two other rows, since one would have to contain the specified element. Removing the one or two distinct rows preserves union closure. By minimality the remaining family has some frequency at least $t$. Neither of the two specified elements can retain frequency $t$, so a third element already had frequency $t$.
 2. For every $i$, the rows omitting $i$ have some element present in at least half of them. This follows by minimality, since there are at least $t+1$ such rows and hence a nonempty member.
-3. In direction $i$, let $r_i$ count all pairs $A,A\cup\{i\}$ with $i\notin A$ in the family, and let $r_i^E$ count those with both endpoints in $\mathcal E$. The [projection argument](../height.md) gives $r_i\ge3$ and $2r_i^E\ge r_i-1$. In particular every direction has a [residual edge](residual_edges.md).
+3. In direction $i$, let $r_i$ count all pairs $`A,A\cup\{i\}`$ with $i\notin A$ in the family, and let $r_i^E$ count those with both endpoints in $\mathcal E$. The [projection argument](../height.md) gives $r_i\ge3$ and $2r_i^E\ge r_i-1$. In particular every direction has a [residual edge](residual_edges.md).
 
 Binary selectors implement conditions 1 and 2. For condition 3 the model marks $S_i$ by one unit of continuous mass distributed among selected rows omitting $i$. For every other element $j$, the mass on rows containing $j$ must be at least $z_{U-i,j}$. Hence every row receiving positive mass must contain every element occurring anywhere among the rows omitting $i$. This forces just $S_i$. The nonnegative residual variables $e_A$ equal the selected rows after subtracting these masses and the top.
 
-For $B=A\cup\{i\}$ with $i\notin A$, use nonnegative continuous variables $u_{i,A}$ and $v_{i,A}$ with
+For $`B=A\cup\{i\}`$ with $i\notin A$, use nonnegative continuous variables $u_{i,A}$ and $v_{i,A}$ with
 
 $$
 x_A+x_B-1\le u_{i,A}\le\min(x_A,x_B),\qquad

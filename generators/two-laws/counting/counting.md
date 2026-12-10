@@ -4,7 +4,7 @@ Let $\mathcal E$ be any finite nonempty family of nonempty generators on $V=\big
 
 The following conclusions are proved below.
 
-* Suppose each generator has at most $k$ points, $k\ge2$. For each $v$ form the family of exteriors $e\setminus\{v\}$ of generators through $v$. If each such family has transversal number at least $(2^{k-1}-1)/(k-1)$, then $\sum_v f_v\ge m|V|/2$. An empty exterior gives transversal number $+\infty$. This result allows arbitrary intersections. A weighted version is given below.
+* Suppose each generator has at most $k$ points, $k\ge2$. For each $v$ form the family of exteriors $`e\setminus\{v\}`$ of generators through $v$. If each such family has transversal number at least $(2^{k-1}-1)/(k-1)$, then $\sum_v f_v\ge m|V|/2$. An empty exterior gives transversal number $+\infty$. This result allows arbitrary intersections. A weighted version is given below.
 * Suppose distinct generators meet in at most one point, all have size $k$, and every point belongs to exactly $d$ generators. Then $\sum_v f_v\ge m|V|/2$ whenever $k\le8$ or $d\le3$. The proof for $k\le8$ involves 2,923 small integer comparisons. The argument for $d\le3$ works symbolically for every size.
 
 * Suppose distinct generators meet in at most one point and have at most six points each. Then some point belongs to at least half the unions. This allows arbitrary point degrees and unequal generator sizes. See Section 7.
@@ -17,10 +17,10 @@ These are sufficient conditions. No necessity or unrestricted conclusion is asse
 
 For $A\in\mathcal F$ put
 
-$$
- L(A)=\{v\notin A:A+v\notin\mathcal F\},\qquad
+```math
+L(A)=\{v\notin A:A+v\notin\mathcal F\},\qquad
  M(A)=\{v\in A:A-v\notin\mathcal F\}.
-$$
+```
 
 Here $+v$ and $-v$ denote adjoining and deleting $v$. Write $L_v,M_v$ for the numbers of rows with $v\in L(A),M(A)$ respectively, and $L=\sum_v L_v$, $M=\sum_v M_v$. Each allowed single addition pairs with its reverse removal. Thus
 
@@ -34,7 +34,7 @@ A set is in $\mathcal F$ exactly when each of its points is covered by a generat
 
 ## 2. Capacity of a target row
 
-For a fixed row $B$ write $D_B(w)$ for the intersection of all generators in $B$ covering $w$. Define $w\preceq u$ when $u\in D_B(w)$. This is a preorder, since any generator in $B$ covering $w$ must also cover all its successors. Identify equivalent points to get a partially ordered set. For a minimal equivalence class $C$, let $U_C$ consist of the points whose unique minimal predecessor class is $C$, counting the class itself. Write $U_C^*=U_C\setminus C$ if $|C|=1$, and $U_C^*=U_C$ otherwise. These sets are pairwise disjoint subsets of $M(B)$, since each of their members is required by a different point of $B$.
+For a fixed row $B$ write $D_B(w)$ for the intersection of all generators in $B$ covering $w$. Define $w\preceq u$ when $u\in D_B(w)$. This is a preorder, since any generator in $B$ covering $w$ must also cover all its successors. Identify equivalent points to get a partially ordered set. For a minimal equivalence class $C$, let $U_C$ consist of the points whose unique minimal predecessor class is $C$, counting the class itself. Write $`U_C^*=U_C\setminus C`$ if $`|C|=1`$, and $`U_C^*=U_C`$ otherwise. These sets are pairwise disjoint subsets of $M(B)$, since each of their members is required by a different point of $B$.
 
 For an incoming $(A,v,E)$ as above, $E\subseteq D_B(v)$ and $E$ contains all predecessors of its points. Indeed, a predecessor in $A=B\setminus E$ would lack a supporting generator in $A$. It follows that the class $C$ of $v$ is minimal, and
 
@@ -62,24 +62,24 @@ Choosing one point other than $v$ from every minimal residual gives a transversa
 
 For $w_v\ge0$, write $w(S)=\sum_{v\in S}w_v$ and define for $v\in T$, $|T|\ge2$,
 
-$$
- \beta(v,T)=\min_{\varnothing\ne W\subseteq T\setminus\{v\}}\frac{w(W)}{2^{|W|}-1}.
-$$
+```math
+\beta(v,T)=\min_{\varnothing\ne W\subseteq T\setminus\{v\}}\frac{w(W)}{2^{|W|}-1}.
+```
 
-Give each incoming triple weight $\beta(v,D_B(v))$. The total for a fixed $C$ is at most $w(U_C^*)$. For $b=1$ this follows by taking $W=U_C\setminus\{v\}$. For $b\ge3$ the same choice gives
+Give each incoming triple weight $\beta(v,D_B(v))$. The total for a fixed $C$ is at most $w(U_C^*)$. For $b=1$ this follows by taking $`W=U_C\setminus\{v\}`$. For $b\ge3$ the same choice gives
 
 $$
  2^{s-b}\sum_{v\in C}\beta(v,D_B(v))
  \le \frac{2^{s-b}b}{2^{s-1}-1}w(U_C)\le w(U_C).
 $$
 
-For $b=2$ the sum of the two $\beta$ values is at most both $w(C)$ and $(2w(U_C)-w(C))/(2^{s-1}-1)$ by using $C\setminus\{v\}$ and $U_C\setminus\{v\}$. The smaller bound is at most $w(U_C)/2^{s-2}$.
+For $b=2$ the sum of the two $\beta$ values is at most both $w(C)$ and $(2w(U_C)-w(C))/(2^{s-1}-1)$ by using $`C\setminus\{v\}`$ and $`U_C\setminus\{v\}`$. The smaller bound is at most $w(U_C)/2^{s-2}$.
 
 For each $v$ with no singleton generator, let $H$ range over inclusion-minimal transversals of its exteriors. A sufficient condition for Frankl's conclusion is that a nonzero $w\ge0$ satisfy
 
-$$
- w_v\le\min_H\sum_{p\in H}\ \min_{e\ni v,\ e\cap H=\{p\}}\beta(v,e).
-$$
+```math
+w_v\le\min_H\sum_{p\in H}\ \min_{e\ni v,\ e\cap H=\{p\}}\beta(v,e).
+```
 
 A point with a singleton generator already satisfies the conjecture. To see the condition, for $v\in L(A)$ choose an inclusion-minimal transversal $H$ disjoint from $A$. For each $p\in H$ there is a generator through $v$ meeting $H$ only at $p$. Its residual contains a minimal residual $E_p$ which must still meet $H$ exactly at $p$. These $E_p$ are distinct. Every generator realizing $E_p$ contains $D_{A\cup E_p}(v)$ and meets $H$ exactly at $p$. Monotonicity of $\beta$ under enlarging $T$ gives the bound. Summing yields $\sum_v w_v M_v\ge\sum_v w_v L_v$.
 
@@ -269,10 +269,10 @@ Each nonfull row contributes $k-3b+2i+\sum_{u\in J} H_u$. The correction from in
 
 For $r\ge1$ set $R=2^{r-1}$. If $u\in U_C\setminus C$ then the number $x$ of omitted subsets $J$ containing $u$ satisfies $0\le x\le R$. Define
 
-$$
- \eta_r=\min\left\{\frac{4(k-1)-p}{R}-2,\quad
+```math
+\eta_r=\min\left\{\frac{4(k-1)-p}{R}-2,\quad
  2\sqrt{\frac{2(k-1)}R}-\frac1R-2\right\}.
-$$
+```
 
 Then
 

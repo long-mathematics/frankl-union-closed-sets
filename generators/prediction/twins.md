@@ -28,7 +28,7 @@ These events are disjoint. Each precludes ambiguity, since omitting $e$ would le
 
 Inspect the future positions of each preceding listed star in independent random order, stopping at the first selection. A star with $s$ future positions contributes probability $(1-x)^a x$ for $a$ failures followed by a selection, $0\le a<s$. The probabilities are used without normalization, so they include the requirement that the star succeed.
 
-For the $j$th term there are $m=v+j-1$ known positive indicators among the neighbors of $e$. Some stars contain a **mixed group** of known signs. An initially covered star contributes the pair $(p,z)=(r,D-l-r)$ if both entries are positive. Each successfully inspected star contributes $(1,D-s+a)$ when the second entry is positive.
+For the $`j`$ th term there are $m=v+j-1$ known positive indicators among the neighbors of $e$. Some stars contain a **mixed group** of known signs. An initially covered star contributes the pair $(p,z)=(r,D-l-r)$ if both entries are positive. Each successfully inspected star contributes $(1,D-s+a)$ when the second entry is positive.
 
 Given the counts, the positions of the known signs are exchangeable within each star and independently permutable between stars. This follows from invariance of the random order and independent selection under separate relabelings of the stars. The extra inspection order is independent and has the same invariance. Consequently, conditional on the identities of the $p+z$ known positions in a mixed group, its positive positions are a uniform $p$-subset. These assignments are independent across groups. All unexposed selection bits remain independent Bernoulli variables. This counting argument averages over the orders and signs within each local state.
 
@@ -54,11 +54,11 @@ exterior points free of those positives. This choice can be made before revealin
 
 Label the groups by $i$, with counts $(p_i,z_i)$. For each chosen point $y$, let $T_y$ record which retained groups have a known position meeting $y$. Two members of the same group meet at their common point on $e$, so at most one can meet $y$. Each member meets $f$ at most once. Hence
 
-$$
+```math
 |T_y|\le D,\qquad \#\{y:i\in T_y\}\le p_i+z_i.
-$$
+```
 
-For an upper bound on coverage, replace unretained known zeros at these points by fresh independent Bernoulli variables. The $D-|T_y|$ remaining positions per point are now independent trials, disjoint across points. For any subset $S$ of the $h$ points write $n_i(S)=\#\{y\in S:i\in T_y\}$. The chance that $S$ is entirely uncovered in this enlarged model is
+For an upper bound on coverage, replace unretained known zeros at these points by fresh independent Bernoulli variables. The $D-|T_y|$ remaining positions per point are now independent trials, disjoint across points. For any subset $S$ of the $h$ points write $`n_i(S)=\#\{y\in S:i\in T_y\}`$. The chance that $S$ is entirely uncovered in this enlarged model is
 
 $$
 (1-x)^{D|S|-\sum_i n_i(S)}

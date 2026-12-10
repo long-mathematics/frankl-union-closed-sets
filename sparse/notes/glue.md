@@ -8,10 +8,10 @@ Let $X$ be uniform on a nontrivial finite union-closed family $F$ containing
 the empty set, and let $\alpha=\max_i\Pr(i\in X)$. Write $C$ for the points
 where this maximum is attained. A downset $D\subseteq F$ means a downset in
 the inclusion order of $F$. For each nonempty proper downset put
-$$
- u_D=\Pr(X\in D),\qquad
+```math
+u_D=\Pr(X\in D),\qquad
  v_{D,k}=\Pr(k\in X\mid X\in D)-\alpha\quad(k\in C).
-$$
+```
 
 **Proposition.** If the convex hull of the vectors $v_D$ meets the closed
 nonnegative orthant, then some nontrivial finite union-closed family has
@@ -19,9 +19,9 @@ maximum frequency strictly below $\alpha$.
 
 In particular, if $F$ attains the infimum of maximum frequencies, there is a
 probability vector $w$ on $C$ such that
-$$
- \mathbb E\left[\sum_{k\in X\cap C}w_k\ \middle|\ X\in D\right]<\alpha
-$$
+```math
+\mathbb E\left[\sum_{k\in X\cap C}w_k\ \middle|\ X\in D\right]<\alpha
+```
 for every nonempty proper downset. This follows by strict separation of a
 compact convex set and a disjoint closed convex cone. The weights can even
 be chosen strictly positive, by a small perturbation because there are only
@@ -37,20 +37,20 @@ towards each simplex vertex gives $(Ka)_i\ge a^TKa$.
 
 Use independent copies of $X$ indexed by a cyclic group, with the group
 order chosen below. For a large integer $s$, put
-$$
- t_D=\left\lceil\frac{s}{-\log u_D}\right\rceil,\qquad
+```math
+t_D=\left\lceil\frac{s}{-\log u_D}\right\rceil,\qquad
  L=s^3e^{-s},\qquad
  m_{D,i}=\left\lfloor\frac{L\lambda_D a_i}{t_D u_D^{t_D}}\right\rfloor.
-$$
+```
 Thus $u_D e^{-s}<u_D^{t_D}\le e^{-s}$, $t_D=\Theta(s)$, and the number
 of patterns $\sum m_{D,i}$ is $O(s^2)$, with constants depending only on
 the fixed family. Each of the $m_{D,i}$ patterns of type $(D,i)$ uses one
 source at offset zero and $t_D$ other offsets. At every translate impose
 the constraint
-$$
- i\in X_{\rm source}\quad\Longrightarrow\quad
+```math
+i\in X_{\rm source}\quad\Longrightarrow\quad
  \text{some other row of this pattern lies outside }D .
-$$
+```
 This constraint is closed under unions because the complement of $D$ is
 upward closed. The all-empty and all-full tuples satisfy every constraint.
 
@@ -71,20 +71,20 @@ the possible shared copy their remaining tests are independent and
 deletion costs at most a constant factor depending only on $F$. There are
 polynomially many events. By the elementary two-term inclusion-exclusion
 bound, the covariance with $\mathbf1_B$ differs from the sum of covariances
-with individual violation indicators by $O(\operatorname{poly}(s)e^{-2s})$.
+with individual violation indicators by $`O(\mathop{\mathrm{poly}}\nolimits(s)e^{-2s})`$.
 
 For a given pattern, one translation sees our copy as source, $t_D$
 translations see it as an auxiliary, and the others contribute zero.
 Hence
-$$
- \begin{aligned}
- \operatorname{Cov}(I_k,\mathbf1_B)
+```math
+\begin{aligned}
+ \mathop{\mathrm{Cov}}\nolimits(I_k,\mathbf1_B)
  &=\sum_{D,i}m_{D,i}u_D^{t_D}\big[K_{ki}+\alpha t_D v_{D,k}\big]
-   +O(\operatorname{poly}(s)e^{-2s})\\
+   +O(\mathop{\mathrm{poly}}\nolimits(s)e^{-2s})\\[0pt]
  &=L(Ka)_k\sum_D\lambda_D/t_D
    +\alpha L\sum_D\lambda_D v_{D,k}+O(s e^{-s}).
  \end{aligned}
-$$
+```
 The first term is positive of order $s^2e^{-s}$, the second nonnegative.
 Thus conditioning on no violation strictly lowers all critical marginals.
 All other marginals stay strictly below $\alpha$, since $\Pr(B)=o(1)$ and

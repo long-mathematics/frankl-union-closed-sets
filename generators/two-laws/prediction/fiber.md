@@ -34,17 +34,17 @@ $$
 
 A generator is full if it is contained in $A$, near-full if it lacks one point. A leaf of a full generator is a point in it covered by no other full generator. Let $N_e$ indicate a near-full generator, and $T_e$ a full generator with exactly one leaf. For a uniform row and generator,
 
-$$
- 2Q\le (d/k)\,\mathbb E(N_e+T_e). \tag{5}
-$$
+```math
+2Q\le (d/k)\,\mathbb E(N_e+T_e). \tag{5}
+```
 
 An addable point has at least one near-full generator missing just that point. If it has only one, adding the point makes this generator full with exactly one leaf, since every previously present point had support already. This association is injective because the unique leaf identifies the addition. The factor $d/k$ is the number of generators divided by the number of points.
 
 For a full generator $e$ having $b>0$ leaves, let $r$ count its nonleaves that lie in no other full generator with a leaf. Set $u_e=r+b\mathbf{1}_{b>1}$ in this case and zero otherwise. Every counted nonleaf is nonremovable because deleting it would leave a leaf of $e$ unsupported. If $b>1$, deleting any leaf also leaves another unsupported. These counted points are disjoint across generators by definition, whence
 
-$$
- (d/k)\,\mathbb E u_e\le M. \tag{6}
-$$
+```math
+(d/k)\,\mathbb E u_e\le M. \tag{6}
+```
 
 ## Fiber data
 

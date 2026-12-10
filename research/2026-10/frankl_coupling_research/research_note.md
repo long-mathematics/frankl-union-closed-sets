@@ -14,17 +14,17 @@ Let E be a finite ground set. A nontrivial family means a nonempty family F of s
 
 For a probability law mu on 2^E, let Pi(mu,mu) denote the couplings with both marginals mu. All entropy in this note uses natural logarithms. Define
 
-\[
+```math
 \Gamma(\mu)=\max_{\pi\in\Pi(\mu,\mu)} H_\pi(X\cup Y)-H(\mu).
-\]
+```
 
 The maximum exists by compactness and continuity. The diagonal coupling Y=X shows that Gamma(mu) is nonnegative.
 
 A law is inclusion-increasing on its support F when
 
-\[
+```math
 A\subseteq B,\quad A,B\in F\quad\Longrightarrow\quad \mu(A)\le\mu(B).
-\]
+```
 
 This is monotonicity of individual atom masses, not stochastic monotonicity and not positive association.
 
@@ -37,15 +37,15 @@ For every probability law mu on a finite power set, the following are equivalent
 1. Gamma(mu)=0.
 2. Its support F is union-closed, and its atom masses are inclusion-increasing on F.
 3. For every A,B in 2^E,
-   \[
+   ```math
    \mu(A\cup B)^2\ge\mu(A)\mu(B).
-   \]
+   ```
 
 When these conditions hold, for every coupling and nu=Law(X union Y),
 
-\[
+```math
 H(\nu)+D(\nu\Vert\mu)\le H(\mu).
-\]
+```
 
 The only coupling attaining H(X union Y)=H(mu) is the diagonal coupling.
 
@@ -53,9 +53,9 @@ The only coupling attaining H(X union Y)=H(mu) is the diagonal coupling.
 
 First suppose A and B belong to the support but C=A union B does not. Put a=mu(A), b=mu(B), relabel so a>=b>0, and epsilon=b/2. Start from the diagonal coupling, subtract epsilon at (A,A) and (B,B), and add epsilon at (A,B) and (B,A). Both full set-valued marginals remain mu. The union law changes masses
 
-\[
+```math
 (a,b,0)\longmapsto(a-b/2,b/2,b)
-\]
+```
 
 at A,B,C.
 
@@ -63,19 +63,19 @@ Splitting the mass b into two equal halves increases entropy by b log 2. The fur
 
 Next suppose A is properly contained in B and a=mu(A)>mu(B)=b>0. The same diagonal perturbation, with
 
-\[
+```math
 0<\varepsilon<\min\{b,(a-b)/2\},
-\]
+```
 
 moves output mass epsilon from A to B. Its entropy derivative at zero is log(a/b)>0. Thus Gamma(mu)>0. These two arguments prove that (1) implies (2).
 
 Conversely assume (2). For every coupling, U=X union Y lies in F and mu(U)>=mu(X). Therefore
 
-\[
+```math
 H(\nu)+D(\nu\Vert\mu)
 =-\mathbb E\log\mu(U)
 \le-\mathbb E\log\mu(X)=H(\mu).
-\]
+```
 
 Nonnegativity of relative entropy and the diagonal coupling prove (1). If equality of entropies holds, D(nu||mu)=0, so nu=mu. Since U contains X and their expected cardinalities agree, U=X almost surely. Similarly U=Y almost surely, proving uniqueness of the diagonal coupling.
 
@@ -85,9 +85,9 @@ Finally, (3) forces closure because a missing union would give zero on the left 
 
 If mu is uniform on a family of size M that is not union-closed, the perturbation above gives entropy gain exactly
 
-\[
+```math
 \frac{\log 2}{M}.
-\]
+```
 
 This uses one missing union, not a positive proportion of missing unions. It does not assert a dimension-free gain.
 
@@ -97,11 +97,11 @@ Let Phi(mu)=sum_A phi(mu(A)), with phi continuously differentiable and strictly 
 
 For the necessity, the missing-union perturbation is a strict majorization improvement, and transferring mass between a misordered comparable pair strictly increases a strictly concave sum. For sufficiency, restrict to the closed support, where all masses are positive. Concavity gives
 
-\[
+```math
 \Phi(\nu)-\Phi(\mu)
 \le\sum_A\phi'(\mu(A))(\nu(A)-\mu(A))
 =\mathbb E[\phi'(\mu(U))-\phi'(\mu(X))]\le0.
-\]
+```
 
 Thus replacing Shannon entropy by the concave power sum sum sqrt(mu(A)), for example, does not remove the exact zero-gain obstruction when *all* couplings are allowed.
 
@@ -111,9 +111,9 @@ Thus replacing Shannon entropy by the concave power sum sum sqrt(mu(A)), for exa
 
 Suppose F is a nontrivial finite union-closed family on [n], and w:F to (0,infinity) is inclusion-increasing. Put
 
-\[
+```math
 \mu(A)=\frac{w(A)}{\sum_{B\in F}w(B)},\qquad p_i=\Pr_\mu(i\in A).
-\]
+```
 
 If max_i p_i<1/2, there is a nontrivial finite *unweighted* union-closed family all of whose element frequencies are strictly less than 1/2.
 
@@ -123,18 +123,18 @@ More quantitatively, write delta=1/2-max_i p_i. The construction works with any 
 
 Scale weights so min w=1. Take r disjoint copies of [n]. For a tuple A=(A_1,...,A_r) in F^r, define
 
-\[
+```math
 W(\mathbf A)=\prod_{j=1}^r w(A_j),\qquad
 k(\mathbf A)=\lfloor\log_2 W(\mathbf A)\rfloor,
 \qquad K=\max_{\mathbf A} k(\mathbf A).
-\]
+```
 
 Let [K] be a further, disjoint auxiliary ground set. Define
 
-\[
+```math
 \mathcal G_r=\{\mathbf A\sqcup S:\mathbf A\in F^r,
 \ S\subseteq[k(\mathbf A)]\}.
-\]
+```
 
 Every auxiliary fiber is a full Boolean cube on an initial segment, not merely a chain of initial segments.
 
@@ -142,40 +142,40 @@ Every auxiliary fiber is a full Boolean cube on an initial segment, not merely a
 
 **Bounded distortion of base masses.** The fiber above A has size 2^{k(A)}. Let nu_r be the projection of the uniform law on G_r to F^r. Since
 
-\[
+```math
 \frac12W(\mathbf A)<2^{k(\mathbf A)}\le W(\mathbf A),
-\]
+```
 
 comparison of normalizing constants gives
 
-\[
+```math
 \frac12\le\frac{\nu_r(\mathbf A)}{\mu^{\otimes r}(\mathbf A)}\le2.
-\]
+```
 
 Both laws are invariant under permutations of the r blocks. For each original coordinate i, put
 
-\[
+```math
 Z_i(\mathbf A)=\frac1r\sum_{j=1}^r1_{\{i\in A_j\}}.
-\]
+```
 
 Every copy of i under nu_r has inclusion probability E_nu_r Z_i. Moreover
 
-\[
+```math
 \begin{aligned}
 |\mathbb E_{\nu_r}Z_i-p_i|
-&\le\mathbb E_{\nu_r}|Z_i-p_i|\\
-&\le2\mathbb E_{\mu^{\otimes r}}|Z_i-p_i|\\
+&\le\mathbb E_{\nu_r}|Z_i-p_i|\\[0pt]
+&\le2\mathbb E_{\mu^{\otimes r}}|Z_i-p_i|\\[0pt]
 &\le2\sqrt{p_i(1-p_i)/r}\le r^{-1/2}.
 \end{aligned}
-\]
+```
 
 For r>delta^{-2}, every original coordinate copy is therefore still present with probability strictly below 1/2.
 
 **Auxiliary coordinates.** Conditional on A, S is uniform on 2^{[k(A)]}. The inclusion probability of auxiliary coordinate ell is exactly
 
-\[
+```math
 \Pr(\ell\in S)=\frac12\nu_r\{\mathbf A:k(\mathbf A)\ge\ell\}.
-\]
+```
 
 There is an A_0 with w(A_0)=1. The tuple (A_0,...,A_0) has k=0 and positive nu_r mass. Hence every auxiliary coordinate that exists also has inclusion probability strictly less than 1/2. If K=0, there are no auxiliary coordinates to check.
 
@@ -207,22 +207,22 @@ A tempting relaxation keeps two conditional-mean histories independent, then opt
 
 Let P,Q be independent and identically distributed with
 
-\[
+```math
 \Pr(P=1/3)=9/10,\qquad\Pr(P=1)=1/10.
-\]
+```
 
 Given P,Q, allow *any* pair of Bernoulli bits B,C with respective means P,Q. The average input mean is 2/5. The average conditional input entropy is
 
-\[
+```math
 \mathbb E h(P)=\frac9{10}h(1/3).
-\]
+```
 
 Whenever P=1 or Q=1, the OR bit is deterministic. The only branch with possible OR entropy is P=Q=1/3, of probability 81/100. Its entropy is at most log 2. Therefore
 
-\[
+```math
 \mathbb E H(B\lor C\mid P,Q)\le\frac{81}{100}\log2
 <\frac9{10}h(1/3).
-\]
+```
 
 The strict inequality is exact: h(1/3)=log3-(2/3)log2, so it is equivalent to 3^{30}>2^{47}.
 
@@ -230,12 +230,12 @@ This is **not** a counterexample to unrestricted entropy growth and not a barrie
 
 For actual coupled binary sequences put Z=X OR Y and W_i=(X_{<i},Y_{<i}). The chain rule gives exactly
 
-\[
+```math
 \begin{aligned}
-H(Z)-H(X)=\sum_i\bigl[&H(Z_i\mid W_i)-H(X_i\mid X_{<i})\\
-&+I(Z_i;W_i\mid Z_{<i})\bigr].
+H(Z)-H(X)=\sum_i\bigl[&H(Z_i\mid W_i)-H(X_i\mid X_{\lt i})\\[0pt]
+&+I(Z_i;W_i\mid Z_{\lt i})\bigr].
 \end{aligned}
-\]
+```
 
 The last term is often discarded in local lower bounds. Retaining it, or coupling the histories differently, is necessary to escape the elementary obstruction above. This note proves no sufficient lower bound on that reserve term.
 
@@ -243,9 +243,9 @@ The last term is often discarded in local lower bounds. Retaining it, or couplin
 
 Another tempting sufficient statement is that some coordinate i admits an injection
 
-\[
+```math
 \{A\in F:i\notin A\}\longrightarrow\{B\in F:i\in B\}
-\]
+```
 
 that maps each A to a superset B. This would prove Frankl immediately and would also handle every inclusion-increasing weight. It is stronger than necessary and false.
 
@@ -276,11 +276,11 @@ Fix a nontrivial finite union-closed F on E. Call U a relative upper family if U
 
 Consider the certificate assertion: there are numbers a_i>=0 with sum_i a_i=1 such that
 
-\[
+```math
 \sum_{A\in U}\left(2\sum_{i\in A}a_i-1\right)\ge0
 \quad\text{for every relative upper family }U.
 \tag{C}
-\]
+```
 
 For this fixed F, (C) is equivalent to saying that every nonnegative inclusion-increasing probability mass on F has some coordinate marginal at least 1/2. Thus the universal validity of (C) is equivalent to Frankl by Theorem 3. It remains **unproved** here.
 
@@ -288,18 +288,18 @@ For this fixed F, (C) is equivalent to saying that every nonnegative inclusion-i
 
 Every nonnegative increasing mass function is a nonnegative linear combination of indicators of relative upper families: order its distinct values and take successive superlevel sets. After normalization, the corresponding probability law is a convex combination of uniforms on such upper families. Consequently, for any coordinate weight a,
 
-\[
+```math
 \min_{\mu\text{ increasing probability}}\sum_i a_i\Pr_\mu(i\in A)
 =\min_{U\text{ relative upper}}\frac1{|U|}\sum_{A\in U}\sum_{i\in A}a_i.
-\]
+```
 
 The two domains (coordinate weights and increasing laws) are finite-dimensional compact convex polytopes. Finite minimax for their bilinear pairing gives
 
-\[
+```math
 \min_{\mu\text{ increasing}}\max_i\Pr_\mu(i\in A)
 =\max_{a\in\Delta_E}\min_{U\text{ relative upper}}
 \frac1{|U|}\sum_{A\in U}\sum_{i\in A}a_i.
-\]
+```
 
 This proves the equivalence with (C). Allowing zero masses causes no issue: add a positive constant to every mass and renormalize, then pass to the limit.
 
@@ -307,21 +307,21 @@ This proves the equivalence with (C). Allowing zero masses causes no issue: add 
 
 By finite-dimensional cone duality, (C) is equivalent to finding a as above, nonnegative flows f_{A,B} for comparable pairs A properly contained in B in F, and nonnegative residuals r_A such that
 
-\[
+```math
 2\sum_{i\in A}a_i-1
 =\sum_{B\subsetneq A}f_{B,A}-\sum_{C\supsetneq A}f_{A,C}+r_A
 \quad(A\in F).
 \tag{F}
-\]
+```
 
 Indeed the cone of nonnegative increasing mass vectors is defined by mu(A)>=0 and mu(B)-mu(A)>=0 for comparable A<B. Its dual is generated by the coordinate vectors and the differences e_B-e_A, giving exactly (F).
 
 For verification of sufficiency, multiply (F) by an increasing mass mu(A) and sum:
 
-\[
+```math
 2\sum_i a_i\Pr_\mu(i\in A)-1
 =\sum_{A\subsetneq B}f_{A,B}(\mu(B)-\mu(A))+\sum_A r_A\mu(A)\ge0.
-\]
+```
 
 This is an exact candidate interface for an amended pruning/rank argument. Unlike a coordinatewise upward injection, it permits mixing coordinate directions. No construction of these flows for arbitrary F is supplied.
 

@@ -39,11 +39,11 @@ $$
 
 We prove
 
-$$
- J\ge h(t)-\int_0^1 F(tq^s,(1-t)(q^s+Bu))\,du. \tag{3}
-$$
+```math
+J\ge h(t)-\int_0^1 F(tq^s,(1-t)(q^s+Bu))\,du. \tag{3}
+```
 
-Decode $T$ in increasing order of independent uniform priorities, given $R$ and the order. At index $i$, with priority $1-u$, the known omitted indices include $R$ and all earlier omissions. If $i\in R$, its bit is determined. Also, if a retained arm $I_v\setminus\{i\}$ is wholly among the known omitted indices and $i\notin R$, then $T_i=0$. Let $E$ be the remaining observable event. All probabilities below condition on the priority of $i$.
+Decode $T$ in increasing order of independent uniform priorities, given $R$ and the order. At index $i$, with priority $1-u$, the known omitted indices include $R$ and all earlier omissions. If $i\in R$, its bit is determined. Also, if a retained arm $`I_v\setminus\{i\}`$ is wholly among the known omitted indices and $i\notin R$, then $T_i=0$. Let $E$ be the remaining observable event. All probabilities below condition on the priority of $i$.
 
 The mass of $E,T_i=1$ is at most $tq^s$, since no retained arm can be full, meaning wholly omitted. These arms are disjoint by linearity. Given $T_i=0$, no retained arm is full with probability $q^s$. Otherwise take the first full arm in a fixed ordering. For $E$ at least one of its $n$ indices, say $j$, must be erased and later.
 
@@ -78,9 +78,9 @@ As in the overlapping case the expected prediction loss is at most this average,
 
 For fixed $c$, this function is convex in $x$. The nonlinear variance term is the squared norm of the linear function $f-\langle f\rangle$ in the interval's normalized $L^2$ space. Define
 
-$$
- A_j=c(d-j)x_{j-1}-(1-c)jx_j\quad(1\le j<d),\qquad Z=(1-c)x_0.
-$$
+```math
+A_j=c(d-j)x_{j-1}-(1-c)jx_j\quad(1\le j\lt d),\qquad Z=(1-c)x_0.
+```
 
 Then $\mathbb E A_j=0$ and $\mathbb E Z=1-P$. At a point with $j$ ones among its $d$ indices the selected incidences contribute $j(d-j)$ and the others its negative before normalization. The second identity counts absent points.
 

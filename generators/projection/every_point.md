@@ -27,7 +27,7 @@ $$
 \sum_{S\subseteq P}2^{-p-|S|}T_S. \tag{1}
 $$
 
-To prove this, choose $z\in P$ and require that all of $P\setminus\{z\}$ be present. Among rows satisfying these conditions let $L,H$ count those omitting and containing $z$, and let $C$ count pairs differing just at $z$. For each row containing $z$, fix a representation as a union and remove the generators through $z$ from that representation. The resulting row still contains $P\setminus\{z\}$ and still satisfies the avoidance conditions. Each resulting row $W$ has at most three preimages, one for each nonempty subset of at most two incident generators. If $W\cup\{z\}$ is a member, some incident generator is contained in $W\cup\{z\}$. In this case there are at most two distinct preimages. Indeed, adding that generator along with the other one gives the same union as adding the other alone. Thus
+To prove this, choose $z\in P$ and require that all of $`P\setminus\{z\}`$ be present. Among rows satisfying these conditions let $L,H$ count those omitting and containing $z$, and let $C$ count pairs differing just at $z$. For each row containing $z$, fix a representation as a union and remove the generators through $z$ from that representation. The resulting row still contains $`P\setminus\{z\}`$ and still satisfies the avoidance conditions. Each resulting row $W$ has at most three preimages, one for each nonempty subset of at most two incident generators. If $`W\cup\{z\}`$ is a member, some incident generator is contained in $`W\cup\{z\}`$. In this case there are at most two distinct preimages. Indeed, adding that generator along with the other one gives the same union as adding the other alone. Thus
 
 $$
 H\le3L-C,\qquad H\le\tfrac12(L+H)+\tfrac14(L+H-C).
@@ -37,15 +37,15 @@ The second term on the right uses the count after projecting off $z$. The other 
 
 For the stronger version, take a reference size $N>0$. Suppose $|\mathcal L|\le zN$, and the unrestricted family before the avoidance conditions has size at most $tN$ **after** projecting off all of $P$. Suppose also that in that unrestricted family each successive projection off one point of $P$, in any order, retains at least a fraction $A>0$. Applying this to the remaining points after first deleting $S$ gives
 
-$$
+```math
 T_S\le N\min\{z,t/A^{p-|S|}\}.
-$$
+```
 
 Consequently the coverage count in (1), divided by $N$, is at most
 
-$$
+```math
 F_{p,A}(t,z)=\sum_{i=0}^p\binom pi 2^{-p-i}\min\{z,t/A^{p-i}\}. \tag{2}
-$$
+```
 
 This function is increasing and jointly concave in $(t,z)$, with change at most $b^p$ times the change in $z$ when $t$ is fixed. When $A\ge2/3$, it is nonincreasing in $p$. Indeed,
 
@@ -56,9 +56,9 @@ $$
 
 Define a second function
 
-$$
+```math
 J_{p,A}(\lambda)=\min_{A^p\le t\le1}\{\lambda t-F_{p,A}(t,1)\}. \tag{3}
-$$
+```
 
 The minimum is attained at some $A^j$ for $0\le j\le p$, by piecewise linearity.
 
@@ -105,18 +105,18 @@ $$
 
 Thus a second upper bound for the lost fraction, valid for all degrees at most two, is the maximum over $A^{k-1}\le t\le1$ of
 
-$$
+```math
 \max\left\{\frac{f(t)}{1+t},
 \frac{f(t)+F_{s,A}(t,1-f(t))}{1+Dt}\right\}. \tag{7}
-$$
+```
 
 Use the smaller of (4) and (7) when the latter is available, subtract from one and round down to eight decimal places to define $a_s$. To maximize (7), first split the interval at the powers $A^j$ for $0\le j\le k-1$. On each segment $f$ is affine. Split again at any interior solutions of $1-f(t)=t/A^j$ for $0\le j\le s$. On the resulting segments both ratios have affine numerators and positive affine denominators, so their maxima are at endpoints.
 
 ## The three generators at the specified point
 
-Return to the original $k$-uniform system and take a point $v$ of degree three. Put $p=k-1$, and let $P_1,P_2,P_3$ be the three exteriors. For $I\subseteq\{1,2,3\}$ let $T_I$ count distinct projections of the rows missing $v$ off $\bigcup_{i\in I}P_i$. Write $N=T_\varnothing$. For nonempty $I$, adding back the generators indexed by $I$ gives $T_I$ rows containing $v$. Keep only the rows in which **exactly** the exteriors indexed by $I$ are fully present. This makes the classes disjoint.
+Return to the original $k$-uniform system and take a point $v$ of degree three. Put $p=k-1$, and let $P_1,P_2,P_3$ be the three exteriors. For $`I\subseteq\{1,2,3\}`$ let $T_I$ count distinct projections of the rows missing $v$ off $\bigcup_{i\in I}P_i$. Write $N=T_\varnothing$. For nonempty $I$, adding back the generators indexed by $I$ gives $T_I$ rows containing $v$. Keep only the rows in which **exactly** the exteriors indexed by $I$ are fully present. This makes the classes disjoint.
 
-For $j\notin I$, put $t=T_{I\cup\{j\}}/T_I$. The same size argument as above gives $t\ge a_{k-|I|-1}^p$. The loss from requiring that $P_j$ be absent as a full subset is at most
+For $j\notin I$, put $`t=T_{I\cup\{j\}}/T_I`$. The same size argument as above gives $t\ge a_{k-|I|-1}^p$. The loss from requiring that $P_j$ be absent as a full subset is at most
 
 $$
 T_I F_{p,a_{k-|I|-1}}(t,1)

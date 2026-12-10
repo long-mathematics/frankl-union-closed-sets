@@ -2,9 +2,9 @@
 
 The [density manuscript](frankl_density.pdf) gives a proof draft of Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
 
-$$
+```math
 |\mathcal F|\ge \frac{17}{48}\,2^n.
-$$
+```
 
 The argument controls the odd Fourier levels by rounding the even part of a Boolean function to a quadratic polynomial. It applies antipodal isoperimetry to both the intersection and the union of a set with its antipode. The two external inputs are [Karpas, Theorem 1.3](https://arxiv.org/abs/1708.01434) and [Ellis and Leader, Theorem 2](https://arxiv.org/abs/1609.04270). The final inequality follows by recursion on a continuous triangle. No enumeration is needed for this proof.
 

@@ -42,9 +42,9 @@ The last statement uses the coordinate-projection domination gap of at least thr
 
 For two critical coordinates `T,R`, let `J` be the size of their common dual principal filter. Their full original codegree is
 
-\[
+```math
 55-28-28+J=J-1.
-\]
+```
 
 The certified first-shell witness pair has residual codegree one and common crown degree `n-1=12`, so its full codegree is `13`. Hence `J=14=n+1`, exactly the code's equality bound.
 

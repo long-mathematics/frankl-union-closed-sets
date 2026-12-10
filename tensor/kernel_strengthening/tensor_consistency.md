@@ -20,29 +20,29 @@ Let mu be a probability law on a finite family of sets. For 0<=rho<=1,
 let C_rho(mu) consist of symmetric joint laws J of (A,B), each marginal
 mu, such that
 
-\[
-0\le\operatorname{Cov}_J(f,f)
-\le\rho\operatorname{Var}_\mu f\qquad\text{for all real }f.
-\]
+```math
+0\le\mathop{\mathrm{Cov}}\nolimits_J(f,f)
+\le\rho\mathop{\mathrm{Var}}\nolimits_\mu f\qquad\text{for all real }f.
+```
 
 Define
 
-\[
+```math
 F_\rho(\mu)=\max_{J\in\mathcal C_\rho(\mu)}H(A\cup B),
 \qquad
 G_\rho(\mu)=F_\rho(\mu)-H(\mu).
-\]
+```
 
 One may instead restrict to completely positive couplings, namely mixtures
-of conditionally iid laws \(J=\sum_t w_t\nu_t\nu_t^T\). The statements
+of conditionally iid laws $`J=\sum_t w_t\nu_t\nu_t^T`$. The statements
 below hold for either choice of coupling class.
 
 **Theorem 1.** For independent laws on disjoint coordinate sets,
 
-\[
+```math
 \boxed{G_\rho(\mu\otimes\nu)=G_\rho(\mu)+G_\rho(\nu).}
 \tag{1}
-\]
+```
 
 **Proof, upper bound.** Project any admissible coupling of the product
 law onto each factor. Both projected couplings retain the same covariance
@@ -50,10 +50,10 @@ bounds, because a function on one factor is also a function on the product.
 Complete positivity, when required, is also preserved by marginalization.
 The two union outputs satisfy
 
-\[
+```math
 H(Z_1,Z_2)\le H(Z_1)+H(Z_2)
 \le F_\rho(\mu)+F_\rho(\nu).
-\]
+```
 
 Subtract H(mu tensor nu)=H(mu)+H(nu).
 
@@ -67,9 +67,9 @@ output entropies add. Tensor products preserve complete positivity. QED.
 
 In particular,
 
-\[
+```math
 G_\rho(\mu^{\otimes m})=mG_\rho(\mu).
-\]
+```
 
 Independent tensor powers and product catalysts cannot increase the
 optimized gain per copy. This is a limit on amplification of the fully
@@ -93,9 +93,9 @@ Fix a reading order. A coupling is bicausal here if, conditional on both
 parent prefixes, the next bit on each side still has its own one-sided
 conditional probability. Let S_rho(mu) be the largest value of
 
-\[
-\sum_i H((A\cup B)_i\mid A_{<i},B_{<i})-H(\mu)
-\]
+```math
+\sum_i H((A\cup B)_i\mid A_{\lt i},B_{\lt i})-H(\mu)
+```
 
 over bicausal globally rho-controlled couplings. The weighted covariance
 matrix formulation in the previous note describes this feasible class.
@@ -107,10 +107,10 @@ therefore preserves the rate. Moreover, conditioning on the additional
 histories can only reduce each output entropy. The preceding proof thus
 gives
 
-\[
+```math
 \boxed{S_\rho(\mu\otimes\nu)=S_\rho(\mu)+S_\rho(\nu)}
 \tag{2}
-\]
+```
 
 for any interleaving that preserves the two factor orders. The same
 identity holds after optimizing reading orders: any product order induces
@@ -125,9 +125,9 @@ coupling and satisfy global correlation control, while failing to be a
 mixture of conditionally iid laws. Conversely, if M records moments of
 nonnegative observables on one common probability space,
 
-\[
+```math
 M_{ij}=E[v_i v_j],\qquad v_i\ge0,
-\]
+```
 
 then M is necessarily completely positive. These are different uses of a
 matrix, and their constraints must not be conflated.
@@ -135,10 +135,10 @@ matrix, and their constraints must not be conflated.
 A symmetric matrix H is copositive if x^T H x>=0 for every x>=0. Every
 common nonnegative moment matrix therefore satisfies the linear cut
 
-\[
+```math
 \boxed{\langle H,M\rangle\ge0.}
 \tag{3}
-\]
+```
 
 These cuts can strictly strengthen positive semidefiniteness and entrywise
 nonnegativity.
@@ -149,10 +149,10 @@ Index five vertices cyclically. Let H have diagonal entries 1, entries -1
 on cycle edges, and entries 1 on the remaining off-diagonal positions.
 For x>=0,
 
-\[
+```math
 x^THx=\left(\sum_i x_i\right)^2
 -4\sum_{i=0}^4 x_i x_{i+1}\ge0.
-\]
+```
 
 Here is an elementary proof of the inequality. Normalize sum x_i=1.
 If two nonadjacent vertices carry positive weight, move all their combined
@@ -163,29 +163,29 @@ Thus H is copositive.
 
 Now put
 
-\[
+```math
 J_{ii}=\frac{31}{375},\qquad
 J_{i,i\pm1}=\frac{19}{375},\qquad
 J_{i,i\pm2}=\frac3{375}.
 \tag{4}
-\]
+```
 
 Its row sums are 1/5. The nonconstant eigenvalues of its Markov operator
 5J are
 
-\[
+```math
 \frac{20+8\sqrt5}{75},\qquad
 \frac{20-8\sqrt5}{75},
-\]
+```
 
 each with multiplicity two. Both are positive, and the first is
 approximately 0.50518, below 0.53. Thus J passes the paper's global PSD and
 correlation-control requirements. Nevertheless,
 
-\[
+```math
 \boxed{\langle H,J\rangle=-1/75<0.}
 \tag{5}
-\]
+```
 
 It cannot be a common-latent second moment E[vv^T] with v>=0, or a
 conditionally iid history coupling. The exact verifier checks the global
@@ -203,17 +203,17 @@ Try to interpret (4) as moments of a simplex-valued vector v, with
 E v_i=1/5 and sum v_i=1, and define Q_i=(1+v_i)/2. The proposed absence
 means are all 0.6, and their proposed second moments are
 
-\[
+```math
 E[Q_iQ_j]=\frac7{20}+\frac14J_{ij}.
-\]
+```
 
 Their covariance matrix is positive semidefinite and obeys the elementary
 variance bound for [1/2,1]-valued variables. But the nonnegative features
 2Q_i-1 would violate (3). Equivalently, the valid common-law inequality
 
-\[
+```math
 \langle H,E[QQ^T]\rangle\ge7/4
-\]
+```
 
 is violated by 1/300. This is a finite, exact example of mutually
 incompatible posterior-feature data that a covariance-only relaxation
@@ -226,9 +226,9 @@ a proof that the cited survival model violates this particular cut.
 
 For m Boolean marks, use the literal vector
 
-\[
+```math
 z(b)=(1,1-b_1,b_1,\ldots,1-b_m,b_m).
-\]
+```
 
 Denote its two literal positions for mark i by i0 and i1.
 
@@ -245,9 +245,9 @@ joint Boolean law if and only if all of the following hold:
 write M=sum_t w_t w_t^T with each vector w_t nonnegative. The literal-sum
 constraints give zero quadratic form for e_i0+e_i1-e_0, hence
 
-\[
+```math
 (w_t)_{i0}+(w_t)_{i1}=(w_t)_0
-\]
+```
 
 for each factor t. The complementary-entry constraint is a sum of
 nonnegative products, so each factor also satisfies
@@ -263,10 +263,10 @@ For example, the companion analysis gives three proposed marks with
 E B_i=2/5 and E B_iB_j=1/25 for i!=j. Their literal matrix passes that
 PSD/nonnegative relaxation, yet the valid Boolean inequality
 
-\[
-1-\sum_iE B_i+\sum_{i<j}E B_iB_j
+```math
+1-\sum_iE B_i+\sum_{i\lt j}E B_iB_j
 =P(000)+P(111)\ge0
-\]
+```
 
 has value -2/25. This is also the expectation of
 ((sum B_i)-1)((sum B_i)-2)/2, which is nonnegative at every Boolean atom.
@@ -282,10 +282,10 @@ matrix for each designated coordinate or reading order.
 For a genuine family F of N distinct sets, let the coordinate projections
 on R^F be
 
-\[
+```math
 P_i e_A=1\{i\in A\}e_A,
-\qquad \tau(T)=\operatorname{Tr}(T)/N.
-\]
+\qquad \tau(T)=\mathop{\mathrm{Tr}}\nolimits(T)/N.
+```
 
 The P_i commute, are idempotent, and tau(P_i) is the frequency of i. Their
 full joint atoms are either zero or rank-one projections, because distinct
@@ -294,29 +294,29 @@ uniform law, including its atom multiplicities.
 
 Union closure gives a nonnegative basis-preserving multiplication map
 
-\[
+```math
 V(e_A\otimes e_B)=e_{A\cup B}
-\]
+```
 
 with one nonzero entry in each basis column. It is associative, commutative,
 and satisfies the marked identities
 
-\[
+```math
 \boxed{
 P_iV=V(P_i\otimes I+I\otimes P_i-P_i\otimes P_i).
 }
 \tag{6}
-\]
+```
 
 In terms of absence projections Q_i=I-P_i, this becomes
 Q_iV=V(Q_i tensor Q_i). Partial atoms count trace fibers; their normalized
 traces and all overlapping marginalizations must agree. For two reading
 orders this includes the ordinary Bayes diamond identity
 
-\[
+```math
 P(i=a\mid h)P(j=b\mid h,i=a)
 =P(j=b\mid h)P(i=a\mid h,j=b),
-\]
+```
 
 or, more conveniently, one shared unnormalized mass for the joint event
 (h,i=a,j=b).
@@ -339,21 +339,21 @@ supply this compatibility.
 
 Let A,B,C be independent copies of one law, and set
 
-\[
+```math
 U=A\cup B,\quad V=B\cup C,\quad W=C\cup A.
-\]
+```
 
 Their pairwise unions coincide. Write
 q_I=P(X avoids I) and chi_I(Y)=1{Y avoids I}. Then the full marked
 three-leg moments obey
 
-\[
+```math
 \boxed{
 E[\chi_I(U)\chi_J(V)\chi_K(W)]
 =q_{I\cup K}\,q_{I\cup J}\,q_{J\cup K}.
 }
 \tag{7}
-\]
+```
 
 The proof simply groups the avoidance requirements by their original
 parent. Under conditional iid sampling given a latent state Z, the right
@@ -363,9 +363,9 @@ All three factors must be measured on the same latent law.
 At a single coordinate with parent presence probability p, the allowed
 presence patterns of (U,V,W) are only
 
-\[
+```math
 000,\quad110,\quad101,\quad011,\quad111,
-\]
+```
 
 with probabilities (1-p)^3, p(1-p)^2 for each of the three two-one
 patterns, and 3p^2-2p^3 for 111. In particular, the three one-one patterns
@@ -440,23 +440,23 @@ segments of lengths 0,...,k_a-1.
 
 For the j-th private bit, 1<=j<=k_a-1, the exact frequency is
 
-\[
+```math
 \begin{split}
 p_{\mathrm{priv}}(a,j)
-&=1-\sum_{x\subseteq a}\mu(x)+\frac{k_a-j}{N}\\
+&=1-\sum_{x\subseteq a}\mu(x)+\frac{k_a-j}{N}\\[0pt]
 &=\boxed{1-\mu(X\subsetneq a)-\frac jN.}
 \end{split}
 \tag{8}
-\]
+```
 
 Indeed every x not contained in a contributes all k_x lifts, and exactly
 k_a-j lifts of a contain that bit. The first private bit has the largest
 frequency. Consequently, keeping every private frequency at most a target
 p* requires
 
-\[
+```math
 \mu(X\subsetneq a)\ge1-p_*-1/N
-\]
+```
 
 for every duplicated atom a with k_a>=2. At p*=0.4001 the right side is
 0.5999-1/N. If a is minimal in the visible support and k_a>=2, its first
