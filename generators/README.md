@@ -1,10 +1,26 @@
-# Point frequencies in unions of linear generators
+# Point frequencies in distinct unions of generators
 
-[Projection and entropy paper](frankl_linear_generators.pdf) · [LaTeX](frankl_linear_generators.tex) · [Regular degree-three paper](frankl_generators.pdf) · [LaTeX](frankl_generators.tex) · [Checks](check.sh)
+[Two entropy laws](two-laws/frankl_two_laws.pdf) · [Proof guide](two-laws/README.md) · [Projection and entropy paper](frankl_linear_generators.pdf) · [LaTeX](frankl_linear_generators.tex) · [Regular degree-three paper](frankl_generators.pdf) · [LaTeX](frankl_generators.tex) · [Checks](check.sh)
 
 A generator system is linear if any two distinct generators meet in at most one point. Sample uniformly among all **distinct unions**, including the empty union. Write $p_v$ for the probability that point $v$ belongs to the sample, $\bar p$ for the mean of $p_v$ over the ground set, and $D$ for the largest number of generators through a point.
 
-## Individual points
+## Entropy and counting
+
+For a union-closed family, take the nonempty members that cannot be written as unions of strictly smaller members. These irreducible generators recover the family, with the empty union adjoined if necessary. Omitting the empty union only increases positive frequencies.
+
+In a **linear system** the [single-point counting argument](two-laws/counting/counting.md) gives some $p_v\ge1/2$ whenever every generator has at most six points or $D\le3$. Both statements allow unequal sizes and degrees.
+
+With common size $k$ and common degree $d$, the [regular linear theorem](two-laws/README.md) gives $\bar p\ge1/2$ if $k\le8$ or $d\le11$. The [fiber estimates](two-laws/prediction/fiber.md) also cover $(k,d)=(11,12),(12,12),(13,13)$. The [parameter chart](two-laws/ranges.svg) identifies a proof for each displayed pair.
+
+### Beyond linearity
+
+- [Overlapping neighborhoods](two-laws/prediction/proof.md) gives bounds at common positive-weight degrees 3 through 10 under explicit shared-weight constraints. The [cyclic example](two-laws/example.py) counts 6,081,432 distinct unions from 23 generators with pairwise intersection sizes zero, one and two.
+- [Incidence matrices](two-laws/spectral.md) gives a finite test and a growing-degree theorem. For a regular, uniform system with incidence matrix $B$ and $g$ generators, the mean tends to one if $d\to\infty$, $d/g\to0$ and $\sigma_2(B)^2=o(k\log d)$.
+- [Initial layers](two-laws/layers.md) covers constant pairwise intersection size at arbitrary common size and degree. The [transversal bound](two-laws/counting/counting.md) allows unequal sizes and degrees.
+- [Frankl-complete subfamilies](two-laws/core.md) gives weights that work in every union-closed extension and shows sharpness of the minimum-degree threshold for the **unweighted mean** in linear uniform systems.
+- [Independent blocks](two-laws/obstruction.md) describes the limitation of using marginal caps and support alone and gives an exact dependent sampling construction for all triples.
+
+## Individual points in linear systems
 
 For a common generator size $k$, every point of degree $D$ has $p_v>1/2$ in each of these ranges. Other points may have lower degree. The size thresholds are sufficient conditions.
 
@@ -19,7 +35,7 @@ For $D=3$, individual probabilities are at least $0.52182368$ for $k\ge8$, at le
 
 The projection proofs also cover [unequal sizes](projection/degree.md). For example, in maximum degree three every degree-three point exceeds half when all generator sizes lie between 9 and 13. Each interval in [the shifted table](projection/projection.md) remains valid after adding the same nonnegative integer to both endpoints. The separate layer allocation intervals have no such shift rule.
 
-## Mean frequency in regular systems
+## Mean frequency in regular linear systems
 
 Here every point has exactly degree $d$. A mean above half suffices for Frankl’s conclusion.
 
@@ -29,17 +45,19 @@ Here every point has exactly degree $d$. A mean above half suffices for Frankl�
 | 3 | $\ge4$ | $\bar p>0.5297$ | [Entropy of omitted generators](dualgen/dual.md) · [Full table](dualgen/verification.txt) |
 | 3 | $\ge5$ | $\bar p>0.5847$ | [Dual calculation](dualgen/verify_dual.py) |
 | 4 | $5$ | $\bar p>0.5315$ | [Two-law comparison](prediction/generators.md) · [Local prediction](prediction/prediction.md) |
-| 4 | $\ge6$ | $\bar p>0.5122$ | [Mixed-group estimate](prediction/twins.md) · [Rational verifier](prediction/verify_generators.py) |
+| 4 | $\ge6$ | $\bar p>0.53726$ | [Canonical predictor](two-laws/prediction/linear.md) · [Rational verifier](two-laws/prediction/linear.py) |
+| 9 | $9$ | $\bar p>0.50081$ | [Entropy and edge fibers](two-laws/prediction/fiber.md) |
+| 11 | $9$ | $\bar p>0.50105$ | [Rational verifier](two-laws/prediction/fiber_check.py) |
 
 ![Share of points above half for regular degree-three generators. The guaranteed share reaches 100 percent from size eight.](bounds.svg)
 
 For $k=3,\ldots,7$ the chart uses $a>\tfrac83(\bar p-1/2)$ from [Section 4](dualgen/cubic.md), where $a$ is the share of points with $p_v>1/2$. Labels round the lower bounds down to tenths of a percent. From size eight the individual projection result gives $a=1$. The [plot script](plot_bounds.py) reads the certificates, and [check.sh](check.sh) checks the SVG against its output.
 
-The [two-law argument](prediction/generators.md) uses independent selection for a lower bound on the number of unions, and a minimal representation of a uniform union for the upper bound. For regular degree three the earlier mean bounds above are stronger. For [growing degrees](prediction/growth.md), a sufficient condition for eventual existence is that the average degree tends to infinity and the lower limit of $k^{1/D}$ exceeds $1/(1-x_0)$, where $h(x_0)=(\ln 2)/2$ and $0<x_0<1/2$.
+The [minimal representation argument](prediction/generators.md) uses independent selection for a lower bound on the number of unions, and a minimal representation of a uniform union for the upper bound. For regular degree three the earlier mean bounds above are stronger. For [growing degrees](prediction/growth.md), a sufficient condition for eventual existence is that the average degree tends to infinity and the lower limit of $k^{1/D}$ exceeds $1/(1-x_0)$, where $h(x_0)=(\ln 2)/2$ and $0<x_0<1/2$.
 
 The verifier reads [the size-four table](prediction/k4.json) and [the size-five table](prediction/k5.json). It checks all log-loss inequalities using rational enclosures and the [mixed groups calculation](prediction/twins.py). The [exploratory optimization routines](prediction/discovery) use NumPy and SciPy. The checks need neither package.
 
-## Incidence girth
+## Incidence girth in linear systems
 
 At regular degree three and uniform size $k\ge3$, [the girth-14 argument](girth14/proof.md) gives every $p_v>0.5182$ under its girth condition. In the [mixed-size version](mixed/trees.md) **some point** has frequency at least $0.5005$ for sizes 3–9 and girth at least 16, or at least $0.500001$ for sizes 3–14 and girth at least 20. Both estimates hold at every point if every point has the same sorted triple of incident sizes. See the [elimination program](mixed/trees.py) and [output](mixed/trees.txt).
 
@@ -56,6 +74,6 @@ The [generator-family reference at c5531579](https://github.com/1337isnot1337/so
 
 The reference’s own Python and C++ checks were replayed separately. The message audit passed 81 pinned assignments and 128 Fano-plane selections. The largest rounded absence bound in the tree calculation was .481792. The separate cyclic span-four calculation gave 65,248 states, 227,424 edges and 20,265 recurrent edges. The width-four and width-five replays checked 9,088 and 31 witnesses respectively. Only the empty schedule survived. The Lean proofs were not rebuilt. No result in this directory depends on the cyclic calculation.
 
-From the repository root run `bash generators/check.sh` with Python 3.10 or later, assertions enabled. It uses only the standard library. It compares the arithmetic outputs with the archived text and regenerates the chart using [plot_bounds.py](plot_bounds.py). The certificates require no solver to verify. The mathematical arguments have not been formalized.
+From the repository root run `bash generators/check.sh` with Python 3.10 or later, assertions enabled. It uses only the standard library. It compares the results with the archived text, checks the [three two-law tables](two-laws/check.py), enumerates the [cyclic example](two-laws/example.py) and reproduces the [frequency chart](plot_bounds.py) and [parameter chart](two-laws/plot_ranges.py). The certificates require no solver to verify. The mathematical arguments have not been formalized.
 
 Build the projection paper with two runs of `xelatex -halt-on-error frankl_linear_generators.tex` from this directory. For the regular degree-three paper, run `xelatex -halt-on-error frankl_generators.tex` twice in this directory with P052, Lato and Latin Modern Math installed.

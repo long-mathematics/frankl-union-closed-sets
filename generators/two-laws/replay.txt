@@ -1,0 +1,70 @@
+audit.py
+Independent-block obstruction verified at the lower endpoint n = 48
+Initial-layer inequality verified through g = 100
+Addition and removal inequality verified on 2479 distinct nontrivial families on up to four labelled points
+counting/check_counts.py
+k = 2   first degree covered by transversal test = 1   prefix checks = 0
+k = 3   first degree covered by transversal test = 2   prefix checks = 0
+k = 4   first degree covered by transversal test = 3   prefix checks = 16
+k = 5   first degree covered by transversal test = 4   prefix checks = 60
+k = 6   first degree covered by transversal test = 7   prefix checks = 250
+k = 7   first degree covered by transversal test = 11   prefix checks = 693
+k = 8   first degree covered by transversal test = 19   prefix checks = 1904
+Total prefix checks for k at most 8 = 2923
+Extra prefix checks = 5253
+Mixed rank at edge size 3   prefixes = 7   lower bound = 6/5
+Mixed rank at edge size 4   prefixes = 16   lower bound = 5747/2500
+Mixed rank at edge size 5   prefixes = 30   lower bound = 3321/1250
+Mixed rank at edge size 6   prefixes = 50   lower bound = 236/125
+prediction/verify.py
+ d   r    t      lower     upper     mean >
+ 3   5  .677   .552438   .545233   .51084
+ 4   6  .735   .497102   .493289   .50550
+ 5   7  .774   .457197   .456030   .50166
+ 6   9  .790   .446632   .434091   .51805
+ 7  10  .812   .419588   .413401   .50889
+ 8  12  .823   .410316   .402677   .51103
+ 9  14  .832   .400413   .393791   .50960
+10  16  .841   .390488   .386860   .50526
+prediction/linear.py
+ d     k     t      lower     upper     mean >
+ 4   = 5   .750   .482005   .481243   .50109
+ 4  >= 6   .728   .517662   .491687   .53726
+ 5   = 6   .785   .447505   .442214   .50767
+ 5  >= 7   .768   .476773   .456664   .52868
+ 6   = 7   .810   .420946   .414100   .51011
+ 6  >= 8   .796   .445133   .432341   .51831
+ 7   = 8   .828   .399509   .393442   .50912
+ 7  >= 9   .818   .419756   .415265   .50646
+ 8   = 9   .843   .381596   .377821   .50577
+ 8   =10   .834   .398783   .378985   .53010
+ 8  >=11   .826   .413859   .402300   .51666
+ 9   =10   .854   .366249   .365646   .50093
+ 9   =11   .847   .381016   .367264   .52126
+ 9   =12   .840   .394157   .368487   .53948
+ 9  >=13   .834   .405956   .393207   .51849
+10   =12   .858   .365668   .359373   .50985
+10   =13   .852   .377224   .360570   .52591
+10   =14   .847   .387697   .362110   .53951
+10  >=15   .842   .397259   .387364   .51435
+11  >=17   .849   .388360   .382307   .50879
+prediction/fiber_check.py
+ d   k    t      lower     upper     mean >
+ 9   9  .862   .349487   .345979   .50081
+10   9  .878   .322201   .307918   .51029
+10  10  .870   .338460   .314208   .52108
+10  11  .864   .352839   .346812   .50894
+11   9  .891   .298776   .297360   .50105
+11  10  .884   .314521   .305147   .50804
+11  11  .878   .328463   .309123   .51798
+11  12  .872   .340950   .313402   .52702
+11  13  .867   .352207   .317891   .53457
+11  14  .862   .362443   .320760   .54280
+11  15  .857   .371805   .323134   .55070
+11  16  .853   .380410   .324944   .55824
+12  11  .889   .307219   .303135   .50383
+12  12  .884   .319330   .308774   .51006
+13  13  .889   .310926   .308561   .50234
+All checks passed. The printed bounds agree with the three tables.
+Total distinct unions 6081432
+Counts at orbit representatives [5147422, 5146494, 5141937, 5145294]

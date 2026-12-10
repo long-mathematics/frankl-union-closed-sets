@@ -17,3 +17,9 @@ check_result projection/verify_degree.py projection/verify_degree.txt
 check_result prediction/verify_generators.py prediction/verify_generators.txt
 check_result mixed/trees.py mixed/trees.txt
 check_result plot_bounds.py bounds.svg
+{
+    python3 -B two-laws/check.py
+    python3 -B two-laws/example.py
+} | diff -u two-laws/replay.txt -
+echo "Passed the two-law certificates, parameter ranges and cyclic example"
+check_result two-laws/plot_ranges.py two-laws/ranges.svg

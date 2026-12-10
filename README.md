@@ -6,7 +6,7 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 Let $m$ count distinct sets and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Counting distinct unions and comparing entropy bounds](entropy/frankl_entropy_extensions.pdf) · [Point frequencies in unions of linear hypergraphs](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Counterexample bounds](entropy/frankl_entropy_extensions.pdf) · [Individual point frequencies](generators/frankl_linear_generators.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Restrictions on a counterexample
 
@@ -35,7 +35,22 @@ The [change of input law](entropy/transfer/README.md) uses componentwise compari
 
 ## Unions of linear generators
 
-Distinct generators in a linear system meet in at most one point. Count each distinct union once, including the empty union. Write $k$ for a common generator size and $D$ for the maximum number of generators containing a point.
+Count each distinct union of generators once, including the empty union. A system is **linear** if any two distinct generators meet in at most one point. A point is **abundant** if it occurs in at least half the unions.
+
+[Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) compares two ways of sampling a union. One selects generators independently. The other gives every distinct union equal probability. Counting which single points can be added or removed sharpens the comparison.
+
+| Hypotheses for a linear system | Conclusion in the draft | Proof |
+| --- | --- | --- |
+| Every generator has at most **six points**, or every point belongs to at most **three generators** | Some point is abundant. Sizes and degrees may vary. | [Counting, §§7–8](generators/two-laws/counting/counting.md) |
+| All generators have size $k$ and every point has degree $d$, with **$k\le8$ or $d\le11$** | The mean point frequency is at least $1/2$. The same holds for $(k,d)=(11,12),(12,12),(13,13)$. | [Proof guide and certificates](generators/two-laws/README.md) |
+
+![Mean frequency at least half in regular linear systems. The chart identifies the proof chapter for each covered pair of generator size and point degree.](generators/two-laws/ranges.svg)
+
+At $k=d=9$ the [combined argument](generators/two-laws/prediction/fiber.md) gives a mean above $0.50081$. The [chart](generators/two-laws/plot_ranges.py) shows one proof per covered pair. Gray cells lie outside these general ranges. They do not identify counterexamples.
+
+### Individual point frequencies
+
+Write $D$ for the maximum number of generators containing a point and $k$ for a common generator size.
 
 The [projection argument](generators/frankl_linear_generators.pdf) gives more than half the unions at **each point of degree $D$** in these ranges. Other points may have smaller degrees.
 
@@ -45,11 +60,17 @@ The [projection argument](generators/frankl_linear_generators.pdf) gives more th
 
 At $D=3$ the fraction is at least $0.52182368$ for $k\ge8$ and at least $0.83591146$ for $k\ge15$. The [proof and tables](generators/README.md) include mixed generator sizes and sharper bounds in some regular cases.
 
-If every point has the same degree, a mean above half already proves Frankl’s conclusion. In degree three the [seven-point count](generators/dualgen/cubic.md) and [entropy comparison](generators/dualgen/dual.md) give mean at least $1111/2182$ for $k\ge3$ and above $0.5297$ for $k\ge4$. In degree four the [two-law entropy argument](generators/prediction/generators.md) gives mean above $0.5315$ at $k=5$ and above $0.5122$ for $k\ge6$.
+If every point has the same degree, a mean above half already proves Frankl’s conclusion. In degree three the [seven-point count](generators/dualgen/cubic.md) and [entropy comparison](generators/dualgen/dual.md) give mean at least $1111/2182$ for $k\ge3$ and above $0.5297$ for $k\ge4$. In degree four the [two-law entropy argument](generators/prediction/generators.md) gives mean above $0.5315$ at $k=5$ and the [canonical representation bound](generators/two-laws/prediction/linear.md) gives mean above $0.53726$ for $k\ge6$.
 
 ![Guaranteed share of points above half in regular degree-three systems, from over 2.4% at size three to all points at size eight and above.](generators/bounds.svg)
 
 The [chart](generators/plot_bounds.py) converts the degree-three mean bounds into lower bounds on the share of points above half through size seven. From size eight the individual estimate gives 100% directly. The [girth-14 theorem](generators/girth14/proof.md) separately gives every point frequency above $0.5182$ in regular degree three for $k\ge3$ under its incidence-girth condition.
+
+## Generators with arbitrary intersections
+
+The [incidence matrix bound](generators/two-laws/spectral.md) and [entropy comparison](generators/two-laws/prediction/proof.md) allow overlapping generators. The [first layers of the generator cube](generators/two-laws/layers.md) give a mean of at least half for uniform, regular systems with constant pairwise intersection size.
+
+A [weighted criterion for Frankl-completeness](generators/two-laws/core.md) can certify an abundant point on the support of a subfamily in **every** union-closed extension. The [independent sampling obstruction](generators/two-laws/obstruction.md) shows why support and point-frequency caps alone can give too weak an entropy upper bound, even for the family generated by all triples.
 
 ## Reproduce the checks
 
@@ -62,7 +83,7 @@ bash sparse/check.sh
 python3 density/verify_density.py
 ```
 
-The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
+The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The ground-set theorems are external inputs.
 
 ## Further results and methods
 
