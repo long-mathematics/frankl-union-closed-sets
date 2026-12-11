@@ -1,0 +1,3 @@
+20 points, 350111 rows, cube density 350111/1048576.
+Omitting 3, point 4 occurs in 92158 of 184224 rows.
+Omitting 4, point 3 occurs in 92159 of 184225 rows.

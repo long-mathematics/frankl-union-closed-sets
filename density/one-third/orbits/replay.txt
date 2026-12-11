@@ -1,0 +1,4 @@
+The influential coordinate has orbit size at most 12.
+At beta=21/64, 1-3m^2=661/1024 exceeds H_13.
+At beta=19/60, 1-3m^2=179/300 exceeds H_15.
+Checked (2) in 800 labelled coordinate-function pairs.

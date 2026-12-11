@@ -1,0 +1,4 @@
+n=2: 13 nonempty families, 13 pairs, 1 strictly rare pairs
+n=3: 121 nonempty families, 363 pairs, 21 strictly rare pairs
+n=4: 4959 nonempty families, 29754 pairs, 1140 strictly rare pairs
+M=32: 61701 admissible four-cell counts satisfied the equal-cell bound

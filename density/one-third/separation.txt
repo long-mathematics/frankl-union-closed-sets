@@ -1,0 +1,6 @@
+M=4 admissible strict-rarity histograms=16 at b<=M/96=7
+M=8 admissible strict-rarity histograms=219 at b<=M/96=54
+M=16 admissible strict-rarity histograms=2620 at b<=M/96=345
+M=32 admissible strict-rarity histograms=39083 at b<=M/96=2662
+M=64 admissible strict-rarity histograms=581196 at b<=M/96=20097
+M=128 admissible strict-rarity histograms=9117419 at b<=M/96=317943

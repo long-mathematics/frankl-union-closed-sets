@@ -1,0 +1,2 @@
+Certified four strict Gaussian comparisons with rational arithmetic.
+Checked the signed-derivative lift on 6642 ternary functions.
