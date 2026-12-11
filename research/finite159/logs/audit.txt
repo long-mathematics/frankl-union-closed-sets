@@ -1,0 +1,6 @@
+Balanced splits 1 minimal vectors reproduced 1
+Balanced splits 2 minimal vectors reproduced 2
+Balanced splits 3 minimal vectors reproduced 3
+Balanced splits 4 minimal vectors reproduced 7
+Balanced splits 5 minimal vectors reproduced 11
+Tightest universal certificate passed. Clearing its row weights failed as expected.

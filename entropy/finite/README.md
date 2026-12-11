@@ -4,7 +4,9 @@
 
 Let $m$ count distinct sets, including the empty set if present, and $n$ count distinct nonzero incidence columns. The following member counts use Frankl’s conjecture through fourteen points. Koňařík’s thesis states that theorem, and Asaka-Astronage gives a separate computational proof. We replayed the latter’s thirteen- and fourteen-point certificates using the published twelve-point theorem and the written reductions. [Thesis, Theorem 2.7.1](https://hdl.handle.net/11025/57294) · [Replay and dependencies](fourteen/README.md)
 
-| Scope | Minimum number of members |
+The [new draft](../../research/finite159/README.md) proposes a minimum of **159 members on any ground** and **161 on at most 17 distinct columns**. The [ongoing research page](../../research/ongoing.md) lists the remaining 159-member cases.
+
+| Scope | Earlier minimum number of members |
 | --- | ---: |
 | Any number of points | [**151**](universal-frontier/universal151/README.md) |
 | At most 16 points | **151** |
@@ -22,7 +24,7 @@ The 16-point verification covers every triple count and every compressed order a
 
 For a counterexample on fifteen distinct incidence columns, at least **27** members have sizes 3–5 and at least **39** have sizes 3–6. Using the fourteen-point theorem strengthens these lower bounds to **33** and **59**. The 62 rational certificates cover all family sizes. [Principal-filter inequalities and replay](../../research/feedback/ranks/README.md) · [Earlier rank-and-entropy manuscript](rank-entropy/README.md) · [Fifteen-point results and open cases](fifteen/README.md)
 
-The [degree-cap induction](../../research/feedback/README.md) proves upper family sizes of 152, 154, 157, 159, 162, 164, 167 and 169 at maximum degrees 75 through 82, respectively. Earlier cap bounds force more directional edges and strengthen the next entropy calculation. The exact replay covers every ground with 96 certificates and 394 scalar cases. In a globally minimum counterexample of odd size from 151 through 159, choosing a representative with the fewest distinct nonzero columns and applying stable compression restricts every star to at most three vertices, including its center. These results preserve the universal minimum of 151. [Compressed-order proof](../../research/feedback/orders/star_note.md) · [Research note](../../research/feedback/frankl_feedback.pdf)
+The [degree-cap induction](../../research/feedback/README.md) proves upper family sizes of 152, 154, 157, 159, 162, 164, 167 and 169 at maximum degrees 75 through 82, respectively. Earlier cap bounds force more directional edges and strengthen the next entropy calculation. The exact replay covers every ground with 96 certificates and 394 scalar cases. In a globally minimum counterexample of odd size from 151 through 159, choosing a representative with the fewest distinct nonzero columns and applying stable compression restricts every star to at most three vertices, including its center. The [new cap table](../../research/finite159/README.md#consequences-for-degree-caps) extends this calculation through degree 85. [Compressed-order proof](../../research/feedback/orders/star_note.md) · [Research note](../../research/feedback/frankl_feedback.pdf)
 
 In a counterexample with $n\ge15$ and a triple $S$, the avoidance argument requires at least 14 nonempty members disjoint from $S\cup\{p\}$ for every point $p$ outside $S$, and at least 32 nonempty members disjoint from $S$ on fifteen points. [Support and dimension bounds](fifteen/avoidance/README.md) Separately, counting overlapping triples shows that all triples must be disjoint when $m\le230$, and two triples can meet in at most one point when $m\le268$. [Assumptions, proofs and bounds by parity](fourteen/context/frankl_restrictions.md)
 

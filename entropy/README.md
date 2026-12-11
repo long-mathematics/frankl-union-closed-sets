@@ -18,7 +18,7 @@ The three possible minimum nonempty sizes 3, 4 and 5 remain open here. [Interval
 
 ## Strict frequency guarantees
 
-The [degree-cap induction](../research/feedback/README.md) gives **$p_*>0.49$ through 161 members** and **$p_*>0.48$ through 172 members**. It starts from the existing half-frequency theorem through 150 members and uses the fourteen-point theorem. Its eight steps have exact integer certificates covering every ground. The universal minimum counterexample size remains 151.
+The [updated degree-cap induction](../research/finite159/README.md#consequences-for-degree-caps) gives **$p_*>0.49$ through 169 members** and **$p_*>0.48$ through 179 members** under the proposed 159-set bound. The [earlier calculation](../research/feedback/README.md) starts from the 151-set theorem.
 
 Read each half of the table independently. Each row applies to every smaller family.
 
@@ -54,7 +54,7 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 
 - [Coordinate deletion](deletion/README.md) covers $N\le e^{105}$ and Section 6 of the weighted-pairs paper covers $9\le\ln N\le106$. Together these imply $m\ge6n+2$ for $N\le e^{106}$. The stronger $m\ge7n+2$ holds on $9\le\ln N\le40$.
 - [Directional estimates](deletion/edge_entropy.md) give $\liminf m/n>12.295$ under the five-pair and two-residual-pair hypotheses of [Appendix B](asymptotic/proof.md), which gives $12.29$. Both are asymptotic.
-- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, the rank, prefix and compressed-order calculations give $m\ge151$ in general and $m\ge155$ for $n=15$. [Sixteen-point bound and replay](finite/universal-frontier/sixteen151/README.md) · [Exact 151-set and fourteen-point replays](finite/universal-frontier/universal151/certificates/README.md) · [All six triple counts at 153 on fifteen points](finite/fifteen/size153/README.md) These bounds are independent of the transfer argument.
+- [The finite computations](finite/README.md) give $m\ge101$ using the twelve-point theorem. With the fourteen-point theorem, the earlier rank, prefix and compressed-order calculations give $m\ge151$ in general and $m\ge155$ for $n=15$. [Sixteen-point bound and replay](finite/universal-frontier/sixteen151/README.md) · [Exact 151-set and fourteen-point replays](finite/universal-frontier/universal151/certificates/README.md) · [All six triple counts at 153 on fifteen points](finite/fifteen/size153/README.md) The [new draft](../research/finite159/README.md) extends these bounds to 159 in general and 161 on at most 17 distinct columns. These bounds are independent of the transfer argument.
 
 ## Recursive residual entropy and compression
 
@@ -66,7 +66,7 @@ The [feedback note](../research/feedback/frankl_feedback.pdf) strengthens the re
 
 Run `bash entropy/check.sh` from the repository root with Python 3.10 or later, assertions enabled and a C++17 compiler with signed 128-bit integers. It checks the original certificates and the additional arithmetic, audits 19 earlier and 87 extended search records, and compiles and runs selected finite cases. For the [external price checks](transfer/README.md), append the path to the pinned compressed certificate. See [full replay instructions](finite/README.md) for the separate large searches.
 
-For the rank paper, run `python3 entropy/finite/rank-entropy/replay.py` from the repository root. This separate command reproduces the fixed-size and interval certificates and the larger-dimension search. See the [rank paper build instructions](finite/rank-entropy/README.md#typesetting).
+For the rank paper, run `python3 entropy/finite/rank-entropy/replay.py` from the repository root. This separate command reproduces the fixed-size and interval certificates and the larger-dimension search. See the [rank paper build instructions](finite/rank-entropy/README.md#typesetting-the-archived-manuscript).
 
 Run `python3 -B research/feedback/replay.py` from the repository root to check the strengthened degree-cap, small-member and compressed-order results together with the additional exact feedback examples. The [package guide](../research/feedback/README.md) states the earlier results used as inputs.
 
