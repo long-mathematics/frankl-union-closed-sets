@@ -28,4 +28,4 @@ A [conditioned union-count inequality](conditioned-counts.md) applies Reimer's t
 
 ## Collective deletion and global union transport
 
-The [deletion and transport note](deletion-transport/) compares eight directions and gives exact dual formulations, obstruction examples, and finite checks. Its two open targets are a uniform three-coordinate transfer lemma and a conversion of transport obstructions into structural reductions. It links to the existing projection, entropy, and cap arguments instead of reproducing their proofs.
+The [deletion and transport note](deletion-transport/) compares eight directions and gives exact dual formulations, obstruction examples, and finite checks. The [three-coordinate question](deletion-transport/tight.md) is equivalent to Frankl even with exactly three tight points. In a minimum with precisely three such points, erasing them leaves at least 18 missing traces over nonempty bases. Converting transport obstructions into structural reductions remains open. It links to the existing projection, entropy, and cap arguments instead of reproducing their proofs.

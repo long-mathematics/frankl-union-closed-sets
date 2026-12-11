@@ -43,7 +43,7 @@ Indeed the minimum over coordinates equals a minimum over the weight simplex. Bi
 
 **Exact-three branch.** The [existing trace-product result](../projection/README.md#exactly-three-tight-columns-of-a-minimum) shows that in a minimum with exactly three tight coordinates, every irreducible meets them in at most one point. Uniform weights on those coordinates give $\eta_t\le t/3-\lceil t/2\rceil<0$. Thus fractional deletion cannot resolve this branch.
 
-**Open target A (three-coordinate transfer).** Let $a,b,c$ be distinct coordinates of degree $D$ in a finite union-closed family of size $m>2D$, and suppose every nonempty union-irreducible member contains at most one of them. Must some exterior coordinate have degree greater than $D$? An affirmative answer eliminates the exact-three-tight branch of a minimum. It is weaker than a full Frankl proof as a target, and is not established here. The eight marked trace classes have an exact union-product structure already described in the projection note. The next step is to use their multiplicities and exterior degrees together.
+**Open target A (three-coordinate transfer).** Let $a,b,c$ be distinct coordinates of degree $D$ in a finite union-closed family of size $m>2D$, and suppose every nonempty union-irreducible member contains at most one of them. Must some exterior coordinate have degree greater than $D$? An affirmative answer eliminates the exact-three-tight branch of a minimum. The [product and lifting argument](tight.md) corrects our initial assessment. The question as stated is equivalent to the full conjecture, even with exactly three points at the maximum and $m=2D+1$. The eight marked trace classes have an exact union-product structure already described in the projection note. The next step is to use their multiplicities and exterior degrees together.
 
 ## 2. Global union transport
 
@@ -168,7 +168,7 @@ The eigenvector identities hold for nonuniform sampling as well, whereas biased 
 
 ## 7. Research program and verification
 
-The recommended near-term theorem is target A; the broader target is B. When a deletion or transport LP fails, return its exact dual prices to the joint trace/rank/degree-loss model. Use exact closure and the full multiplicity vector in any proposed descent. A uniform sequence $c_j\uparrow1/2$ of lower bounds valid for every eligible family would suffice for Frankl; showing that the iteration cannot stall below half is still open. For earlier implemented feedback loops see the [inventory](../../feedback/feedback_inventory.md) and [cap certificates](../../feedback/README.md).
+For a near-term target, use minimality explicitly in the [missing-trace constraints](tight.md#a-gap-for-the-exact-three-case). Target B remains a broader direction. When a deletion or transport LP fails, return its exact dual prices to the joint trace/rank/degree-loss model. Use exact closure and the full multiplicity vector in any proposed descent. A uniform sequence $c_j\uparrow1/2$ of lower bounds valid for every eligible family would suffice for Frankl; showing that the iteration cannot stall below half is still open. For earlier implemented feedback loops see the [inventory](../../feedback/feedback_inventory.md) and [cap certificates](../../feedback/README.md).
 
 Run from this directory with Python 3.10+ and assertions enabled:
 

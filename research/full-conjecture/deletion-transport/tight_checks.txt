@@ -1,0 +1,3 @@
+Three-mark lifts checked: 2321
+Projection identities checked: 11290
+Upward-closed trace cases checked: 7362

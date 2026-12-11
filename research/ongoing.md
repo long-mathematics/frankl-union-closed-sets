@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Testing a route to the full conjecture
+
+The [three-coordinate transfer question](full-conjecture/deletion-transport/tight.md) is equivalent to Frankl. This corrects our earlier assessment. From any hypothetical counterexample we could construct arbitrarily large ones with exactly three maximum-degree points, every generator meeting at most one of them, all co-singletons present and even the smallest nonempty member growing linearly with family size.
+
+**Minimality changes the question.** Delete those three points from each row of a smallest counterexample with exactly three maximum-degree points. Over each distinct nonempty result, count which of the eight possible ways to restore the three points are missing. The [projection argument](full-conjecture/deletion-transport/tight.md#a-gap-for-the-exact-three-case) forces at least 18 missing choices in total. The constructed families have zero. The argument also applies with a modified bound to subsets of tight points meeting each generator at most once. The [checks](full-conjecture/deletion-transport/tight_checks.txt) cover 11,290 projections. Larger numbers of missing choices remain open.
+
 ## 11 December 2026 — Fifteen columns through 198 members
 
 The [fifteen-column continuation](fifteen199/README.md) proposes a minimum of **199 members** on this ground. A counterexample with at most 198 members would therefore need **at least 16 distinct nonzero columns**. The [144 new integer certificates](fifteen199/replay.txt) passed, as did the [25 disjoint-support proof checks](fifteen199/avoidance.txt). The third-largest degree on fifteen columns would have to be at least 99.
