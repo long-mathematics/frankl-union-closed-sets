@@ -7,7 +7,7 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 ## Results
 
 - [Five-point lines](five-lines.md) extends the seven-level result when all complementary pair closures have rank two and at most five points. The [local version](local-lines.md) allows longer lines outside four specified configurations. [Five-point arithmetic check](check_five.py) · [Local arithmetic check](check_local_lines.py)
-- [Height and sparsity](../full-conjecture/entropy-cubes/asymptotic.md) shows that if height grows more slowly than the logarithm of family size, maximum frequency has lower limit at least one half. At fixed height, the number of members per distinct column in a growing sequence of counterexamples would diverge.
+- The [fixed-height cutoff](../full-conjecture/entropy-cubes/cutoff.md) gives an upper bound on counterexample size at every height and a limiting frequency strictly above half at bounded height. The estimate at height seven is fewer than $2^{3164}$ nonempty members. The [chain and projection bounds](../full-conjecture/entropy-cubes/supersets.md) also apply at growing heights.
 
 - [Triple support and height](../feedback/triple-support.md#disjoint-members-need-four-nonempty-levels) shows that in any seven-level counterexample the nonempty members disjoint from a given triple have height exactly four and cover its entire exterior. All eight subsets of the triple must be closed in the complementary family. [Local arithmetic](../feedback/check_support.py)
 

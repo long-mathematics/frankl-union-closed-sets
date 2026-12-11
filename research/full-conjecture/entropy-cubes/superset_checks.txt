@@ -1,0 +1,3 @@
+Full-union families through four points 4642
+Principal filters 35423
+Nonempty residual samples 3673
