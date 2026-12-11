@@ -1,6 +1,5 @@
 Three small radical inequalities passed.
 K5 counts: 19/27, 3663/7371, 6712/7371
 Ordered pairs checked: 54331641
-Two linear examples and all five overlap certificates passed.
+Three linear certificates passed.
 123 345 567 789 combined signed counts [-192, -192, -192, -192, -192, -192, -192, -192, -192]
-123 124 356 678 combined signed counts [-96, -96, -96, -96, -96, -96, -96, -96]

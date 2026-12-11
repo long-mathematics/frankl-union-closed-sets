@@ -1,17 +1,17 @@
 \documentclass[11pt,letterpaper]{article}
-\usepackage[margin=.94in,top=1in,bottom=.96in,headheight=15pt]{geometry}
-\usepackage{amsmath,amssymb,xcolor,fancyhdr,hyperref}
+\usepackage[margin=.94in,top=.86in,bottom=.86in,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,microtype,needspace,xcolor,fancyhdr,hyperref}
 \definecolor{navy}{HTML}{162F47}
 \definecolor{teal}{HTML}{00695C}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Frankl-completeness of linear set systems}}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdfauthor={Christopher D. Long},pdftitle={Frankl-completeness of linear set systems}}
 \pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\sffamily\footnotesize\color{teal} EXTREMAL COMBINATORICS\quad / \quad UNION-CLOSED FAMILIES}
+\fancyhead[L]{\sffamily\footnotesize\color{teal} Union-closed families}
 \fancyhead[R]{\sffamily\footnotesize\color{navy}Research note \quad 10 December 2026}
 \fancyfoot[L]{\sffamily\footnotesize\color{navy}Frankl-completeness of linear set systems}
 \fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
-\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}
+\setlength{\parskip}{3pt}\setlength{\parindent}{0pt}
 \setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
-\newcommand{\sect}[1]{\par\medskip{\sffamily\large\bfseries\color{navy}#1}\par}
+\newcommand{\sect}[1]{\par\Needspace{4\baselineskip}\medskip{\sffamily\large\bfseries\color{navy}#1}\par}
 \newcommand{\lead}[1]{\textbf{\color{teal}#1}}
 \newcommand{\G}{\mathcal G}\newcommand{\F}{\mathcal F}
 \newcommand{\B}{\mathcal B}\newcommand{\A}{\mathcal A}
@@ -20,12 +20,14 @@
 \raggedbottom
 \begin{document}
 {\LARGE\bfseries\color{navy}Frankl-completeness of linear set systems\par}
-{\large\color{teal}Local weights, average degree and the classification of triple systems\par}
+{\large Christopher D. Long\par}
 \smallskip
 
-A finite nonempty family $\G$ of nonempty sets on $S=\bigcup\G$ is \emph{linear} if two distinct members meet in at most one point. It is \emph{Frankl-complete} (FC) if every finite union-closed family $\F\supseteq\G$, possibly on a larger ground set, has a point of $S$ in at least half its members. A point in at least half the rows is \emph{abundant}. A singleton in $\G$ suffices by adjoining its point. Henceforth every edge $e\in\G$ has size at least two.
+\lead{Abstract.} A family of sets is Frankl-complete if every union-closed extension has a point of its support in at least half the members. We characterize Frankl-completeness for linear set systems by inequalities on the individual edges and their points. These inequalities give a polynomial-size linear program. For linear $k$-uniform systems, average degree at least $(2^{k-1}-1)/(k-1)$ suffices, and this threshold is exact for regular systems. Among linear triple systems on at most $n\ge3$ points, the maximum number of triples in a non-Frankl-complete system is $\lfloor4n/9\rfloor$.
 
-Poonen's theorem [1] tests weights against all admissible union-closed families. For linear systems, we reduce this to a polynomial-size linear program. The reduction gives an exact threshold for regular uniform systems and a sufficient average degree bound for irregular ones. We also classify triple systems that fail FC. Frankl's general conjecture remains open in this work.
+A finite nonempty family $\G$ of nonempty finite sets on $S=\bigcup\G$ is \emph{linear} if two distinct members meet in at most one point. Its union-closed extensions may use a larger finite ground set. We abbreviate Frankl-complete to FC and call a point in at least half the members \emph{abundant}. A singleton generator forces its point to be abundant by adjoining it to each row which omits it. Henceforth every edge $e\in\G$ has size at least two.
+
+Poonen [1] characterizes FC by common weights tested on union-closed families stable under union with the generators. Pulaj [2] develops a cutting-plane algorithm for these tests. Our criterion uses only the incidence list of a linear system. The construction below proves necessity and sufficiency directly.
 
 \sect{1 \quad The local test}
 Call $e\setminus\{v\}$ a \emph{petal} at $v\in e$. For $w\ge0$ on $S$ write $w(A)=\sum_{j\in A}w_j$, $D(t)=2^t-1$ and
@@ -49,7 +51,7 @@ Indeed, the rows deleted from the cube contain $v$ and use independent proper su
 \lead{Why a common weight is necessary.} If (1) is infeasible, the maximum over the weight simplex of the minimum scalar product with these finitely many rows is strictly negative by compactness. Finite minimax gives a convex combination of the rows $b(\B)/L$ strictly negative in every coordinate. Absorb each $1/L$ into its coefficient. By rational approximation and clearing denominators, take a list $\B_1,\ldots,\B_r$ whose unscaled balances sum to a strictly negative vector. Repeat the list until $r\ge2$ and the sum plus the balance of $\A$ is strictly negative, where $\A$ is the union closure of $\G$ with $\varnothing$ adjoined.
 
 Take $r$ new points $T=\{t_1,\ldots,t_r\}$. Use the rows of $\A$, the rows $X\cup(T\setminus\{t_i\})$ for $X\in\B_i$, and all $X\cup T$ for $X\subseteq S$. This is union-closed since $\A\subseteq\B_i$ and distinct tags unite to $T$. The last group contributes zero balance on $S$. Every point of $S$ now occurs in fewer than half the rows, disproving FC.
-\newpage
+
 
 \sect{2 \quad Sufficiency and recognition}
 \lead{Charging missing points.} Suppose (1) holds. Choose $0\le a_{v,e}\le\bb(v,e)$ with $\sum_{e\ni v}a_{v,e}=w_v$. In any extension $\F$, for a point $v\in S$, pair each row missing $v$ with the row obtained by adjoining $v$ whenever possible. An unpaired omission is a deficit and an unpaired occurrence is a credit. The difference between total credit and deficit weights is $2\sum_{X\in\F}w(X\cap S)-|\F|$.
@@ -82,7 +84,7 @@ Use $w,a\ge0$, $w(S)=1$ and $\sum_{e\ni v}a_{v,e}=w_v$. For each incidence $(v,e
  z_j\ge\lambda-w_j,\qquad t\lambda-\sum_{j\in e\setminus\{v\}}z_j\ge D(t)a_{v,e}.
 \]
 For any $t$ points of the petal the second left side is bounded above by the sum of their weights. Equality for the $t$ smallest is attained at $\lambda$ equal to the $t$th smallest weight with $z_j=\max(0,\lambda-w_j)$. This encodes $a_{v,e}\le\bb(v,e)$ exactly, using $O(\sum_e |e|^3)$ variables and constraints with polynomial bit length.
-\newpage
+
 \sect{3 \quad A bound in terms of the average degree}
 \lead{Theorem 2.} Allow arbitrary intersections. Choose $c_e\ge0$ with $\sum_{e\supseteq\{i,j\}} c_e\le 1$ for each pair of distinct points. Then $\G$ is FC whenever
 \begin{equation}
@@ -112,7 +114,7 @@ For $i\le s$ the numerator at its minimizing size exceeds that for $q$ by $y_q-y
  D(K)\sum_i B_i/y_i\ge (RA+y_q)s^2/A+RA/y_q-s
                   \ge s^2R+2s\sqrt R-s.
 \]
-For $K=s$ this is $K(K+1)$. For $K=s+1$ and $s\ge3$ use $R>2$ and $s^2+(2\sqrt2-4)s-2>0$. For $s=2,K=3$ use $R=7/3$. At each subsequent step $R$ more than doubles and $s^2R\ge s^2 2^{K-s}\ge2(K+1)$ for $s\ge2$, $K\ge s+1$. For $s=1$, $K\ge4$, start with $R=15$ at $K=4$ and use the same increment argument.
+For $K=s$ this is $K(K+1)$. For $K=s+1$ and $s\ge3$ use $R>2$ and $s^2+(2\sqrt2-4)s-2>0$. For $s=2,K=3$ use $R=7/3$. When $K$ increases by one, $R$ more than doubles. The lower bound increases by at least $s^2R$, while $K(K+1)$ increases by $2(K+1)$. For $s\ge2$, $K\ge s+1$, we have $s^2R\ge s^2 2^{K-s}\ge2(K+1)$ (start at $K=s+1$ and double). For $s=1$, the base case $K=4$ gives $15+2\sqrt{15}-1>20$. Thereafter $R=2^K-1\ge 2(K+1)$, so the same induction applies.
 
 It remains to treat $s=1$, $K=2,3$. Scale $y_1=1$, so $B_2=1$. Let $t$ minimize for $B_1$. If $t=1$, the first two terms give $y_2+1/y_2\ge2$. Otherwise $B_j\ge K/D(K)$ for $j\ge3$ since $u/D(u)$ decreases. Pairing the terms of $B_1$ with $B_j/y_j$ for $2\le j\le t+1$ gives
 \[
@@ -120,7 +122,7 @@ It remains to treat $s=1$, $K=2,3$. Scale $y_1=1$, so $B_2=1$. Let $t$ minimize 
  \ge \frac{K(K+1)}{D(K)}
 \]
 by substitution for $(K,t)=(2,2),(3,2),(3,3)$. This proves the lemma.\qed
-\newpage
+
 
 \sect{4 \quad Consequences and examples}
 \lead{Exact regular threshold.} For a linear $k$-uniform, $d$-regular system, $k\ge2$,
@@ -133,88 +135,61 @@ Indeed, the uniform weight works above the threshold because $t/D(t)$ decreases.
          1\le\frac{1}{D(k-1)}\sum_{v\in S}\sum_{e\ni v} w(e\setminus\{v\})
            =\frac{d(k-1)}{D(k-1)}.
 \]
-For a general linear $k$-uniform system, the same argument rules out FC if its maximum degree falls below the threshold. Theorem 2 gives a sufficient average degree condition. For $k=2,3,4,5,6,7,8$ the integer thresholds are $1,2,3,4,7,11,19$.
+For a general linear $k$-uniform system, the same argument rules out FC if its maximum degree falls below the threshold. Theorem 2 gives a sufficient average degree condition. For $k=2,3,4,5,6,7,8$ the integer thresholds are $1,2,3,4,7,11,19$. The $k=2$ case is the classical two-set criterion. For $k=3$, Pulaj and Wood [3, Lemma~4.1] prove that every regular triple system of degree at least two is FC, with arbitrary intersections. Their conclusion follows by counting triples and applying Pulaj's unrestricted extremal theorem [4].
 
 \sect{Why the smaller subsets matter}
 The whole-petal tests adjoin all singletons except the center to the generators. Pulaj [2, Section 5] discusses their limitations. They can fail even for linear systems.
 
-Take twelve four-sets meeting at a common point $v$ and otherwise disjoint. Give $v$ weight five and every other point weight one before normalization. The full-petal tests hold, since $12\cdot3/7\ge5$ at the center and $(5+2)/7=1$ elsewhere. Yet in each petal a point of maximum petal weight $M$ can test the other two petal points alone in (1). This forces $M\le2M/3$. All petal weights must vanish, and then so must the central weight. Hence the configuration is non-FC.
+Take twelve four-sets meeting at a common point $v$ and otherwise disjoint. Give $v$ weight five and every other point weight one before normalization. The full-petal tests hold, since $12\cdot3/7\ge5$ at the center and $(5+2)/7=1$ elsewhere. Yet in each petal a point of maximum petal weight $M$ can test the other two petal points alone in (1). This forces $M\le2M/3$. All petal weights must vanish, and then so must the central weight. Hence the configuration is non-FC. This also follows from Liu's sunflower obstruction [7, Proposition~5.7], which applies to any number of disjoint petals of size at least three.
 
 \sect{An abundant point can disappear in an extension}
 Take the ten edges of the complete graph $K_5$ as points and the five vertex stars as generators. This is a linear $4$-uniform system of degree two. Its distinct unions, including the empty union, are complements of edge sets of induced complete subgraphs. There are $2^5-5=27$ rows, and each point occurs in $27-2^3=19$ of them. The system nevertheless falls below the FC threshold of three.
 
 For an explicit extension use one family $\B_i$ from Section 1 for each of the ten centers, taking both full petals. Each has $2^{10}-2^3\cdot7^2=632$ rows. The balance is $-392$ at the center, $56$ at the six adjacent edges, and zero elsewhere. Use the ten distinct tags of Section 1. This gives $27+10\cdot632+2^{10}=7371$ rows. At every original point the balance is $11-392+6\cdot56=-45$, so its frequency is $3663/7371$. Each new point occurs in $9\cdot632+1024=6712$ members. This witnesses failure of FC while satisfying Frankl's conjecture.
 
-\sect{The extremal number for linear triples}
-The largest non-FC linear triple system on at most $n\ge3$ points has $\lfloor4n/9\rfloor$ triples. Theorem 3 shows that the components are paths of at most four triples meeting in single points. A path of $r$ triples uses $2r+1$ points. Thus $m$ triples require at least $2m+\lceil m/4\rceil=\lceil9m/4\rceil$ points, attained by grouping the triples in fours with one possible shorter path. For arbitrary intersections the corresponding maximum is $\lfloor n/2\rfloor$ for $n\ge4$ by Pulaj [4, Corollary 12]. Theorem 3 recovers this since each component uses at least twice as many points as triples. Pack pairs of triples sharing two points, using one path with labels $2,1$ if $m$ is odd.
-\newpage
-\sect{5 \quad Which triple systems fail Frankl-completeness?}
-For any finite system of distinct triples, form a graph whose vertices are the triples. Join two triples if they intersect and label the edge by their intersection size, one or two. A single vertex counts as a path. The components use disjoint sets of points.
 
-\lead{Theorem 3.} A nonempty system of triples is non-FC if and only if each component of this graph is a path on at most four vertices, with all labels one except possibly a single label two at one end.
 
-\lead{Relation to previous results.} We use Vaughan's theorem on three triples with a common point [4, Theorem 7]. Pulaj [4] classified the small cases through nine points. In particular, the four-vertex path with labels $2,1,1$ is his configuration $G$. We include direct weight calculations for the path and cycle cases to make the reduction checkable.
+\sect{5 \quad The extremal number for linear triples}
+For a system of distinct triples its \emph{intersection graph} has the triples as vertices. Two vertices are adjacent when their triples intersect. A single vertex counts as a path. In a linear system every adjacent pair meets in one point.
 
-\lead{Reductions.} An FC subsystem suffices for the whole system. By Vaughan we may assume every point occurs in at most two triples. The different intersections at any triple are then disjoint, so its incident labels sum to at most three. In particular, two doubled edges cannot be adjacent.
+\lead{Theorem 3.} A linear triple system is non-FC if and only if every component of its intersection graph is a path on at most four vertices. Consequently, the largest non-FC linear triple system on at most $n\ge3$ points has $\lfloor4n/9\rfloor$ triples.
 
-\lead{Cycles.} A shortest cycle has no chord. On its triples use the certificate of Section 6 with all incidence weights one. Then $w$ is two at shared points and one at private points. Give each target point its full weight as $B$ unless the pair is repeated, when we give one. For a repeated pair the two unit charges together use the available weight of two. With two single intersections a triple has two shared points and one private point, so every required sum is at least three. With one doubled intersection all its points are shared, and at most one of the two contributions is reduced to one. Hence every cycle certifies FC.
+\lead{Proof.} An FC subsystem forces the whole system to be FC. On a triple whose other two points have weights $u,v$, the contribution in (1) is $\min\{u,v,(u+v)/3\}$. We give unnormalized weights throughout.
 
-\lead{Branching and long paths.} In a forest, a vertex of degree three has three single intersections and its neighbors are disjoint. For this subsystem weight the central points two and private points one. For a five-vertex path with all labels one give its intersection points weights $4,5,5,4$ in order. Give the two private points at each end weight two, and the private point in each internal triple weight three. In both cases (1) holds after normalization. For a triple with the other two weights $u,v$ the contribution is $\min\{u,v,(u+v)/3\}$. For instance, at the first two intersections of the five-vertex path the sums are $4/3+8/3=4$ and $7/3+8/3=5$.
+Three triples through a common point are FC by Vaughan [6]. In the linear case (1) proves this directly. Give the common point weight two and the other six points weight one. Thus assume no point occurs in more than two triples. In a shortest cycle, the adjacent intersections are distinct and there are no chords. Give the shared points weight two and the private point of each triple weight one. At a shared point each of its two triples contributes one, and each private point receives at least one from its triple.
 
-\lead{The four-triple path with single overlaps.} Suppose a feasible weight exists. The inequalities are an intersection of linear half-spaces, so average the weight over path reversal and interchange of private points in either end. Let $x,z,x$ be the successive intersection weights, $u$ the common outer private weight and $y$ the inner private weight. Testing the whole petals in (1) gives
+In a forest, a vertex of degree at least three has three pairwise disjoint neighbors. On these four triples give the three central points weight two and all other points weight one. Each central point receives $4/3+2/3$, and each private point receives one. Thus the remaining components are paths. On five successive triples give the four intersections weights $4,5,5,4$ in order. Give the two private points at each end weight two and the private point of each internal triple weight three. At the first two intersections the sums are $4/3+8/3=4$ and $7/3+8/3=5$. Reversal handles the other two, and direct substitution verifies the private points.
+
+Conversely, for a four-vertex path suppose a feasible weight exists. Average it over reversal and over swaps of the two private points at either end. This preserves the linear inequalities defining (1). Write $x,z,x$ for the intersection weights, $u$ for each outer private weight and $y$ for the inner private weights. Testing the whole petals yields
 \[
  u\le x/2,\qquad y\le(x+z)/3,\qquad
  3x\le2u+z+y,\qquad 3z\le2(x+y).
 \]
-It follows that $5x/4\le z\le8x/7$. All weights vanish, a contradiction. Every shorter simple path embeds in this one, so it also fails FC.
+Hence $5x/4\le z\le8x/7$. All weights vanish, a contradiction. Every shorter path embeds as a subsystem and so is also non-FC. In a system with disjoint components, a feasible weight of total one would restrict to positive total weight on at least one component. Normalizing that restriction would certify the component by (1).
 
-\lead{Doubled edges.} Once cycles and branching have been excluded, each connected component is a path. An internal doubled edge must have a single edge immediately before and after it, giving the four-vertex path with labels $1,2,1$. The certificate on the next page rules it out. Thus doubled edges are possible only at the ends.
+A path of $r$ triples uses $2r+1$ points. Consequently $m$ non-FC triples require at least $2m+\lceil m/4\rceil=\lceil9m/4\rceil$ points. Paths grouped in fours with one possible shorter path attain that number.\qed
 
-Any path on four vertices with both ends doubled has labels $2,1,2$. A longer path beginning with a doubled edge has a five-vertex initial segment with labels $2,1,1,1$ or $2,1,1,2$. These are the remaining positive cases. To finish, we must also check failure of FC for the path $2,1,1$ and its subpaths, then assemble the components.
-\newpage
+For triples with arbitrary intersections the corresponding maximum is $\lfloor n/2\rfloor$ for $n\ge4$, as conjectured by Morris [5] and proved by Pulaj [4, Corollary~12]. A companion manuscript [8] treats unrestricted triple systems, including sharp frequencies on the support. The proof here derives the linear case from the local inequalities alone.
 
-\sect{6 \quad Certificates for the remaining cases}
+\sect{References}
+\small
+[1] B. Poonen, \href{https://doi.org/10.1016/0097-3165(92)90068-6}{Union-closed families}, J. Combin. Theory Ser. A \textbf{59} (1992), 253--268, Theorem~1. See the \href{https://math.mit.edu/~poonen/papers/errata.pdf}{author's errata} for the union-stability hypothesis.
 
-\lead{Certificates for overlapping triples.} For each triple $e$ and $v\in e$ choose $a_{v,e}\ge0$, and let $w_v=\sum_{e\ni v}a_{v,e}$. For $j\in e\setminus\{v\}$ choose $B_{v,e,j}\ge a_{v,e}$ such that
-\[
- \sum_{j\in e\setminus\{v\}}B_{v,e,j}\ge3a_{v,e},\qquad
- \sum_{e\supseteq\{v,j\}}B_{v,e,j}\le w_j\quad(v\ne j).
-\]
-These inequalities suffice if $w$ is nonzero. In Section 2, for $b=1$, bound each assignment total from $e$ by $\sum_{j\in U\setminus\{v\}} B_{v,e,j}$. For $b\ge2$ use
-\[
- 2^{h-1}a_{v,e}\le\sum_{j\in U\setminus\{v\}}B_{v,e,j}+B_{v,e,\pi(v)}.
-\]
-Sum over edges containing $C$ for each $v$, bounding the right side by $w(R_C)-w_v+w_{\pi(v)}$. The same credit bound follows after summing over $v$ and multiplying by $2^{1-b}$.
+[2] J. Pulaj, \href{https://doi.org/10.1090/mcom/3461}{Cutting planes for families implying Frankl's conjecture}, Math. Comp. \textbf{89} (2020), 829--857.
 
-Each digit denotes one point, with $0$ standing for ten. Within each triple the entries of $a$ follow digit order. Take $B_{v,e,j}=a_{v,e}$ if the pair $v,j$ occurs twice, and $B_{v,e,j}=w_j$ otherwise. Direct substitution checks the displayed inequalities.
-\begin{center}\small
-\renewcommand{\arraystretch}{1.24}
-\begin{tabular}{lll}
-\hline
-Shape & Triples & Incidence weights $a$\\ \hline
-Triangle & $123,\ 124,\ 345$ & $(1,1,1),(1,1,1),(1,1,1)$\\
-$1,2,1$ & $123,\ 124,\ 356,\ 478$ & $(3,3,4),(3,3,4),(2,3,3),(2,3,3)$\\
-$2,1,2$ & $123,\ 124,\ 356,\ 567$ & $(2,2,2),(1,1,2),(2,2,2),(1,1,2)$\\
-$2,1,1,1$ & $123,\ 124,\ 356,\ 678,\ 890$ & $(8,8,8),(4,4,8),(8,10,8),(6,8,7),(3,5,5)$\\
-$2,1,1,2$ & $123,\ 124,\ 356,\ 678,\ 789$ & $(2,2,2),(1,1,2),(2,2,2),(2,2,2),(1,1,2)$\\ \hline
-\end{tabular}
-\end{center}
+[3] J. Pulaj and K. Wood, \href{https://doi.org/10.1080/10586458.2024.2410964}{Local configurations in union-closed families}, Exp. Math. \textbf{34} (2025), 719--727. Lemma numbering follows \href{https://arxiv.org/abs/2301.01331v2}{arXiv:2301.01331v2}.
 
-\lead{The non-FC path $2,1,1$.} For $123,124,356,678$ use the whole-petal tests of Section 1. Necessity of a common weight for these tests uses only the tagged construction, which works also with intersecting petals. By symmetry write the weights in order as $a,a,x,b,y,z,t,t$. At point 1, the five allowed masks on $234$ in the deleted rows give $-5a+3a+x+b\ge0$. Tests at $4,3,5,6,7$ have disjoint petals and give
-\[
-   3b\le2a,\quad 3x\le2a+y+z,\quad 3y\le x+z,\quad 3z\le x+y+2t,\quad 2t\le z.
-\]
-Thus $a\le3x/4$, $z\le4x/5$, $y\le3x/5$ and $3x\le29x/10$, forcing all weights to vanish. Shorter paths with one doubled end embed in this path. For disjoint components take non-FC witnesses, adjoin $\varnothing$ if needed, and use disjoint new points. All unions choosing one row from each witness form a union-closed extension preserving every old frequency fraction. This proves Theorem 3.\qed
+[4] J. Pulaj, \href{https://doi.org/10.1080/10586458.2021.1927254}{Characterizing 3-sets in union-closed families}, Exp. Math. \textbf{32} (2023), 350--361. Corollary numbering follows \href{https://arxiv.org/abs/1903.02317v1}{arXiv:1903.02317v1}.
 
-\medskip\lead{References and scope}\par
-\footnotesize
-[1] B. Poonen, \href{https://doi.org/10.1016/0097-3165(92)90068-6}{Union-closed families}, J. Combin. Theory Ser. A \textbf{59} (1992), 253--268, Theorem 1. See also the \href{https://math.mit.edu/~poonen/papers/errata.pdf}{author's correction} on stability under unions.
+[5] R. Morris, \href{https://doi.org/10.1016/j.ejc.2004.07.012}{FC-families and improved bounds for Frankl's conjecture}, European J. Combin. \textbf{27} (2006), 269--282.
 
-[2] J. Pulaj, \href{https://arxiv.org/abs/1702.05947}{Cutting planes for families implying Frankl's conjecture}, Math. Comp. \textbf{89} (2020), 829--857.
+[6] T. P. Vaughan, \href{https://combinatorialpress.com/jcmcc-articles/volume-049/three-sets-in-a-union-closed-family/}{Three-sets in a union-closed family}, J. Combin. Math. Combin. Comput. \textbf{49} (2004), 73--84.
 
-[3] J. Pulaj and K. Wood, \href{https://arxiv.org/abs/2301.01331}{Local configurations in union-closed families}, Section 5.
+[7] M. Liu, \href{https://doi.org/10.5281/zenodo.22734469}{Frankl-complete configurations and Morris's asymptotic conjecture}, preprint (2026), Proposition~5.7.
 
-[4] J. Pulaj, \href{https://arxiv.org/abs/1903.02317}{Characterizing 3-sets in union-closed families}, Section 3. See also T. P. Vaughan, Three-sets in a union-closed family, J. Combin. Math. Combin. Comput. \textbf{49} (2004), 73--84.
+[8] C. D. Long, \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/fifteen/triples}{Frankl-complete triple systems and sharp marked frequencies}, companion manuscript (2026).
 
-The sufficiency argument uses the project's \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/generators/two-laws/core.md}{weighted certificate}. The converse, recognition algorithm, average degree bound and classification are research claims for independent review. Priority has not been established.
+\medskip\lead{Reproducibility.} The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/generators/completeness}{verification script} checks the finite examples with integers and rational numbers. Section~2 develops the project's \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/6f4bceac318009fbe9ce4bc460463527a0ed7226/generators/two-laws/core.md}{weighted certificate for union-closed extensions}.
+
+\medskip\lead{AI use and human review.} The text was primarily generated with OpenAI Codex. The contributor reports having checked and understood all parts of the work.
 \end{document}

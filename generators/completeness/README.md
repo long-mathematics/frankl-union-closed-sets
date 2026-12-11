@@ -1,16 +1,12 @@
 # Frankl-completeness of linear set systems
 
-The six-page draft is a standalone note for review. Build it with
-`tectonic linear-frankl-completeness.tex` or a current LaTeX installation.
+The paper proves a polynomial-size recognition criterion for explicitly listed linear set systems. The criterion gives an exact degree threshold for regular uniform systems, a sufficient average-degree test, and the maximum size of a non-Frankl-complete linear triple system on at most (n) points. The [companion paper](../../entropy/finite/fifteen/triples/) treats triple systems with arbitrary intersections and obtains sharp frequencies on their support.
 
-Run `python3 verify.py --all-pairs` with Python 3.10 or later and assertions enabled.
-No external packages are required. Omitting the flag skips only the full union
-closure check of the 7,371-row example. The expected output is in verification.txt.
+Build the manuscript by running the first command twice. Run the second command to check the three exhibited linear weights, the four-triple obstruction, the radical estimates and every ordered union in the 7,371-member example.
 
-The negative tests give integer multiplicities for whole-petal extensions,
-in increasing order of the centers. Their weighted signed counts are negative
-at every old point. See the first section for the construction of one joint
-witness by adding tags and repeating the list as needed.
+```sh
+pdflatex -interaction=nonstopmode -halt-on-error linear-frankl-completeness.tex
+python3 -B verify.py --all-pairs
+```
 
-The script checks finite examples and arithmetic. The general results and
-the structural reductions require mathematical review.
+The checker uses Python 3.10 or later and the standard library. Its [expected output](verification.txt) includes 54,331,641 ordered unions. For the four-triple obstruction it takes the specified whole-petal extensions in the listed integer multiplicities and obtains a strictly negative balance at each of the nine points. Section 1 explains how to combine these counts into a single union-closed extension. The general theorems are proved in the manuscript.

@@ -4,7 +4,6 @@ Run python3 verify.py with Python 3.10 or later. The optional --all-pairs
 also tests all 54,331,641 ordered unions in the extension of the K5 example.
 These checks supplement the arguments in the note.
 """
-from collections import Counter
 from fractions import Fraction
 from itertools import permutations
 from math import isqrt
@@ -12,33 +11,6 @@ import sys
 
 if not __debug__:
     raise RuntimeError("Run without optimization so assertions are active.")
-
-
-def triple_certificate(edges, assignments):
-    """Check all incidence and ordered-pair budgets in Section 6."""
-    edges = edges.split()
-    assignments = [tuple(map(int, t.split(','))) for t in assignments.split()]
-    assert len(edges) == len(assignments)
-    w = Counter()
-    for edge, amounts in zip(edges, assignments):
-        assert len(set(edge)) == len(edge) == len(amounts) == 3
-        for v, value in zip(edge, amounts):
-            assert value >= 0
-            w[v] += value
-    assert sum(w.values()) > 0
-    mult = Counter(pair for e in edges for pair in permutations(e, 2))
-    used = Counter()
-    for e, amounts in zip(edges, assignments):
-        for v, value in zip(e, amounts):
-            outgoing = []
-            for j in e:
-                if v == j:
-                    continue
-                amount = value if mult[v,j] == 2 else w[j]
-                outgoing.append(amount)
-                used[v,j] += amount
-            assert min(outgoing) >= value and sum(outgoing) >= 3*value
-    assert all(used[v,j] <= w[j] for v,j in mult)
 
 
 def linear(edges, weights):
@@ -117,11 +89,6 @@ if __name__ == '__main__':
     k5()
     linear('123 145 267 389', [2,2,2,1,1,1,1,1,1])
     linear('123 345 567 789 9ab', [2,2,4,3,5,3,5,3,4,2,2])
-    triple_certificate('123 124 345', '1,1,1 1,1,1 1,1,1')
-    triple_certificate('123 124 356 478', '3,3,4 3,3,4 2,3,3 2,3,3')
-    triple_certificate('123 124 356 567', '2,2,2 1,1,2 2,2,2 1,1,2')
-    triple_certificate('123 124 356 678 890', '8,8,8 4,4,8 8,10,8 6,8,7 3,5,5')
-    triple_certificate('123 124 356 678 789', '2,2,2 1,1,2 2,2,2 2,2,2 1,1,2')
-    print('Two linear examples and all five overlap certificates passed.')
+    linear('123 145 167', [2,1,1,1,1,1,1])
+    print('Three linear certificates passed.')
     negative_test('123 345 567 789', [36,36,92,51,108,51,92,36,36], -192)
-    negative_test('123 124 356 678', [240,240,208,81,96,172,66,66], -96)
