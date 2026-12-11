@@ -66,7 +66,29 @@ Consequently, **if at least two distinct triples are designated, it suffices tha
 
 For a single marked triple, the three-singleton exception is genuine even with exactly three further generators of size four and additional disjoint-from-the-mark triples. In van der Hout and Roos's 19-member example, the generators are $abc,deg,dfg,efg,adeg,bdfg,cefg$. The degrees are $9,9,9,14,14,14,17$. This explains why the theorem needs to consider the other triple components. [Van der Hout and Roos, Figure 1](https://pure.tudelft.nl/ws/portalfiles/portal/282508754/JANO2026-1-2.pdf)
 
-At four trace masks even the intersecting pair $abc,abd$ can have all its four marked degrees below half. Use 22 co-singleton tags as in the rectangle construction. Label eight tags $a$, eight $b$, three $c$ and three $d$. For each tag labelled $v$, use the tag alone and the tag joined to each single point other than $v$. Include the full exterior alone and with each singleton. The two marked generators are $abc,abd$. The resulting family has 256 distinct members and each marked point has degree 127. Every additional generator trace is empty or one of four singletons. This example uses many additional generators. The case of **four actual exceptional generators** and the full conjecture remain open in this argument. Earlier examples of deficient marked points for two triples sharing a pair are known. [Blok's example](https://mathoverflow.net/questions/490226/sharper-version-of-renaud-sarvate-example) · [Independent enumeration of both examples](examples.py)
+At four trace masks even the intersecting pair $abc,abd$ can have all its four marked degrees below half. Use 22 co-singleton tags as in the rectangle construction. Label eight tags $a$, eight $b$, three $c$ and three $d$. For each tag labelled $v$, use the tag alone and the tag joined to each single point other than $v$. Include the full exterior alone and with each singleton. The two marked generators are $abc,abd$. The resulting family has 256 distinct members and each marked point has degree 127. Every additional generator trace is empty or one of four singletons. This example uses many additional generators. The full four-generator conjecture with arbitrary triple components remains open in this argument. Earlier examples of deficient marked points for two triples sharing a pair are known. [Blok's example](https://mathoverflow.net/questions/490226/sharper-version-of-renaud-sarvate-example) · [Independent enumeration of both examples](examples.py)
+
+## One component with four additional generators
+
+Suppose the generators consist of the triples of $P_1=\{abc\}$, $D_2=\{abc,abd\}$, or $P_2=\{abc,cde\}$, together with at most four further sets. **Some point of the specified triples occurs in at least half the family.** In particular, a construction making every point of $D_2$ deficient requires at least five further generators. Other triple components would count among the further generators in this statement.
+
+Here is an independent replay of the exterior-quotient check reported by Gemini. Write $U$ for the support of the chosen component. Pad the four further sets with empty sets if necessary. Their traces on $U$ are four masks, possibly empty or repeated. Write $I\subseteq[4]$ for a selection of the four sets. An exterior point belongs to their union exactly when its incidence pattern $S\subseteq[4]$ meets $I$. Thus two selections have the same exterior union exactly when their answers agree for every pattern present. Begin with all 16 selections in one cell. For each of the 15 nonempty patterns $S$, either keep the partition or split every cell by whether $I$ meets $S$. This gives 2,480 distinct partitions. Each is realizable by placing one exterior point of each chosen pattern.
+
+For a fixed trace tuple, let $T_I$ be the union of the traces selected by $I$, and let $A$ be the family of internal triple unions, including the empty union. In an exterior cell $C$ the distinct internal traces are exactly
+$$
+H_C=\{T_I\cup a : I\in C,\ a\in A\}.
+$$
+The verifier deduplicates these traces within each cell. A marked point $x$ is abundant precisely when the sum over the cells of $2|\{h\in H_C:x\in h\}|-|H_C|$ is nonnegative. Including the empty union covers the convention in which it is omitted, since removing the empty set preserves degrees.
+
+The two-point injection above settles any tuple for which a pair in an internal triple meets every generator intersecting that triple. The table counts all remaining sorted tuples, including zeros and repetitions, before any identification by symmetries of the component. Sorting is sufficient because the partition enumeration allows every labeling of the four generators.
+
+| Component | Remaining trace tuples | Tuple/partition pairs | Pairs with every marked point deficient |
+| --- | ---: | ---: | ---: |
+| $P_1$ | 8 | 19,840 | 0 |
+| $D_2$ | 19 | 47,120 | 0 |
+| $P_2$ | 1,755 | 4,352,400 | 0 |
+
+From this directory, run `python3 -B check_four_quotients.py` with Python 3.10 or later. [Exact checker](check_four_quotients.py) · [Replay output](four-quotient-replay.txt)
 
 ## Replay
 

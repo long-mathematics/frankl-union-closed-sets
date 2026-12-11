@@ -1,0 +1,4 @@
+Realizable exterior partitions: 2480
+P1 8 sorted trace tuples after the two-point test, 19840 tuple/partition pairs, 0 deficient
+D2 19 sorted trace tuples after the two-point test, 47120 tuple/partition pairs, 0 deficient
+P2 1755 sorted trace tuples after the two-point test, 4352400 tuple/partition pairs, 0 deficient
