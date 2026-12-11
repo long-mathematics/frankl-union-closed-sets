@@ -1,0 +1,5 @@
+Height 7 gain 8/3085 cutoff exponent strictly between 3163 and 3164
+Closed families through four points 4642
+Input and partition cases 13926
+Class pairs with repetition 83472
+Terminal test with 16 rows and two low-frequency columns passed

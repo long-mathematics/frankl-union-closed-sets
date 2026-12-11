@@ -2,6 +2,8 @@
 
 [Finite cube inequality](README.md) · 11 December 2026 · Research draft for review
 
+**Update.** The [chain and partition proof](cutoff.md) gives a finite size cutoff at every fixed height. A [projection argument](supersets.md) strengthens the count of comparable pairs.
+
 Let $m$ denote the number of members, $h$ the number of nonempty members in a longest strictly increasing chain, and $n$ the number of distinct nonzero incidence columns of a union-closed family with nonempty union. Write
 $$
 R=\frac{\ln m}{1+h}.

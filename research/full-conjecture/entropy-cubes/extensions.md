@@ -2,6 +2,8 @@
 
 Research draft for review · 11 December 2026 · [Finite entropy inequality](README.md) · [Height and sparsity](asymptotic.md)
 
+**Update.** The [chain and partition proof](cutoff.md) gives a finite size cutoff at every fixed height. A [projection argument](supersets.md) strengthens the count of comparable pairs.
+
 The cube argument actually controls an **average over starting rows**. A small number of long chains cannot by themselves account for the entropy lower bound.
 
 Let $\mathcal F$ be finite and union-closed, with nonempty union and $m$ members. Fix any generating list $\mathcal G$ of members. At a member $A$ let $d(A)$ be the largest number of distinct points $i_1,\ldots,i_d$ outside $A$ admitting generators $G_1,\ldots,G_d$ such that
