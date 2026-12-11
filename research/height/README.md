@@ -6,6 +6,8 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 
 ## Results
 
+- [Triple support and height](../feedback/triple-support.md#disjoint-members-need-four-nonempty-levels) shows that in any seven-level counterexample the nonempty members disjoint from a given triple have height exactly four and cover its entire exterior. All eight subsets of the triple must be closed in the complementary family. [Local arithmetic](../feedback/check_support.py)
+
 - [New seven-level transfer](seven-lines.md) proves the claim when every pair generates a line of at most four points in the complementary family. The proof permits arbitrarily many such lines through one point. It combines all possible choices of a third generator and counts lines meeting a rank-three core. [Arithmetic check](check_transfer.py)
 
 - [Six-level manuscript](frankl-height-six.tex), Theorem 1: Frankl holds for at most six nonempty levels, without a degree or ground-size bound. The proof transfers missing pair-closure lifts to surplus lifts at the same upper member. Theorem 5 gives an arbitrary-height sufficient condition: after identifying equal incidence columns, in the complementary intersection-closed family, adjoining one point increases rank by one throughout each closed interval having two successive strict supersets. Proposition 6 identifies a necessary configuration in a counterexample: a properly pair-generated closure with a missing lift, upper rank at least six, at least three exterior generators, and failure of unit rank growth below the upper member. Proposition 7 rules out fixed signed polynomials preserving positive semidefiniteness of normalized avoidance matrices on all Cartesian powers of a family with a nonconstant incidence column.

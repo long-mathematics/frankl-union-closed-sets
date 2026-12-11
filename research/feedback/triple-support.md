@@ -66,14 +66,48 @@ $$
 $$
 This inequality is linear in the existing ordered rank counts when all triples are chosen. It requires neither disjoint triples nor a special form of the column order.
 
+## A proportional omission bound
+
+Fix any point $x$ outside $S$. Let $u$ count **nonempty** members of $\mathcal H$ omitting $x$. Then
+$$
+h\le 13u-7-12\eta .
+$$
+This holds at every height. In particular each exterior point must be absent from more than one thirteenth of the disjoint members.
+
+For an occupied base with $w$ traces and score $W$, assign it value $7W+3w$ if it contains $x$ and $7W-3w$ otherwise. The sum is at most $-24\eta$ by the four degree bounds for $S\cup\{x\}$. The local lower bounds are as follows.
+
+| Base | Contains $x$ | Omits $x$ |
+| --- | ---: | ---: |
+| Pure | 2 | $-24$ |
+| Impure | 0 | 0 |
+
+Indeed if there are $j$ singleton traces, $p$ pair traces and $a$ empty traces, then $w=1+j+p+a$ and $W=3-j+p-3a$. The two expressions increase with $p$, so insert $p=\binom j2$ and check $j=0,1,2,3$. The [local check](check_support.py) also enumerates all trace families. The impure bound in the first column has been weakened to zero.
+
+If $x\in C$, exactly $u$ nonempty pure bases omit $x$. The empty base contributes $-6$ and $C$ contributes $24$. This gives
+$$
+-24\eta\ \ge\ 2(h-u-2)-24u-6+24=2h-26u+14.
+$$
+If $x\notin C$ then $u=h-1$. The same bound follows from $h\ge 2+3\eta$ by the budget.
+
+## Disjoint members need four nonempty levels
+
+In **every** strict counterexample after identifying equal columns, the nonempty members disjoint from any triple have a chain of length at least four. This uses the [fourteen-point theorem](../../entropy/finite/fourteen/README.md) and [four-point avoidance](../../entropy/finite/fifteen/avoidance/README.md#omission-bounds-in-larger-dimensions).
+
+Suppose their height is at most three. Write $e=n-3\ge12$, and let $r\le e$ count distinct nonzero columns within $\mathcal H$. Identify those columns locally and discard unused points. The $h-1$ complements of the nonempty disjoint members on this reduced ground are intersection-closed, contain the empty set and have rank at most two. For every point $i$ the number $u_i$ of these complements containing it satisfies
+$$
+u_i\ge K=\max\left(14,\left\lceil(22e+30)/23\right\rceil\right).
+$$
+Here $e$ is measured before the local identification. The number of omissions of each retained column is unchanged.
+
+Every singleton is closed. In fact each point occurs in multiple complements, so its closure has rank one. Any other point in that closure would have the same closure, contrary to local identification. Write $L$ for the number of rank-two sets, called lines. Two different lines share at most one point. Thus $u_i$ is one plus the number of lines through $i$, at most $r$. In particular $r\ge K$ and $23r\ge22r+30$, so $r\ge30$.
+
+The lines have at least $r(K-1)$ incidences in total. A line of size $b$ has $b(b-1)\ge 2b-2$ ordered pairs, and no ordered pair occurs twice. Hence
+$$
+2L\ge 2r(K-1)-r(r-1),\qquad
+h=2+r+L\ge 2+\frac{r(2K+1-r)}2 .
+$$
+Since $2K+1-r\ge(21r+83)/23>26$, this gives $h>13r$, contradicting the proportional omission bound for any retained point. This proves the chain claim.
+
 ## Returning to height seven
 
-There is a separate consequence for the original rows, without compression. Suppose $15\le n\le55$ after equal columns are identified, and the longest chain of nonempty members has at most seven members. In a counterexample **every triple $S$ has $C=U\setminus S$**. In particular all eight rows $(U\setminus S)\cup A$ with $A\subseteq S$ occur. In the complementary intersection family every subset of the triple is closed. Thus no pair inside a triple is exceptional.
-
-To prove it put $e=n-3$. The [four-point avoidance bound](../../entropy/finite/fifteen/avoidance/README.md#omission-bounds-in-larger-dimensions) says that the nonempty members of $\mathcal H$ omit each exterior point at least
-$$
-\max\left(14,\left\lceil(22e+30)/23\right\rceil\right)>e-1
-$$
-times, since $e<53$. Suppose $C\cup S$ is proper. Then $|C|\le e-1$. Take a longest chain of nonempty members of $\mathcal H$. It ends at $C$ and extends by three strict steps through the cube and one more to the top, so its length is at most three. Take complements in $C$ of the nonempty members of $\mathcal H$. This intersection-closed family contains the empty set and has maximum rank two. Any fixed point of $C$ belongs to at most $|C|$ rows. Indeed, all such rows contain its singleton closure, and the distinct strict supersets of that closure have disjoint nonempty differences over it. This contradicts avoidance, proving the assertion.
-
-More generally, at any ground size, if $C\cup S$ is proper at height at most seven then $|C|$ is at least the avoidance bound. In fact the same argument bounds the number of distinct nonzero columns in $\mathcal H$ below by that quantity, by identifying twins within $\mathcal H$ before counting supersets.
+The longest chain of nonempty members disjoint from $S$ ends at $C$ and extends by three strict steps through the cube above $C$. If $C\cup S$ were proper there would be another step to the top. Thus in **any** counterexample of height at most seven, **every triple $S$ has $C=U\setminus S$ and disjoint height exactly four**. In particular all eight rows $(U\setminus S)\cup A$ with $A\subseteq S$ occur. Every subset of the triple is closed in the complementary family, so no pair inside the triple is exceptional. The row $C$ rules out an exterior point requiring a triple point. Consequently all three points are isolated in the original column order by the same within-triple argument above. Neither the conclusion nor the chain argument requires column compression or a family-size bound.
