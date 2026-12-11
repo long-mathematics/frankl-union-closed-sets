@@ -1,0 +1,12 @@
+type two_masks singleton pair | three_masks two_neighbor singleton pair exceptional
+P1 36 30 6 | 35 34 0 0 1
+P2 528 527 1 | 4495 4413 70 12 0
+D2 136 135 1 | 455 454 0 1 0
+P3 8256 8256 0 | 333375 331697 1654 24 0
+D3 2080 2077 3 | 39711 39685 26 0 0
+P4 131328 131328 0 | 22108415 22062885 45526 4 0
+D4 32896 32896 0 | 2731135 2730645 490 0 0
+PASS: only the three singleton masks on an isolated triple lack a witness.
+Published isolated-triple example: 19 [9, 9, 9, 14, 14, 14, 17]
+Four-trace intersecting-triple example: 256 [127, 127, 127, 127]
+Direct rectangular fibre checks: 1092

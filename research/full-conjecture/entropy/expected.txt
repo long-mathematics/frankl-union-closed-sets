@@ -1,0 +1,15 @@
+Three-point families and comparable endpoint transfers: 113 606
+Closed example: order-cone variance 2/3, ordinary variance 56/81, optimum q=3/4 passed.
+Exact joint distributions, uniform unions and edge perturbations passed for n=2..9.
+Sharp single-missing-union examples passed for m=2..20.
+n  x  N*gain outward lower and upper bounds (6 decimals)
+12 3/4 0.401326 0.437745
+12 5/4 -0.733403 -0.562255
+24 3/4 0.436784 0.437501
+24 5/4 -0.565813 -0.562499
+40 3/4 0.437496 0.437501
+40 5/4 -0.562516 -0.562499
+structure 27 3 missing members 6627
+structure 48 4 missing members 426131
+structure 60 3 missing members 72121
+All checks passed.

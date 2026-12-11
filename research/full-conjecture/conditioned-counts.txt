@@ -1,0 +1,7 @@
+All marked sets, source traces and anchors passed on 121 union-closed families on three labelled points.
+Rank example: 53315 rows, degree 26470, ground size 18.
+All 7 symmetry classes passed at width 0.
+All 24 symmetry classes passed at width 1.
+All 53 symmetry classes passed at width 2.
+All 94 symmetry classes passed at width 3.
+Width 4 failure (ones, anchor size, marked anchor size, common, w, c, overlap): (1, 8, 1, 1, 3524, 23, 12565)

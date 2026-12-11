@@ -1,0 +1,9 @@
+abc 2 1
+abc cde 4 3
+abc abd 4 3
+abc cde efg 8 6
+abc abd cef 7 5
+abc cde efg ghi 16 12
+abc abd cef fgh 14 10
+Four exceptions: at most 5 isolated triples, 27 larger components, 216 points in larger components, 246 distinct points, 113 triples.
+All checks passed.

@@ -1,0 +1,5 @@
+Union products and rank capacities through four points: 2635 pairs, 1 exact-two cases.
+Copies=1, flag edges=1, rows=20, abundant projection/base columns=4/3, minimum edges in any direction=0.
+Copies=2, flag edges=3, rows=444, abundant projection/base columns=8/6, minimum edges in any direction=3.
+Copies=3, flag edges=5, rows=9266, abundant projection/base columns=12/9, minimum edges in any direction=5.
+Copies=3, flag edges=7, rows=9268, abundant projection/base columns=12/9, minimum edges in any direction=7.

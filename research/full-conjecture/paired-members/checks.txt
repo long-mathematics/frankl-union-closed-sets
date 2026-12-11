@@ -1,0 +1,7 @@
+3+3: 35 singleton cases, minimum lower bound 0
+3+4: 70 singleton cases, minimum lower bound 0
+3+5: 126 singleton cases, minimum lower bound 0
+3+6: 210 singleton cases, minimum lower bound 0
+3+7: 330 singleton cases, minimum lower bound 0
+3+8 tagged example: 152756 rows; marked degrees [76371, 76371, 76371, 76335, 76335, 76335, 76335, 76335, 76335, 76335, 76335]
+Four plus four: 808 distinct members; marked degrees [403, 403, 403, 403, 403, 403, 403, 403]; tag degrees [786].
