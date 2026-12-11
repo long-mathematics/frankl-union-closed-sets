@@ -1,0 +1,2 @@
+Balanced sizes with surviving integer spectra: 38 40 42 44 46 82 84 86 88 90 102 104 106 108 110
+Excluded 49 of 64 positive even sizes; each survivor exceeds the conjectured internal-edge cap by exactly one edge.

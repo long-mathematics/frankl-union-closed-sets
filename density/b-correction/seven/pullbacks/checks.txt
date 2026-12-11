@@ -1,0 +1,13 @@
+Boolean face inequality: all 16 sign patterns
+Rank-three merges on every sign function for tested columns: 60416
+Spanning 8-column check-label multisets tested: 140
+Irreducible check-label multiplicities (zero count, three nonzero counts):
+(0, (2, 2, 4))
+(0, (2, 3, 3))
+Counting obstruction for nullity >=3 starts at 14 > 9 and the gap increases.
+Spanning 9-column check-label multisets tested: 192
+Irreducible check-label multiplicities (zero count, three nonzero counts):
+(0, (2, 2, 5))
+(0, (2, 3, 4))
+(0, (3, 3, 3))
+Counting obstruction for nullity >=3 starts at 14 > 10 and the gap increases.
