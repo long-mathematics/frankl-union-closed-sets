@@ -1,0 +1,173 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\sets}[1]{\lvert #1\rvert}
+\newcommand{\archive}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/#1}{#2}}
+\title{A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture}
+\author{Christopher D. Long}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite union-closed family with nonempty union and at most 150 distinct sets has a point in at least half its sets, according to a computer-assisted exclusion. The ground size is unrestricted. The decisive case has 149 members. When the incidence columns form an antichain, selecting up to four four-element members forces rows and pair counts in a conic relaxation. When columns are comparable, placing extra probability mass on the empty set strengthens a conditional entropy bound. On the 103 new conic inputs MOSEK reported primal infeasibility in every case and COPT independently reported infeasibility in 101. The final exclusions use floating-point arithmetic. The proof uses the previously reported fourteen-element theorem, whose separate certificate archive we replayed. A consequence is that the second-most frequent distinct incidence column of any counterexample occurs in at least 75 members.
+\end{abstract}
+
+\section{The two sizes of a counterexample}
+
+Let $m$ count the distinct members of a finite family $\F$ of finite sets, including the empty set when present. The family is union-closed if $A\cup B\in\F$ for every $A,B\in\F$. An element is abundant if its degree, the number of members containing it, is at least $m/2$. We assume throughout that the union of $\F$ is nonempty. The incidence column of a point records the members containing it. Identifying points that always occur together preserves the distinct members, their unions, and the degrees of the surviving points. Write $n$ for the number of distinct nonzero columns.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Assuming the correctness of the numerical infeasibility decisions identified below and the fourteen-point theorem, every counterexample to Frankl's conjecture has $m\ge151$.
+\end{theorem}
+
+Here and below a numerical exclusion means that the stated solver declared a necessary conic relaxation infeasible in floating-point arithmetic. The theorem rests on these decisions and the fourteen-point result. Exact arithmetic verifies the discrete reductions and a number of linear certificates, including all the positive-triple leaves at the last stage. Section~\ref{evidence} identifies the numerical steps and how to inspect them.
+
+Two separate lines of work precede this computation. Lo Faro \cite{lo} and later Roberts and Simpson \cite{rs} proved $m\ge4q-1$, where $q$ is the least ground size among all counterexamples. Peng \cite{peng} and Correia \cite{correia} give computational verifications through 62 and 66 members, respectively. Astronage's public archive \cite{asaka} gives a verification through 68 members. These are member counts. By contrast, Vučković and Živković \cite{twelve} verified the conjecture through twelve ground elements. Koňařík's thesis, Theorem~2.7.1 \cite{thesis}, states the fourteen-point result as joint work with Chrastinová, Kabela, and Teska. Koňařík and Teska \cite{czech} describe the method. Our ground-size input is supported by a replay of Astronage's independently developed thirteen- and fourteen-point proof packages \cite{asaka}; our \archive{fourteen/audit}{audit of the written reductions} identifies the local Frankl-completeness inputs and two corrections to the original thesis formulation.
+
+\begin{corollary}
+Every counterexample has $n\ge15$. If $151\le m\le154$, it has $n\ge16$.
+\end{corollary}
+\begin{proof}
+The first assertion is the fourteen-point result. For the second, a separate fixed-ground computation excludes all sizes up to 154 on fifteen elements. At 153 it exhausts zero through five disjoint triples. The even case follows by a deletion as below. See the \archive{fifteen/size153}{fifteen-point proof and certificates}.
+\end{proof}
+Size 155 remains open on fifteen elements. In particular, Theorem~\ref{main} supplies no unconditional improvement of $n\ge15$.
+
+\section{Reducing to a finite list}
+
+Choose a counterexample minimizing $m$, and then minimize $n$ at that $m$. Removing an inclusion-minimal member preserves closure, since no two retained proper subsets can generate it. The nonempty top survives. If $m$ were even, all degrees would still be strictly below half the new size. This is the parity reduction of Sarvate and Renaud \cite{sr}. Hence $m=2t+1$, and some degree is $t$ by the same argument. Replacing an inclusion-minimal row by the empty set when necessary preserves the size and failure. In particular, it suffices to exclude odd sizes: a 150-member failure would give 149 members with maximum degree at most 74.
+
+Order the columns by inclusion of their supports. If $y<x$, add $y$ to each row containing $x$ but omitting $y$ whenever the enlarged row does not already belong to the family. Distinct rows stay distinct. In any union involving a moved row its enlargement is available. If a union of unchanged rows were moved, a constituent containing $x$ would already have its enlarged partner, forcing the same for the union. Only the degree of $y$ can increase, and it is bounded by that of $x$. The incidence sum increases at each effective compression. At a stable family a point $y$ has at most one strict successor: if $y<x,z$, every $x$-row contains $z$ by considering its partner with $y$, and conversely. Thus the order consists of disjoint stars, where isolated vertices are allowed. See Bruhn and Schaudt's discussion of Lo Faro's compression \cite{survey}. Equal or vanishing columns would reduce $n$ without changing $m$.
+
+Let $U=\bigcup\F$ and $M_i=\bigcup_{A\in\F,\,i\notin A} A$. The top and the $n$ maximum omissions are distinct. Together with the empty row these leave $L=m-n-2$ residual rows $\R$. A singleton or a pair in a counterexample is impossible by the map that takes a row omitting that member to its union with the member. For a pair, the number of rows containing both is at least the number containing neither. Every row of size $n-1$ is marked. Hence the residual sizes lie between 3 and $n-2$.
+
+The \archive{rank-entropy/rank.tex}{directional-edge argument} uses the smaller-projection property of the chosen minimum. If $r_i$ pairs of rows differ only in coordinate $i$, deleting $i$ gives $m-r_i$ distinct rows. Each surviving point $z$ loses $j_z$ occurrences, one for each lower endpoint containing $z$. The projection and its subfamilies with nonempty union satisfy Frankl by minimality. Applying this also after deleting successive minimal projected rows gives $r_i\ge5$ and at least two edges in each direction wholly inside $\R$. A maximal column occurs in $n$ marked rows, so $n\le t$ bounds the ground range of the prefix search. A leaf loses at least five occurrences relative to its center. Consequently the residual degree $d_i$ is at most $k=t-n$ and at least two. These minimum-family estimates are used only where minimization justifies them.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Candidate $m$ & 137 & 139 & 141 & 143 & 145 & 147 & 149 \\
+Largest $n$ left by the prefix test &18&19&20&20&20&20&21\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on the normalized ground size, before fixed-ground exclusions.}
+\label{prefix}
+\end{table}
+
+The \archive{rank-extension}{rank and entropy calculation through 136} supplies the starting size. Table~\ref{prefix} gives the upper bounds from the \archive{universal-frontier/prefix}{prefix enumeration}, which partitions the input rows by the bits on a few distinguished coordinates and compares the entropy of their union with the possible output multiplicities. The test at $(m,n)=(149,21)$ timed out, so the 21-point ground is retained. The \archive{universal-frontier}{fixed-size computations at 137 through 147} cover the lower grounds at each intervening odd size using exact rank inequalities and grouped linear or conic relaxations. For example, the 137-member calculation on 17 and 18 points includes 1,348 Gurobi LP infeasibility verdicts over the zero- and one-triple orders. Their \archive{universal-frontier/marked}{saved records} are numerical. The \archive{universal-frontier/sixteen151}{sixteen-point exclusions} and the \archive{universal-frontier/sixteen149}{sixteen-point case at 149} leave $17\le n\le21$ at 149.
+
+\section{Counting the 149-member families}
+
+Write $F_a$ for the number of residual members of rank $a$ and $Y_{abu}$ for the number of ordered residual pairs of ranks $a,b$ having union of rank $u$. These are counts in the original family. In particular $\sum_aF_a=L$, $Y_{abu}=Y_{bau}$, and $\sum_uY_{abu}=F_aF_b$. The relaxations use implications of these identities, Gram matrices from rank projections of Boolean layers, linear union-count inequalities, and entropy bounds. A feasible assignment of real variables need not encode a family. In the other direction, every candidate family must give a feasible assignment to a relaxation for at least one branch. The \archive{fifteen/solver/conic.md}{model description} gives the Gram kernels, scaling and entropy cones.
+
+At these sizes distinct three-element members are disjoint. The \archive{fourteen/context/frankl_restrictions.md}{overlap inequalities} give $m\ge231$ for an odd failure with two triples meeting in one point, and $m\ge269$ for intersection in two, on a ground of at least fifteen points. The local two-triple weights are from Project Zeta \cite{zeta}, which credits Blok for the two-point overlap. The full-cube step used here is due to Pacheco \cite{pacheco}, Theorem~4. For example, for a triple $S$ each class with the same exterior has a member with full trace $S$. For two of its points $a,b$, more members omit both than contain both. Some exterior therefore has both an empty trace and the trace consisting of the third point. Union with the largest row disjoint from $S$ gives the corresponding upper singleton. Repeating the argument and taking unions yields a full cube above that largest row. These constraints bound the possible sizes of maximal disjoint members and force additional rows in the intersecting-triple calculation. For the 149-member computation, 45 exact linear certificates exclude one triple and 25 exclude two or more. The \archive{universal-frontier/sixteen151/structure/disjoint-stars}{one-triple} and \archive{universal-frontier/universal143/interval-multiple}{multiple-triple} checkers verify the integer contradictions.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Eligible orders & Ruled out by packing & Remaining comparable & New comparable & New antichain\\
+\midrule
+17 &252&130&121&0&6\\
+18 &340&167&172&1&54\\
+19 &445&210&234&1&35\\
+20 &582&321&260&0&6\\
+21 &747&393&353&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Triple-free cases. The third numerical column counts orders with a strict comparison after packing. One antichain also remains per ground. The last two columns count new solver inputs. Zero denotes coverage by an earlier grouped computation.}
+\label{order}
+\end{table}
+
+The orders with no strict comparison form one antichain order for each $n$. The other orders have a center and a leaf. Table~\ref{order} gives the census from the \archive{universal-frontier/universal147/higher}{grouped order models}. Grouping uses conditional variables that select the order for an actual family. An infeasible relaxation excludes every order in the group. At 21 points the earlier models exclude both groups; at 17 and 20 they already exclude every comparable order.
+
+\subsection{Antichains and unions of four-sets}
+
+In an antichain the marked rows are the top and all $n$ coatoms. Write $Q=F_4$. On 18 and 19 points one conic input per ground excludes $Q\le9$. To treat $Q\ge10$, the following elementary fact gives a small exhaustive division.
+
+\begin{lemma}
+If distinct four-sets of a collection meet pairwise in at most one point, the union distinguishes all its subcollections of size at most three.
+\end{lemma}
+\begin{proof}
+A four-set outside such a subcollection meets its union in at most three points. Hence the selected sets are exactly the four-sets of the collection contained in the union.
+\end{proof}
+
+Ten four-sets satisfying the lemma would force $1+10+45+120=176$ members, counting the empty member. Thus choose $A,B$ with maximum intersection $t'\in\{2,3\}$. Choose $C$ maximizing $|C\cap(A\cup B)|$ among the other four-sets. Its counts on the four regions of the Venn diagram of $A,B$ determine its placement up to relabeling within regions and exchange of $A,B$. If needed, choose a fourth set by maximizing its intersection with $A\cup B\cup C$. The earlier maximum still constrains all the remaining sets. The checker enumerates actual four-subsets to verify all the placement classes.
+
+Each distinct union of designated four-sets is a known row. Partition the ground by incidences with the designated sets. For block sizes $v_i$, a residual shape $s$ has capacity $\prod_i\binom{v_i}{s_i}$. A known union fills whole blocks, so its shape has capacity one. Joining any row of shape $s$ to a known row $H$ fills all the blocks of $H$. Its image has at most $\prod_{i:\,i\text{ a block of }H}\binom{v_i}{s_i}$ preimages of that shape. This supplies linear inequalities on populations, constraints on $Y_{abu}$, and exact inner products against the designated rows. A pair with two known endpoints must be counted only once for its prescribed orientation; the exporter corrects the duplicate from the actual masks. The \archive{universal-frontier/universal151/inner}{model and proof} also give two residual-edge inequalities for the four-anchor branches. On 18 points the cases use one small-count input, 18 three-anchor inputs and 35 four-anchor inputs. On 19 points the corresponding counts are $1,19,15$.
+
+On 17 and 20 points it suffices to split by $Q$, the minimum residual degree and a two-column statistic. For columns of degrees $a,b$ and intersection $c$, the four cell counts are $(L-a-b+c,a-c,b-c,c)$. These determine exactly the entropy of the union on the reserved bits. If some pair gives a large entropy improvement, use that pair. In the complementary case, average the improvement over admissible pair types subject to seven linear moment identities. The \archive{universal-frontier/universal151/outer}{two-ground case table and checker} cover all integer $Q$, all minimum degrees from $2$ to $k$, and both sides of the score threshold, with six inputs on each ground.
+
+\subsection{Comparable columns and a second mass on the empty set}
+
+There are 172 and 234 comparable orders left on the two inner grounds. Put mass one on each ordinary residual row and mass $c=2$ on the empty member, and write $N=L+c$, $q=L-k$. The actual family continues to have 149 members. Let $X,X'$ be independent draws from the normalized weights and let $Z=X\cup X'$. In natural logarithms,
+\[
+ NH(X)=N\log N-c\log c.
+\]
+For conditional absence probabilities $u,v$, the entropy of the union bit conditional on both input histories is $h(uv)$, with $h$ the binary entropy in nats. Gilmer introduced this chain-rule method \cite{gilmer}. Chase and Lovett's Corollary~3.2 \cite{cl} gives $h(uv)\ge\tfrac{\varphi}{2}(u h(v)+v h(u))$ for $\varphi=(1+\sqrt5)/2$. Independence of the histories gives a scalar contribution at least
+\[
+ \varphi (q+c) NH(X) + 4.48\sum_i(k-d_i)
+ \qquad\text{to }N^2 H(Z).
+\]
+Indeed, the absence mass at $i$ is $q+c+(k-d_i)$. For the degree correction, conditional entropy given all other bits sees at least two residual edges of unit weight in that direction. Each contributes $2\log2$ in unnormalized entropy, and $4\varphi\log2>4.48$. The exporter rounds the scalar coefficient down. The earlier correction for deterministic absence along successive projections is retained: adding empty mass preserves an original all-absent class and increases the unnormalized entropy of an original split. The greedy order is chosen on the ordinary rows. The \archive{universal-frontier/universal151/weighted}{weighted derivation and recurrence} spell out the comparison before normalization.
+
+Reserve a center and a leaf. If their ordinary degrees are $a,b$, respectively, then $6\le a\le k$ and $2\le b\le a-4$. The three prefix masses and their ordered union masses are
+\begin{align*}
+ x&=(N-a,\ a-b,\ b),\\
+ y_0&=x_0^2,\qquad y_1=(N-b)^2-y_0,\qquad y_2=N^2-y_0-y_1.
+\end{align*}
+Use the exact entropy of $y/N^2$ for these bits, removing their earlier scalar and degree charges. For the remaining bits bound the number of free cube edges in each of the three original cells separately. A $t$-point subset of a cube has at most $V(t)$ edges, where $V(0)=V(1)=0$ and one may take
+\[
+ V(t)=\max_{1\le s\le t/2}\{V(s)+V(t-s)+s\}.
+\]
+Split on a nonconstant coordinate to obtain the recurrence; the number of cross-edges is at most the smaller part. Summing the three bounds and dividing by the number of free coordinates bounds the least directional edge count. Optimizing this recurrence over integral cell sizes, with directed logarithm bounds, gives gains of at least 594 and 562 on 18 and 19 points respectively, in units of $N^2H(Z)$ above the baseline specified in the weighted model.
+
+The upper entropy calculation must use the same law. Each ordinary output gains $2c$ ordered weight from pairs with the empty set, the empty output has weight $c^2$, and the marked nonempty outputs keep their old weights. A known output of multiplicity $w$ contributes via $w+2c$; on each pooled ordinary rank $u$ the numerator gains $2cF_u$. Comparing this upper bound with the lower bound yields one infeasible conic relaxation on each ground. An independent \archive{universal-frontier/universal151/stars}{unweighted two-input check} also covers the 18-point comparable orders.
+
+\section{Evidence and consequences}\label{evidence}
+
+Together the two four-set calculations use $6+54+35+6=101$ antichain inputs. The two comparable-pair inputs bring the total to 103 at the last stage. Every input regenerated with its archived SHA-256 digest and dimensions. MOSEK 12.0.1 reported primal infeasibility with a primal-infeasibility certificate status on each input. COPT 8.0.7 returned infeasible on 101 of the identical inputs. On the 20-point high-pair-score branches $11\le Q\le14$ and $15\le Q\le17$, COPT encountered numerical difficulty or reached its time limit. For one decisive MOSEK report per input, 95 terminations were reported as stalled and eight as normal. Both MOSEK-only cases have stall termination together with the explicit primal-infeasible problem and certificate statuses. We rely on those numerical decisions. Each solver used a single thread. A hash verifies input identity; it does not establish infeasibility. A fully exact verification of the result would require, in particular, checked replacements for the floating-point exclusions at this and earlier stages.
+
+Taking the reported exclusions establishes Theorem~\ref{main}: every permissible column order, positive triple count, and ground size at 149 is excluded. Smaller odd sizes have the exclusions above, and the even sizes follow by deletion. The bound gives a statement about the original family as well.
+
+\begin{corollary}
+In every counterexample the second greatest degree among distinct nonzero columns is at least 75. If its relative frequency is strictly below $45\%$, the family has at least 167 sets.
+\end{corollary}
+\begin{proof}
+Let the two highest degrees be $a\ge b$. Delete $a-b$ rows containing a most frequent point $x$, each time taking a row minimal among those containing $x$. A union of retained proper subsets cannot produce that row: some constituent would contain $x$. All remaining degrees are at most $b$ and $m-a+b\ge2b+1$ since $a+b\le2a<m$. Delete inclusion-minimal rows until $2b+1$ remain. Their top is nonempty and every degree is still at most $b$. The resulting counterexample forces $2b+1\ge151$. The strict inequality $b/m<0.45$ now gives $m\ge167$.
+\end{proof}
+Norton and Sarvate \cite{ns} proved a three-maximum-degree result for a minimum-size counterexample under their convention of nonempty members. The trimming argument here applies to every counterexample, including those larger than the minimum.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226}{versioned research archive} contains the mathematical reductions, model generators, solver records, and exact certificates. From the \archive{universal-frontier/universal151}{final verification directory} run \texttt{python3 -B check.py} with assertions enabled. It checks the final inventory and earlier positive-triple and grouped-order records. Adding \texttt{--rebuild} in a Python environment with MOSEK Fusion regenerates the 103 final inputs. The \archive{universal-frontier/universal151}{reproduction guide} also gives a single-input export and separate command for a live solve, and links the prerequisites of the computation through 148.
+
+\paragraph{AI disclosure.}
+The text was primarily AI-generated. OpenAI Codex assisted in developing the arguments, constructing the computations and preparing the manuscript. The contributor reports having checked and understood all parts.
+
+\begin{thebibliography}{99}
+\bibitem{asaka} A. Astronage, \emph{Frankl union-closed sets, public proof packages}, 2026. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Fixed archive}, including the 68-set and fourteen-element packages.
+\bibitem{survey} H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, \emph{Graphs Combin.} \textbf{31} (2015), 2043--2074. \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{cl} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture}, 2022. \href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}, Corollary 3.2.
+\bibitem{correia} T. Correia, \emph{Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)}, 2026. \href{https://doi.org/10.5281/zenodo.24870551}{Zenodo 24870551}.
+\bibitem{gilmer} J. Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, 2022. \href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}.
+\bibitem{thesis} J. Koňařík, \emph{Union-closed sets conjecture and the strength of constraints in linear programming}, bachelor's thesis, University of West Bohemia, 2024, Theorem 2.7.1. \href{https://hdl.handle.net/11025/57294}{University repository}.
+\bibitem{czech} J. Koňařík and J. Teska, Franklova hypotéza, \emph{Pokroky matematiky, fyziky a astronomie} \textbf{70} (2025), no. 1, 1--10. \href{https://dml.cz/dmlcz/152929}{DML-CZ 152929}.
+\bibitem{lo} G. Lo Faro, Union-closed sets conjecture: improved bounds, \emph{J. Combin. Math. Combin. Comput.} \textbf{16} (1994), 97--102. \href{https://combinatorialpress.com/jcmcc-articles/volume-016/union-closed-sets-conjecture-improved-bounds/}{Publisher's version}.
+\bibitem{ns} R. M. Norton and D. G. Sarvate, A note of the union-closed sets conjecture, \emph{J. Austral. Math. Soc. Ser. A} \textbf{55} (1993), 411--413. \href{https://doi.org/10.1017/S1446788700034133}{doi:10.1017/S1446788700034133}.
+\bibitem{pacheco} J. Pacheco, \emph{Frankl's conjecture: mathematical investigation, proofs and verification in Lean}, complete project record, 5 September 2026, Theorem 4, p.~11. \href{https://mathdb.com/api/solution-artifacts/def79bfe-8155-411c-9fd5-b4d49ea3f540/media}{MathDB manuscript}.
+\bibitem{peng} Y. J. Peng, \emph{Frankl's union-closed sets conjecture for families of at most 62 sets}, 2026. \href{https://doi.org/10.5281/zenodo.24386036}{Zenodo 24386036}.
+\bibitem{rs} I. Roberts and J. Simpson, A note on the union-closed sets conjecture, \emph{Australas. J. Combin.} \textbf{47} (2010), 265--267. \href{https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf}{Publisher's version}.
+\bibitem{sr} D. G. Sarvate and J.-C. Renaud, On the union-closed sets conjecture, \emph{Ars Combin.} \textbf{27} (1989), 149--154. See also the discussion in \cite[\S7]{survey}.
+\bibitem{twelve} B. Vučković and M. Živković, The 12-element case of Frankl's conjecture, \emph{IPSI BgD Transactions on Internet Research} \textbf{13} (2017), 65--71. \href{https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf}{Publisher's version}.
+\bibitem{zeta} Project Zeta, \emph{Two overlapping three-element members}, in the Frankl strict-abundance archive, 2026. \href{https://github.com/ZetaAstra/frankl-strict-abundance/blob/65ada481c3351872d7a559f8f915c4f0e7156082/sections/overlap.tex}{Fixed source and local weights}.
+\end{thebibliography}
+\end{document}

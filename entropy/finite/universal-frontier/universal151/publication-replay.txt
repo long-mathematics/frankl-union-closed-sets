@@ -1,0 +1,23 @@
+m=137  prefix n<=18  scalar n<=32
+m=139  prefix n<=19  scalar n<=32
+m=141  prefix n<=20  scalar n<=33
+m=143  prefix n<=20  scalar n<=33
+m=145  prefix n<=20  scalar n<=33
+m=147  prefix n<=20  scalar n<=34
+m=149  prefix n<=21  scalar n<=34
+149 members and one triple: 45 exact disjoint-base certificates verified.
+149 members: all 25 multiple-triple cases verified in integers
+18 broad inputs checked. All non-antichains at 147 are excluded on grounds 17–20, as is the 20-point antichain.
+At 149, the broad exclusions cover non-antichains on 17, 20 and 21 points and the antichain on 21 points.
+17 points, 149 members: 6 numerical inputs cover the antichain. Both engines report infeasibility on 6 inputs.
+20 points, 149 members: 6 numerical inputs cover the antichain. Both engines report infeasibility on 4 inputs.
+All 12 model dimensions and SHA-256 digests regenerated.
+89 conic inputs cover both 149-member antichains on 18 and 19 points.
+First decisive statuses: {'copt': 6, 'mosek': 83}
+Inputs with explicit decisions from both engines: 89.
+All input dimensions and SHA-256 digests regenerated.
+18 points: all 172 surviving non-antichain orders excluded in one input.
+19 points: all 234 surviving non-antichain orders excluded in one input.
+Both weighted CBF inputs reproduced with identical dimensions and SHA-256 hashes.
+MOSEK excluded all 103 primary inputs. COPT independently excluded 101.
+149 members excluded on every remaining ground. Deleting a minimal row excludes 150.
