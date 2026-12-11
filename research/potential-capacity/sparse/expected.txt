@@ -1,0 +1,11 @@
+four-point union-closed families with empty/top, omission sections: 2271 34065
+projective-plane order, n, m, common pair-closure size: 2 7 16 3
+projective-plane order, n, m, common pair-closure size: 3 13 28 4
+projective-plane order, n, m, common pair-closure size: 5 31 64 6
+projective-plane order, n, m, common pair-closure size: 7 57 116 8
+projective-plane order, n, m, common pair-closure size: 11 133 268 12
+sparse rows, ground, common degree, minimum positive size: 386 64 192 16
+all patterns checked on four points: 10166016
+specified missing union, minimum Hamming distance, minimum coordinate witness: 0xdbf4acfae3fd4deb 14 (0, 1, 9, 51, 60)
+absent maximal pair-omission unions: 2016
+All checks passed.

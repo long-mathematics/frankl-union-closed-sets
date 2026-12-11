@@ -1,0 +1,7 @@
+Separating families with empty and top checked through four points: [1, 3, 35, 2039]
+Smallest ground, then size, with every partner overloading the top: (4, 10, [0, 3, 5, 7, 10, 11, 12, 13, 14, 15])
+Four-cycle minimum top loads: [2, 2, 2, 2]
+Boundary bit 1, grounded bit 0, 10 rows: variance ratio 14363/38025.
+Boundary bit 3, grounded bit 0, 10 rows: variance ratio 9/25.
+Boundary bit 1, grounded bit 0, 6 rows: variance ratio 4/9.
+Boundary bit 1, grounded bit 0, 4 rows: variance ratio 1/4.

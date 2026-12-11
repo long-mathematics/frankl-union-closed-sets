@@ -1,0 +1,23 @@
+P1 normalized capacity upper bound 1
+P2 normalized capacity upper bound 97/112
+D2 normalized capacity upper bound 97/112
+P3 normalized capacity upper bound 233/288
+D3 normalized capacity upper bound 7351/8575
+P4 normalized capacity upper bound 47513/64000
+D4 normalized capacity upper bound 16921/21168
+Multivariate capacity alone: at most 108 points in non-isolated components.
+Six-component positive-part upper bound times 7^6: -59166
+Irredundant exterior-pattern systems, by size: [(0, 1), (1, 15), (2, 105), (3, 400), (4, 803), (5, 782), (6, 340), (7, 34)]
+Two-isolated-triple templates: 20
+Nonempty union-closed subfamilies on the four slots: 4959
+Distinct occupied fibres, summed across templates: 32302
+4-point subsystem, canonical / explicit / certified: 412 5 4 remaining: [(1, 2, 4, 8)]
+5-point subsystem, canonical / explicit / certified: 4627 185 185 remaining: []
+6-point subsystem, canonical / explicit / certified: 169469 308 308 remaining: []
+1 non-isolated components: 15 configurations excluded
+2 non-isolated components: 45 configurations excluded
+3 non-isolated components: 105 configurations excluded
+4 non-isolated components: 210 configurations excluded
+5 non-isolated components: 378 configurations excluded
+First successful price, counts: [691, 53, 6, 2, 1]
+PASS: all 753 configurations excluded

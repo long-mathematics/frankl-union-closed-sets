@@ -1,0 +1,5 @@
+Checked both scale parameters on 121 nonempty union-closed families on three labelled points.
+Four-coatom example: top weight -16/81, magnitude 688/243.
+Chain/cube example: 7 of 15 rows carry the flag; slice magnitudes 3 and 64/27.
+All exact checks passed.
+Exact second-order determinant expansions: 121 families, pair counts [0, 1, 2, 3].

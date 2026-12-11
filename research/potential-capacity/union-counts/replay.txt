@@ -1,0 +1,6 @@
+Exact sparsity cutoff on 324 nonzero columns of all labelled three-point union-closed families.
+r=2, m=6, half=3, four-anchor energy bound=3
+r=3, m=14, half=7, four-anchor energy bound=48/7
+r=4, m=30, half=15, four-anchor energy bound=160/11
+r=5, m=62, half=31, four-anchor energy bound=30
+All exact checks passed.
