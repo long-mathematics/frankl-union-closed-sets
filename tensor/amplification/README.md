@@ -41,4 +41,28 @@ The second inequality counts the upper endpoints missing $y$. For a proper subse
 
 Let $C$ be the incidence covariance matrix and let $\lambda$ minimize $\lambda^TC\lambda=v$ on the probability simplex. With the empty set and the top present, $v>0$ by compactness since the weighted score takes both 0 and 1. Differentiating towards each simplex vertex gives $(C\lambda)_i\ge v$. Tilting the original uniform law by $\exp(-t\sum_{i\in X}\lambda_i)$ decreases every marginal at derivative at most $-v$ at zero. Realizing that tilt by uniform counting of a larger union-closed family remains open.
 
+### Finite rational descent
+
+The covariance argument admits a quantitative, exactly rational form. For any simplex vector $\lambda$, let $S=\sum_i\lambda_i1_{i\in X}$ and $\mu=E[S]$. Since the empty and full sets each have mass $1/m$,
+
+$
+\operatorname{Var}(S)\ge\frac{\mu^2+(1-\mu)^2}{m}\ge\frac1{2m}.
+$
+
+At a minimizing simplex vector the first-order inequalities therefore give $C\lambda\ge (1/(2m))\mathbf1$. This system together with $\lambda\ge0$ and $\sum_i\lambda_i=1$ is a nonempty rational polytope, so a rational feasible vector exists. It need not be a variance minimizer.
+
+Use the positive rational weights $w(A)=1-S(A)/2$, normalized to a probability law. Every weight lies in $[1/2,1]$. For each coordinate the new marginal $\widehat p_i$ satisfies the exact identity
+
+$
+p_i-\widehat p_i=\frac{(C\lambda)_i}{2-\mu}\ge\frac1{4m}.
+$
+
+Thus every finite union-closed family containing the empty set and with nonempty union admits a rational reweighting lowering **every** marginal by at least $1/(4m)$. This statement concerns a nonuniform law on the same family, not uniform counting of distinct sets. Replicating rows according to integer weights is not itself a set-family construction.
+
+One sufficient realization target is a larger union-closed family whose retained-coordinate marginals approximate these weighted marginals within $1/(8m)$ and whose auxiliary marginals are at most $b-1/(8m)$. This would yield strict uniform frequency descent. Even that size-dependent decrement alone would not imply Frankl, since a sequence of family sizes can grow too quickly for the decrements to have divergent sum.
+
 A larger family with strictly smaller maximum for *each* counterexample would be equivalent to nonattainment of the infimum of $b$ below $1/2$: any strictly smaller example can be enlarged by taking Cartesian powers. A strict decrease alone gives no uniform decrement. For regularization and the closure of attainable regular frequencies see [Peng](https://hexagonmath.org/2612.00255v1).
+
+## Reproduction
+
+Run `python3 -B tensor/amplification/check.py` from the repository root. The checker tests the counting identities, union closure of the tagged, substituted and shared-coordinate families, and exact rational descent on every labelled three-point union-closed family containing both endpoints. These finite tests supplement the general proofs; they do not establish uniform realization.

@@ -176,6 +176,7 @@ python3 density/verify_density.py
 python3 entropy/face-compression/verify.py
 python3 entropy/finite/rank-entropy/replay.py
 python3 -B research/feedback/replay.py
+python3 -B tensor/amplification/check.py
 ```
 
 The [rank and entropy replay](entropy/finite/rank-entropy/README.md#reproduction) checks 189 fixed-size certificates and 24 interval certificates, then reruns the prefix search for 19 or more points. It uses the Python standard library and `g++`.
@@ -191,5 +192,5 @@ The generator checks reproduce the [two-law tables and cyclic example](generator
 - [Height and coordinate deletion](sparse/height.md) and the [optional mixed-integer model](sparse/milp/README.md) study additional structural restrictions. The proof checks require no commercial optimizer.
 - [Density, determinants and uniform union roots](density/README.md) develops an alternative formulation via Möbius inversion.
 - [Bounds above two fifths](above-two-fifths/README.md), [tensor consistency and capacity](tensor/README.md), and [inverse moments and marginal repair](inverse-moments/README.md) investigate the unrestricted frequency problem.
-- [Amplification and projection](tensor/amplification/README.md) gives exact frequency formulas for substitutions, fiber products and coordinate deletions, with sufficient conditions for decreasing the maximum frequency of a hypothetical counterexample.
+- [Amplification and projection](tensor/amplification/README.md) shows that hypothetical counterexamples admit arbitrarily rare incomparable points, gives conditional maximum-frequency descent by substitution or fiber products, and proves exact rational reweighting that lowers every marginal by at least $1/(4m)$. Uniform realization without abundant auxiliary points, and unrestricted maximum-frequency descent, remain open.
 - [November manuscripts and certificates](november-2026/README.md) and [October sources](research/2026-10/README.md) include the earlier structural reductions, finite search, exact coupling and Bellman inequalities.

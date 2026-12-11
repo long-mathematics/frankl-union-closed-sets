@@ -8,6 +8,8 @@ proved identities and benchmarks from the missing global structural theorem.
 
 ## Contents
 
+- [Amplification and projection](amplification/README.md): rare-coordinate constructions, conditional maximum-frequency descent, and quantitative rational reweighting; uniform realization remains open.
+
 - frankl_tensor_methods.md: integrated assessment, mathematical results,
   limitations, proposed sufficient target, and primary references.
 - tensor_capacity/: positive capacity, exact duality, shared-label costs,

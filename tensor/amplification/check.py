@@ -22,11 +22,30 @@ def run():
         assert len(tagged) == size
         expected = [v + (m-1)*(1-v)/size for v in p]
         assert frequencies(tagged, 7) == expected*2 + [Fraction(2*m-1, size)]
+        assert all(a | b in tagged for a, b in product(tagged, repeat=2))
+        # Exact rational feasible weights for the finite descent inequality.
+        # Cnum is m**2 times the covariance matrix.
+        d = [sum(a >> i & 1 for a in family) for i in range(3)]
+        Cnum = [[m*sum((a >> i & 1)*(a >> j & 1) for a in family)
+                 - d[i]*d[j] for j in range(3)] for i in range(3)]
+        # A grid suffices for this small census; the proof uses a rational LP.
+        weights = next((w for i in range(25) for j in range(25-i)
+                        for w in [(i, j, 24-i-j)]
+                        if all(2*sum(c*x for c, x in zip(row, w)) >= 24*m
+                               for row in Cnum)), None)
+        assert weights is not None
+        mass = {a: 48-sum(weights[i] for i in range(3) if a >> i & 1)
+                for a in family}
+        Z = sum(mass.values())
+        assert all(p[i]-Fraction(sum(v for a, v in mass.items() if a >> i & 1), Z)
+                   >= Fraction(1, 4*m) for i in range(3))
         for i in range(3):
             bit = 1 << i
             subst = {a for a in family if not a & bit}
             subst.update((a ^ bit) | (g << 3) for a in family if a & bit for g in family if g)
             fiber = {a | (b << 3) for a, b in product(family, repeat=2) if (a & bit) == (b & bit)}
+            assert all(a | b in subst for a, b in product(subst, repeat=2))
+            assert all(a | b in fiber for a, b in product(fiber, repeat=2))
             denom = 1 + (m-2)*p[i]
             assert len(subst) == m*denom
             assert len(fiber) == m*m*(p[i]**2 + (1-p[i])**2)
@@ -44,7 +63,7 @@ def run():
                 lower = {a for a in family if not a & bit and a | bit in family}
                 projected = {a & ~bit for a in family}
                 assert frequencies(projected, 3)[j] == (m*p[j]-sum(a >> j & 1 for a in lower))/(m-len(lower))
-    print(f"Checked substitution, fiber products, tagging and projection on {total} families.")
+    print(f"Checked closure, substitution, fiber products, tagging, projection and rational descent on {total} families.")
 
 
 if __name__ == "__main__":
