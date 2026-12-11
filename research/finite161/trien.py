@@ -1,12 +1,12 @@
 from two import *
 from itertools import combinations_with_replacement,product
 @cache
-def possible(n,P,H):
-    c=3
-    L=157-n; N=L+c; k=79-n
+def possible(n,P,H,m=159,c=3,dmin=None):
+    L=m-2-n; N=L+c; k=m//2-n
     g=defaultdict(list)
-    for a,b,i in table(n,159,c,P):g[a,b].append(i)
-    lo=min(a for a,b in g);dmin=2*((22*(n-3)+52)//23)+1
+    for a,b,i in table(n,m,c,P):g[a,b].append(i)
+    lo=min(a for a,b in g)
+    if dmin is None:dmin=2*((22*(n-3)+52)//23)+1
     # input entropy charges rounded DOWN jointly with negation, scale LOG
     xi=[0]+[-((1618034*w*(N-k)*logs(N,w)[1]+999999)//1000000) for w in range(1,N+1)]
     yi=[0]+[w*logs(N*N,w)[0] for w in range(1,N*N+1)]

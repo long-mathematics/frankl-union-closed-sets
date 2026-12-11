@@ -1,0 +1,6 @@
+Trace profiles 28
+Families 65 verified inequalities 47745
+Triple table 15 680 804 examined 194913 retained summaries 196
+Direct OR matches 15 680 804 196
+Triple table 15 1130 1318 examined 1409321 retained summaries 610
+Direct OR matches 15 1130 1318 610

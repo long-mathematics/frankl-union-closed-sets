@@ -2,6 +2,8 @@
 
 A four-set in a compressed minimum counterexample on 16 points with 147 members can have **at most five missing leaves below its centers**. The same cutoff holds on 17 points with 141 members. Applied after the three-component and mark-size restrictions, this removes 956 of 2,331 four-set placement types in the first case and 1,579 of 3,495 in the second. The rank inequalities below retain the same information before a column order is fixed. [Implementation and comparison driver](leaf_cubes.py)
 
+The [subsequent triple-support argument](../../../../../research/feedback/triple-support.md) removes the size restriction in the triple-isolation consequence below.
+
 ## A member and its disjoint rows
 
 Let a separating, union-closed family with $m$ members contain the empty set and be stable under column compression. Its components are stars. If a selected row contains a center and omits one of its leaves, adjoining that leaf gives another selected row. Fix any nonempty member $A$ of size $a$. Let $L_A$ be the leaves outside $A$ whose centers are in $A$, put $k=|L_A|$, and write $O=U\setminus(A\cup L_A)$. Let $H$ be the family of rows disjoint from $A$, including the empty row, $d=|H|$, and let $z$ count supersets of $A$. [Compression, marked sets and residual degrees](../../../rank-entropy/rank.tex)

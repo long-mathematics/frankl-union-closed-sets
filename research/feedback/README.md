@@ -6,7 +6,7 @@ This package gives exact certificates and transfer lemmas connecting element deg
 
 [Research note](frankl_feedback.pdf) · [LaTeX source](frankl_feedback.tex) · [Feedback inventory](feedback_inventory.md) · [Passing replay](logs/replay.txt)
 
-See the [ongoing research page](../ongoing.md) for the subsequent 161-set draft and updated cap table. The numbers below describe the original feedback calculation.
+The [triple-support argument](triple-support.md) gives isolation of triple points in a stabilized counterexample at every family size. See the [ongoing research page](../ongoing.md) for the subsequent 161-set draft and updated cap table. The numbers below describe the original feedback calculation.
 
 ## Main numerical results
 

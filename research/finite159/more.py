@@ -21,10 +21,10 @@ def profiles(u):
                     z=Counter((x.bit_count(),y.bit_count()) for x in rows for y in rows if x|y==top)
                     out.add(tuple(z[a,b] for a in range(3,u+1) for b in range(a,u+1)))
     return sorted(out)
-def more(n,m,c,r,A,groups,lin,rhs,mode):
+def more(n,m,c,r,A,groups,lin,rhs,mode,max_star=4):
     L=m-n-2;t=m//2-n
     T=int(mode[0]) if mode else -1
-    B=range(n-4,n+1)
+    B=range(n-max_star,n+1)
     def co(a,b):
         return ([(k(a,b,b),1)] if b in A else [])+([(W(a,b,b),1)] if b in B else [])
     def mul(terms,w):

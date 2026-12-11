@@ -4,9 +4,23 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Fifteen columns through 198 members
+
+The [fifteen-column continuation](fifteen199/README.md) proposes a minimum of **199 members** on this ground. A counterexample with at most 198 members would therefore need **at least 16 distinct nonzero columns**. The [144 new integer certificates](fifteen199/replay.txt) passed, as did the [25 disjoint-support proof checks](fifteen199/avoidance.txt). The third-largest degree on fifteen columns would have to be at least 99.
+
+Several disjoint triples can now constrain the same rank model. Each pair of different rows that differ only inside one triple can be charged to just that triple. The [diagnostic](fifteen199/audit.txt) evaluated the resulting inequalities on 65 generated families. In the most difficult 195-member cases, reserving two leaves in the column order improved the entropy score from 929 to 1180. At size 197, counting discrepancies between two leaves of different stars improved the comparable score from 941 to 1442. The triple-prefix test from the universal proof then finished the remaining one-triple cases.
+
+**Remaining question.** To prove a universal minimum of sixteen columns we still need to exclude fifteen-column families of size 199 or larger. The current disjoint-triple reduction holds through 230. Beyond that, overlapping triples need their own treatment.
+
+### Triple isolation at all sizes
+
+The new [support argument](feedback/triple-support.md) removes the family-size cutoff for triple isolation under stable compression. It bounds the number of exterior projections that can occur without a disjoint member at their base. Before compression, every other triple is contained in the original triple together with the union of its disjoint members. On 15–55 columns at height seven, that union must fill the entire exterior, so every pair inside the triple has its complement in the family.
+
+The [Lean-checked H1 result at Left to Solve](https://lefttosolve.com/p/wp-frankl-conjecture.R1.H1) gives an external formal reference for the initial singleton and two-point exclusion. Its [parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-frankl-conjecture.R1.lean) leaves H2 for families without either kind of member. Our finite exclusions concern part of H2. No formal verification of the new size or height proofs is claimed.
+
 ## 11 December 2026 — A proposed lower bound of 161 sets
 
-The [newest calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
+The [universal calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
 
 Three ideas made the difference. On seven points we count all the unions forced by the triples and fours. For a triple in the family we reveal its three columns together. Either their entropy rules out the candidate or their possible joint counts constrain the rank equations. A [direct convolution check](finite161/audit.txt) reproduced all six tables. In the remaining 19-column case without triples we retain the empty member's weight even after other rows can share its projected history.
 

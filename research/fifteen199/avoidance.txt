@@ -1,0 +1,26 @@
+q6-b8-j5 verified
+q6-b8-j6 verified
+q6-b8-j7 verified
+q6-b8-j8 verified
+q6-b8-j9 verified
+q6-b9-j5 verified
+q6-b9-j6 verified
+q6-b9-j7 verified
+q6-b9-j8 verified
+q6-b10-j5 verified
+q6-b10-j6 verified
+q6-b10-j7 verified
+q6-b11-j5 verified
+q6-b11-j6 verified
+q6-b12-j5 verified
+q7-b8-j6 verified
+q7-b8-j7 verified
+q7-b8-j8 verified
+q7-b8-j9 verified
+q7-b9-j6 verified
+q7-b9-j7 verified
+q7-b9-j8 verified
+q7-b10-j6 verified
+q7-b10-j7 verified
+q7-b11-j6 verified
+All 25 DRAT proofs verified.
