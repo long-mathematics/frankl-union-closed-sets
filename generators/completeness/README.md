@@ -8,17 +8,17 @@ Frankl-completeness (FC) means that **every** union-closed extension of the spec
 
 Let $S$ be the union of a finite nonempty linear system $\mathcal G$ of nonempty generators (distinct generators meet in at most one point). A singleton immediately implies FC. Otherwise, the system is FC if and only if there are nonnegative point weights of sum one satisfying, for every $v\in S$,
 
-$
+$$
 w_v\le T_v(w):=\sum_{e\ni v}\min_{\varnothing\ne A\subseteq e\setminus\{v\}}\frac{\sum_{j\in A}w_j}{2^{|A|}-1}.
-$
+$$
 
 The test has a linear programming formulation with $O(\sum_e |e|^3)$ variables and constraints and polynomial bit complexity. The necessity proof constructs explicit union-closed extensions; the sufficiency proof balances blocked additions against nonremovable points.
 
-For a linear $k$-uniform system, $k\ge2$, mean generator degree at least $(2^{k-1}-1)/(k-1)$ suffices. For regular systems this is exact. The fractional sufficient condition also covers non-linear systems: for generators of size at least two, if nonnegative edge weights $c_e$ satisfy $\sum_{e\supseteq\{i,j\}}c_e\le1$ for each distinct pair and
+For a linear $k$-uniform system, $k\ge2$, average point degree at least $(2^{k-1}-1)/(k-1)$ suffices. For regular systems this is exact. The fractional sufficient condition also covers non-linear systems: for generators of size at least two, if nonnegative edge weights $c_e$ satisfy $\sum_{e\supseteq\{i,j\}}c_e\le1$ for each distinct pair and
 
-$
+$$
 \sum_e c_e\frac{|e|(|e|-1)}{2^{|e|-1}-1}\ge |S|,
-$
+$$
 
 then the system is FC.
 
