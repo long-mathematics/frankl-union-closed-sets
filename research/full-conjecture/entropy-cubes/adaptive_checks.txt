@@ -1,0 +1,11 @@
+Scalar bound on 1000 intervals < 263/1000 < 33/125
+depth 0 cost < 1584001 / 10^6, margin >= 7536 / 10^6
+depth 1 cost < 2715239 / 10^6, margin >= 5871 / 10^6
+depth 2 cost < 3360579 / 10^6, margin >= 4913 / 10^6
+depth 3 cost < 3988541 / 10^6, margin >= 10995 / 10^6
+depth 4 cost < 4561845 / 10^6, margin >= 10166 / 10^6
+Height seven exponent 360, residual error < 1/2000
+Families of nonempty rows through four points 2321
+Additional tests with 64 and 127 nonempty rows on seven points
+Classes, early and terminal 7583 6434
+Off-diagonal entropy comparisons 70352

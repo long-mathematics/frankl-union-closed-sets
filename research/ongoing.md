@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Sharper height bounds
+
+The [new height proof](full-conjecture/entropy-cubes/adaptive.md) lowers the upper bound at height seven from $2^{3164}$ to **fewer than $2^{360}$ nonempty members**. The argument varies the frequency threshold after each step down a chain. In the last two steps, two distinct omission patterns can overlap on at most one row. The [rational checks](full-conjecture/entropy-cubes/adaptive_checks.txt) verify the numerical constants and test the entropy calculation on small families. Height seven remains open.
+
+At growing height $h$ the bound for the number $m$ of nonempty members becomes $\log_2 m\le(1/2+o(1))h2^h$. Even the [mean number of strict steps available above a row](full-conjecture/entropy-cubes/adaptive.md#6-bounding-only-the-mean-chain-length) must be at least $\log_2\ln m-\log_2\log_2\ln m-O(1)$ in any sequence of growing counterexamples. The estimates are mathematical drafts for review.
+
 ## 11 December 2026 — Erasing many points at once
 
 Suppose every projection onto a proper nonempty subset of points satisfies Frankl after identifying equal rows. In a counterexample with this minimality property, the [simultaneous projection bound](full-conjecture/projection/simultaneous.md) gives
@@ -24,7 +30,7 @@ Thus if a normalized minimum has complementary pair ranks at most three, deletin
 
 The [new argument](full-conjecture/entropy-cubes/cutoff.md) gives a positive limiting frequency gap **above half** for bounded height. It even suffices to bound the average number of strict steps available above a uniformly random member. In any growing sequence of strict counterexamples this mean must be at least $(1-o(1))\log_2\ln m$.
 
-At height seven, a counterexample would have [fewer than $2^{3164}$ nonempty members](full-conjecture/entropy-cubes/cutoff.md#a-smaller-cutoff-at-height-seven). Identifying equal columns makes the remaining problem finite. This range is too large for direct enumeration and height seven remains open. The [replay](full-conjecture/entropy-cubes/cutoff_checks.txt) checks the exponent by rational arithmetic and tests the construction on 4,642 small families. The proof needs independent review.
+At height seven, the first calculation gave [fewer than $2^{3164}$ nonempty members](full-conjecture/entropy-cubes/cutoff.md#a-smaller-cutoff-at-height-seven). Identifying equal columns makes the remaining problem finite. This range is too large for direct enumeration and height seven remains open. The [replay](full-conjecture/entropy-cubes/cutoff_checks.txt) checks the exponent by rational arithmetic and tests the construction on 4,642 small families. The proof needs independent review.
 
 The proof charges each undecided absence to a strict step down a chain. It then partitions the input into classes in which every active point occurs frequently. When two independent samples fall in the same class, the sum of union-bit entropies conditioned on both input histories admits a stronger bound.
 

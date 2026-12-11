@@ -4,6 +4,8 @@ Research draft · 11 December 2026 · [Height and sparsity](asymptotic.md) · [C
 
 **Update.** The [chain and partition proof](cutoff.md) gives a finite size cutoff at every fixed height. A [projection argument](supersets.md) strengthens the count of comparable pairs.
 
+The [adaptive thresholds](adaptive.md) reduce the cutoff at height seven to fewer than $2^{360}$ nonempty members and strengthen the mean chain bound.
+
 The [tournament examples](tournaments.md) test how strongly the height estimate depends on uniform counting.
 
 Let $\mathcal F$ be union-closed, with $m$ distinct members and nonempty union. A join-embedded Boolean cube of dimension $d$ is an injection from subsets of a $d$-set to members of $\mathcal F$ preserving unions. It gives a chain of at least $d$ nonempty members. All logarithms here are natural.

@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Ongoing research](../../ongoing.md) · [Checks](cutoff_checks.txt)
 
+**Update.** The [follow-up proof](adaptive.md) lowers the exponent at height seven from 3164 to 360. It also strengthens the estimate for mean chain length below.
+
 A family of bounded height and sufficiently many distinct members has a point in **strictly more than half** its members. There is an explicit positive gap above half in the limit. We also give a bound using the **mean** length of a chain above a random member. The proof is elementary and uses no finite Frankl exclusions. It leaves a large finite problem even at height seven.
 
 Let $\mathcal F$ be a finite union-closed family with nonempty union, $m$ distinct members and $L=\ln m$. Its height $h$ counts nonempty members of a longest chain. For $A\in\mathcal F$ write $r(A)$ for the maximum number of strict steps up from $A$. Use natural logarithms throughout. Let $X$ have any law on $\mathcal F$, with entropy $H=L-\Delta$, largest point marginal $p$ and $\bar r=\mathbb E r(X)$. Put
