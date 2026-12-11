@@ -4,6 +4,8 @@
 
 Run `python3 -B check.py` here to replay the case inventory and the existing positive-triple certificates. The optional `--rebuild` regenerates the conic inputs in a MOSEK Fusion environment. [Combined checker](check.py)
 
+At 149 and 150 members, at least **five distinct incidence columns must each occur in exactly 74 sets**. This also applies before compression. [Five-column proof, numerical records and transfer argument](runner-up/README.md)
+
 ## Triple-free orders at 147 and 149 members
 
 The broad scan covers nine ground-size and member-count combinations. Each uses two conic inputs for the orders surviving exact packing. The antichain has only singleton stars. Every other order has a comparable leaf and center, whose first two bits increase the entropy lower bound. All inputs use the common degree-deficit bound and the exact small-output multiplicities. [Comparable-pair entropy](../ground19/README.md) · [Packing](../../sixteen151/structure/packing.md) · [Input generator](../ground19/ground19.py)
