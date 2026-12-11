@@ -184,12 +184,16 @@ def mixture_layers(n, ell, mixture):
 
 
 def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=(), mark_moments=None, extra_gram=None,
-                      resolved_outputs=None, entropy_penalty=()):
+                      resolved_outputs=None, entropy_penalty=(), empty_weight=0):
     """Export rank-pair entropy and every harmonic Gram block on the selected ground."""
     import mosek.fusion as mf
 
     if sum((bool(mark_mixture), bool(mark_masks), mark_moments is not None)) > 1:
         raise ValueError("Choose one representation of the marked Gram matrix")
+    if type(empty_weight) is not int or empty_weight < 0:
+        raise ValueError("The additional empty-set weight must be a nonnegative integer")
+    if empty_weight and M % 2 != 1:
+        raise ValueError("The weighted entropy bound assumes an odd minimum family size")
     L = M - N - 2
     ranks_in_model = range(3, N - 1)
     if resolved_outputs is None:
@@ -279,6 +283,8 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                 continue
             numerator = [(rank.k(a, b, u), 1 / L**2) for a in ranks_in_model for b in ranks_in_model
                          if u in extension.union_sizes(N, a, b)]
+            if empty_weight and u in ranks_in_model:
+                numerator.append((rank.F(u), 2 * empty_weight / L**2))
             if not any(key in index for key, _ in numerator):
                 continue
             denominator = [(rank.S(u), 1 / L)]
@@ -290,12 +296,27 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                              mf.Domain.inPExpCone())
             exps.append(z)
         bound = extension.entropy_rhs(N, L) / (rank.LOG * L**2) + 1 - log(L)
+        if empty_weight:
+            c = empty_weight
+            total_weight = L + c
+            q = L - ((M - 1) // 2 - N)
+            input_weight_entropy = total_weight * log(total_weight) - c * log(c)
+            # Original split histories still give their forced-absence correction.
+            # Only the scalar chain-rule baseline and the pair mass change here.
+            added_lower = 1.6180339 * ((q + c) * input_weight_entropy - q * L * log(L))
+            bound += (2 * total_weight**2 * log(total_weight) - 2 * L**2 * log(L)
+                      - 2 * c * L * log(L) - c**2 * log(c**2) - added_lower) / L**2
         total = mf.Expr.add(exps)
         if resolved_outputs or entropy_penalty:
             # A cell with c outputs and exactly w ordered preimages per output
             # contributes c*w*log(w/L)/L^2 to the normalized entropy loss.
-            terms = [(key, w * log(w/L) / L**2) for cells in resolved_outputs.values()
-                     for key, w in cells if w]
+            terms = []
+            for cells in resolved_outputs.values():
+                for key, original in cells:
+                    # Every resolved cell represents residual members.
+                    w = original + 2 * empty_weight
+                    if w:
+                        terms.append((key, w * log(w/L) / L**2))
             terms.extend(entropy_penalty)
             total = mf.Expr.add(total, sparse_expr(x, index, terms))
         model.constraint(total, mf.Domain.lessThan(bound))

@@ -6,7 +6,7 @@ Let $m$ count distinct sets, including the empty set if present, and $n$ count d
 
 | Scope | Minimum number of members |
 | --- | ---: |
-| Any number of points | **149** |
+| Any number of points | [**151**](universal-frontier/universal151/README.md) |
 | At most 16 points | **151** |
 | 15 points | **155** |
 
@@ -15,6 +15,8 @@ For each row, minimize $m$ and then $n$ within the specified range. The minimum 
 At 141 members the prefix calculation bounds the ground by twenty. The seventeen-point verification and the new exclusions on eighteen through twenty points close the last possibilities. Removing a minimal member of a 142-member counterexample would produce a 141-member counterexample. The subsequent 143-member exclusions on 17 through 20 points give the universal bound of 145. [141-member verification](universal-frontier/universal143/README.md) · [143-member verification and exact-size assumptions](universal-frontier/universal145/README.md)
 
 At 145 members the three remaining triple-free cases on seventeen through nineteen points are excluded, giving a universal minimum of 147. At 147 members the remaining compressed orders on 17 through 20 points are also excluded, giving **149** universally. [Order and triple-count coverage at 147](universal-frontier/universal147/higher/README.md) On fifteen points the same local output counts close the triple-free case at 153 members, and the other triple counts have integer certificates. This gives a fifteen-point minimum of 155. [Universal bound](universal-frontier/universal147/README.md) · [Fifteen-point bound](fifteen/size153/README.md)
+
+At 149 members the remaining triple-free cases on 17 through 20 points are excluded. The calculation uses up to four distinguished four-sets, the entropy of two-coordinate patterns, and a weighted empty member. All 103 new primary conic inputs have explicit infeasibility decisions. Deleting a minimal member excludes 150, giving **151 on an unrestricted ground**. [Proof, records and combined checker](universal-frontier/universal151/README.md)
 
 The 16-point verification covers every triple count and every compressed order at 143, 145, 147 and 149 members. Together with the earlier lower bound and the even-size reduction, this excludes every size through 150 on at most sixteen points. [Proof and checks for 143, 145 and 147](universal-frontier/sixteen151/README.md) · [149-member check](universal-frontier/sixteen149/README.md) · [Seventeen-point exclusion at 141](universal-frontier/sixteen151/seventeen141/README.md)
 

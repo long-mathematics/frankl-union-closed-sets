@@ -1,6 +1,6 @@
 # Universal counterexample size
 
-**Every counterexample has at least 149 distinct members** using the reproduced fourteen-point theorem and the computer calculations below. The bound is **151** with at most sixteen distinct nonzero incidence columns and **155** with fifteen. The universal bound of 151 remains open.
+**Every counterexample has at least 151 distinct members**, using the reproduced fourteen-point theorem and computer verification. On fifteen points the bound is **155**. [Universal 151 and replay](universal151/README.md) · [Fifteen-point calculation](../fifteen/size153/README.md)
 
 ## Why the 137-member search suffices for 139
 
@@ -35,18 +35,18 @@ On 17, 18 and 19 points the degree-dependent entropy lower bounds and exact smal
 
 At 147 members, the remaining 17- through 20-point grounds are excluded. The two-coordinate entropy calculation and seven pair-count identities resolve the last antichains. Deleting an inclusion-minimal set covers 148. [Universal 149 and replay](universal147/higher/README.md)
 
-## What universal 151 would require
+<a id="what-universal-151-would-require"></a>
 
-Only a normalized minimum at 149 members remains. Grounds through sixteen are already covered. The prefix calculation supplies the upper endpoint of each ground-size interval. [Sixteen-point proof and replay](sixteen151/README.md) · [High-dimensional verification](prefix/README.md) · [Fifteen-point calculation](../fifteen/README.md)
+## Excluding 149 and 150 members
 
-| Possible number of members | Ground sizes requiring further case analysis |
-| ---: | --- |
-| 149 | 17–20 |
+The previous reductions leave only the triple-free antichains on 17 through 20 points and the non-antichain orders on 18 and 19 points. For the antichains, 101 conic inputs combine four-set counts, exact unions of designated four-sets and two-coordinate incidence information. For the non-antichains, weighting the empty set and conditioning on a comparable pair gives two inputs covering all 406 surviving orders. This exhausts 149 members. Deleting an inclusion-minimal member excludes 150. [Proof and combined verifier](universal151/README.md) · [Sixteen-point proof](sixteen151/README.md) · [High-dimensional verification](prefix/README.md)
+
+## Earlier fixed-ground and rank checks
 
 At 141 members on seventeen points, a weighted row count, fixed-order checks and disjoint-triple arguments cover all 293 orders. [Seventeen-point verification](sixteen151/seventeen141/README.md)
 
 At 141 members on sixteen points, 31 conic groups and three exact rank certificates cover every possible number of triples. [Sixteen-point coverage at 141](grouped-cones/sixteen141/README.md)
 
-At 149, the broad computation excludes 21 points completely. On 17 and 20 points it excludes every non-antichain order. [149-member order inventory](universal147/higher/README.md) Every surviving normalized minimum below 151 must be triple-free. Exactly checked integer certificates exclude one or more triples in every relevant dimension. At 145 members, every triple-free order is excluded. [Coverage at 145](universal147/README.md) · [One-triple certificates at 145–149](sixteen151/structure/disjoint-stars/README.md) · [Multiple-triple certificates](universal143/interval-multiple/README.md) In the first one-thread Gurobi pass over 127 prescribed-triple rank LPs through eighteen points for sizes 137–149, 25 were infeasible and have exact positive-multiplier certificates. The other 102 admitted fractional rank counts. The later 137-member computation covers the entire first size. A separate screen of the remaining grounds from 19 through 21 gives 32 additional exact exclusions across 85 LPs. [Higher-dimensional results](higher-ranks/README.md) · [All initial LP outcomes](rank-screen.tsv) · [Exact certificates](rank-certificates.json.gz) · [Checker](check.py)
+At 149, the broad computation excludes 21 points completely. On 17 and 20 points it excludes every non-antichain order. [149-member order inventory](universal147/higher/README.md) The 149-member proof uses the integer exclusions of every positive triple count. Exactly checked integer certificates exclude one or more triples in every relevant dimension. At 145 members, every triple-free order is excluded. [Coverage at 145](universal147/README.md) · [One-triple certificates at 145–149](sixteen151/structure/disjoint-stars/README.md) · [Multiple-triple certificates](universal143/interval-multiple/README.md) In the first one-thread Gurobi pass over 127 prescribed-triple rank LPs through eighteen points for sizes 137–149, 25 were infeasible and have exact positive-multiplier certificates. The other 102 admitted fractional rank counts. The later 137-member computation covers the entire first size. A separate screen of the remaining grounds from 19 through 21 gives 32 additional exact exclusions across 85 LPs. [Higher-dimensional results](higher-ranks/README.md) · [All initial LP outcomes](rank-screen.tsv) · [Exact certificates](rank-certificates.json.gz) · [Checker](check.py)
 
 At sixteen points and 149 members, 74 four-set union inequalities apply to every column order. Counting placements when necessary excludes the triple-free case. A triple must consist of three isolated points, and its exterior fibres help exclude the one-triple case. Exact integer certificates handle two through five triples. The calculation covers all 227 orders. A fixed-size transfer also excludes 148 and 150 members on at most sixteen points. [Full proof, records and reproduction](sixteen149/README.md) · [Local four-set enumeration](marked/stress149/union-counts/README.md)

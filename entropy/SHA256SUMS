@@ -1,4 +1,4 @@
-2f4daaa76852f6e1a9225826e0c181ee0a1135bdddd96c175e9556873051dae7  ./README.md
+586f0165a87e2f326fae86ba41872e312f2437ed8395e251460e7ae6365f65d9  ./README.md
 6683344fed003039daff4d6d67bfa689b97bc169363274579ef1c9da96087ada  ./asymptotic/extra.tex
 b3c4492926e9299420273495bc19c5cd3cf74f30f2e69c9221b0950713eed052  ./asymptotic/proof.md
 86ea34a29eee2a79f9d6ace5cb7ce194fcc15d5e94182908a444f4ac95d70154  ./asymptotic/verification.txt
@@ -23,7 +23,7 @@ f00c5946673e847d393357c5ed812a3cee82d35f427f00923480baa6a34c2b53  ./deletion/ver
 3a22d2fe9ae5ffee0f4762656986c372b9da6b7f78e783e7912794f685d2fc79  ./deletion/verify_scalar.py
 14457b22f519a375f7b582f30dba0f6a0d8ec8a6c0c6a9ea23f391f8108a5400  ./finite/109.log
 f82c0b5b2b638fb9e0dad7b5a8a7c5bc8662207e215b9460c4fc5012e3a8dbf6  ./finite/111.log
-87154cd8f50276a7c04b41a18ec2353ab7c7fb679a14bbb90446f81cc9dbe860  ./finite/README.md
+25b179a2f52f0c8a3bbc5cca1987489092c955d1350253be4843a9038c66f49b  ./finite/README.md
 24c8c1140ca5a7f180fdd628a7999cd1900f79d4e141f7871fcf729b6ae1ed6f  ./finite/check_receipts.py
 8e00158aad280dbc6a14dab3fc96b08354c94e0408802de78e435aa10cb8fbb8  ./finite/extended/check_finite.py
 3908999f5c0e1fca1bfb952d6cdb5916c6ee2eacaf3cf0381f505256b65ccc31  ./finite/extended/finite_plus.cpp
@@ -40,7 +40,7 @@ d25e63d27549c2467c03238ff3c50504e006da42eeb8bb3a6a911c886257e0c7  ./frankl_entro
 79bb9ab1208027c0d609cd377cbabbb24d554bcf4aa42900ab2dfd89e0dfc516  ./frankl_entropy_extensions.tex
 b1121a9682f78f709620e4b4fd14fa16844335eb49507c589a486f4364955cc8  ./frequency/check_runner_up.py
 cd46e80e185685fff9f2cc306db64458262921f229b2b27ec82a05b139ce1127  ./frequency/renyi-obstruction.md
-8ce6ab443822d89a13bb167c90f34d2884aa68c0948c633392910f21b7a0f0ac  ./frequency/runner-up.md
+4d08295b3867e58a4c24cec9cb62fca248be7d7c0f7e0864aaf972da2de52c2b  ./frequency/runner-up.md
 8d21fc26408b83969ff2b6fded1851b9f68bbaa95d6cde4efbc7a1a472bb9452  ./frequency/strict_cutoffs.md
 cd078817fef367fc3e7cd55db83abe482d14124f9028882a7c884ea7148b4574  ./frequency/strict_cutoffs.py
 92c8535f66d2cea8eec4069de0e1f6855118fd117db3d4603e071c30f69eddbb  ./frequency/strict_cutoffs.txt

@@ -2,6 +2,8 @@
 
 **Every counterexample to Frankl’s conjecture has at least 149 distinct sets.** Start with the previous universal bound of 147 and a minimum counterexample. At 147 members, the sixteen-point and prefix bounds leave 17 through 20 points. The one-triple and multiple-triple certificates exclude all positive triple counts. The broad inputs and the three antichain subdivisions below exclude every remaining triple-free order. At 148 members all point degrees are at most 73 in a strict failure. Deleting an inclusion-minimal member would give a 147-member failure. The proof uses the reproduced fourteen-point theorem and numerical cone infeasibility decisions. [Previous universal bound](../README.md) · [Sixteen-point bound](../../sixteen151/README.md) · [Prefix verification](../../prefix/README.md) · [Positive triple counts](../../sixteen151/structure/disjoint-stars/README.md) · [Multiple triples](../../universal143/interval-multiple/README.md)
 
+The subsequent 149-member exclusion raises the universal lower bound to 151. The case inventories below record the earlier stage of the calculation. [Universal 151 and replay](../../universal151/README.md)
+
 Run `python3 -B check.py` here to replay the case inventory and the existing positive-triple certificates. The optional `--rebuild` regenerates the conic inputs in a MOSEK Fusion environment. [Combined checker](check.py)
 
 At 149 and 150 members, at least **five distinct incidence columns must each occur in exactly 74 sets**. This also applies before compression. [Five-column proof, numerical records and transfer argument](runner-up/README.md)
