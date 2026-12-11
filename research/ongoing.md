@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — What five directional edges would force
+
+In a smallest normalized counterexample, deleting a point must merge at least five pairs of rows. The [new projection argument](full-conjecture/projection/five-edges.md) determines what happens at five. The five lower members have a common bottom, a second member above it, two incomparable extensions, and their union. The bottom is the largest member omitting two specific points and has at least four strict steps above it. Under the 151-member input it contains at least six points.
+
+Thus if a normalized minimum has complementary pair ranks at most three, deleting any point merges at least **six** pairs. With ranks at most four, five pairs imply that the projection has **exactly two** points at half frequency. The latter applies to a counterexample minimized under the height-seven bound. The [checks](full-conjecture/projection/five_edge_checks.txt) include all 65,536 choices of distinct incidence patterns on five bases with a designated top. The unrestricted five-edge case remains open.
+
 ## 11 December 2026 — A finite reduction at every fixed height
 
 The [new argument](full-conjecture/entropy-cubes/cutoff.md) gives a positive limiting frequency gap **above half** for bounded height. It even suffices to bound the average number of strict steps available above a uniformly random member. In any growing sequence of strict counterexamples this mean must be at least $(1-o(1))\log_2\ln m$.

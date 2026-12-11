@@ -6,6 +6,7 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 
 ## Results
 
+- For a counterexample minimized at height at most seven, the [five-edge restriction](../full-conjecture/projection/five-edges.md) forces rank four for some pair closure whenever a coordinate deletion merges exactly five pairs. That projection has exactly two points at half frequency. With all pair ranks at most three, every deletion in such a minimum merges at least six pairs.
 - [Five-point lines](five-lines.md) extends the seven-level result when all complementary pair closures have rank two and at most five points. The [local version](local-lines.md) allows longer lines outside four specified configurations. [Five-point arithmetic check](check_five.py) · [Local arithmetic check](check_local_lines.py)
 - The [fixed-height cutoff](../full-conjecture/entropy-cubes/cutoff.md) gives an upper bound on counterexample size at every height and a limiting frequency strictly above half at bounded height. The estimate at height seven is fewer than $2^{3164}$ nonempty members. The [chain and projection bounds](../full-conjecture/entropy-cubes/supersets.md) also apply at growing heights.
 

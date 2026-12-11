@@ -1,0 +1,4 @@
+Families through four points / nonempty directions / deletion prefixes 4642 16841 13704
+Five bases, patterns tested / closed systems / surviving witness choices 65536 474 24
+Synthetic joint deletions by smaller side (1, 179) (2, 1197) (3, 2628) (4, 2575) (5, 1232) (6, 264) (7, 24) (8, 1)
+One-sided rows for k=0 through 5 18 25 25 24 25 27

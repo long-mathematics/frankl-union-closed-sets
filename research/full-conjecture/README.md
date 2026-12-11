@@ -22,6 +22,8 @@ Combining this separation requirement with an exponential-moment bound on the tr
 
 The [projection and edge-base argument](projection/) transfers an abundant point if the same point works in both smaller families. A 20-member example shows what goes wrong at a specified coordinate. At 151 or more members the three maximum-degree columns of a smallest counterexample, if there are exactly three, must differ pairwise on at least 18 rows. The proof also gives rank-by-rank restrictions on the unions producing those rows.
 
+The [five-edge argument](projection/five-edges.md) forces a complementary pair closure of rank at least four in a normalized minimum if any deletion merges just five pairs. Its first step encodes a row outside the common intersection of the edge bases by the bases containing it.
+
 ## Entropy
 
 The [height argument](entropy-cubes/cutoff.md) bounds counterexample size explicitly at each height. At height seven the remaining range is finite but far too large for enumeration. A [direct projection inequality](entropy-cubes/supersets.md) forces more than $m^{3/2}$ ordered comparable pairs and improves the earlier counting consequence of the cube bound.
