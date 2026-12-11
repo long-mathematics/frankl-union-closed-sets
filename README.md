@@ -61,16 +61,16 @@ $$
 
 In a counterexample minimizing first $m$ and then $n$, let $r_i$ count full-family pairs differing only at coordinate $i$ and $s_i$ count such pairs in the residual family. The [five-pair theorem](entropy/deletion/frankl_general.md#3-five-pairs-in-each-direction) gives $r_i\ge5$ and $s_i\ge\lfloor r_i/2\rfloor\ge2$ in every direction.
 
-The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>12.295$ for sequences of separating counterexamples with $n\to\infty$ **provided** each direction has at least five pairs differing only at that coordinate, including two pairs among the remaining sets. [Section 3 of the deletion paper](entropy/deletion/frankl_general.pdf) establishes these conditions at a lexicographic minimum. The asymptotic result supplies no finite cutoff.
+The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>12.295$ for sequences of separating counterexamples with $n\to\infty$ **provided** the five-pair and two-residual-pair hypotheses hold in every direction. The asymptotic result supplies no finite cutoff.
 
 The change of input law uses componentwise comparisons in Astronage’s entropy certificate. Subject to those inputs, the draft obtains $p>0.3850915633$ with an additional $0.075\ln\ln m/\ln m$ when $\ln m\ge90$. The arithmetic checks cover the transfer calculations. The external comparisons and the extension to nonuniform laws require separate review. Yang and Zhang’s December 2026 preprint reports $p>0.38880$ for all family sizes. [Transfer proof](entropy/transfer/README.md) · [Astronage](https://hexagonmath.org/pdf/2612.00374v1) · [Yang and Zhang](https://hexagonmath.org/2612.01098v1)
 
 ### Recursive entropy and face-or-compression
 
 The [directional face and compression notes](entropy/face-compression/README.md) extend residual entropy to full Boolean faces and successive projections, keeping the actual fiber multiplicities. In a family with $m$ rows and $r_i$ edges in direction $i$, the sharp counting inequality is
-$
+$$
 \sum_{i:r_i>0}\frac{2r_i-1}{1+\log_2 r_i}\le m-1.
-$
+$$
 It yields bounded-multiplicity witness directions in sparse families. Multiple witnesses force clone classes outside one joint containment event, giving [frequency-improving projection and moment criteria](entropy/face-compression/compression.md). Exact residual affine-rank deficiency also permits compression in a regular counterexample. A [conditional face-packing bound](entropy/face-compression/recursive.md) gives $\liminf m/n\ge15.139146\ldots$ for regular separating counterexample sequences with disjoint five-dimensional residual faces covering every direction. The additional packing hypotheses are essential.
 
 The [determinant and coupling note](entropy/face-compression/other-routes.md) gives a Möbius matching bound, a regular-family obstruction to an auxiliary determinant-entropy inequality (not the main determinant target), and an entropy-profile criterion for strict self-coupling expansion. **A terminating face-or-compression theorem is still missing.** The new finite checks reproduce both obstruction examples without an optimizer.
@@ -151,9 +151,9 @@ Frankl-completeness (FC) requires an abundant point on the original support in *
 
 For linear $k$-uniform, $d$-regular systems with $k\ge2$, the exact threshold is
 
-$
+$$
 d\ge\left\lceil\frac{2^{k-1}-1}{k-1}\right\rceil.
-$
+$$
 
 Average point degree at least $(2^{k-1}-1)/(k-1)$ suffices without regularity. The fractional criterion allows arbitrary intersections. For linear triples, non-FC systems are precisely disjoint unions of intersection-graph paths of at most four triples each, giving the sharp extremal count $\lfloor4n/9\rfloor$ on at most $n\ge3$ points.
 
