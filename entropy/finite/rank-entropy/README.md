@@ -1,4 +1,25 @@
-# Rank counts and entropy in union-closed families
+# Small members of union-closed families on fifteen points
+
+The manuscript proves lower bounds on the number of small members of every separating fifteen-point counterexample. Write $K_b$ for the number of members of sizes three through $b$, measured after identifying duplicate incidence columns. [Paper](small-members.pdf) · [pdfLaTeX source](small-members.tex)
+
+| Hypothesis | $K_5$ | $K_6$ |
+|---|---:|---:|
+| Separation on fifteen points | 21 | 31 |
+| Also assuming Frankl’s conjecture through fourteen points | 30 | 55 |
+
+The two through-five bounds have twelve interval certificates each. The new unconditional through-six bound uses seventeen certificates, the unconditional through-five result and Pulaj’s theorem on triples. The conditional through-six bound has eleven certificates and additionally uses the earlier exact fifteen-point size bound of 143 and pairwise disjointness of triples through size 230. All four bounds are checked by rational arithmetic. [Unconditional six-rank checker](small_members.py) · [Multipliers](separating-six.json.gz) · [Output](separating-six.txt) · [Conditional six-rank checker and proof](../fifteen/ranks-through-six/README.md)
+
+From this directory, run the following to check all four interval tables, including the local trace enumeration. Use Python 3.10 or later with assertions enabled and a C++17 compiler.
+
+```sh
+python3 -B interval.py
+python3 -B small_members.py
+python3 -B ../fifteen/ranks-through-six/check.py
+```
+
+To build the paper, run `pdflatex small-members.tex` twice. The technical manuscript below supplies the earlier fixed-size results and their dependencies.
+
+## Archived rank and entropy manuscript
 
 [Read the proof](frankl_rank_entropy.pdf) · [Typesetting source](rank.tex) · [Run all checks](replay.py) · [Nonuniform rank weights](tilt.md)
 
@@ -16,7 +37,7 @@ The following conclusions use Frankl’s conjecture through fourteen points. Thi
 | $n\le16$ | $m\ge137$ |
 | $n=15$ | $m\ge143$ and $K\ge30$ |
 
-The subsequent extension raises the member bounds in the table to **137, 139 and 147** respectively. On fifteen points it also gives **55** members of sizes 3 through 6. The table records the results in the archived manuscript. [Fixed-size certificates](../rank-extension/README.md) · [Interval extension](../fifteen/ranks-through-six/README.md)
+The first subsequent extension raises the member bounds in the table to **137, 139 and 147** respectively. On fifteen points it also gives **55** members of sizes 3 through 6. The table records the results in the archived manuscript. Later member-count results are tracked in the [finite results index](../README.md). [Fixed-size certificates](../rank-extension/README.md) · [Interval extension](../fifteen/ranks-through-six/README.md)
 
 It remains open in this analysis whether $n\ge16$. In particular, counterexamples with smallest nonempty member of size three, four or five have not been excluded on fifteen points. The statement that a counterexample must have more than fifteen distinct points is different from any bound on $m$.
 
@@ -45,7 +66,7 @@ The last line should read `All checks passed.` The certificates were found by nu
 
 To check just the all-sizes small-member calculation, run `python3 interval.py`. For the fixed-size calculations run `python3 verify.py` followed by `python3 large/audit135.py --replay`. The full driver compares the outputs with the archived results as well.
 
-## Typesetting
+## Typesetting the archived manuscript
 
 XeLaTeX with P052, Lato and Latin Modern Math builds the paper. Adding running heads and folios uses ReportLab and pypdf.
 

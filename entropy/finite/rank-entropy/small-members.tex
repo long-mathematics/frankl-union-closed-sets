@@ -1,0 +1,185 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[letterpaper,margin=0.90in]{geometry}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdfauthor={Christopher D. Long},pdftitle={Small members of union-closed families on fifteen points},
+pdfsubject={Exact interval certificates for the number of small members},pdfkeywords={union-closed families, Frankl's conjecture, entropy, rank counts}}
+\pdftrailerid{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\title{Small members of union-closed families\\on fifteen points}
+\author{Christopher D. Long}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $\F$ be a finite union-closed family on fifteen points, with distinct incidence columns, in which every point occurs in fewer than half the members. We prove that at least 21 members have size three, four or five, and at least 31 have size between three and six. Assuming Frankl's conjecture for ground sets of size at most fourteen, these lower bounds become 30 and 55. We remove the top and the largest members avoiding individual points, count unions by their two input sizes and output size, and impose a Shannon entropy inequality on this distribution. Nonnegative rational certificates check the resulting rank bounds across all family sizes.
+\end{abstract}
+
+\section{Small members and their frequencies}
+A finite family $\F$ of distinct sets is \emph{union-closed} if $A\cup B\in\F$ for every $A,B\in\F$. Its ground set is $U=\bigcup\F$. Suppose $U\ne\varnothing$ and let $m=|\F|$, counting the empty set if present. Frankl's conjecture asserts that some point occurs in at least $m/2$ members. A \emph{strict counterexample} is a family in which every frequency is smaller than $m/2$. The family is \emph{separating} if the sets of members containing its different points are distinct. Identifying points with identical incidence columns preserves $m$ and all surviving frequencies. Throughout, ranks mean cardinalities \emph{after} any such identification. Set
+\[
+ K_b(\F)=|\{A\in\F:3\le |A|\le b\}|.
+\]
+\begin{theorem}\label{th:main}
+Every separating strict counterexample on fifteen points has $K_5\ge21$ and $K_6\ge31$.
+\end{theorem}
+\begin{theorem}\label{th:cond}
+Assume Frankl's conjecture on ground sets of at most fourteen points. Every separating strict counterexample on fifteen points then has $K_5\ge30$ and $K_6\ge55$.
+\end{theorem}
+
+The earlier technical manuscript \cite{technical} gives the two $K_5$ bounds. Its \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/fifteen/ranks-through-six}{rank-six extension} gives the conditional $K_6$ bound. Here we also certify $K_6\ge31$ without the smaller-ground hypothesis. These statements restrict the distribution of member sizes for every $m$. For example, Theorem~\ref{th:main} establishes the conjecture on fifteen separating points whenever there are at most twenty members of size at most five other than the empty set. In comparison, Peng's verification through 62 members \cite{peng} and Correia's through 66 members \cite{correia} bound $m$ independently of $|U|$. Neither size bound is an input here. We shall state separately where Theorem~\ref{th:cond} uses earlier fifteen-point calculations. Its smaller-ground hypothesis was claimed in joint work described in Ko\v{n}a\v{r}\'ik's thesis \cite{konarik} and reviewed by Ko\v{n}a\v{r}\'ik and Teska \cite{kt}. A separate public proof and replay are available \cite{audit}. Theorem~\ref{th:main} uses neither fourteen-point computation.
+
+\section{Removing large members}
+A strict counterexample contains no singleton or pair. If a pair $\{x,y\}$ belongs to $\F$, adjoining it injects members missing both points into members containing both. The sum of the two frequencies is then at least $m$. The singleton argument is the same injection with one point. Adjoin $\varnothing$ if necessary. This preserves separation and strict failure and leaves $K_b$ unchanged. Put $n=15$ and $t=(m-1)/2$, allowing $t$ to be half-integral.
+
+Order the points by inclusion of their incidence columns, writing $y<i$ for strict inclusion. Following the separating-family construction of Falgas-Ravry \cite{fr}, distinguish the following $n+1$ members, called \emph{marked}:
+\[
+ M_i=\bigcup_{A\in\F:\,i\notin A}A
+     =U\setminus\bigl(\{i\}\cup\{y:y<i\}\bigr),\qquad
+ \M=\{U\}\cup\{M_i:i\in U\}.
+\]
+More than half the members omit $i$, so $M_i$ is nonempty. Equality $M_i=M_j$ forces inclusion of the two columns in each other. The residual family $\R=\F\setminus(\M\cup\{\varnothing\})$ has $L=m-17$ members of ranks $3$ through $13$ since every member of size $14$ is marked. A maximal column occurs in $15$ marks, so $m\ge31$ and $L>0$.
+
+Let $s_y$ count the strict successors of $y$. Precisely $n-s_y$ marks contain $y$. If $s_y>0$, choose a maximal successor $x$. Then $M_y$ and the $M_z$ for all successors $z\ne x$ contain $x$ but omit $y$. Thus the full frequency of $y$ is at most $t-s_y$. Its residual frequency $d_y$ satisfies
+\begin{equation}\label{eq:degree}
+ d_y\le k,\qquad k=(L-14)/2 .
+\end{equation}
+During this argument there can be at most $C=\sum_y s_y\le\binom{15}{2}=105$ strict comparisons.
+
+\subsection{A stronger bound using the smaller-ground hypothesis}
+For Theorem~\ref{th:cond} make the following additional changes. If $m$ is even, delete a minimal nonempty member. No union of retained members can produce it. The remaining family has odd size and still fails the conjecture by integrality. The top survives, and a lost point or a merged pair of columns would produce a smaller-ground counterexample. Next, whenever $y<x$, adjoin $y$ to every member containing $x$ and missing $y$ whose enlarged member is absent. This compression is due to Lo Faro \cite{lo}, as described by Bruhn and Schaudt \cite[\S6.4]{bs}. A union involving a moved row gains $y$ when necessary, and a union of unchanged rows cannot be lost: a constituent containing $x$ already has its enlarged partner or contains $y$. Only the frequency of $y$ can increase, and it remains at most the frequency of $x$. Every effective step increases the incidence sum, so the process stops. Neither operation increases $K_b$. At stability a point $y$ has at most one strict successor: if $y<x,z$, every member containing $x$ must contain $z$ by taking its partner with $y$, and conversely. Thus $C\le14$.
+
+The following form of the coordinate-deletion argument in \cite[p.~3]{technical} uses the hypothesis for all smaller-ground families, including subfamilies of a projection.
+\begin{lemma}\label{lem:edges}
+In an odd strict counterexample on fifteen points, under the smaller-ground hypothesis, every point is the difference of at least five pairs of members differing in just that point. In the stable family one has $d_y\le k-4s_y$.
+\end{lemma}
+\begin{proof}
+Fix $i$. Let $P$ consist of the lower endpoints of the $r$ pairs in direction $i$. For $z\ne i$ write $j_z=|\{B\in P:z\in B\}|$ and $\delta_z=t-|\{A\in\F:z\in A\}|$ (also define $\delta_i$ by this formula). Project away $i$ to obtain $G$. Its size is $m-r$, with maximum frequency $t-b$ where $b=\min_{z\ne i}(\delta_z+j_z)$. Consequently $r\ge2b+1$ by the smaller-ground hypothesis. Joining any upper endpoint to $M_i$ shows that $M_i\in P$. If $j_z=0$, every $z$-row contains $i$, and the $r$ upper endpoints omit $z$. Hence $\delta_z\ge\delta_i+r$.
+
+If $j_z=1$, only $M_i$ among the lower endpoints contains $z$. The family $\mathcal D$ of $z$-rows properly contained in $M_i$ has size at least $r-2+\delta_i-\delta_z$, since at least $r-1$ of the $i$-rows miss $z$. For $A\in\mathcal D$, union with both endpoints over any $B\in P$ gives $A\cup B=M_i$. Thus every $w\ne i$ with $\delta_w+j_w<r$ belongs to every $A\in\mathcal D$: such a $w$ belongs to $M_i$ and some $B\in P$ omits $w$.
+
+If possible, delete the first $r-2b$ members of $\mathcal D$ in order of increasing size from $G$. A deleted row $A$ cannot lift to a row containing $i$, since that would give a second lower endpoint containing $z$. No projected subset of $A$ can have such a lift either, by union with $A$. Any representation of $A$ as a union of two proper projected subsets therefore uses a smaller $z$-row in $\mathcal D$, already deleted. The remaining family is union-closed. Its nonempty top survives, its size is $2(t-r+b)+1$, and each point frequency is at most $t-r+b$. Indeed, points with $\delta_w+j_w<r$ lose $r-2b$ occurrences, and all others already have frequency at most $t-r$. This is impossible on fourteen points. We obtain $|\mathcal D|\le r-2b-1$ and $\delta_z\ge\delta_i+2b-1$ for $j_z=1$. A minimizer of $\delta_z+j_z$ can have neither $j_z=0$ nor $j_z=1$. Hence $b\ge2$ and $r\ge5$. If $y<x$, all lower endpoints in direction $y$ contain $x$ and miss $y$. The full frequency of $y$ is at most $t-5$. Subtracting the $n-1$ marks containing it gives the claimed residual bound.
+\end{proof}
+
+\section{Counting unions by rank}
+Write $F_a$ and $S_a$ for the numbers of residual and marked members of rank $a$. For each ordered pair $(A,B)$ with $A\in\R$, set $a=|A|$, $b=|B|$, $u=|A\cup B|$, and $j=a+b-u$. Let $Y_{abu}$ count these pairs with $B\in\R$ and $W_{abu}$ those with $B\in\M$. Impossible ranks have count zero. In particular $Y_{abu}=Y_{bau}$ and $F_a=Y_{aaa}$. Direct counting gives
+\begin{gather*}
+ \sum_aF_a=L,\quad S_n=1,\quad \sum_{b<n}S_b=n,\quad
+ \sum_{b,u}Y_{abu}=LF_a,\quad\sum_{a,u}W_{abu}=LS_b,\\
+ Y_{abu}\le\binom{u}{a}\binom{a}{j}(F_u+S_u),\qquad
+ \sum_a W_{abb}\ge(L-k)S_b\quad(b<n).
+\end{gather*}
+For the first inequality, fix the output and choose $A$ and its intersection with $B$. For the second, each residual member missing $i$ is contained in $M_i$.
+
+For fixed $A$ and partner $M_i$ of rank $b$, one has $u>b$ exactly when $i\in A$. In that case $p=u-b-1$ predecessors of $i$ belong to $A$ and $v=n-u$ lie outside. Otherwise these numbers are $p=0$ and $v=n-1-b$. The two classes contain $a$ and $n-a$ partners for each $A$. Also $W_{ann}=F_a$ and $W_{aaa}=0$. Put $\eta=0$ in Theorem~\ref{th:main} and $\eta=4$ in Theorem~\ref{th:cond}. Summing the degree bounds over all points, over points of $A$, and over its complement gives
+\begin{align*}
+ \sum_a aF_a+\eta C&\le nk,\qquad C=\sum_{b<n}(n-1-b)S_b ,\\
+ \sum_{b,u} jY_{abu}+\eta\sum_{b<n,u}pW_{abu}&\le akF_a,\\
+ \sum_{b,u} (u-a)Y_{abu}+\eta\sum_{b<n,u}vW_{abu}&\le(n-a)kF_a .
+\end{align*}
+In addition $\sum_{b<n,u}(p+v)W_{abu}=CF_a$, bounded above by $105F_a$ or $14F_a$ as appropriate.
+
+\subsection{Exterior traces}
+Fix a residual member $A$. For each exterior part $R\subseteq U\setminus A$, the interior traces $B\cap A$ of nonempty members with $B\setminus A=R$ form a union-closed family. If occupied it contains its top $A$ by union with the fixed member. Let $g_j$ be its number of $j$-sets, with $g_a$ the occupancy indicator. Summing $g_j$ over $|A|=a$, $|R|=s$ gives $Y_{a,s+j,a+s}+W_{a,s+j,a+s}$. The corresponding sum of $g_a$ is at most $\binom{n-a}{s}F_a$, and $g_j\le\binom ajg_a$.
+
+For $a=3,4,5,6$ we check the archived inequalities $\sum_{j=1}^a c_jg_j\le0$ against every possible profile of positive ranks. To enumerate, begin at the top and visit masks by decreasing ranks through rank two. A new mask can be selected exactly when its unions with selected masks are already present or equal the mask itself. After each rank at least three it suffices to retain labelings whose point degrees at the ranks processed so far are sorted lexicographically, higher ranks first: sorting once by the final degree tuples supplies such a labeling. Eligible singletons must form a clique in the selected pairs, and each size up to the clique number can occur. This gives $12,71,681,11981$ distinct profiles. No completeness assumption on the archived inequalities is necessary. For $a>6$ we use
+\begin{align*}
+ (a-j+1)g_{j-1}&\le\binom ajg_a+(j-1)g_j,\\
+ 2zg_j-z(z+1)g_a&\le\sum_{p=j+1}^{\min(2j,a)}
+             \binom pj\binom j{2j-p}g_p\qquad (z\in\mathbb Z_{>0}).
+\end{align*}
+The first counts incidences between $(j-1)$-traces and all $j$-sets: a missing $j$-set contains at most one such trace. In an occupied group the second left side is at most $g_j(g_j-1)$ by integrality. Count ordered distinct $j$-traces by their union on the right.
+
+\subsection{Positive semidefinite inequalities}
+With $(x)_i$ denoting the falling factorial, put
+\[
+ G_h(a,b,u)=\sum_{i=0}^h(-1)^i\binom hi(j)_{h-i}(n-u)_{h-i}(a-j)_i(b-j)_i .
+\]
+For any real rank weights $c_a$, one has $\sum c_ac_bG_h(a,b,u)Y_{abu}\ge0$. To see this, associate with $A$ the vector with coordinates $\prod_{i=1}^h(1_A(x_i)-1_A(y_i))$ on all ordered lists of $2h$ distinct points. The inner product for $A,B$ is $2^hG_h(a,b,u)$ by counting pairs with discordant signs. Take the squared norm of the sum of these vectors weighted by $c_{|A|}$.
+
+\section{Entropy of the output rank distribution}
+Let $X,X'$ be independent and uniform on $\R$, and $Z=X\cup X'$. Write $H$ for Shannon entropy with natural logarithms and $h$ for the binary entropy function. Chase and Lovett \cite[Claim 4.1 and Corollary 3.2]{cl} give, with $\varphi=(1+\sqrt5)/2$ in our notation,
+\[
+ h(xy)\ge\tfrac12\varphi\bigl(xh(y)+yh(x)\bigr)\qquad(0\le x,y\le1).
+\]
+Reveal the coordinates in a fixed order. Conditioning on both input histories gives a lower bound for the next output bit's entropy conditional on the output history. Given the two histories, its absence probability is the product of independent copies of the conditional absence probability of the next input bit. Their common mean is at least $(L-k)/L$. Applying the scalar inequality and summing by the chain rule gives
+\[
+ H(Z)\ge\varphi\,\frac{L+14}{2L}\log L.
+\]
+
+For a member $T$ of rank $u$, let $n_T$ count its ordered residual input pairs. Tangency of $x\log x$ gives $n_T\log n_T\ge n_T(1+\log w_u)-w_u$ for any $w_u>0$, including when $n_T=0$. Summing this inequality over nonempty members retains the numbers of possible outputs at their individual ranks. Use $\sum_T n_T=L^2$ and $H(Z)=2\log L-L^{-2}\sum_T n_T\log n_T$. Put $w_u=Lc_u$, with positive rational $c_u$, and $D_u=L^{-1}\sum_{a,b}Y_{abu}$. The lower bound on $H(Z)$, weakened with $\varphi>1.618$, gives
+\begin{equation}\label{eq:chord}
+ \sum_u D_u\log c_u-\sum_u(F_u+S_u)c_u
+ \le(0.191L-11.326)\log L-L .
+\end{equation}
+The right side has positive second derivative $0.191/L+11.326/L^2$. Its chord through upper bounds at both endpoints of a closed interval $[l,h]$ bounds it above everywhere on the interval.
+
+\section{Interval certificates and proof of the theorems}
+Divide the pair counts and their constraints by $L$. Also use separate variables for $F_a/L$ and $S_a/L$, retaining the raw counts $P_a=F_a$, $Q_a=S_a$. Thus $LF_a$ becomes $P_a$ after division. On $[l,h]$ sandwich each raw count between $l$ and $h$ times its scaled variable and use $L=\sum P_a$. These operations give a linear relaxation. Each coordinate is nonnegative and at most $h+15$: a scaled residual pair count is at most $L$, and a scaled marked pair count for one partner rank is at most 15. One auxiliary coordinate, used in searches, is identically zero in every family.
+
+The following inputs distinguish the four calculations.
+\begin{enumerate}
+\item The two $K_5$ bounds use the constraints derived above with $\eta=0,4$ respectively. Both cover $1\le L\le 32768$.
+\item For the unconditional $K_6$ calculation add $K_5\ge21$ and $P_3+Q_3\le7$. The latter follows from Pulaj's theorem on forcing triples \cite[Corollaries 11--12]{pulaj}. Eight distinct triples use at most fifteen points, exceeding half the size of their union.
+\item For the conditional $K_6$ calculation add $K_5\ge30$ and the same triple cap. We also use two earlier finite results. Under the smaller-ground hypothesis a fifteen-point strict counterexample has $m\ge143$ \cite[pp.~2--9]{technical}, hence $L\ge126$. On an interval wholly contained in $L\le213$, $m=L+17\le230$, so all triples are disjoint and $P_3+Q_3\le5$ \cite[\S\S1--3]{overlap}. For every other interval we retain the cap of seven. Both restrictions apply to the normalized family itself.
+\end{enumerate}
+For clarity, the first finite input in item 3 uses a minimum-size counterexample on at most fifteen points, which can be chosen odd, with distinct columns and the empty member. The smaller-ground hypothesis puts it on exactly fifteen points. The replay checks a direct entropy comparison through size 49, the odd sizes 51 through 139, and six possible triple counts at size 141. The second input uses the stronger parity bounds for intersecting triples in \cite{overlap}. Its local enumeration examines 808,154 and 2,216 fibers for intersections of size one and two; the accompanying projection bounds exclude both intersections up to size 230. No conic-solver status enters either input.
+
+\begin{table}[ht]
+\centering
+\caption{Least certified bound over all intervals, rounded down. The last column identifies an interval on which this value occurs.}
+\label{tab:scores}
+\begin{tabular}{@{}llrrc@{}}
+\toprule
+Hypothesis & Count & Intervals & Lower bound & $[l,h]$\\
+\midrule
+Separation & $K_5$ & 12 & 20.531638 & $[60,95]$\\
+ & $K_6$ & 17 & 30.417755 & $[55,60]$\\
+Smaller-ground theorem & $K_5$ & 12 & 29.082760 & $[270,325]$\\
+ & $K_6$ & 11 & 54.166394 & $[126,150]$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Each certificate gives nonnegative integer row multipliers and a positive denominator $D$. Combining its rows produces $c\cdot x\le B$. If $b\cdot x=c\cdot x+DK_s$, the coordinate bounds give the exact certificate test
+\[
+ K_s\ge\frac{(h+15)\sum_i\min(0,b_i)-B}{D},
+\]
+omitting the fixed zero coordinate. For logarithms in \eqref{eq:chord} the checker reduces the argument to $x\in[1,2]$ by powers of two. With $z=(x-1)/(x+1)$ the sum of the terms through degree 21 of $2\sum_{k\ge0}z^{2k+1}/(2k+1)$ gives a lower bound, and adding $3|z|^{23}$ gives an upper bound. Rational endpoint rounding is always outward. The lists cover the stated ranges without gaps, and $L\le2^{15}$. Rounding the four minima in Table~\ref{tab:scores} up to integers proves both theorems. The bounds transfer to the original family because normalization can only decrease $K_s$.
+
+\paragraph{Reproduction.}
+The public research archive \cite{data} supplies the integer multipliers, entropy directions, rank inequalities, trace enumerator and standard-library Python checkers. From the directory named \texttt{entropy/finite/rank-entropy} run
+\begin{flushleft}\small
+\texttt{python3 -B interval.py}\\
+\texttt{python3 -B small\_members.py}\\
+\texttt{python3 -B ../fifteen/ranks-through-six/check.py}
+\end{flushleft}
+The first command compiles the trace enumerator and checks both $K_5$ tables. The next two reproduce the $K_6$ results in the same order as in Table~\ref{tab:scores}. Use normal Python assertion mode and a C++17 compiler. The archived technical note and overlap note give separate replay commands for the two external finite lemmas. Optimization supplied candidate multipliers. The certificate checks use integer and rational arithmetic.
+
+\paragraph{Authorship and license.}
+The text was primarily generated with OpenAI Codex. The contributor reports that a human checked and understood all parts of this work. This article is licensed under the \href{https://creativecommons.org/licenses/by/4.0/}{Creative Commons Attribution 4.0 International license}.
+
+\small
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{bs} H. Bruhn and O. Schaudt. \emph{The journey of the union-closed sets conjecture}. \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}, 2013.
+\bibitem{cl} Z. Chase and S. Lovett. \emph{Approximate union closed conjecture}. \href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}, 2022.
+\bibitem{correia} T. Correia. \emph{Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)}. Version 2.0, 2026. \href{https://doi.org/10.5281/zenodo.24870551}{doi:10.5281/zenodo.24870551}.
+\bibitem{fr} V. Falgas-Ravry. Minimal weight in union-closed families. \emph{Electronic Journal of Combinatorics} \textbf{18} (2011), P95. \href{https://doi.org/10.37236/582}{doi:10.37236/582}.
+\bibitem{konarik} J. Ko\v{n}a\v{r}\'ik. \emph{Union-closed sets conjecture and the strength of constraints in linear programming}. Bachelor's thesis, University of West Bohemia, 2024, Theorem 2.7.1. \href{https://hdl.handle.net/11025/57294}{University repository}.
+\bibitem{kt} J. Ko\v{n}a\v{r}\'ik and J. Teska. Franklova hypot\'eza. \emph{Pokroky matematiky, fyziky a astronomie} \textbf{70} (2025), no.~1, 1--10. \href{https://dml.cz/dmlcz/152929}{Czech Digital Mathematics Library}.
+\bibitem{lo} G. Lo Faro. Union-closed sets conjecture: improved bounds. \emph{Journal of Combinatorial Mathematics and Combinatorial Computing} \textbf{16} (1994), 97--102. \href{https://combinatorialpress.com/jcmcc-articles/volume-016/union-closed-sets-conjecture-improved-bounds/}{Publisher record}.
+\bibitem{peng} Y. J. Peng. \emph{Frankl's union-closed sets conjecture for families of at most 62 sets}. 2026. \href{https://doi.org/10.5281/zenodo.24386036}{doi:10.5281/zenodo.24386036}.
+\bibitem{pulaj} J. Pulaj. \emph{Characterizing 3-sets in union-closed families}. \href{https://arxiv.org/abs/1903.02317}{arXiv:1903.02317}, 2019.
+\bibitem{technical} Long Mathematics research archive. \emph{Rank counts and entropy in union-closed families}. 2026. \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/rank-entropy/frankl_rank_entropy.pdf}{Technical manuscript and finite-size argument}.
+\bibitem{overlap} Long Mathematics research archive. \emph{Frankl's conjecture through fourteen elements and bounds for overlapping triples}. 2026. \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/fourteen/context/frankl_restrictions.md}{Overlap argument and verification files}.
+\bibitem{audit} Asaka-Astronage. \emph{Frankl's union-closed sets conjecture}, thirteen- and fourteen-point packages. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Archived source}. See also the \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/fourteen}{independent replay and its assumptions}.
+\bibitem{data} C. D. Long. \emph{Small members of union-closed families on fifteen points}. \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/entropy/finite/rank-entropy}{Proof data, source and reproducibility instructions}, 2026.
+\end{thebibliography}
+\end{document}
