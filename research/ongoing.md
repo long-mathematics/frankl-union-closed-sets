@@ -42,7 +42,7 @@ The [Lean-checked H1 result at Left to Solve](https://lefttosolve.com/p/wp-frank
 
 ## 11 December 2026 — A proposed lower bound of 161 sets
 
-The [universal calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
+The [manuscript draft](finite161/manuscript/frankl161.pdf) revises [Hexagon v2](https://hexagonmath.org/2612.01184v2). The [universal calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
 
 Three ideas made the difference. On seven points we count all the unions forced by the triples and fours. For a triple in the family we reveal its three columns together. Either their entropy rules out the candidate or their possible joint counts constrain the rank equations. A [direct convolution check](finite161/audit.txt) reproduced all six tables. In the remaining 19-column case without triples we retain the empty member's weight even after other rows can share its projected history.
 

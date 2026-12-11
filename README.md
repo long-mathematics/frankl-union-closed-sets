@@ -2,7 +2,7 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** The latest draft proposes a [**161-set lower bound**](research/finite161/README.md) for a counterexample. On at most 15 distinct columns the [new calculation](research/fifteen199/README.md) raises the minimum to **199 sets**. The exact checks passed under the stated mathematical inputs. [Ongoing research](research/ongoing.md) tracks the fifteen-point problem, the height-seven problem and the proofs awaiting independent review.
+**The unrestricted conjecture remains open.** The [**161-set manuscript draft**](research/finite161/manuscript/frankl161.pdf) proves, under its stated inputs, that every family with at most **160** distinct members satisfies the conjecture. [TeX](research/finite161/manuscript/main.tex) · [Proof and replay](research/finite161/README.md) On at most 15 distinct columns the [new calculation](research/fifteen199/README.md) raises the minimum to **199 sets**. The exact checks passed under the stated mathematical inputs. [Ongoing research](research/ongoing.md) tracks the fifteen-point problem, the height-seven problem and the proofs awaiting independent review.
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
@@ -10,11 +10,11 @@ Let $m$ count distinct sets, including the empty set if present, and let $p$ be 
 
 ## Hexagon submissions
 
-Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. Version 2 of the 151-set manuscript includes exact certificates for the computational exclusions and links to both offline replays. The repository manuscript also proves the third-degree corollary. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
+Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. Version 2 of the 151-set manuscript includes exact certificates for the computational exclusions and links to both offline replays. The [161-set revision](research/finite161/manuscript/) is a draft. Hexagon currently lists [2612.01184v2](https://hexagonmath.org/2612.01184v2), which proves 151. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
 
-| Manuscript | Repository copy | Hexagon version | Verification |
+| Manuscript | Manuscript files | Hexagon version | Verification |
 | --- | --- | --- | --- |
-| A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture | [PDF](entropy/finite/universal-frontier/universal151/frankl151.pdf) · [TeX](entropy/finite/universal-frontier/universal151/frankl151.tex) | [2612.01184v2](https://hexagonmath.org/2612.01184v2) | [Exact certificates and replay](entropy/finite/universal-frontier/universal151/certificates/README.md) |
+| A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture | [PDF](https://hexagonmath.org/pdf/2612.01184v2) · [TeX](https://hexagonmath.org/api/v1/works/2612.01184v2/source?path=main.tex) | [2612.01184v2](https://hexagonmath.org/2612.01184v2) | [Exact certificates and replay](entropy/finite/universal-frontier/universal151/certificates/README.md) |
 | Frankl's conjecture at cube density 17/48 | [PDF](density/frankl_density.pdf) · [TeX](density/frankl_density.tex) | [2612.01185v1](https://hexagonmath.org/2612.01185v1) | [Audit and sources](density/publication-audit.md) |
 | Frankl-completeness of linear set systems | [PDF](generators/completeness/linear-frankl-completeness.pdf) · [TeX](generators/completeness/linear-frankl-completeness.tex) | [2612.01186v1](https://hexagonmath.org/2612.01186v1) | [Audit and sources](generators/completeness/publication-audit.md) |
 | Small members of union-closed families on fifteen points | [PDF](entropy/finite/rank-entropy/small-members.pdf) · [TeX](entropy/finite/rank-entropy/small-members.tex) | [2612.01187v1](https://hexagonmath.org/2612.01187v1) | [Audit and sources](entropy/finite/rank-entropy/publication-audit.md) |
