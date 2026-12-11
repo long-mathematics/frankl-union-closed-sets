@@ -28,6 +28,10 @@ The family must be finite, union-closed and have nonempty union. Its members are
 
 The maximum relative element frequency is greater than 0.49 through 161 sets and greater than 0.48 through 172 sets. A family of size 151 or 152 with maximum degree 75 remains unexcluded by this package.
 
+## Saturation at 151 members
+
+The exact prefix extension reduces a normalized 151-member minimum to 16–21 distinct columns. Three tight columns imply at least seven complete and three residual edges in each tight direction (nine and four if every other degree is at most 73). The exactly-four branch and the saturation moment inequalities provide further cuts. The new numerical relaxation diagnostics do not exclude any of the six grounds. [Research note, verifier and diagnostics](saturation151/README.md)
+
 ## Further feedback mechanisms
 
 The feedback directory supplies four additional proved transfers.

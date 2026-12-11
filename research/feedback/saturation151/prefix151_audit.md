@@ -1,0 +1,7 @@
+# Prefix extension at 151 members
+
+Starting source: `entropy/finite/rank-entropy/large/finite135.cpp` at the pinned parent commit. The extension changes the admissible range to m=151 and 16<=n<=75, enlarges the full-cell axes to 152, diagonal input sizes to 76 and the prefix two-bit capacity axis to 152, and applies the signed-128-bit dynamic-product correction already used in prefix149.patch. No mathematical inequality or enumeration rule is changed.
+
+For m=151, t=75, N=150-n<=134 and k=75-n. Each nonempty prefix cell refines an initial cell of size at most 75. Two-cell products are at most 5625, within the 14400 loss-table range. Output-cell populations are at most 151. Diagonal input counts are at most 75 and odd-bin minimizing counts at most 149, within the 256 count array. Prefix two-bit capacity is at most N<=134<152. The edge offset is between -134 and 402, within [-256,511]. DP indices satisfy j+d<=150<256; subset-transform totals are at most N^2<=17956. The largest diagonal setup logarithm argument is 2N-1<=267. Wide multiplication prevents the dynamic-product numerator exceeding signed 64-bit range. The original sentinel sum bounds remain unchanged.
+
+The complete unsharded run at n=22 through 75 passed with undefined-behavior sanitization enabled. The n=21 attempt was interrupted without a verdict and supplies no exclusion. The conclusion 16<=n<=21 uses the existing fifteen-point result and normalization; it does not apply to arbitrary unnormalized families.

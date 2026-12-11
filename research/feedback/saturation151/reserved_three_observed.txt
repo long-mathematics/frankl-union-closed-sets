@@ -1,0 +1,6 @@
+16 minimum_slack 5767.404014 empty_weight 10 correction 566
+17 minimum_slack 5246.037689 empty_weight 10 correction 610
+18 minimum_slack 4693.363817 empty_weight 10 correction 686
+19 minimum_slack 4141.058405 empty_weight 10 correction 762
+20 minimum_slack 3588.763312 empty_weight 10 correction 838
+21 minimum_slack 3034.484768 empty_weight 11 correction 915

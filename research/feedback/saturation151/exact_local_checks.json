@@ -1,0 +1,8 @@
+{
+  "status": "PASS",
+  "union_closed_families_of_size_at_most_three": 1414,
+  "seven_row_intersection_configurations": 350,
+  "five_or_six_row_union_closed_base_families": 1264,
+  "degree_two_stabilizer_obstructions": 828,
+  "four_vertex_graphs_without_disjoint_edges": 27
+}
