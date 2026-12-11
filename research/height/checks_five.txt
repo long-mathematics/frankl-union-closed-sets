@@ -1,0 +1,5 @@
+Line lift rates checked
+Exterior classes: 43697 partitions
+Core parameters ruled out: 33
+Small planes: 707 profiles
+Arithmetic passed

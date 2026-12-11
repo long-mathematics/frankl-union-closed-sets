@@ -6,6 +6,9 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 
 ## Results
 
+- [Five-point lines](five-lines.md) extends the seven-level result when all complementary pair closures have rank two and at most five points. The [local version](local-lines.md) allows longer lines outside four specified configurations. [Five-point arithmetic check](check_five.py) · [Local arithmetic check](check_local_lines.py)
+- [Height and sparsity](../full-conjecture/entropy-cubes/asymptotic.md) shows that if height grows more slowly than the logarithm of family size, maximum frequency has lower limit at least one half. At fixed height, the number of members per distinct column in a growing sequence of counterexamples would diverge.
+
 - [Triple support and height](../feedback/triple-support.md#disjoint-members-need-four-nonempty-levels) shows that in any seven-level counterexample the nonempty members disjoint from a given triple have height exactly four and cover its entire exterior. All eight subsets of the triple must be closed in the complementary family. [Local arithmetic](../feedback/check_support.py)
 
 - [New seven-level transfer](seven-lines.md) proves the claim when every pair generates a line of at most four points in the complementary family. The proof permits arbitrarily many such lines through one point. It combines all possible choices of a third generator and counts lines meeting a rank-three core. [Arithmetic check](check_transfer.py)

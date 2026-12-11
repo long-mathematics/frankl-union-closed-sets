@@ -73,6 +73,8 @@ $$
 
 ## A gap for the exact-three case
 
+**Update.** The [replacement proof](replacements.md) uses this gap as its starting point and raises the lower bound to 32 when exactly three points are tight.
+
 **Claim.** With exactly three tight points and all three erased, $W\ge18$. In particular $m\le8(q-1)-17$. The same proof gives $W\ge 2^{k+1}+2$ when all $k$ tight points are erased and every union-irreducible member meets them at most once. For three points this last hypothesis follows by deleting two irreducibles in the original family, as in the [trace-product argument](../projection/README.md#exactly-three-tight-columns-of-a-minimum).
 
 For each base let $U_B=\bigcup L_B$. Then $U_B\subseteq U_C$ when $B\subseteq C$, by taking unions. Moreover $L_B$ is upward closed inside $2^{U_B}$. For any $i\in U_B$, some generating member supporting $i$ lies inside a row over $B$ and meets $T$ only at $i$. Adjoining it to any row over $B$ adds precisely that mark.

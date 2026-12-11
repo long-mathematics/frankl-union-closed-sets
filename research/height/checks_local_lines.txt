@@ -1,0 +1,2 @@
+Core parameters ruled out: 33
+Plane profiles checked with longer lines: 1934

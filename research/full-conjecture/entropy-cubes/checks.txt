@@ -1,0 +1,9 @@
+Cube dimension coefficient .38880 .886 .098 .076
+Cube dimension coefficient .390 .898 .085 .063
+Cube dimension coefficient .400 .951 .0355 .0195
+Cube dimension coefficient .410 .975 .0167 .007
+Cube dimension coefficient .420 .9876 .0078 .00247
+Cube dimension coefficient .430 .9945 .00333 .0008
+Cube dimension coefficient .440 .9979 .00122 .00021
+Cube dimension coefficient .450 .9994 .000339 .00004
+Transfer scalar checks passed under the stated local inputs

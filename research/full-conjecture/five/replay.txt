@@ -1,0 +1,9 @@
+All local mass inequalities passed for 2216 D2 and 808154 P2 fibres.
+Mixed components: 1848 transfers passed.
+P2 trace systems certified: 6472. Isolated pairs: 428.
+Connected systems on 6 points: 4.
+Connected systems on 7 points: 7.
+Connected systems on 8 points: 15641.
+Connected systems on 9 points: 4549.
+Weighted transfers beyond singletons or pairs: 8.
+Three isolated triples: weighted transfer passed.

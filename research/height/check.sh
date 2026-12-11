@@ -12,3 +12,5 @@ check_result checks7.py checks7.txt
 check_result checks_lines.py checks_lines.txt
 check_result checks_bounds.py checks_bounds.txt
 check_result check_transfer.py checks_transfer.txt
+check_result check_five.py checks_five.txt
+check_result check_local_lines.py checks_local_lines.txt
