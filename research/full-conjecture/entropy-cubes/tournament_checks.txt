@@ -1,0 +1,9 @@
+k 3 block size 3 orientations 2
+  instances 2 members 23 height 4 max uniform frequency 16/23
+k 7 block size 3 orientations 128
+  instances 112 members 106 height 8 max uniform frequency 81/106
+  instances 16 members 121 height 6 max uniform frequency 93/121
+k 15 block size 3 orientations 1
+  instances 1 members 903 height 14 max uniform frequency 253/301
+k 31 block size 3 orientations 1
+  instances 1 members 18936 height 18 max uniform frequency 16853/18936

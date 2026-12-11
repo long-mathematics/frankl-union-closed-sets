@@ -144,6 +144,10 @@ L-2-ab\le G\le L-\lambda(L-12\ln2).
 $$
 This proves (7).
 
+## How sharp is this method?
+
+For laws with $\Delta=O((\ln\ln m)^2)$, the necessary order $\log\log m$ of height cannot be improved. The [tournament construction](tournaments.md) proves this and bounds how large a frequency gap the bounded-deficit theorem could give at fixed height. The examples have an abundant point under the uniform law.
+
 ## Checks and scope
 
 Run `python3 -IB check_cutoff.py` here. The [checker](check_cutoff.py) verifies the numerical cutoff with rational arithmetic, tests the class and chain construction on small families, and checks the conditional entropy comparisons on those instances. The finite tests are diagnostics. The general argument relies on the inequalities above.

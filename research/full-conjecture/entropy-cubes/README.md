@@ -4,6 +4,8 @@ Research draft · 11 December 2026 · [Height and sparsity](asymptotic.md) · [C
 
 **Update.** The [chain and partition proof](cutoff.md) gives a finite size cutoff at every fixed height. A [projection argument](supersets.md) strengthens the count of comparable pairs.
 
+The [tournament examples](tournaments.md) test how strongly the height estimate depends on uniform counting.
+
 Let $\mathcal F$ be union-closed, with $m$ distinct members and nonempty union. A join-embedded Boolean cube of dimension $d$ is an injection from subsets of a $d$-set to members of $\mathcal F$ preserving unions. It gives a chain of at least $d$ nonempty members. All logarithms here are natural.
 
 **Theorem.** For every fixed $p<1/2$ there is $c(p)>0$ such that if every element occurs in at most $pm$ members, the family contains a join-embedded Boolean cube of dimension at least $c(p)\ln m$. The same asymptotic conclusion holds for any law on the family of entropy $(1-o(1))\ln m$ with all occurrence marginals at most $p$, allowing an $o(\ln m)$ error in the dimension. In particular, for families with $m\to\infty$ and height $o(\ln m)$ the maximum uniform frequency has lower limit at least one half.
