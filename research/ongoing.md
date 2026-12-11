@@ -50,9 +50,9 @@ The new [support argument](feedback/triple-support.md) removes the family-size c
 
 The [Lean-checked H1 result at Left to Solve](https://lefttosolve.com/p/wp-frankl-conjecture.R1.H1) gives an external formal reference for the initial singleton and two-point exclusion. Its [parent reduction](https://github.com/lefttosolve2/open-math-agents/blob/main/reductions/wp-frankl-conjecture.R1.lean) leaves H2 for families without either kind of member. Our finite exclusions concern part of H2. No formal verification of the new size or height proofs is claimed.
 
-## 11 December 2026 — A proposed lower bound of 161 sets
+## 11 December 2026 — A lower bound of 161 sets
 
-The [manuscript draft](finite161/manuscript/frankl161.pdf) revises [Hexagon v2](https://hexagonmath.org/2612.01184v2). The [universal calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
+The [161-set manuscript](finite161/manuscript/frankl161.pdf) was submitted as a revision of [Hexagon v2](https://hexagonmath.org/2612.01184v2). The [universal calculation](finite161/README.md) closes all remaining branches at 159 members. Deleting a minimal member then excludes 160. Every counterexample would have at least **161 members** and at least **three distinct columns of degree 80 or more**. The [36 additional integer certificates](finite161/replay.txt) passed. The mathematical reductions still need independent review.
 
 Three ideas made the difference. On seven points we count all the unions forced by the triples and fours. For a triple in the family we reveal its three columns together. Either their entropy rules out the candidate or their possible joint counts constrain the rank equations. A [direct convolution check](finite161/audit.txt) reproduced all six tables. In the remaining 19-column case without triples we retain the empty member's weight even after other rows can share its projected history.
 

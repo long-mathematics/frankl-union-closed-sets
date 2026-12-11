@@ -2,7 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** The [**161-set manuscript draft**](research/finite161/manuscript/frankl161.pdf) proves, under its stated inputs, that every family with at most **160** distinct members satisfies the conjecture. [TeX](research/finite161/manuscript/main.tex) · [Proof and replay](research/finite161/README.md) On at most 15 distinct columns the [new calculation](research/fifteen199/README.md) raises the minimum to **199 sets**. The exact checks passed under the stated mathematical inputs. [Ongoing research](research/ongoing.md) tracks the fifteen-point problem, the height-seven problem and the proofs awaiting independent review.
+**The unrestricted conjecture remains open.** The [161-set revision](research/finite161/manuscript/frankl161.pdf) shows that a counterexample needs **at least 161 distinct sets**, with no restriction on the ground size. On at most 15 distinct nonzero incidence columns the [fixed-ground calculation](research/fifteen199/README.md) raises the minimum to **199 sets**. The exact checks passed under the stated mathematical inputs.
+
+[TeX](research/finite161/manuscript/main.tex) · [Proof and replay](research/finite161/manuscript/README.md#checking-the-proof) · [Ongoing research](research/ongoing.md)
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
@@ -10,10 +12,11 @@ Let $m$ count distinct sets, including the empty set if present, and let $p$ be 
 
 ## Hexagon submissions
 
-Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. Version 2 of the 151-set manuscript includes exact certificates for the computational exclusions and links to both offline replays. The [161-set revision](research/finite161/manuscript/) is a draft. Hexagon currently lists [2612.01184v2](https://hexagonmath.org/2612.01184v2), which proves 151. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
+Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. The [161-set revision](research/finite161/manuscript/) was submitted on 11 December 2026 as version 3 of the 151-set paper. The last published version at submission was [2612.01184v2](https://hexagonmath.org/2612.01184v2). See the [current public version](https://hexagonmath.org/2612.01184) for publication updates. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
 
 | Manuscript | Manuscript files | Hexagon version | Verification |
 | --- | --- | --- | --- |
+| A computer-assisted lower bound of 161 sets for a counterexample to Frankl's conjecture | [PDF](research/finite161/manuscript/frankl161.pdf) · [TeX](research/finite161/manuscript/main.tex) | v3 submitted · [Public record](https://hexagonmath.org/2612.01184) | [Four replay stages](research/finite161/manuscript/README.md#checking-the-proof) |
 | A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture | [PDF](https://hexagonmath.org/pdf/2612.01184v2) · [TeX](https://hexagonmath.org/api/v1/works/2612.01184v2/source?path=main.tex) | [2612.01184v2](https://hexagonmath.org/2612.01184v2) | [Exact certificates and replay](entropy/finite/universal-frontier/universal151/certificates/README.md) |
 | Frankl's conjecture at cube density 17/48 | [PDF](density/frankl_density.pdf) · [TeX](density/frankl_density.tex) | [2612.01185v1](https://hexagonmath.org/2612.01185v1) | [Audit and sources](density/publication-audit.md) |
 | Frankl-completeness of linear set systems | [PDF](generators/completeness/linear-frankl-completeness.pdf) · [TeX](generators/completeness/linear-frankl-completeness.tex) | [2612.01186v1](https://hexagonmath.org/2612.01186v1) | [Audit and sources](generators/completeness/publication-audit.md) |
@@ -43,7 +46,7 @@ At **seven nonempty levels**, Frankl holds when the exceptional-pair graph has m
 
 | Question | Bound in the drafts | Proof and verification |
 | --- | --- | --- |
-| How many sets? | **At least 161** in the new draft, using the fourteen-point theorem and the earlier 151-set argument | [Draft and exact replay](research/finite161/README.md) · [Upstream replays](entropy/finite/universal-frontier/universal151/certificates/README.md) |
+| How many sets? | **At least 161** in the revision, using the fourteen-point theorem and the earlier 151-set argument | [Proof and exact replay](research/finite161/README.md) · [Upstream replays](entropy/finite/universal-frontier/universal151/certificates/README.md) |
 | How many distinct elements? | **At least 15** after identifying points that always occur together, and **at least 16 through 198 members**. | [Fourteen-point proof](entropy/finite/fourteen/README.md) · [Fifteen-column proof](research/fifteen199/README.md) |
 | What frequency is guaranteed? | **$p>0.49$ through 169 sets** and **$p>0.48$ through 179 sets**. Larger ranges include $p>0.450$ through $e^{15}$, $p>0.403$ through $e^{90}$, $p>0.400$ through $10^{47}$ (indeed $e^{109}$) and $p>0.390$ through $10^{100}$ | [Updated degree caps](research/finite159/README.md#consequences-for-degree-caps) · [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
 | How sparse can the family be? | $`m>5.26931742202774\ldots\,n`$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
@@ -162,7 +165,7 @@ The distinction between the two questions is strict: the five vertex stars of $K
 
 ## Reproduce the checks
 
-For the proposed 161-set bound, follow the [extension replay guide](research/finite161/README.md#4-coverage-and-replay). For the 151-set manuscript, the two offline replays check the fourteen-point theorem and every computational exclusion through 150 members. The guide gives the archive hashes, requirements, commands and passing logs. [Replay both certificate packages](entropy/finite/universal-frontier/universal151/certificates/README.md)
+For the 161-set revision, follow the [four replay stages](research/finite161/manuscript/README.md#checking-the-proof). For the 151-set manuscript, the two offline replays check the fourteen-point theorem and every computational exclusion through 150 members. The guide gives the archive hashes, requirements, commands and passing logs. [Replay both certificate packages](entropy/finite/universal-frontier/universal151/certificates/README.md)
 
 Run from the repository root with Bash, Python 3.10 or later and GCC supporting C++17 and signed 128-bit integers. Keep Python assertions enabled.
 
