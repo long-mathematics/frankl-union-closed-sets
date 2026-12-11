@@ -23,3 +23,8 @@ check_result plot_bounds.py bounds.svg
 } | diff -u two-laws/replay.txt -
 echo "Passed the two-law certificates, parameter ranges and cyclic example"
 check_result two-laws/plot_ranges.py two-laws/ranges.svg
+{
+    python3 -B two-laws/refinements/verify_nine.py
+    python3 -B two-laws/refinements/verify_triangle.py
+} | diff -u two-laws/refinements/replay.txt -
+echo "Passed the nine-element and triangle-corrected integer certificates"

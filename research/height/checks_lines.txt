@@ -1,0 +1,21 @@
+Line size 3, rank-five group with active y: 64 graphs, all 16 (b,k_y) values.
+Line size 3, all 64 extra-partner choices into T: minimum net credit 6.
+Line size 4, rank-five group with active y: 64 graphs, all 16 (b,k_y) values.
+Line size 4: checked 20 units per B group and 8 per S group in all 64 graphs.
+Line size 3, rank six: d=3 and d=4 checked, residual d=4 cost 0.
+Line size 4, rank six: d=3 and d=4 checked, residual d=4 cost 3.
+Two four-point lines in one rank-three B: 8 groups, all 240 lifts distinct by position.
+v=4: minimum cross count 6, residual bound 0.
+v=5: minimum cross count 8, residual bound 0.
+v=6: minimum cross count 9, residual bound 3/2.
+v=7: minimum cross count 12, residual bound 1.
+v=8: minimum cross count 15, residual bound 1/2.
+v=9: minimum cross count 18, residual bound 0.
+Checked 2639 capped integer partitions for 4 <= v <= 20.
+Set-pairs equality example: 20 disjoint events, each with 36 of 720 orders.
+Rank-three core t=8: endpoint differences 15, 9/2.
+Rank-three core t=9: endpoint differences 40, 73/4.
+Rank-three core t=10: endpoint differences 289/4, 39.
+Rank-three core t=11: endpoint differences 225/2, 68.
+Rank-three core lift inequalities checked for 3 <= t <= 11.
+PASS. Local tests only. No unrestricted claim or frequency hypothesis is tested.

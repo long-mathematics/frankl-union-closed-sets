@@ -70,4 +70,4 @@ In particular the lower endpoint has at most $h-3$ nonempty members in a chain e
 
 The [fixed-profile model](milp/README.md) can cap the length of nonempty chains by an optional integer field named **height**. The Boolean cube recurrence takes one maximum over immediate predecessors and counts the current vertex if selected. The decoded-family check computes the longest chain directly among selected nonempty sets. Use **minimal** only when imposing the minimal-counterexample hypotheses. With that option the model includes $r_i\ge3$ and $2s_i\ge r_i-1$.
 
-This argument gives necessary conditions. It does not exclude height six.
+This deletion argument gives necessary conditions only. The separate [pair-closure manuscripts](../research/height/README.md) prove the six-nonempty-level case and a restricted seven-level case.

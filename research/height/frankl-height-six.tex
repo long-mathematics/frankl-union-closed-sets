@@ -1,0 +1,283 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.03in,top=1in,bottom=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{17344D}
+\definecolor{accent}{HTML}{006960}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Pair closures and Frankl's conjecture through six nonempty levels}]{hyperref}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent} UNION-CLOSED FAMILIES}
+\fancyhead[R]{\small\sffamily\color{ink} Pair closures and strict majority}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Research draft for independent review \quad / \quad 11 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}\newcommand{\G}{\mathcal G}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\rho}
+\newcommand{\jp}{\vee}
+\newcommand{\cut}{\setminus}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.3pt}
+\raggedbottom
+\begin{document}
+\noindent{\huge\bfseries\color{ink}Pair closures and Frankl's conjecture\\[3pt]through six nonempty levels\par}
+\vspace{7pt}
+\noindent\lab{Abstract.}
+We prove the strict-majority form of the union-closed sets conjecture when a chain contains at most six nonempty members. The proof counts the preimages of a closure map indexed by a pair of points. A missing preimage forces extra preimages for other pairs. The central step bounds the multiplicity of this assignment by showing that competing lines pass through a common point. A second theorem works at arbitrary height if adjoining a point raises rank by one in each lower interval with two successive strict supersets. Neither proof requires enumeration.
+
+\section{The theorem and the complementary family}
+\begin{theorem}\label{main}
+Let $\F$ be a finite nonempty union-closed family of nonempty finite sets. If every strictly increasing inclusion chain in $\F$ has at most six members, some point belongs to strictly more than $|\F|/2$ members.
+\end{theorem}
+Consequently a family with nonempty union and at most six nonempty members in any chain satisfies Frankl's conjecture, whether or not it contains $\varnothing$. Indeed, deleting $\varnothing$ preserves union closure, and for a family of size $M$ containing the empty set, an integer strictly above $(M-1)/2$ is at least $M/2$. In particular, a counterexample after adjoining $\varnothing$ needs a chain of at least eight members.
+
+We count members of a chain, including both endpoints. Tian~\cite{tian} treats the strict version through four. Several preprints report the case of five, also called height six with the empty member included~\cite{six,malek}. Malek~\cite{malek} studies a restricted case at the height considered here. The proof below is independent of these results.
+
+Assume a counterexample to Theorem~\ref{main}. Identify points with identical incidence columns. This preserves the order of the members, their number and all distinct frequencies. Put $U=\bigcup\F$, $n=|U|$, $m=|\F|$ and
+\[
+ \G=\{U\cut A:A\in\F\},\qquad q(S)=|\{X\in\G:S\subseteq X\}|.
+\]
+Then $\G$ is intersection-closed, $\varnothing\in\G$, $U\notin\G$, and $q(\{i\})=q_i\ge m/2$ for all $i$. For distinct points $i,j$, let $b_{ij}$ count members of $\G$ avoiding both. With $e_i=q_i-m/2$,
+\begin{equation}\label{pair}
+ q(\{i,j\})= b_{ij}+e_i+e_j\ \ge\ b_{ij}\ \ge\ 1 .
+\end{equation}
+This rules out $n=2$, and $n=1$ is immediate. For any $S$ contained in a member of $\G$ define $\cl(S)$ to be the intersection of all such members. Thus singleton and pair closures exist. Write $J_i=\cl(\{i\})$ and $A\jp B=\cl(A\cup B)$ when defined, allowing a point to denote its singleton. All joins inside a fixed member exist. For a closed set $A\in\G$, let $\rk(A)$ be the maximum number of strict inclusion steps from $\varnothing$ to $A$. It is at most five, increases strictly under strict inclusion, and never exceeds $|A|$. No grading assumption is made.
+
+\newpage
+\section{One bound for every pair}
+Call $t$ \emph{terminal} if the column of $t$ in $\G$ is minimal under inclusion. Each $i$ has a terminal $t$ with column contained in its own, so $i\in J_t$. For a terminal $t$, the only singleton closure containing $t$ is $J_t$. Indeed, $t\in J_s$ puts the column of $s$ inside that of $t$, and distinct points have distinct columns. This also shows that the $J_s$ are distinct.
+\begin{lemma}\label{rank}
+Every pair closure has rank at most three. Every $J_i$ has rank at most two. Every pair closure of rank three has two distinct terminal generators.
+\end{lemma}
+\begin{proof}
+Let $d_i$ count singleton closures containing $i$. Choose $t$ as above. At least $d_i-1$ distinct singleton closures contain $i$ and omit $t$. Thus $e_i\ge q_i-q_t\ge d_i-1$. The empty set and the $n$ singleton closures give $b_{ij}\ge n+1-d_i-d_j$. From \eqref{pair},
+\[
+                     q(\{i,j\})\ge n-1 .
+\]
+If $P=i\jp j$ has rank at least four, two distinct strict supersets in $\G$ must intersect exactly in $P$. A larger intersection would give a chain reaching rank at least six, since the two strict supersets are maximal. Hence $q(P)\le 1+n-|P|\le n-3$, impossible.
+
+For any $i$ take $j\notin J_i$, possible because $U\notin\G$. Then $J_i\subsetneq i\jp j$, proving the second assertion. Finally replace each generator of a rank-three pair closure by a terminal point forcing it. The resulting closure contains the old one. The generators cannot coincide by the singleton bound, and the pair bound forces equality.
+\end{proof}
+
+\section{Counting preimages}
+For each distinct pair closure $P$ under consideration, fix one generating pair $E_P=\{x,y\}$. For each $X\in\G$ containing $P$, a \emph{lift} at $(P,X)$ is a set $Z\in\G$ with
+\[
+               Z\cap E_P=\varnothing,\qquad P\jp Z=X .
+\]
+Write $\ell(P,X)$ for their number. Each $Z$ disjoint from $E_P$ lifts at most one $X$, since the join is unique if defined. Thus
+\begin{equation}\label{account}
+ \sum_{X\supseteq P}\bigl(\ell(P,X)-1\bigr)\le b_{xy}-q(P)\le 0 ,
+\end{equation}
+where all sums over closed sets are in $\G$. Call $(P,X)$ \emph{missing} if $\ell(P,X)=0$. A missing pair contributes $-1$ and a pair with $r>0$ lifts contributes $r-1$ units of surplus.
+
+Take $T\subseteq X\cut P$ of minimum cardinality with $P\jp T=X$. Adding its points in any order strictly increases the successive closures. Otherwise a point could be dropped. In particular
+\begin{equation}\label{length}
+                         |T|\le \rk(X)-\rk(P).
+\end{equation}
+When $E_P$ consists of terminals, a missing pair requires $|T|\ge2$. For $T=\varnothing$ the bottom is a lift, and for $T=\{u\}$ the set $J_u$ avoids both terminals and is a lift.
+
+\newpage
+\section{Eliminating pair closures of rank three}
+Suppose at least one such closure exists. Use precisely these closures in \eqref{account} and choose terminal generators for each by Lemma~\ref{rank}. For each missing $(P,X)$, the set $T$ has exactly two points $u,v$ by \eqref{length}. In particular $\rk(X)=5$. Put $Q=u\jp v$. If $Q$ avoided the two generators of $P$ it would itself be a lift. Relabel so $x\in Q$. We have
+\[
+                   \varnothing\subsetneq J_x\subsetneq x\jp u
+                    \subsetneq Q .
+\]
+Indeed $u\notin P$, and $v\notin P\jp u$ by minimality. Thus $\rk(Q)=3$, and $y\notin Q$ since otherwise $X=Q$. The fixed generators of $Q$ both lie outside $P$, since a single exterior point cannot generate $X$ over $P$.
+
+Assign one unit from $(P,X)$ to $(Q,X)$. At the latter pair, $P$ is a lift and so is $J_y$. For the second claim, $J_y\subseteq P$ and $Q\jp y=X$ since $x\in Q$. At a fixed receiving pair all incoming $P$ are distinct lifts of rank three. At least one further lift has rank at most two. Hence the surplus covers all assignments.
+
+In addition, at each $(P,P)$ there are the lifts $\varnothing$ and $J_z$ for any $z\in P\cut E_P$, since the generators are terminal. Such $z$ exists by rank, and these pairs receive no assignments. Summing \eqref{account} over the rank-three closures now gives a contradiction.
+
+\section{The geometry of the remaining pairs}
+Every singleton is closed, since $J_i$ lies strictly below some pair closure and all pair closures now have rank at most two. Thus every pair closure has rank two. Call such a closure a \emph{line}. Any two distinct points of a line generate it, by strict increase of rank. Distinct lines therefore meet in at most one point. Choose any generating pair for each line.
+
+For a missing $(P,X)$, \eqref{length} gives $2\le |T|\le3$. If $T=\{a,b\}$ then $a\jp b$ meets a generator $x$ of $P$ as before. But $x\jp a=a\jp b$, so $P\jp a=X$, a contradiction. It follows that $|T|=3$ and $\rk(X)=5$.
+
+\medskip
+\noindent\lab{Possible destinations.}
+For a given missing $(P,X)$ take \emph{all} triples $\{a,b,c\}\subseteq X\cut P$ generating $X$ over $P$. Let $\mathcal R(P,X)$ consist of all distinct lines generated by two points of any of these triples. Assign to each $(R,X)$ with $R\in\mathcal R(P,X)$ a share $1/|\mathcal R(P,X)|$ of one unit. For each such $R$ fix one representation with $R=a\jp b$ and put
+\begin{equation}\label{yd}
+                Y=P\jp c,\qquad D=P\jp R .
+\end{equation}
+We will count assignments by the triple $(R,X,Y)$. The use of \emph{all} possible destination lines controls the number of assignments that can use the same lift.
+
+\newpage
+\section{Bounding the number of assignments}
+\begin{lemma}\label{dest}
+For the assignment in \eqref{yd}, $\rk(Y)=3$, $\rk(D)=4$, $Y\cap D=P$ and $Y\cap R=\varnothing$. The pair $(R,X)$ has $Y$ as a lift and also has a lift of rank two.
+\end{lemma}
+\begin{proof}
+Every order of adding $a,b,c$ gives three strict inclusion steps from rank two to rank five. This gives the ranks and $c\notin D$, so $P\subseteq Y\cap D\subsetneq Y$ forces equality with $P$. If $z\in Y\cap R$, take a point of $\{a,b\}$ different from $z$. Together with $z$ it generates $R$, so this point and $c$ suffice over $P$, a contradiction. Thus $Y$ is disjoint from $R$ and is a lift. The closure of $\{a,b,c\}$ must contain a generator $x$ of $P$, since otherwise it would lift at $(P,X)$. For the other generator $y$, the line $y\jp c\subseteq Y$ is a lift at $(R,X)$, as its join with $R$ contains $x,y,a,b,c$.
+\end{proof}
+
+\begin{lemma}\label{pencil}
+Fix $R,X,Y$ and let $k\ge1$ distinct source lines $P$ give this triple. If $k\ge2$, all $k$ lines pass through a common point. Each source satisfies
+\[
+        |\mathcal R(P,X)|\ \ge\ 1+2|Y\cut P|\ \ge\
+                       1+2\max(1,k-1)>k .
+\]
+\end{lemma}
+\begin{proof}
+Write $D_P=P\jp R$. For $s\in Y\cut P$, we have $P\jp s=Y$ by rank. Thus $R\jp s$ meets a generator $z$ of $P$, since otherwise it would lift at $(P,X)$. Because $z\in Y$ and $Y$ avoids $R$, $R\jp z$ has rank at least three. It is contained in $D_P$, whereas $s\notin D_P$. Consequently
+\begin{equation}\label{test}
+                        \rk(R\jp s)\ge4 \qquad(s\in Y\cut P).
+\end{equation}
+Indeed $R\jp z\subsetneq R\jp s$.
+
+Take distinct sources $P,P'$ and $s\in P'\cut P$. Since $R\jp s\subseteq D_{P'}$ and the latter has rank four, \eqref{test} gives $R\jp s=D_{P'}$. Hence the point $z$ just found belongs to $P\cap D_{P'}\subseteq Y\cap D_{P'}=P'$. The sets $D_P,D_{P'}$ differ, as their intersections with $Y$ differ. So $R\jp z$ lies properly below both and has rank three. By \eqref{test} every source contains $z$. The other $k-1$ lines therefore contribute at least $k-1$ distinct points outside $P$ in $Y$.
+
+For the representation $R=a\jp b$, any $c'\in Y\cut P$ replaces $c$ because $P\jp c'=Y$. Thus $R$ and all lines $a\jp c', b\jp c'$ are destinations. Each of these latter lines meets $Y$ only at $c'$, as two points in $Y$ would put the line inside $Y$. The two choices for a fixed $c'$ differ, since otherwise their line would be $R$, disjoint from $Y$. This proves the count.
+\end{proof}
+
+\newpage
+\section{Finishing the count}
+By Lemma~\ref{pencil} the total assigned to a single triple $(R,X,Y)$ is strictly less than one. For a fixed $(R,X)$ the different $Y$ are distinct rank-three lifts. If there is any assignment, Lemma~\ref{dest} gives a further lift of rank two. The incoming total is therefore strictly smaller than $\ell(R,X)-1$ at each receiving pair. Each missing pair has assigned exactly one unit, so if there is any missing pair the sum in \eqref{account} over all lines is strictly positive. This is impossible.
+
+If nothing is missing, \eqref{account} forces exactly one lift at every pair and equality throughout. For each $P$, every closed set disjoint from $E_P$ must then have a join with $P$. Also $P=E_P$, since any third point on $P$ gives a second lift at $(P,P)$ besides the empty set.
+
+Choose a smallest subset $S\subseteq U$ absent from $\G$. It exists since $U\notin\G$ and has size at least three. Choose a pair $P\subseteq S$. The set $S\cut P$ is closed and has a join $X$ with $P$. As $S$ is absent, choose $z\in X\cut S$. Now $(S\cut P)\cup\{z\}$ is closed by minimality of $|S|$, and its join with $P$ is still $X$. This gives two lifts at $(P,X)$ and finishes the proof of Theorem~\ref{main}.\hfill$\square$
+
+\section{A limitation at the next height}
+The proof balances missing lifts with surplus at the same upper member $X$. At rank six that local statement can fail even when every pair is closed. Let $X=\{x,1,2,3,4,5\}$. Inside $X$ take all subsets containing $x$ and all subsets of $X\cut\{x\}$ of size at most two. This system is intersection-closed and has rank six at $X$.
+
+For each $P=\{x,i\}$ the pair $(P,X)$ is missing. Any lift would have to contain the four remaining numbered points and omit $x$. For a pair $R$ of numbered points there is exactly one lift at $(R,X)$, namely $X\cut R$. Indeed, closure can add only $x$, and the other three numbered points already force $x$. The five missing pairs have no surplus at this $X$ to which they can be assigned.
+
+This obstruction concerns one interval. To realize it below a proper member while retaining every pair closure, add one new point $w$, the singleton $\{w\}$ and every pair $\{w,v\}$ for $v\in X$. This preserves intersection closure and the interval below $X$. It does not satisfy the required marginal lower bounds, so it gives no counterexample to Frankl. An extension must exploit information beyond this local balance, for example lifts at different upper members.
+
+\medskip
+\noindent\lab{Scope.} The proof uses only rank, closure and pair counts. It gives no bound on the height of an arbitrary minimum counterexample from above. The unrestricted conjecture remains unresolved here.
+
+\newpage
+\section{A sufficient condition in arbitrary height}\label{unit}
+Retain the complementary notation of Section 1, with no bound on chain length. Say that $Y\in\G$ satisfies \emph{unit rank growth} if
+\begin{equation}\label{unitrule}
+  \rk(H\jp s)=\rk(H)+1\quad
+    \text{for every closed }H\subsetneq Y\text{ and every }s\in Y\cut H .
+\end{equation}
+This condition concerns the entire interval below $Y$. The following result allows exceptions near the top.
+\begin{theorem}\label{arbitrary}
+Let $\F$ be as in Theorem~\ref{main} with the height restriction removed, and identify equal columns. Suppose \eqref{unitrule} holds for every $Y$ for which there are closed sets $V,X$ with $Y\subsetneq V\subsetneq X$. Then some point occurs in strictly more than half the members of $\F$.
+\end{theorem}
+
+\noindent\lab{Reduction to lines.}
+Suppose otherwise. The proof of $q(\{i,j\})\ge n-1$ was independent of height. A pair closure $P$ of rank at least three violates \eqref{unitrule} at $Y=P$, as two points generate it from the bottom. It therefore has no two successive strict supersets. Distinct strict supersets then intersect in $P$, and the bound $q(P)\le 1+n-|P|$ again contradicts $q(P)\ge n-1$. As before, singleton closures now have rank one and every pair generates a line.
+
+\medskip
+\noindent\lab{Destinations and their lifts.}
+Fix a generating pair $E_P$ for each line. For missing $(P,X)$ let $h$ be the minimum size of an exterior set $T$ with $P\jp T=X$. The argument of Section 5 gives $h\ge3$. Form $\mathcal R(P,X)$ from all pairs in all such minimum sets $T$, again counting each destination line once. Distribute one unit equally among these lines, fixing one representation for each assignment,
+\[
+ T=\{a,b\}\mathbin{\dot\cup} C,\qquad R=a\jp b,\qquad Y=P\jp C .
+\]
+Here $Y\subsetneq Y\jp a\subsetneq X$ by minimality. In particular unit rank growth holds inside $Y$. It follows that $\rk(Y)=h$, since the $h-2$ successive additions from $C$ are strict. Also $Y$ avoids $R$, since any common point would allow one of $a,b$ to be dropped. Thus $Y$ lifts at $(R,X)$. The closure of $T$ meets some generator $x$ of $P$, for otherwise it would be a lift at $(P,X)$. For the other generator $y$, $\cl(\{y\}\cup C)$ is also a lift at $(R,X)$ and has rank at most $h-1$ by \eqref{unitrule} inside $Y$.
+
+\medskip
+\noindent\lab{Extending a line inside $Y$.}
+Fix $R,X,Y$ and consider the source lines sending a share to this triple. They all have the same minimum size $h=\rk(Y)$. Given a closed $Z$ in $Y$ containing a source $P'$, choose a list $C_0$ of $h-\rk(Z)$ points extending $Z$ to $Y$ by strict steps. Such a list exists by adjoining any point in $Y$ outside the current closure at each step until $Y$ is reached. Put $H=P'\jp C_0$. We claim that
+\begin{equation}\label{trace}
+          (R\jp H)\cap Z=P'.
+\end{equation}
+
+\newpage
+\noindent
+Each point of the list lies outside the closure of $Z$ and its predecessors. Thus starting from any closed subset of $Z$, the same list increases rank by $|C_0|$. In particular $\rk(H)=2+|C_0|$, and $H\cap Z=P'$. Indeed a point $z$ of $(H\cap Z)\cut P'$ would give rank $3+|C_0|$ by starting the list at $P'\jp z$, with the result still contained in $H$.
+
+In fact $(R\jp H)\cap Y=H$. Otherwise choose $s$ in the difference. Starting at $H\jp s$ we can reach $Y$ with $h-\rk(H)-1$ further points. Starting instead at $P'$, adjoin $C_0$ and $a,b$ to obtain $R\jp H$, which already contains $s$. The same further points now generate $X=R\jp Y$ with at most
+\[
+              |C_0|+2+h-\rk(H)-1=h-1
+\]
+exterior points, contradicting minimality at $P'$. This proves \eqref{trace}.
+
+\medskip
+\noindent\lab{Concurrency.}
+For two different sources $P,P'$, apply \eqref{trace} to $Z=P\jp P'$. The set $R\jp H$ joins with $P$ to give $X$ because $Z\jp C_0=Y$. Since $(P,X)$ is missing, $R\jp H$ contains a point of $E_P$. By \eqref{trace} this point belongs to $P'$. Interchanging $P$ and $P'$ shows that their unique intersection is a chosen generator of both. Hence the chosen two-element sets intersect pairwise.
+
+Such a collection either has a common point or contains a triangle $\{u,v\},\{u,z\},\{v,z\}$. Indeed the only pair avoiding the shared point of two intersecting pairs while meeting both consists of their other points. For a triangle let $Z=\cl(\{u,v,z\})$ and choose the same extending list $C_0$ for both lines through $z$. Equation~\eqref{trace} for those two lines implies that $R\jp C_0\jp z$ meets $Z$ only in $z$. But then it lifts at the missing pair with source $u\jp v$, a contradiction.
+
+\medskip
+\noindent\lab{Counting.}
+For $k$ sources at $R,X,Y$, concurrency gives $|Y\cut P|\ge k-1$ for each source. Any $s\in Y\cut P$ can start a list of $h-2$ strict additions extending $P$ to $Y$. Together with $a,b$ this is a minimum exterior generating set. The distinct lines $R,a\jp s,b\jp s$ as $s$ varies give the bound of Lemma~\ref{pencil}. Each triple receives strictly less than one.
+
+At a fixed receiving pair $(R,X)$ all the distinct $Y$ are lifts. Choose an incoming assignment with $h$ smallest. Its additional lift of rank at most $h-1$ differs from \emph{all} the $Y$, even if other assignments use longer generating sets. Hence the incoming total is strictly below the surplus. The sum in \eqref{account} and the no-missing argument of Section 7 complete the proof.\hfill$\square$
+
+\medskip
+\noindent\lab{Lattice formulation.}
+For a finite lattice with at least two elements it suffices that $[0,Y]$ be geometric whenever $Y<V<X<1$. Represent each element below $1$ by the join-irreducibles beneath it. These sets form $\G$, since each element is a join of join-irreducibles and meets give intersections. In a geometric interval each such join-irreducible is an atom, and adjoining an atom outside an element raises rank by one. Theorem~\ref{arbitrary} gives a join-irreducible whose principal filter, with $1$ restored, has size at most half the lattice.
+
+\newpage
+\section{A necessary configuration in a counterexample}
+\begingroup\fontsize{10.3}{12.45}\selectfont
+The height and interval arguments can be combined into a necessary condition with all obstructions located below one upper member. Continue to use the complementary notation, without assuming any height or growth restriction. Call a pair closure $P$ \emph{properly pair-generated} if it is not $J_i$ for any point $i$. Fix one generating pair $E_P$ for each such $P$.
+
+\begin{proposition}\label{obstruct}
+If all points of $\F$ have frequency at most one half, there is a missing $(P,X)$ for a properly pair-generated $P$ such that all three conditions hold.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item $\rk(X)\ge6$.
+\item At least three points of $X\cut P$ are needed to generate $X$ over $P$.
+\item There exist $Y\subsetneq V\subsetneq X$ in $\G$ such that unit rank growth fails inside $Y$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+Suppose there is no such pair. First sum over properly pair-generated $P$ of rank at least three. At each of these, any missing $(P,X)$ needs at most two exterior points. Indeed, three or more would give $\rk(X)\ge6$ and two successive extensions above $P$ inside $X$. Unit growth fails inside $P$ itself because two generators attain rank at least three.
+
+Here the generators $x,y$ of $P$ need not be terminal. The excess $e_x+e_y$ in \eqref{account} is at least $d_x-1+d_y-1$ by the proof of Lemma~\ref{rank}. This provides one unit for every $u\notin\{x,y\}$ with $J_u$ meeting $\{x,y\}$, since $J_x$ and $J_y$ are counted in their own columns. Each missing pair with minimum exterior size one uses a distinct such $u$ outside $P$, since $X=P\jp u$ and $J_u$ cannot be a lift.
+
+A missing pair with minimum exterior set $\{u,v\}$ sends one unit to $(Q,X)$ with $Q=u\jp v$. This $Q$ cannot equal any $J_z$, as $z\in X$ would then suffice over $P$. As in Section 4, $Q$ contains at least one endpoint $x$, has rank at least three, and its chosen generators avoid $P$. Hence $P$ and $J_y$ lift at $(Q,X)$. This remains true if $Q=X$. The different incoming closures give distinct properly pair-generated lifts, whereas $J_y$ is a singleton closure. Thus all such units are covered by surplus.
+
+Every source closure $P$ of rank at least three has $z\in P\cut\{x,y\}$. Either $J_z$ provides a second lift at $(P,P)$, or its reserved unit of excess is unused, since $z$ is inside $P$. Thus if any such closure exists the surplus plus the excess strictly exceeds the number of missing pairs, contradicting \eqref{account}.
+
+If a singleton closure is nonsingleton, choose a terminal $t$ forcing that point, so $|J_t|\ge2$. Take $y\notin J_t$. Then $t\jp y$ has rank at least three and cannot be any $J_z$, since $t\in J_z$ forces $z=t$. This is impossible. All singletons are therefore closed and all pair closures are lines.
+
+Finally any missing $(P,X)$ in the line count needs at least three exterior points. If $\rk(X)\le5$, every $Y\subsetneq V\subsetneq X$ has rank at most three and satisfies unit growth by the singleton and line properties. If $\rk(X)\ge6$, the same growth condition follows from our assumption that the three obstructions never coincide. Thus Section~\ref{unit} applies to each missing pair separately, giving the final contradiction.
+\end{proof}
+
+
+\medskip
+\noindent\lab{A consequence for implications.}
+For the resulting $P,X$ choose a smallest exterior set $T$ generating $X$ over $P$. Some $x\in E_P$ belongs to $\cl(T)$, since otherwise $\cl(T)$ itself is a lift. But for \emph{every} $t\in T$,
+\[
+         t\notin\cl\bigl((T\cut\{t\})\cup\{x\}\bigr).
+\]
+Indeed $x\in P$, so a reverse implication would reduce the number of exterior generators. This is a failure of the exchange property on a specific set of at least three points.
+\endgroup
+\newpage
+\fontsize{10.4}{12.4}\selectfont
+\section*{Appendix. A constraint on signed polynomial certificates}
+Here is an independent reason to retain the actual closures in the argument. Let $\mathcal A$ be any nonempty finite family with a coordinate absent from a fraction $q\in(0,1)$ of its members. Write $H(S)$ for the fraction avoiding $S$, using the same notation on disjoint Cartesian powers. For arbitrary test sets $S_i$ the avoidance matrix has entries $G_{ij}=H(S_i\cup S_j)$. Entrywise powers give the corresponding matrices for unions of independent samples.
+
+\begin{proposition}
+A real polynomial $f(t)=\sum_{j=0}^d c_jt^j$ gives a positive semidefinite entrywise matrix $f[G]$ for all tests on all Cartesian powers of this one family if and only if every $c_j$ is nonnegative.
+\end{proposition}
+\begin{proof}
+On $N$ copies select just the distinguished coordinate from each. Its $N$ bits are independent. For each $S\subseteq [N]$ test the corresponding coordinates. The entry for $S,T$ is $q^{|S\cup T|}$. Let $B_{A,S}=\mathbf1_{\{A\cap S=\varnothing\}}$ for all $A,S\subseteq[N]$. This is invertible, since complementing the row index gives the subset incidence matrix. We have
+\[
+ f[G]=B^{\mathsf T}\operatorname{diag}(w_A)B,\qquad
+ w_A=\sum_{j=0}^d c_j(1-q^j)^{|A|}q^{j(N-|A|)}
+\]
+with $0^0=1$. Indeed the $j$th summand uses a random set in which every bit occurs independently with probability $1-q^j$. Thus $w_A\ge0$.
+
+Taking $A=\varnothing$ and $N\to\infty$ gives $c_0\ge0$. For $r\ge1$, put $p_r=1-q^r$ and take $|A|=\lfloor Np_r\rfloor$. Divide $w_A$ by $p_r^{|A|}(1-p_r)^{N-|A|}$. The constant term vanishes eventually. Each term with $j\ne r$, $j\ge1$, tends to zero because the function $p\mapsto p_r\log p+(1-p_r)\log(1-p)$ has its unique maximum at $p_r$. The limit is $c_r$, proving necessity. Sufficiency follows from the Gram representation of $G$ and the Schur product theorem, with the constant term giving an all-ones matrix.
+\end{proof}
+
+A Cartesian power preserves the largest point frequency and union closure. Thus even a putative counterexample and all its powers would force this restriction. The result concerns a fixed polynomial on normalized counts with arbitrary tests. Family-dependent coefficients need separate analysis.
+
+
+\medskip
+\noindent\lab{Singleton tests.}
+Even if only singletons are tested, a fixed polynomial that works on \emph{all} hypothetical strict counterexamples must have nonnegative coefficients, provided any counterexample exists. Adjoin the empty member to one, of size $m$ after adjoining it. For large $s$, remove the empty member from its $s$th Cartesian power. This still gives maximum frequency below half and produces distinct avoidance rates $q_s=(m^s q-1)/(m^s-1)$. Select $d+1$ such rates. Take a product of $N$ independent copies of each selected family, testing the distinguished point once per copy. The off-diagonal entries are $f(q_s q_t)$. Average within each group of $N$ coordinates and let $N\to\infty$. The diagonal corrections vanish, so $[f(q_s q_t)]_{s,t}$ is positive semidefinite. This is a congruence of $\operatorname{diag}(c_0,\ldots,c_d)$ by an invertible Vandermonde matrix.
+\begingroup\small
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{tian} C.~Tian, \emph{Frankl's conjecture at height four and the structure of height-five counterexamples}, \href{https://arxiv.org/abs/2608.25147}{arXiv 2608.25147} (2026).
+\bibitem{six} S.~Rehwaldt, submission of Gemini 4 Neon and Astra 6.2, \emph{Frankl's union-closed sets conjecture for all finite lattices of height at most six}, \href{https://aixiv.science/abs/aixiv.261129.000002}{aiXiv 261129.000002} (2026).
+\bibitem{malek} A.~Khan Malek, \emph{Pair-block closure in the one-isolate case}, \href{https://hexagonmath.org/2612.00751v1}{Hexagon 2612.00751v1} (2026), including the references to the height-five preprints of S.~Shimizu and H.~Wang.
+\end{thebibliography}
+\endgroup
+\end{document}

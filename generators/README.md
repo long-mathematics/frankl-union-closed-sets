@@ -18,7 +18,7 @@ For a union-closed family, take the nonempty members that cannot be written as u
 
 In a **linear system** the [single-point counting argument](two-laws/counting/counting.md) gives some $p_v\ge1/2$ whenever every generator has at most six points or $D\le3$. Both statements allow unequal sizes and degrees.
 
-With common size $k$ and common degree $d$, the [regular linear theorem](two-laws/README.md) gives $\bar p\ge1/2$ if $k\le8$ or $d\le11$. The [fiber estimates](two-laws/prediction/fiber.md) also cover $(k,d)=(11,12),(12,12),(13,13)$. The [parameter chart](two-laws/ranges.svg) identifies a proof for each displayed pair.
+With common size $k$ and common degree $d$, the [regular linear theorem](two-laws/README.md) and [exact refinements](two-laws/refinements/README.md) give $\bar p\ge1/2$ if $k\le9$ or $d\le11$. The new triangle correction covers $k=10$ for $12\le d\le27$ and $k=11$ for $12\le d\le17$. The [fiber estimates](two-laws/prediction/fiber.md) also cover $(k,d)=(12,12),(13,13)$. The [parameter chart](two-laws/ranges.svg) records the earlier manuscript's coverage, before the refinements.
 
 ### Beyond linearity
 
@@ -54,8 +54,9 @@ Here every point has exactly degree $d$. A mean above half suffices for Frankl�
 | 3 | $\ge5$ | $\bar p>0.5847$ | [Dual calculation](dualgen/verify_dual.py) |
 | 4 | $5$ | $\bar p>0.5315$ | [Two-law comparison](prediction/generators.md) · [Local prediction](prediction/prediction.md) |
 | 4 | $\ge6$ | $\bar p>0.53726$ | [Canonical predictor](two-laws/prediction/linear.md) · [Rational verifier](two-laws/prediction/linear.py) |
-| 9 | $9$ | $\bar p>0.50081$ | [Entropy and edge fibers](two-laws/prediction/fiber.md) |
-| 11 | $9$ | $\bar p>0.50105$ | [Rational verifier](two-laws/prediction/fiber_check.py) |
+| 2–31 | 9 | $\bar p\ge0.5034$ | [Exact incidence and fiber scores](two-laws/refinements/nine.md) |
+| 12–27 | 10 | $\bar p\ge0.500835$ | [Triangle correction](two-laws/refinements/triangle.md) |
+| 12–17 | 11 | $\bar p\ge0.500835$ | [Triangle correction](two-laws/refinements/triangle.md) |
 
 ![Share of points above half for regular degree-three generators. The guaranteed share reaches 100 percent from size eight.](bounds.svg)
 
@@ -82,6 +83,6 @@ The [generator-family reference at c5531579](https://github.com/1337isnot1337/so
 
 The reference’s own Python and C++ checks were replayed separately. The message audit passed 81 pinned assignments and 128 Fano-plane selections. The largest rounded absence bound in the tree calculation was .481792. The separate cyclic span-four calculation gave 65,248 states, 227,424 edges and 20,265 recurrent edges. The width-four and width-five replays checked 9,088 and 31 witnesses respectively. Only the empty schedule survived. The Lean proofs were not rebuilt. No result in this directory depends on the cyclic calculation.
 
-From the repository root run `bash generators/check.sh` with Python 3.10 or later, assertions enabled. It uses only the standard library. It compares the results with the archived text, checks the [three two-law tables](two-laws/check.py), enumerates the [cyclic example](two-laws/example.py) and reproduces the [frequency chart](plot_bounds.py) and [parameter chart](two-laws/plot_ranges.py). The certificates require no solver to verify. The mathematical arguments have not been formalized.
+From the repository root run `bash generators/check.sh` with Python 3.10 or later, assertions enabled. It uses only the standard library. It compares the results with the archived text, checks the [three two-law tables](two-laws/check.py), enumerates the [cyclic example](two-laws/example.py) and reproduces the [frequency chart](plot_bounds.py) and [parameter chart](two-laws/plot_ranges.py). It also checks the [new integer certificates](two-laws/refinements/replay.txt). The certificates require no solver to verify. The mathematical arguments have not been formalized.
 
 Build the projection paper with two runs of `xelatex -halt-on-error frankl_linear_generators.tex` from this directory. For the regular degree-three paper, run `xelatex -halt-on-error frankl_generators.tex` twice in this directory with P052, Lato and Latin Modern Math installed.

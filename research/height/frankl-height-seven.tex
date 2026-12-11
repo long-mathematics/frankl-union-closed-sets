@@ -1,0 +1,555 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amsthm,amssymb,microtype}
+\usepackage[margin=1.03in,top=1in,bottom=1in,headheight=15pt,headsep=16pt]{geometry}
+\usepackage{xcolor,fancyhdr,titlesec}
+\definecolor{ink}{HTML}{17344D}
+\definecolor{accent}{HTML}{006960}
+\usepackage[colorlinks=true,allcolors=accent,pdftitle={Frankl at height seven under pair omissions}]{hyperref}
+\titleformat{\section}{\large\sffamily\bfseries\color{ink}}{\thesection}{0.65em}{}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{accent} UNION-CLOSED FAMILIES}
+\fancyhead[R]{\small\sffamily\color{ink} Height seven and pair omissions}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} Research draft for independent review \quad / \quad 11 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}\newcommand{\G}{\mathcal G}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\rk}{\rho}
+\newcommand{\jp}{\vee}
+\newcommand{\cut}{\setminus}
+\newcommand{\lab}[1]{\textsf{\textbf{\color{accent}#1}}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2.3pt}
+\raggedbottom
+\begin{document}
+\newcommand{\bin}[1]{\binom{#1}{2}}
+\noindent{\huge\bfseries\color{ink}Frankl at seven nonempty levels\\[3pt]with sparse exceptions to pair omissions\par}
+\vspace{8pt}
+\noindent\lab{Abstract.}
+We prove a sufficient condition for a strict majority at seven nonempty levels. Each point may have up to three partners for which the complement of the pair is absent. We count preimages of the map that adjoins a pair and takes closure. The count uses preimages at several different upper members and also records undefined joins. A separate incidence bound controls the number of points common to the lower covers of an upper member. Without the degree assumption, we prove a quadratic lower bound for the number of exceptional pairs in any counterexample of this height on at least 96 distinct columns. A separate bound at arbitrary height rules out three strictly nested incidence columns in a counterexample at seven levels. The proofs require no enumeration.
+
+\section{The result}
+Let $\F$ be a nonempty finite union-closed family of nonempty finite sets with union $U$. Call a pair $P\subseteq U$ \emph{ordinary} if $U\cut P\in\F$ and \emph{exceptional} otherwise. Write $D$ for the simple graph of exceptional pairs on $U$.
+\begin{theorem}\label{main}
+Suppose every strict inclusion chain in $\F$ contains at most seven members. If $D$ has maximum degree at most three, some point belongs to strictly more than half the members of $\F$.
+\end{theorem}
+Equivalently, for each point $i$ there may be up to three points $j\ne i$ for which $U\cut\{i,j\}$ does not belong to $\F$. The exceptions may include triangles and complete graphs on four vertices. There is no bound on the total number of exceptions independent of $|U|$.
+
+Equal incidence columns may be identified before testing the hypotheses. This preserves the order, number of sets and distinct frequencies. If the original family includes the empty set, remove it before applying the theorem. An integer strictly above $(m-1)/2$ is at least $m/2$, giving the ordinary conclusion for the original $m$ sets. We assume the union is nonempty.
+
+The companion six-level argument~\cite{six} works without a degree bound. At seven levels a count confined to a single upper member can fall short, as the example in Section~\ref{local} illustrates. Here we give a restricted extension. The argument does not establish the unrestricted seven-level case.
+
+\medskip
+\noindent\lab{Convention.} We count the nonempty members in a chain, including both endpoints. Thus seven nonempty levels permit eight members in a chain when the empty set is present.
+\newpage
+\section{The complement and pair closures}
+Suppose Theorem~\ref{main} fails. Let $n=|U|$, $m=|\F|$ and put
+\[
+ \G=\{U\cut A:A\in\F\},\qquad q(S)=|\{W\in\G:S\subseteq W\}|.
+\]
+The family $\G$ is closed under intersections, contains $\varnothing$ and omits $U$. Its members will be called closed. Every point $i$ has $q_i=q(\{i\})\ge m/2$.
+
+Each closed set omits at least three points. Indeed, for a singleton in $\F$, adjoining it to members avoiding it gives an injection into the members containing it, with the singleton left over. For a two-set in $\F$, adjoining it to members avoiding both points gives strictly more members containing both than avoiding both, since $\varnothing\notin\F$. Thus one of the two points has a strict majority. These contradictions prove the assertion. In particular $n\ge7$, since the mean size of a closed set is at least $n/2$, the maximum is at most $n-3$ and the empty set occurs.
+
+For $S$ contained in a closed set write $\cl(S)$ for the intersection of its closed supersets. Write $A\jp B=\cl(A\cup B)$ when defined, treating a point as its singleton. The rank $\rk(W)$ of a closed set is the largest number of strict steps from $\varnothing$ to $W$. Rank increases strictly on inclusion and is at most six. No grading assumption is needed.
+
+Each point lies on at least $n-4$ ordinary pairs, so all singletons are closed by intersection. Call a closed set of rank two a \emph{line}. Any two points of a line generate it. Thus distinct lines meet in at most one point. A line with more than two points contains only exceptional pairs and consequently has size at most four. Call such lines long. Each point on a four-point line has no exceptional neighbors outside it.
+
+\begin{lemma}\label{pairs}
+Every pair has a closure of rank at most three. Ordinary pairs have rank two.
+\end{lemma}
+\begin{proof}
+Put $L(s)=1+s+\bin{s}$. For $P=\{x,y\}$ the number $b(P)$ of closed sets avoiding $P$ satisfies
+\[
+ q(P)=b(P)+q_x+q_y-m\ge b(P)\ge L(n-2)-\tfrac32(n-2)> L(n-4).
+\]
+The second inequality counts the empty set, singletons and ordinary pairs outside $P$. The last difference is $(n-4)/2$. If $\rk(\cl(P))\ge4$, then $|\cl(P)|\ge4$ and each closed superset is generated over $\cl(P)$ by at most two further points, giving at most $L(n-4)$ choices. Indeed, keep adjoining a point in the desired set outside the current closure. Each addition strictly increases rank. This contradiction proves the lemma.
+\end{proof}
+
+\newpage
+\section{The pair count}
+For an actual two-element set $P$ and a closed $X\supseteq P$, a \emph{lift} at $(P,X)$ is a closed $Z$ disjoint from $P$ with $P\jp Z=X$. Avoidance concerns just the two points of $P$. Distinct pairs with the same closure are counted separately. Let $\ell(P,X)$ count the lifts and let $u(P)$ count closed $Z$ avoiding $P$ for which the join is undefined. Partitioning the sets avoiding $P=\{x,y\}$ gives
+\begin{equation}\label{balance}
+ \sum_{X\supseteq P}\big(\ell(P,X)-1\big)+u(P)
+ = b(P)-q(P)=m-q_x-q_y\le 0 .
+\end{equation}
+Here $X$ ranges over closed sets. A pair $(P,X)$ is \emph{missing} if $\ell(P,X)=0$. We will cover its unit deficit by positive terms in the sum of \eqref{balance} over all $P$, with some positive amount left over. At any receiving $(R,W)$ one lift must remain in reserve, since only $\ell(R,W)-1$ units are available.
+
+Let $h=h(P,X)$ be the minimum size of $T\subseteq X\cut P$ with $P\jp T=X$. In any order of addition the points of a minimum $T$ give strict increases of rank, since a redundant point could be dropped. Thus
+\[
+ h\le \rk(X)-\rk(\cl(P))\le4 .
+\]
+When $h\le1$, the set $T$ is closed and lifts. We need only consider $h=2,3,4$.
+
+\section{The intersection of the lower covers}
+For a nonempty closed $W$ let $K(W)$ be the intersection of its lower covers, the maximal proper closed subsets of $W$. For $S\subseteq W$,
+\begin{equation}\label{core}
+ K(W)\jp S=W \quad\Longleftrightarrow\quad \cl(S)=W.
+\end{equation}
+Indeed, any proper closed subset lies inside a lower cover. Thus if $d(W)$ is the minimum number of points generating $W$, the same minimum applies starting at $K(W)$, giving $\rk(K(W))+d(W)\le\rk(W)$.
+
+\begin{lemma}\label{proper}
+For a missing $(P,X)$ take a minimum $T$ with $Q=\cl(T)\subsetneq X$. Then $Q$ contains exactly one point $x$ of $P=\{x,y\}$, with $x\in K(Q)$, and $d(Q)=h$.
+\end{lemma}
+\begin{proof}
+If $Q$ avoids $P$ it lifts. If it contains $P$ it equals $X$. Any lower cover of $Q$ omitting $x$ would join with $x$ to give $Q$ and would avoid $y$, so it would lift at $(P,X)$. A smaller generating set for $Q$ would suffice over $P$ for $X$, contradicting minimality.
+\end{proof}
+
+\newpage
+\section{Deficits with two or three exterior points}
+\noindent\lab{Two points.}
+For a missing $(P,X)$ with $h=2$, choose a minimum $T=R$. It must be exceptional, since an ordinary $R$ would lift. Its closure $Q$ meets $P$ and has rank at most three. If $Q$ were a line, one point of $R$ and a point of $P\cap Q$ would generate it, contradicting minimality. Thus $\rk(Q)=3<4\le\rk(X)$. Lemma~\ref{proper} gives $K(Q)=\{x\}$ and $P=\{x,y\}$ with $y\notin Q$. Assign one unit to the singleton lift $\{y\}$ at $(R,X)$, since $Q\jp y=X$. For fixed $R,X,y$ the source is unique. There is a further lift $\cl(P)$ with at least two points, which avoids $R$ by minimality of $T$.
+
+\medskip
+\noindent\lab{Three points with a proper closure.}
+For each missing $(P,X)$ with $h=3$ admitting a minimum $T$ with $Q=\cl(T)\subsetneq X$, fix one such $T$. Write $P=\{x,y\}$ as in Lemma~\ref{proper}. By \eqref{core}, $\rk(Q)=4$ or $5$, with $\rk(K(Q))\le\rk(Q)-3$. If $K(Q)$ is a long line, defer the source to Section 8. Otherwise there are at most one or two possible $x$ for ranks four or five, respectively.
+
+Let $k$ count the exceptional pairs $\{y,c\}$ with $c\in T$. Whenever $\{y,c\}$ is ordinary, we may assign an amount to its lift at $(R,X)$ with $R=T\cut\{c\}$, since $R\jp c=Q$ and $Q\jp y=X$. Use the following rule. A dash means no assignment of that kind.
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{ccccc}
+\hline
+$\rk(Q)$ & $k$ & Ordinary lifts used & Lower ranks (Sec. 6) & Undefined joins (Sec. 7)\\
+\hline
+4 & 0 or 1 & two at $1/2$ each & --- & ---\\
+4 & 2 & one at $1/2$ & $1/2$ & ---\\
+4 & 3 & --- & $1$ & ---\\
+5 & 0, 1 or 2 & one at $1/4$ & --- & $3/4$\\
+5 & 3 & --- & $1/4$ & $3/4$\\
+\hline
+\end{tabular}
+\end{center}
+Choose any indicated number of distinct eligible lifts. For fixed $R,X$ and a two-point lift there are at most two labelings as $y,c$. Each specifies $T$ and $Q$. In this table there is at most one $x$ for rank four and at most two for rank five. The cost is at most $1/2$ per labeling.
+
+Neither $c$ nor $y$ alone lifts at $(R,X)$, since $Q\ne X$ and $P\jp R\ne X$. These assignments therefore avoid the singleton lifts used above. The lift $P\jp c$ contains at least three points and avoids $R$ by minimality of $T$. This leaves an unused lift at every receiving pair, including when both kinds of assignment occur. The case with two exterior points alone uses $\cl(P)$ as its reserve.
+
+\newpage
+\section{Using surplus at ranks two through four}
+We now cover the fourth column of the table. All upper members used here have rank at most four.
+
+\medskip
+\noindent\lab{Rank four with $k=2$.}
+Fix $T$ with $\rk(Q)=4$ and let $b$ be the number of exceptional pairs inside $T$. At most $9-2b$ exceptional edges leave $T$. Each possible $y$ with $k=2$ uses two such edges, and fixes $X=Q\jp y$. There is just one possible $x$ in $K(Q)$. Thus the required amount is at most
+\[
+             \tfrac12\left\lfloor(9-2b)/2\right\rfloor .
+\]
+For $b=0,1,2$ this is respectively $2,3/2,1$, at most $3-b$.
+
+Each ordinary $R\subset T$ supplies a unit at $(R,Q)$. With $\{c\}=T\cut R$, the singleton $\{c\}$ lifts, as does $K(Q)\jp c$. The latter contains $x$ and $c$ and avoids $R$, since $T$ is minimum even starting at $K(Q)$ by \eqref{core}. For fixed $R,Q$, the first lifts are distinct for distinct $T$, and one nonsingleton lift suffices as a reserve. No two-point witness in Section 5 targets an ordinary pair, and three-point witnesses target upper members of rank at least five.
+
+\medskip
+\noindent\lab{Exceptional pairs supply the rest.}
+Every exceptional pair $R$ has at least one unit of surplus at $(R,\cl(R))$, from the empty lift and the singleton of a point of $\cl(R)\cut R$. These positions have received no assignments in Section 5.
+
+When $b=3$ in the preceding rank-four case, the cost for $T$ is at most $1/2$. Split it equally among its three exceptional edges, using the positions just described. An exceptional edge lies in at most two triangles, since its endpoints have degree at most three. Hence it spends at most $1/3$ here.
+
+When $k=3$, fixing $y$ determines $T$ as its entire neighborhood in $D$. Thus $Q$ and $X$ are fixed as well. For rank four there is at most one source at cost one. For rank five there are at most two sources at cost $1/4$ each in this column. Split this cost equally among the three edges from $y$ to $T$. Each edge spends at most $1/3$ at each endpoint. Including the triangle costs, the total charged to any such position is at most one.
+
+\medskip
+\noindent\lab{Why the degree bound enters.}
+The number of choices of $y$ controls the cost at rank four. In the second count, a center with three exceptional neighbors specifies a unique triple. Both bounds would require further work for degree four.
+
+\newpage
+\section{Using joins that do not exist}
+Excluding the sources deferred to Section 8, call a missing position \emph{remaining} if $h=4$, or if $h=3$ and every minimum triple closes to $X$. We first consider the remaining pairs having an endpoint outside $K(X)$.
+
+\begin{lemma}\label{omit}
+For fixed $X$ each $s\in X\cut K(X)$ occurs in at most one remaining pair at $X$. If such a pair exists, $\rk(X)=6$ and every lower cover $H$ of $X$ omitting $s$ has rank five and $d(H)\ge4$.
+\end{lemma}
+\begin{proof}
+Take a remaining $P=\{s,z\}$ and any such $H$. Then $H\jp s=X$. Hence $z\in H$, since otherwise $H$ lifts. A lower cover of $H$ omitting $z$ would join with $z$ to give $H$ and would also lift. Thus $z\in K(H)$.
+
+If $H$ could be generated by at most three points, they would generate $X$ over $P$. By the definition of remaining, three points would have to be necessary and their closure would have to equal $X$, impossible inside $H$. Thus
+\[
+                  5\ge\rk(H)\ge\rk(K(H))+d(H)\ge1+4.
+\]
+This forces $\rk(X)=6$, $\rk(H)=5$ and $K(H)=\{z\}$. The choice of $H$ determines the partner of $s$ for all such pairs.
+\end{proof}
+
+For each rank-five $H$ properly contained in a rank-six $X$ and $s\in X\cut H$, consider the list of units
+\begin{equation}\label{lists}
+        Z=H,\qquad R=\{s,t\},\qquad t\in U\cut X
+                \qquad\text{in }u(R).
+\end{equation}
+Indeed $H\jp s=X$, and $X$ is maximal. Each unit occurs on at most two lists, since given $H,R$ there are two choices for $s$ and then $X$ is determined. Allocate half of each unit per occurrence. Every list supplies at least $3/2$ since $X$ omits at least three points.
+
+If the list receives assignments from the last column of Section 5, they have $H=Q$, $s=y$ and $d(H)=3$. There are at most two choices from $K(H)$, costing at most $2\cdot3/4=3/2$. For each remaining pair with endpoint $s$ outside $K(X)$ choose one such endpoint and one lower cover $H$ omitting it. Assign the full unit to its list. Lemma~\ref{omit} permits at most one such unit per list and ensures $d(H)\ge4$, so the two uses cannot occur together.
+
+For every maximal $X$, there are also $\bin{|U\cut X|}\ge3$ units given by $Z=X$ and pairs outside $X$. They occur on no list, since the row $H$ in \eqref{lists} has a strict superset.
+
+\newpage
+\section{Rank-five sets with a long line in every lower cover}
+We now handle the deferred case $H=Q$ of rank five with $C=K(H)$ a line of size $s\in\{3,4\}$. Include every such $H$, even if no assignment is deferred to it. We have $d(H)=3$ by Lemma~\ref{pairs} and \eqref{core}. Fix one generating triple $T$ of $H$, necessarily disjoint from $C$. Write $b$ for the number of exceptional edges in $T$.
+
+\medskip
+\noindent\lab{Demand from rank six.}
+Each source deferred to $H$ has $P=\{x,y\}$ with $x\in C$, $y\notin H$ and $X=H\jp y$. Our fixed $T$ is a valid minimum witness for every one of them. For each active $y$ let $k_y$ count exceptional edges from $y$ into $T$. Use half a unit per ordinary lift $\{y,c\}$, $c\in T$, at $(T\cut\{c\},X)$, stopping once the demand for this $H,y$ is met. This respects the half-unit bound per labeling from Section 5, since the labeling fixes $T$ and $H$. The same larger lift $P\jp c$ serves as a reserve.
+
+There are at most $s$ sources for $H,y$. If $r$ points $y$ are active, the outstanding demand is therefore at most
+\begin{equation}\label{demand}
+ \sum_{y\text{ active}} \big(s-(3-k_y)/2\big)
+        \le (s-3/2)r+9/2-b ,
+\end{equation}
+since at most $9-2b$ exceptional edges leave $T$.
+
+\medskip
+\noindent\lab{Surplus with upper member $H$.}
+Any pair in $H$ outside the collection of pairs contained in $C$ reaches rank at least three when joined to $C$. At most two further points suffice for $H$, and \eqref{core} lets us drop $C$. Each pair inside $C$ needs three points and every minimum triple closes to $H$. Thus only assignments with $h=2$ could have used local surplus at $H$.
+
+For $c\in T$, put $R=T\cut\{c\}$. At $(R,H)$ we have the singleton lift $\{c\}$ and every ordinary $\{c,z\}$ with $z\in C$. Reserve $C\jp c$, which has at least three points and avoids $R$ by minimality over $C$. The singleton is available whenever $R$ is ordinary. Each $z\in C$ already has $s-1$ exceptional neighbors inside $C$. Thus after paying for all $\bin{s}$ pairs in $C$ at upper member $H$ we have at least
+\begin{equation}\label{aboveH}
+ 3-b+3s-s(4-s)-\bin{s}=
+ \begin{cases}6-b & s=3,\\9-b & s=4.\end{cases}
+\end{equation}
+For $s=4$ each $c\in H\cut(C\cup T)$ supplies another four units. Indeed $C\jp c$ has rank three, since otherwise $H$ would need at most two generators after dropping $C$. Extend $c$ to a generating triple and use its other pair as $R$. The four ordinary lifts $\{c,z\}$ are distinct across choices of $c$, their unique point outside $C$. One larger reserve per receiving position suffices.
+
+\newpage
+\noindent\lab{Undefined joins with lower member $H$.}
+Every unit with $Z=H$ and an undefined join is available for \eqref{demand}. Indeed, any proper-triple assignment using $H$ as its triple closure is in the present group, and the other use in Section 7 would require $d(H)\ge4$. If $H$ is maximal there are no deferred assignments to it. For $s=3$ take the $3r/2$ units guaranteed by the half-shares in Section 7. Together with \eqref{aboveH} they suffice.
+
+Let $s=4$ and suppose $r>0$. Write $v=|U\cut H|\ge4$. The increments $X\cut H$ of distinct strict supersets $X$ are disjoint since each has rank six. Partition $U\cut H$ into these increments and the remaining singleton classes. Each class has size at most $v-3$. Every pair from different classes gives an undefined join with $H$.
+
+The number of such pairs is at least $3(v-3)$ for $v\ge6$. Indeed, the sum of the within-class pair counts is maximized by moving points to larger classes up to the cap, yielding sizes $v-3$ and $3$. For $v=4,5$ the corresponding lower bounds are $6,8$. Add the $9-b$ units in \eqref{aboveH} and compare to $5v/2+9/2-b$ in \eqref{demand}. This suffices for $v=4,5$ and for $v\ge9$. For $v=6,7,8$ the possible shortfall is at most $(9-v)/2$. The four extra units from any point of $H\cut(C\cup T)$ suffice in this case.
+
+\medskip
+\noindent\lab{The small residual case.}
+We are left with $H=C\cup T$ of size seven and $6\le v\le8$. For each pair $\{a,b'\}\subset T$, use at most $(9-v)/6$ at
+\[
+                   S=C\jp a\jp b'= C\cup\{a,b'\}.
+\]
+Equality follows since the third point of $T$ cannot be present, and $S$ has rank four by the three strict increases from $C$ to $H$.
+
+For every $x\in C$, the pair $\{x,a\}$ is ordinary, since all three exceptional neighbors of $x$ lie in $C$. At $(\{x,a\},S)$ the three ordinary pairs $\{z,b'\}$, $z\in C\cut\{x\}$, are lifts. Allocate one third per lift. Interchange $a,b'$ as well. This gives eight units for $C,\{a,b'\}$. There are at most $n-6=v+1$ choices for the third point, and $(v+1)(9-v)/6\le4$.
+
+A receiving pair can be labeled $x,a$ in at most two ways. The choice of $x$ determines its four-point line uniquely, and the lift then determines $b'$. Thus at most two thirds of each of at least three distinct lifts is used. This leaves at least one unit in reserve, even if Section 6 also uses singleton lifts there. No two-point assignment targets an ordinary pair.
+
+\newpage
+\section{Pairs in the common intersection of rank two}
+The only remaining pairs to cover are those with $P\subseteq K(X)$. Write $C=K(X)$. By \eqref{core} we have $h=d(X)\ge3$, so $2\le\rk(C)\le\rk(X)-3\le3$. First suppose $\rk(C)=2$ and put $s=|C|$. If $X$ has rank five and $s\ge3$, Section 8 has already paid for all these pairs.
+
+\medskip
+\noindent\lab{Three generators.}
+When $d(X)=3$, take a generating triple $T$ outside $C$. At $(R,X)$ for $R=T\cut\{c\}$ we may again use the singleton $\{c\}$ if $R$ is ordinary, and every ordinary $\{c,z\}$ with $z\in C$. None of these two-point lifts could have been used by a proper-triple assignment, since $c$ lifts alone. The lift $C\jp c$ provides the reserve. For $s=3,4$ the count in \eqref{aboveH} pays the required $\bin{s}$ units. For $s=2$ just one unit is needed. An ordinary $R$ suffices. If all three $R$ are exceptional then each $c$ has at most one exceptional neighbor in $C$, so an ordinary $\{c,z\}$ exists.
+
+\medskip
+\noindent\lab{Four generators.}
+When $d(X)=4$ we have $\rk(X)=6$. The $\bin{|U\cut X|}$ units at $Z=X$ cover the cost except possibly for $s=4$ and $|U\cut X|=3$. In this case three more units suffice. For every $a\in X\cut C$, $B=C\jp a$ has rank three. A higher rank would give at most three generators after dropping $C$. We have at least four choices of $a$, and assign $3/4$ to each of four choices.
+
+For fixed $C,a$ at most twenty such $X$ occur. Indeed their complementary triples have union closure of chain length at most four, since the complementary intersections all contain $B$ of rank three. For each triple $A$ choose a set $D_A$ disjoint from $A$ hitting all other triples, of size at most three. To construct it, keep $A$ and all still unhit triples. Choose a point outside $A$ in another remaining triple and delete all triples containing it. The maximum chain length of unions of nonempty subcollections drops by at least one, since any surviving chain can be extended by adjoining a deleted triple to its last union. The last family still contains $A$.
+
+In a uniform random ordering of the points, the events that $A$ precedes $D_A$ are pairwise disjoint. Indeed distinct $A,A'$ have points in $A\cap D_{A'}$ and $A'\cap D_A$ that would have to precede one another. Each event has probability at least $1/\binom63=1/20$. Thus the cost at $C,a$ is at most fifteen.
+
+\newpage
+\noindent
+Twenty units are available at upper member $B=C\jp a$. For each of the six pairs $R\subset C$ the singleton $\{a\}$ and the two ordinary pairs $\{a,z\}$ with $z\in C\cut R$ lift, supplying two units. For each $x\in C$ the three singletons $\{z\}$ for $z\in C\cut\{x\}$ lift at $(\{x,a\},B)$, supplying two more. This gives $6\cdot2+4\cdot2=20$.
+
+The first six positions have receiving pair with closure $C$, and the displayed lifts identify $a$. For the other four positions, labeling the receiving pair $x,a$ identifies $C$ from $x$ and the singleton lift lies in $C$. The reverse labeling could only involve a disjoint four-point line, giving different singleton lifts. Keeping one reserve per group suffices even if positions coincide. None of these positions was used earlier, since the only earlier use of rank three was at $(R,\cl(R))$ for an exceptional $R$.
+
+\section{Pairs in the common intersection of rank three}
+Now $K=K(X)$ has rank three, $\rk(X)=6$ and $d(X)=3$. Fix a generating triple $T$ disjoint from $K$. Write
+\[
+ t=|K|,\qquad e=|X\cut K|,\qquad j=|U\cut X|,\qquad g=e+j=n-t .
+\]
+Here $e,j\ge3$. As in Section 8, pairs outside the collection of pairs contained in $K$ have $h\le2$, and pairs inside $K$ have $h=3$ with every minimum triple generating $X$ outright. Only two-point assignments could have used local surplus.
+
+\begin{lemma}\label{sizebound}
+If $t\ge8$ then $t\le11$ and $g\ge t$.
+\end{lemma}
+\begin{proof}
+Partition the closed sets into the $a$ members of $A$ containing $K$ and the $b$ members of $B$ not containing it. Put $\delta=(b-a)/2$. Each member of $B$ meets $K$ in at most four points, since their intersection has rank at most two. Delete the sets of size at most two from $B$ to form $B'$. Each point in $K$ occurs at least $\delta-n$ times in $B'$.
+
+For $i\notin K$ at most $L(g-1)$ members of $A$ contain $i$. Indeed $K\jp i$, if defined, has rank at least four, so two further generators suffice. At most $\delta+L(g-1)$ members of $B$ omit $i$. At least $L(n-1)-3(n-1)/2$ deleted sets omit it. Thus at most $\delta-\Delta$ members of $B'$ omit $i$, where
+\[
+ \Delta=L(n-1)-3(n-1)/2-L(g-1)
+       =t(2g+t-1)/2-3(n-1)/2.
+\]
+Every member of $B'$ misses at least one point of $T$, so
+\[
+                 t(\delta-n)\le4|B'|\le12(\delta-\Delta).
+\]
+As $\delta\ge\Delta>n$ for $t\ge8$ and $g\ge6$, we obtain $t\le11$.
+
+\newpage
+\noindent
+Suppose $6\le g\le t-1$. At most three points generate a member of $A$ over $K$, while at least $L(n)-3n/2$ rows were deleted. Consequently
+\[
+ 1+(g^3+5g)/6\ge a=b-2\delta
+     \ge L(n)-3n/2-tn/4+(t/4-2)\Delta .
+\]
+For fixed $t$ the rightmost expression minus the leftmost is concave in $g$, since its second derivative is $1-g$. Its values at $6$ and $t-1$ for $t=8,9,10,11$ respectively are
+\[
+               (15,9/2),\quad (40,73/4),\quad (289/4,39),\quad (225/2,68).
+\]
+Both endpoints are positive, a contradiction.
+\end{proof}
+
+\noindent\lab{Counting lifts.}
+For $c\in T$ let $R=T\cut\{c\}$. We have the singleton lift $\{c\}$, available if $R$ is ordinary. For every $z\in K$ the set $c\jp z$ lifts at $(R,X)$, since it lies in $K\jp c$, which avoids $R$ by minimality. Reserve $K\jp c$, of rank four, distinct from all pair closures by Lemma~\ref{pairs}.
+
+Let $b$ count exceptional pairs in $T$, let $b_c$ count them through $c$, and let $k_c$ count exceptional pairs from $c$ into $K$. The $t-k_c$ ordinary pairs give distinct lifts. If $k_c>0$, any exceptional pair gives at least one more lift of size greater than two. Hence we lose at most $(k_c-1)_+\le 2-b_c$ of the $t$ possible lifts. Summing over $c$ and adding the available singletons gives at least
+\[
+                     3t-6+2b+3-b=3t-3+b.
+\]
+With the $\bin{j}$ separate units at $Z=X$, this gives at least $3t$, enough for $\bin{t}$ when $3\le t\le7$.
+
+For $t\ge8$, each further point $u\in X\cut(K\cup T)$ extends to a generating triple. Indeed $K\jp u$ must have rank four or we could generate $X$ by two points after dropping $K$. At the other pair of the triple use at least $t-3$ ordinary lifts $\{u,z\}$, $z\in K$, reserving $K\jp u$. These are distinct from all previous charged lifts, since $u$ is their unique point outside $K$ and the earlier exceptional lifts have size greater than two. The available total is at least
+\[
+                 3t-3+(e-3)(t-3)+\bin{j}.
+\]
+By Lemma~\ref{sizebound} we have $e+j\ge t$. Decrease $e,j$ to sum to $t$, keeping each at least three. At $e=3$ this last bound is $\bin{t}+3$ and the successive differences as $e$ increases are $e-2>0$.
+
+\medskip
+\newpage
+\section{Strictness and the scope of the count}
+If there is a long line $C$, take a pair $R\subset C$. Section 6 used at most $2/3$ at $(R,C)$ for the centers with $k=3$. A triangle on $R$ inside $C$ cannot have rank-four closure. At most one common exceptional neighbor can lie outside $C$, so the triangle costs are at most $1/6$. Thus some surplus remains.
+
+If there is no long line, every rank-three $K$ here has $t\le5$. Indeed the same count in Lemma~\ref{sizebound} gives $t(\delta-n)\le2|B'|\le6(\delta-\Delta)$, with $\Delta>n$ for $t\ge6$, $g\ge6$. Then $3t-3\ge\bin{t}$ pays the entire cost in Section 10. At any maximal member, at most one of its at least three separate units was needed in Section 9. In either case the sum of \eqref{balance} over all pairs is strictly positive, a contradiction. This proves Theorem~\ref{main}.\hfill$\square$
+
+\medskip
+\noindent\lab{Why the upper member alone is insufficient.}\label{local}
+Let $X=\{x,1,2,3,4,5\}$. Take all subsets of $X$ containing $x$, together with all subsets of the five numbered points of size at most two. This intersection-closed interval has rank six and every pair is ordinary. Each $\{x,i\}$ has no lift at $X$, since a lift would have to contain the other four numbered points while avoiding $x$. For any pair $R$ of numbered points, the only lift is $X\cut R$, since closure can add only $x$ and the other three numbers already force $x$. Thus the upper member has five deficits and zero surplus. This example concerns local counting only. It does not obey the global frequency assumptions.
+
+\medskip
+\noindent\lab{Where the degree hypothesis is used.}
+The proof uses the degree bound to force all pair closures below rank four, bound the size of a line, and control how often a two-point lift can be replaced by a contribution at a smaller upper member. The last use is particularly sensitive. A vertex of degree four has four possible triples of exceptional neighbors. In Section 6 a vertex of degree three determined a unique such triple.
+
+\medskip
+\noindent\lab{An independent density argument.}
+The next theorem works for all exceptional graphs. Assuming few exceptions, we give the points at least 48 units of total weight while each closed set of rank at most two carries at most one unit. A descent by rank then gives a rank-three set carrying more than three units. We use intersections with this set to compare the rows above it with those outside its principal filter. If the family is small enough, the same descent retains more weight and a direct count suffices. Otherwise a fixed point supplies nonuniform weights for the comparison.
+
+The result explains why any large counterexample at this height must violate the exact pair-omission hypothesis on many pairs. It does not give a contradiction when those pairs are numerous.
+
+\newpage
+\section{A bound without the degree hypothesis}\label{quadratic}
+In this section suppose only that a counterexample to strict majority has at most seven nonempty levels. Identify equal incidence columns. Keep the notation of Section 2 and let $d=|E(D)|$ count exceptional pairs on the reduced ground. In particular we make no assumptions about singleton closures here.
+
+\begin{theorem}\label{dense}
+For a counterexample on $n\ge96$ distinct columns, let $k=\max(3,\lfloor n/48\rfloor)$. Then
+\[
+               d> k\big(n-24(k+1)\big).
+\]
+In particular $d>n(n-48)/96$ for $n\ge144$.
+If every closed set of rank at most two has at most two points, then for $n\ge96$ we have the stronger inequality
+\[
+                      d>\frac{31n^2}{512}-\frac{161n}{32}.
+\]
+\end{theorem}
+
+For $n\ge144$ this gives an average exceptional degree strictly above $n/48-1$. The bound also applies when many singletons fail to be closed. We first give a weighted criterion, then construct the weights.
+
+\begin{lemma}\label{weights}
+Give the points nonnegative weights $w_i\le1/2$ of total $W\ge48$. Assume every closed set of rank at most two has weight at most one. Put
+\[
+       p=\max_i w_i,\qquad v=\frac{W}{16p},\qquad
+       \theta=\max(7,v),\qquad f(t)=\frac{t(2n-t-1)}2 .
+\]
+Then $d>f(\theta)-5n$.
+\end{lemma}
+
+\begin{proof}
+Suppose $d\le f(\theta)-5n$. Set $s_0=29/8$. Call the members of $\G$ rows. There are at least $N=1+\bin{n}-d$ rows of size at most two, and each point belongs to at most $n$ such rows. We have $n\ge96$, $6\le v\le n/16$ and $\theta\le 2v-1$. For integer $j$ the function $f$ satisfies $f(j)=\bin{n}-\bin{n-j}$ and is increasing up to $n-1$.
+
+\medskip
+\noindent\lab{Descent to rank three.}
+Adjoin $U$ as a formal top of rank seven for this step only. For any $Y$ of rank at least four with $w(Y)\ge W/8$, write $y=|Y|\ge2v$ and let $C$ count the original rows containing $Y$. Then
+\[
+ C\le L(n-y)=1+\bin{n-y+1},\qquad
+ N-C\ge f(y-1)-d\ge 5n.
+\]
+Indeed, at most two further generators suffice over $Y$ when it is an original row, and $C=0$ for the formal top.
+
+\newpage
+\noindent
+Let $b_*$ be the largest weight of a proper closed subset of $Y$. Sum the weights of the intersections of $Y$ with all original rows. The small rows contribute at most $nw(Y)$, the supersets contribute $Cw(Y)$ and the remaining intersections each weigh at most $b_*$. By the marginal lower bounds,
+\[
+             w(Y)(m/2-n-C)\le b_*(m-N-C).
+\]
+The left coefficient is positive, since $m\ge N+C$ and $N-C>2n$. The right coefficient is strictly less than twice the left one. Consequently $b_*>w(Y)/2$. From $U$, repeatedly choose a maximum-weight proper closed subset. At most four such steps reach rank at most three. Before each step the weight is at least $W/8$, so we obtain $T$ with
+\[
+        w(T)>W/16\ge3,\qquad t=|T|>v,\qquad t\ge7.
+\]
+The rank is exactly three by the weight hypothesis. If $m\le6N$, we get more weight. In any descent step from rank at least five or the formal top we have $C\le n$ and $N\ge10n$, the latter since $N\ge1+\bin{n-\theta}+5n$ and $\theta\le\max(7,n/16)$. Hence $m\le8N-14n-6C$. The right coefficient in the descent inequality is then at most $7/4$ times the left one. At most one step starts at rank four. Consequently
+\[
+             w(T)\ge (4/7)^3 W/2> s_0 .
+\]
+Rescale the weights on $T$ down to $\alpha_i$ of total $s=s_0$ for $m\le6N$, or $s=3$ for $m>6N$. Every proper closed subset of $T$ has $\alpha$-weight at most one.
+
+\medskip
+\noindent\lab{Traces on the rank-three set.}
+Write $V=U\cut T$ and $M=n-t$. Partition the rows into $A$ containing $T$ and $B$ not containing it. Put $a=|A|$, $b=|B|$, $\delta=(b-a)/2$. Each exterior point $i\in V$ occurs in at most $L_0=1+\bin{M}$ rows of $A$, since $T\jp i$, if defined, has rank at least four and at most two further generators are needed. Thus
+\[
+               H=N-L_0=f(t)-d\ge 5n .
+\]
+Remove all rows of size at most two from $B$ to obtain $B'$. For $i\in V$ at most $\delta+L_0$ rows of $B$ omit $i$, and at least $N-(n-1)$ removed rows omit it by counting the bottom and ordinary pairs avoiding $i$. Each point of $T$ occurs at least $\delta-n$ times in $B'$. Therefore
+\[
+      0\le\eta:=\delta-H+n-1<r:=\delta-n,
+      \qquad |\{Z\in B': i\notin Z\}|\le\eta\quad(i\in V).
+\]
+Every $Z\in B'$ has $\alpha(Z\cap T)\le1$. Summing incidences in $T$ with these weights gives $a+2\delta-N\ge |B'|\ge sr$ and hence
+\begin{equation}\label{Jlow}
+            a-L_0\ge(s-2)\delta+H-sn>(s-2)\delta .
+\end{equation}
+
+\medskip
+For every $Y\in A$ choose $C_Y\subseteq Y\cap V$ with $|C_Y|\le3$ generating $Y$ over $T$. For $Z\in B'$ with nonempty trace $R=Z\cap T$, consider all $Y\in A$ with $C_Y\subseteq Z$. Their images $Y\cap Z$ are distinct rows of $B$ with trace $R$, since $T\jp(Y\cap Z)=Y$. At most $M+1$ images were removed.
+
+\newpage
+\noindent\lab{Case 1. At most $6N$ rows.}
+Here $s=29/8$.
+Give a row $Y$ the weight $\omega(Y)=|V\cut Y|/M$. By averaging over the exterior points,
+\[
+ J:=\sum_{Y\in A}\omega(Y)\ge a-L_0>0,\qquad
+                     \sum_{Z\in B'}\omega(Z)\le\eta.
+\]
+For $Z\in B'$ set $c(Z)=\sum_{Y\in A:\ C_Y\not\subseteq Z}\omega(Y)$. Each generator is omitted at most $\eta$ times, so $\sum_{Z\in B'}c(Z)\le3J\eta$.
+
+For each trace $R\subsetneq T$ put $u_R=\sum_{Z\in B':\ Z\cap T=R}\omega(Z)$. Fix $Z\in B'$ with nonempty trace $R$. Every $Y\in A$ with $C_Y\subseteq Z$ maps to $Y\cap Z$ with trace $R$ and weight at least $\omega(Y)$. Applying the projection count above gives
+\[
+                       J-c(Z)\le u_R+M+1.
+\]
+For each $i\in T$ let $m_i$ be the maximum $u_R$ over traces containing $i$. Since each occurring trace has $\alpha$-weight at most one,
+\[
+                   \sum_{i\in T}\alpha_i m_i\le
+                   \sum_R \alpha(R)u_R\le\eta.
+\]
+For each $i\in T$, select $r$ occurrences of $i$ in $B'$, allowing a fractional last occurrence. Add the projection inequalities with coefficient $\alpha_i$ per selected occurrence. Each row has total coefficient at most one. Therefore
+\[
+                3J\eta\ge r\big(sJ-\eta-s(M+1)\big).
+\]
+As $\eta<r$, this gives $(s-3)J<\eta+s(M+1)\le\delta$, where the last step uses $H\ge(s+1)n$. This contradicts \eqref{Jlow}, since $(s-3)(s-2)=65/64$.
+
+\medskip
+\noindent\lab{Case 2. More than $6N$ rows.}
+Now $s=3$. We have $a-3L_0/2\ge\delta/2$. Indeed, failure together with \eqref{Jlow} yields $\delta<L_0$, and then $m=2(a+\delta)<3L_0+3\delta<6N$.
+
+For a probability vector $\mu$ on $V$ let
+\[
+ w_\mu(Y)=\big(1-\tfrac32\mu(Y\cap V)\big)_+,\quad
+ J_\mu=\sum_{Y\in A}w_\mu(Y)\ge a-3L_0/2\ge\delta/2>0,
+ \quad g_i=\sum_{Y\in A:\ i\in C_Y}w_\mu(Y).
+\]
+Here $\mu(S)$ denotes the mass of $S\subseteq V$. As $\sum_i g_i\le3J_\mu$, mapping $\mu$ to $g/(3J_\mu)$ plus the remaining mass divided equally among the $M$ coordinates defines a continuous self-map of the probability simplex. Brouwer's fixed-point theorem gives a $\mu$ with $g_i\le3J_\mu\mu_i$ simultaneously. Write $J=J_\mu$.
+
+For each nonempty proper trace $R$ write $B'_R$ for its rows in $B'$, $l_R$ for the number of deleted rows of that trace and $h_R=\min(r,|B'_R|)$. We claim
+\[
+                    u_R:=\sum_{Z\in B'_R}\mu(V\cut Z)\ge h_R/3-l_R.
+\]
+If $B'_R$ is nonempty take $Z$ minimizing $c=\mu(V\cut Z)$. The claim is immediate if $c\ge1/3$. Otherwise the $Y\in A$ with $C_Y\subseteq Z$ have total weight at least $J-\sum_{i\in V\cut Z}g_i\ge J(1-3c)$.
+
+\newpage
+\noindent
+Each projected row $Z'=Y\cap Z$ has missing mass at least
+\[
+                 \mu(V\cut Z')\ge c+(1-c)w_\mu(Y).
+\]
+Indeed it has missing mass at least $c$ and at least $1-\mu(Y\cap V)$, and $(3/2)(1-c)\ge1$. These images are distinct and at most $l_R$ were deleted. Counting the baseline $c$ on every row and the additional mass on surviving images gives
+\[
+ u_R\ge c h_R+(1-c)\big(J(1-3c)-l_R\big)\ge h_R/3-l_R ,
+\]
+since $(1-c)J\ge\delta/3\ge h_R/3$. This also holds for empty $B'_R$.
+
+For each $i\in T$ the sum of $h_R$ over traces containing it is at least $r$ by truncation of its occurrence count, while the corresponding sum of $l_R$ is at most $n$. Every occurring trace has $\alpha(R)\le1$. Averaging the omission bound over $\mu$ and summing the claim with coefficients $\alpha(R)$ gives
+\[
+ \delta-H+n-1=\eta\ge\sum_R\alpha(R)u_R
+                 \ge 3r/3-3n=\delta-4n .
+\]
+This contradicts $H\ge5n$ and completes the proof of Lemma~\ref{weights}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{dense}]
+A rank-one row has size one, since two points in it would occur together in every row by intersection closure. Thus distinct rank-two rows meet in at most one point. Any rank-two row of size $l>2$ has all its $\bin{l}$ pairs exceptional, and these pairs are distinct across such rows.
+
+Start every point at weight one. For a parameter $\lambda\ge2$, process each rank-two row, decreasing nonnegative weights until its weight is at most $\lambda$. The cost for a row of size $l$ is at most $(l-\lambda)_+$. Divide the resulting weights by $\lambda$.
+
+Put $\lambda=(k+1)/2\ge2$. For integer $l$ we have
+\[
+             \bin{l}-k(l-\lambda)=(l-k)(l-k-1)/2\ge0.
+\]
+Assume $d\le k(n-24(k+1))$. The retained weight before division is at least $n-d/k\ge24(k+1)=48\lambda>n/2$. Thus $W\ge48$ and $v\ge n/32$. Lemma~\ref{weights} gives $d>f(7)-5n=2n-28$, contradicting the assumed bounds $3(n-96)$ for $96\le n\le191$ and $4(n-120)$ for $192\le n\le223$.
+
+For $n\ge144$ write $r=n/48-\lfloor n/48\rfloor$. Then
+\[
+            k(n-24(k+1))=n(n-48)/96+24r(1-r).
+\]
+For $n\ge224$ Lemma~\ref{weights} gives
+\[
+ d> f(n/32)-5n=63n^2/2048-321n/64>n(n-48)/96+6,
+\]
+where the last difference is positive and increasing from $224$ onward. This gives the contradiction for all $n\ge96$. Finally, if every rank-two row has size two, take constant weights $1/2$ and use $v=n/16$ in Lemma~\ref{weights}.
+\end{proof}
+
+\newpage
+\section{A restriction at arbitrary height}
+This final argument places no condition on the exceptional graph. It bounds the number of members comparable with a given member in the top four ranks. Write $\downarrow K$ and $\uparrow K$ for its closed subsets and supersets, respectively, both including $K$.
+
+\begin{theorem}\label{singletons}
+In a strict-majority counterexample, identify equal columns and let $R\ge5$ be any upper bound on the maximum rank of $\G$. Then
+\[
+       |\downarrow K|+|\uparrow K|<m/2+2
+                   \qquad\text{if }\rk(K)\ge R-3 .
+\]
+Every singleton closure has rank at most $R-4$. In particular, at seven nonempty levels the incidence columns in $\F$ contain no strict inclusion chain of three columns.
+\end{theorem}
+
+\begin{proof}
+Put $J_i=\cl(\{i\})$. Each singleton closure exists by the frequency condition. For distinct $i,j$ the identity $q(\{i,j\})=b(\{i,j\})+e_i+e_j$, with $e_i=q_i-m/2\ge0$, gives existence of all pair closures because the empty set avoids every pair.
+
+\medskip
+\noindent\lab{The preliminary rank bound.}
+As in the six-level argument, call $t$ terminal if its column in $\G$ is minimal under inclusion. For each $i$ choose a terminal $t$ whose column is contained in that of $i$. Then $i\in J_t$. The $J_j$ are distinct and $J_t$ is the only singleton closure containing $t$. If $d_i$ singleton closures contain $i$, then $e_i\ge q_i-q_t\ge d_i-1$. Counting the empty set and singleton closures in the avoidance count gives
+\[
+ q(\{i,j\})\ge n+1-d_i-d_j+e_i+e_j\ge n-1.
+\]
+A pair closure $P$ of rank at least $R-1$ would have at most $1+n-|P|$ supersets including itself, since different strict supersets would intersect exactly in $P$. This is impossible as $|P|\ge4$. Thus pair closures have rank at most $R-2$, and every $J_i$ has rank at most $R-3$ by joining it with a point outside it.
+
+\medskip
+\noindent\lab{The relative family.}
+Suppose $K$ violates the displayed bound. Split the closed sets into $A=\uparrow K$ and its complement $B$ in $\G$, with $a=|A|$, $b=|B|$. Write $L=|\downarrow K|-2$ for the number of nonempty proper closed subsets of $K$. Then $a+L\ge m/2$. Each exterior point occurs in $A$, since at least $L+1$ rows in $B$ omit it, including the bottom, and $b-L-1<m/2$.
+
+Remove $K$ from the sets in $A$ by taking differences, then identify equal exterior columns. Write $\mathcal A$ for this relative family, $V$ for its ground and $p=|V|\ge1$. This operation preserves the order and all $a$ rows. Its bottom is empty and its maximum rank is at most three. Write $\cl_A$ for its closure and $\vee_A$ for its join.
+
+For $i\in V$, let $q_A(i)$ count its occurrences and $b_2(i)$ count the rows avoiding it in $\mathcal A$ generated by at most two points, including the bottom. We claim
+\begin{equation}\label{relative}
+                           q_A(i)\ge b_2(i)\qquad (i\in V).
+\end{equation}
+
+\newpage
+\noindent
+Fix one representative per exterior column. For each relative row generated by at most two points, fix a minimum generating set and take the original closure $Z$ of its representatives. The join $K\jp Z$ recovers the original row, so the images $Z$ are distinct and omit every representative absent from that row. They belong to $B$. Indeed the bottom gives $\varnothing$. With one generator, $Z$ has rank at most $R-3$ and $K\jp Z$ has rank at least $R-2$. With two, $Z$ has rank at most $R-2$ and $K\jp Z$ has rank at least $R-1$. Thus $Z$ cannot contain $K$.
+
+All $L$ nonempty proper closed subsets of $K$ also avoid the representative and are distinct from the images just counted, since only the bottom maps inside $K$. Consequently at least $b_2(i)+L$ rows of $B$ omit that representative. Its marginal bound gives
+\[
+          q_A(i)\ge m/2-b+b_2(i)+L=b_2(i)+a+L-m/2\ge b_2(i).
+\]
+
+\medskip
+\noindent\lab{All relative singletons are closed.}
+For a terminal point $i$ in $\mathcal A$, only its own singleton closure contains it among the $p$ distinct relative singleton closures. Including the bottom, $b_2(i)\ge p$. If the singleton closure had relative rank at least two, it would have at most $1+p-|\cl_A(\{i\})|\le p-1$ supersets, contradicting \eqref{relative}. It therefore has rank one and is a singleton since equal columns were identified. Every point lies in some terminal singleton closure, so the claim follows.
+
+\medskip
+\noindent\lab{A one-point version of the count.}
+For $i\in W\in\mathcal A$ count the rows $Z$ generated by at most two points that avoid $i$ and satisfy $i\vee_A Z=W$. By \eqref{relative}, the total count minus the number of positions $(i,W)$ is nonpositive. An undefined join gives no contribution to the count.
+
+At any position with count zero at least two points $j,k$ are needed over $i$ to generate $W$, and two suffice by rank. Thus $W$ has rank three. The closure of $\{j,k\}$ must contain $i$, since otherwise it is an allowed preimage. Hence $j\vee_A k=W$. Every lower cover of $W$ must contain $i$, since otherwise it is a preimage generated by at most two points. Applying \eqref{core} in $\mathcal A$ shows that the intersection of these covers has rank at most one, since $W$ needs two generators. It equals $\{i\}$, so there is at most one zero position for this $W$.
+
+At $(j,W)$ both $\{k\}$ and $i\vee_A k$ are allowed preimages. The second avoids $j$ by minimality over $i$. These two distinct preimages compensate the unique possible deficit at $W$. Thus the total difference is nonnegative. Equality follows, forcing $q_A(i)=b_2(i)$ for every $i$, $a+L=m/2$, and no undefined join among the counted rows.
+
+\medskip
+\noindent\lab{Excluding equality.}
+We have $b=a+2L>a+L$ since $L\ge1$. There are at most $a$ images $Z$. Some $E\in B$ is neither an image nor one of the $L$ nonempty proper closed subsets of $K$. By equality in the marginal count, every such $E$ contains all representatives. Take a maximal $Y\in A$. Its relative row omits a representative since $U\notin\G$. This row cannot be generated by at most two points, since adjoining an omitted point would give an undefined join. But $E\cap Y\in B$ has precisely the representatives of that relative row. It is neither an image nor a subset of $K$, yet it omits a representative. This contradiction proves the bound.
+
+For $K=J_x$ we have $a=q_x\ge m/2$. If $\rk(K)\ge R-3\ge2$ we also have $L\ge1$, impossible. Hence $\rk(J_x)\le R-4$. For $R=6$ this excludes three strictly nested incidence columns, since complementing columns reverses inclusion and inclusion of columns in $\G$ reverses inclusion of their singleton closures.
+\end{proof}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{six} \emph{Pair closures and Frankl's conjecture through six nonempty levels}, companion research draft, 11 December 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

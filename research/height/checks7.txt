@@ -1,0 +1,22 @@
+Admissible four-point intervals: 220
+Missing slots in these intervals: 48
+two-point witness {'h2': 1, 'missing': 1}
+Q4 k0 b0 {'missing': 1, 'proper Q4 k0': 1}
+Q4 k1 b0 {'h2': 2, 'missing': 5, 'proper Q4 k0': 2, 'proper Q4 k1': 1}
+Q4 k2 b0 {'Q4 k2 bad-in-triple 0': 1, 'h2': 4, 'missing': 8, 'proper Q4 k0': 1, 'proper Q4 k1': 2, 'proper Q4 k2': 1}
+Q4 k2 b1 {'Q4 k2 bad-in-triple 1': 3, 'h2': 6, 'missing': 10, 'proper Q4 k0': 1, 'proper Q4 k2': 3}
+Q4 k2 b2 {'Q4 k2 bad-in-triple 2': 2, 'h2': 8, 'missing': 12, 'proper Q4 k1': 1, 'proper Q4 k2': 2, 'proper Q4 k3': 1}
+Q4 k2 b3 {'Q4 k2 bad-in-triple 3': 2, 'h2': 10, 'missing': 14, 'proper Q4 k2': 2, 'proper Q4 k3': 2}
+Q4 k3 b0 {'h2': 6, 'missing': 10, 'proper Q4 k1': 3, 'proper Q4 k3': 1}
+Q5 k0 b0 {'inner size 2 rank 5': 1, 'inner size 2 rank 6': 1, 'lists': 1, 'missing': 4, 'proper Q5 k0': 2, 'remaining h3': 1, 'remaining h4': 1}
+Q5 k1 b0 {'h2': 3, 'inner size 2 rank 5': 1, 'inner size 2 rank 6': 1, 'lists': 1, 'missing': 13, 'proper Q4 k0': 6, 'proper Q5 k1': 2, 'remaining h3': 1, 'remaining h4': 1}
+Q5 k2 b0 {'h2': 6, 'inner size 2 rank 5': 1, 'inner size 2 rank 6': 1, 'lists': 1, 'missing': 20, 'proper Q4 k0': 6, 'proper Q4 k1': 4, 'proper Q5 k2': 2, 'remaining h3': 1, 'remaining h4': 1}
+Q5 k3 b0 {'h2': 9, 'inner size 2 rank 5': 1, 'inner size 2 rank 6': 1, 'lists': 1, 'missing': 25, 'proper Q4 k0': 3, 'proper Q4 k1': 9, 'proper Q5 k3': 2, 'remaining h3': 1, 'remaining h4': 1}
+four-point witness {'lists': 5, 'missing': 25, 'proper Q4 k0': 20, 'remaining h4': 5}
+rank-five core {'inner size 2 rank 5': 1, 'missing': 1, 'remaining h3': 1}
+rank-six core size 2 {'inner size 2 rank 6': 1, 'missing': 1, 'remaining h4': 1}
+rank-six core size 3 {'inner size 3 rank 6': 3, 'missing': 3, 'remaining h3': 3}
+rank-six core size 4 {'inner size 4 rank 6': 6, 'missing': 6, 'remaining h3': 6}
+rank-six core size 5 {'Q4 k2 bad-in-triple 2': 6, 'h2': 21, 'inner size 5 rank 6': 10, 'missing': 40, 'proper Q4 k0': 3, 'proper Q4 k2': 6, 'remaining h3': 10, 'size-five special reserve': 1}
+PASS. Padded local examples checked with both tie orders.
+No frequency hypothesis or unrestricted height-seven claim is tested.

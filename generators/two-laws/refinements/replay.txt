@@ -1,0 +1,7 @@
+Point cases 5950
+Fiber cases 56130
+Certified mean, in ten-thousandths 5034
+Large-degree capacity checks passed
+Point cases 4450
+Fiber cases 640680
+Certified mean, in millionths 500835

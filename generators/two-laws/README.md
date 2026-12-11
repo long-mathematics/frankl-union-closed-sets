@@ -4,6 +4,8 @@
 
 **Research draft, 10 December 2026.** The unrestricted conjecture remains open in this work.
 
+The [11 December refinements](refinements/README.md) extend the regular linear result to all degrees at size nine and provide additional ranges at sizes ten and eleven. The chapter descriptions and chart below refer to the original manuscript.
+
 Let the generators be the nonempty union-irreducible members of a finite union-closed family. Include the empty union and count each distinct union once. A point is abundant if it belongs to at least half of those unions. A linear system is one in which any two distinct generators meet in at most one point.
 
 ## Results

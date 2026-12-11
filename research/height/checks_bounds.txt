@@ -1,0 +1,5 @@
+Section 12 arithmetic passed. Small n from 96 to 223, all 48 rounding residues,
+positive quadratic difference and derivative at 224, and projection constants.
+Section 13 relative count passed in all 641 admissible systems on four points.
+Equality in the summed relative count occurred in 1 of them.
+The absolute lifting and exclusion of equality require the proof in the note.

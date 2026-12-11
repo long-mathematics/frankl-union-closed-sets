@@ -1,0 +1,4 @@
+All five-point intervals containing all pairs and singletons
+{'groups of size 1': 2160, 'groups of size 2': 120, 'intervals': 12625, 'missing at the upper member': 800}
+Rank-three transfer example passed
+Rank-six obstruction: 5 missing pairs and 10 with one lift

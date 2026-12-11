@@ -2,11 +2,11 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open in this work.** The research drafts below give necessary conditions for a counterexample and prove the conjecture for particular classes of generators. The proofs and computational certificates are available for independent review.
+**The unrestricted conjecture remains open in this work.** The research drafts below give necessary conditions for a counterexample and prove the conjecture for families of bounded height and particular classes of generators. The proofs and computational certificates are available for independent review.
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Hexagon submissions](#hexagon-submissions) · [Feedback between frequency, entropy and incidence](#feedback-between-frequency-entropy-and-incidence) · [Frankl-completeness](#frankl-completeness) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Hexagon submissions](#hexagon-submissions) · [Feedback between frequency, entropy and incidence](#feedback-between-frequency-entropy-and-incidence) · [Bounded height](#bounded-height) · [Frankl-completeness](#frankl-completeness) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Hexagon submissions
 
@@ -30,6 +30,12 @@ At cube density **at least one third**, Frankl’s conjecture holds if any two i
 A separate trace argument classifies the sizes of two disjoint members that force an abundant point on their union if every generator partially meeting either also meets the other. The projection and entropy arguments give restrictions for arbitrary families, with explicit examples showing where the proposed proof steps fail. [Two-member classification](research/full-conjecture/paired-members/) · [Projection and tight columns](research/full-conjecture/projection/) · [Coupled unions and entropy](research/full-conjecture/entropy/)
 
 The [deletion and global union transport note](research/full-conjecture/deletion-transport/) develops exact dual prices for collective irreducible deletion and constrained union couplings. A rounding obstruction and an almost-closed layer example (with missing-union probability below $4\cdot10^{-17}$ at 10,000 coordinates, but extensive optimized entropy gain) show why generic rounding and typical sampled closure are insufficient. The leading open targets are a three-tight-coordinate transfer theorem and a theorem converting failed transport into a valid structural reduction. The note also compares quotient, multivariate degree-cap, exact consistency, graph-switching and random-walk approaches.
+
+## Bounded height
+
+**Frankl holds through six nonempty levels**, where height counts the nonempty members of a longest strict inclusion chain, including both endpoints. In a family without the empty member the conclusion is strict majority; the ordinary conclusion follows when the empty member is included. The pair-closure proof transfers missing lifts to surplus lifts. At arbitrary height it also gives a sufficient condition of unit rank growth on complementary closed intervals with two successive strict supersets. [Six-level manuscript and proofs](research/height/frankl-height-six.tex)
+
+At **seven nonempty levels**, Frankl holds when the exceptional-pair graph has maximum degree at most three, after identifying equal incidence columns. A pair is exceptional if its complement is absent from the empty-set-free family. For a possible seven-level counterexample on $n\ge144$ distinct columns, the number of exceptional pairs exceeds $n(n-48)/96$. An independent restriction at arbitrary height bounds the number of closed members comparable to any member in the top four ranks; at seven levels it excludes three strictly nested incidence columns. The unrestricted seven-level case remains open. [Seven-level manuscript](research/height/frankl-height-seven.tex) · [Full statements, limitations and local checks](research/height/README.md)
 
 ## Restrictions on a counterexample
 
@@ -117,11 +123,13 @@ Count each distinct union of generators once, including the empty union. A syste
 | Hypotheses for a linear system | Conclusion in the draft | Proof |
 | --- | --- | --- |
 | Every generator has at most **six points**, or every point belongs to at most **three generators** | Some point is abundant. Sizes and degrees may vary. | [Counting, §§7–8](generators/two-laws/counting/counting.md) |
-| All generators have size $k$ and every point has degree $d$, with **$k\le8$ or $d\le11$** | The mean point frequency is at least $1/2$. The same holds for $(k,d)=(11,12),(12,12),(13,13)$. | [Proof guide and certificates](generators/two-laws/README.md) |
+| All generators have size $k$ and every point has degree $d$, with **$k\le9$ or $d\le11$** | The mean point frequency is at least $1/2$. Additional ranges below. | [Proof guide](generators/two-laws/README.md) · [Exact refinements](generators/two-laws/refinements/README.md) |
 
-![Mean frequency at least half in regular linear systems. The chart identifies the proof chapter for each covered pair of generator size and point degree.](generators/two-laws/ranges.svg)
+The [new integer certificates](generators/two-laws/refinements/README.md) give mean frequency at least $0.5034$ for $k=9$, $2\le d\le31$, and at least $0.500835$ for $k=10$, $12\le d\le27$, or $k=11$, $12\le d\le17$. The earlier isolated cases $(k,d)=(12,12),(13,13)$ remain covered.
 
-At $k=d=9$ the [combined argument](generators/two-laws/prediction/fiber.md) gives a mean above $0.50081$. The [chart](generators/two-laws/plot_ranges.py) shows one proof per covered pair. Gray cells lie outside these general ranges. They do not identify counterexamples.
+![Earlier two-law manuscript coverage by proof chapter; the December 11 refinements are not plotted.](generators/two-laws/ranges.svg)
+
+The [chart](generators/two-laws/plot_ranges.py) records the earlier manuscript's proof chapters. Gray cells are not counterexamples and may now be covered by the refinements.
 
 ### Individual point frequencies
 
@@ -171,6 +179,7 @@ Run from the repository root with Bash, Python 3.10 or later and GCC supporting 
 
 ```bash
 bash generators/check.sh
+bash research/height/check.sh
 python3 generators/completeness/verify.py --all-pairs
 bash entropy/check.sh
 bash sparse/check.sh
@@ -186,7 +195,7 @@ The [rank and entropy replay](entropy/finite/rank-entropy/README.md#reproduction
 
 The [feedback replay](research/feedback/README.md) checks 96 degree-cap certificates, 62 rank certificates, 394 scalar cases, the compressed-star exclusions and the additional exact feedback examples. It uses the Python standard library and `g++`, and includes a separate dependency guide for the earlier 151-set and fourteen-point inputs.
 
-The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The [fourteen-point replay](entropy/finite/fourteen/README.md) documents the upstream certificates, the exact checks and a smaller certificate for the four-point avoidance lemma on fourteen points.
+The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt), both charts and the [new integer certificates](generators/two-laws/refinements/replay.txt). The [bounded-height replay](research/height/README.md) compares four local diagnostic scripts with their archived output. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The [fourteen-point replay](entropy/finite/fourteen/README.md) documents the upstream certificates, the exact checks and a smaller certificate for the four-point avoidance lemma on fourteen points.
 
 ## Further results and methods
 
