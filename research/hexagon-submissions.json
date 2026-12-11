@@ -7,14 +7,25 @@
   "works": [
     {
       "title": "A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture",
-      "version": "2612.01184v1",
-      "url": "https://hexagonmath.org/2612.01184v1",
-      "received_at_utc": "2026-12-11 01:10:43",
-      "source_tree_sha256": "3f5961c6191c40863c3b25640760ff3067285e7c3a884b75469b4bafc5c025c3",
-      "tex_sha256": "b56756c489a96672bc6223c8c78e7852e0286f39ee56020ed6bd11f226226cc9",
+      "version": "2612.01184v2",
+      "url": "https://hexagonmath.org/2612.01184v2",
+      "received_at_utc": "2026-12-11 02:44:29",
+      "source_tree_sha256": "a7b7b9a3cf26734e66c5cc8b3b22cc3e4695fb9d2559a35d99c1b5b860978ec5",
+      "tex_sha256": "525af46c145a7a94dec3385cdbb25cb4465cbad9ace7cc237b13ca4452a1a565",
       "source": "entropy/finite/universal-frontier/universal151/frankl151.tex",
       "manuscript": "entropy/finite/universal-frontier/universal151/frankl151.pdf",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/167c59ee8097e7a718e96c7d6b34a3449b2b3345/entropy/finite/universal-frontier/universal151"
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/c83e95cd1feb9180137fe3d96cc67a2f0e1482e0/entropy/finite/universal-frontier/universal151",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/c83e95cd1feb9180137fe3d96cc67a2f0e1482e0/entropy/finite/universal-frontier/universal151/certificates",
+      "previous_versions": [
+        {
+          "version": "2612.01184v1",
+          "url": "https://hexagonmath.org/2612.01184v1",
+          "received_at_utc": "2026-12-11 01:10:43",
+          "source_tree_sha256": "3f5961c6191c40863c3b25640760ff3067285e7c3a884b75469b4bafc5c025c3",
+          "tex_sha256": "b56756c489a96672bc6223c8c78e7852e0286f39ee56020ed6bd11f226226cc9",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/167c59ee8097e7a718e96c7d6b34a3449b2b3345/entropy/finite/universal-frontier/universal151"
+        }
+      ]
     },
     {
       "title": "Frankl's conjecture at cube density 17/48",

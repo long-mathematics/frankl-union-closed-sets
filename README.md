@@ -10,11 +10,11 @@ Let $m$ count distinct sets, including the empty set if present, and let $p$ be 
 
 ## Hexagon submissions
 
-Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. The repository version of the 151-set manuscript includes the exact certificates added after the linked Hexagon v1 submission. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
+Christopher D. Long submitted these four preprints under CC BY 4.0. Each submission declares primarily AI-generated text and full human understanding. Version 2 of the 151-set manuscript includes exact certificates for the computational exclusions and links to both offline replays. [Version identifiers, source hashes and submission receipts](research/hexagon-submissions.json)
 
 | Manuscript | Repository copy | Hexagon version | Verification |
 | --- | --- | --- | --- |
-| A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture | [PDF](entropy/finite/universal-frontier/universal151/frankl151.pdf) · [TeX](entropy/finite/universal-frontier/universal151/frankl151.tex) | [2612.01184v1](https://hexagonmath.org/2612.01184v1) | [Exact certificates and replay](entropy/finite/universal-frontier/universal151/certificates/README.md) |
+| A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture | [PDF](entropy/finite/universal-frontier/universal151/frankl151.pdf) · [TeX](entropy/finite/universal-frontier/universal151/frankl151.tex) | [2612.01184v2](https://hexagonmath.org/2612.01184v2) | [Exact certificates and replay](entropy/finite/universal-frontier/universal151/certificates/README.md) |
 | Frankl's conjecture at cube density 17/48 | [PDF](density/frankl_density.pdf) · [TeX](density/frankl_density.tex) | [2612.01185v1](https://hexagonmath.org/2612.01185v1) | [Audit and sources](density/publication-audit.md) |
 | Frankl-completeness of linear set systems | [PDF](generators/completeness/linear-frankl-completeness.pdf) · [TeX](generators/completeness/linear-frankl-completeness.tex) | [2612.01186v1](https://hexagonmath.org/2612.01186v1) | [Audit and sources](generators/completeness/publication-audit.md) |
 | Small members of union-closed families on fifteen points | [PDF](entropy/finite/rank-entropy/small-members.pdf) · [TeX](entropy/finite/rank-entropy/small-members.tex) | [2612.01187v1](https://hexagonmath.org/2612.01187v1) | [Audit and sources](entropy/finite/rank-entropy/publication-audit.md) |

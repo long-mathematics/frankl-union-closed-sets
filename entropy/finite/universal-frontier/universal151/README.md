@@ -2,7 +2,7 @@
 
 **Computer-assisted theorem with exact certificates.** Every finite union-closed family with nonempty union and at most 150 distinct members has an element belonging to at least half its members. The ground set is unrestricted. The two offline replays verify the fourteen-point ground-size input and all computational exclusions for the universal bound. The stronger bound of 155 members on fifteen points has a separate proof. [Exact certificates and replay guide](certificates/README.md) · [Fourteen-point assumptions](../../fourteen/audit/README.md) · [Fifteen-point result](../../fifteen/size153/README.md)
 
-[Manuscript (PDF)](frankl151.pdf) · [pdfLaTeX source](frankl151.tex) · [Original numerical replay log](publication-replay.txt) · [Audit and references](publication-audit.md)
+[Hexagon v2](https://hexagonmath.org/2612.01184v2) · [Manuscript (PDF)](frankl151.pdf) · [pdfLaTeX source](frankl151.tex) · [Original numerical replay log](publication-replay.txt) · [Audit and references](publication-audit.md)
 
 ## Why 149 is the decisive size
 
