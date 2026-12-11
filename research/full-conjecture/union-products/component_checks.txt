@@ -1,0 +1,5 @@
+points total common score two_triples other
+3 1 1 0 0 0
+4 16 15 1 0 0
+5 4945 1511 3434 0 0
+6 271993251 1418456 270574785 10 0

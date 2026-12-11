@@ -10,6 +10,8 @@ The unrestricted conjecture remains open in this work. The arguments use differe
 
 ## Generators
 
+The [component restriction](union-products/components.md) forces the generators missing any chosen point of a counterexample to have a connected component spanning at least seven points. It applies to all ground sizes. The [union product inequality](union-products/) gives a separate test on the multiplicities of projected rows using entropy weights on up to five erased points. The ten-point example there shows why a general proof needs a change to the rule for choosing the weights.
+
 The [five-additional-generator theorem](five/) locates an abundant point on the designated triples if at least one triple is present. With three or more triples the same proof allows any number of further generators whose traces on the designated support are unions of five fixed masks. Comparing disjoint components gives restrictions that apply without a bound on generator count.
 
 The [three-additional-generator theorem](generators/) checks all seven types in the earlier triple-system classification. It uses an integer enumeration of 25,217,621 choices of three distinct nonempty trace masks, together with a separate argument for the sole exceptional pattern. Its rectangular extension allows arbitrarily many additional generators under a condition on how they meet a grid.

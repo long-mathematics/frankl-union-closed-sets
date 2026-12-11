@@ -1,0 +1,3 @@
+Fixed frequency order, four points, strict failure
+Conditional frequency order, ten points, strict failure
+Condition on the flags first, ten points, strict pass

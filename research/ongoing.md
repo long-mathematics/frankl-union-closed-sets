@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Splitting the family at a point
+
+In any strict counterexample, for **each** point $x$ the generators avoiding $x$ must have a connected component spanning at least **seven points**, where generators are joined when they intersect. The [proof](full-conjecture/union-products/components.md) allows arbitrary structure among the sets containing $x$. It applies to any restriction to a subground that keeps at least half the members after including the empty member. The [six-point check](full-conjecture/union-products/component_checks.txt) classifies 271,993,251 local systems. The ten exceptional cases split into two disjoint triples.
+
+A [second result](full-conjecture/union-products/) bounds the number of distinct unions formed by choosing one set from each of two union-closed families. It covers all pairs on up to five points and compatible Cartesian products in arbitrary dimension. It gives a numerical test on projection counts. The [integer replay](full-conjecture/union-products/checks.txt) passed 42,739,482,736 comparisons. The proposed rule for choosing the weights [fails on ten points](full-conjecture/union-products/#3-two-limitations-of-the-rule). That example has abundant points. Both proofs need independent review.
+
 ## 11 December 2026 — Sharper height bounds
 
 The [new height proof](full-conjecture/entropy-cubes/adaptive.md) lowers the upper bound at height seven from $2^{3164}$ to **fewer than $2^{360}$ nonempty members**. The argument varies the frequency threshold after each step down a chain. In the last two steps, two distinct omission patterns can overlap on at most one row. The [rational checks](full-conjecture/entropy-cubes/adaptive_checks.txt) verify the numerical constants and test the entropy calculation on small families. Height seven remains open.

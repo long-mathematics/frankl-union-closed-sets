@@ -1,0 +1,6 @@
+Nonempty union-closed systems 2771103
+First-factor representatives 29327
+Pair checks 42739482736
+Refinements 82441
+Zero residual vectors 82441
+PASS
