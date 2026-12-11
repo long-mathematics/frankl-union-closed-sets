@@ -1,0 +1,7 @@
+All dyadic average-rank identities and equality tests passed through dimension 11.
+All 24 relabellings at density 5/16 give symmetrized u=(2,2,2,2), b=(1,1,1,1); flux requires 12 <= 10.
+Construction arithmetic at n=1000, density 5/16: at least 968 strict signs and shadow density > 0.4999995.
+n=14 m=4096 beta=1/4, separating, nonempty classes=14, strict signs=6, shadow=7293/16384
+n=14 m=5120 beta=5/16, separating, nonempty classes=14, strict signs=6, shadow=7293/16384
+n=18 m=65536 beta=1/4, separating, nonempty classes=18, strict signs=8, shadow=123252/262144
+n=18 m=81920 beta=5/16, separating, nonempty classes=18, strict signs=8, shadow=123252/262144

@@ -1,0 +1,12 @@
+Checked rational violations of the two-section scalar test approaching m=7/24 from above.
+n, consecutive member counts at or just below floor(2^n/3) excluded IF the B-corrected inequality holds:
+5 3
+6 4
+10 8
+15 9
+20 16
+25 22
+30 20
+40 36
+60 51
+100 75

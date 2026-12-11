@@ -1,0 +1,20 @@
+n=4 all union-closed subfamilies including empty family=4960
+m,unrestricted,full-ground,full-ground-and-all-classes
+4,8,8,8
+5,8,8,7
+6,8,8,7
+7,8,8,6
+8,8,8,5
+example half-shadow, all directions, strict signs 0, members: 0 6 9 15
+n=5 all union-closed subfamilies including empty family=2771104
+m,unrestricted,full-ground,full-ground-and-all-classes
+8,16,16,14
+9,16,16,14
+10,16,16,16
+11,16,16,15
+12,16,16,14
+13,16,16,15
+14,16,16,14
+15,16,16,13
+16,16,16,12
+example half-shadow, all directions, strict signs 0, members: 0 3 12 15 20 23 24 27 28 31

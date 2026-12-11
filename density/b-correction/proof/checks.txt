@@ -1,0 +1,6 @@
+Five bits, invariant under flipping 0,1,2, size <=16: 39203
+Strict intermediate imbalance 0<b<k: 32744
+Equality overall: 17; equality with 0<b<k: 0
+Dyadic equality criterion verified through denominator 2048.
+Lex single-row increments verified through dimension 10.
+Three-bit quotient sets and extra-vector collections with full XOR: 2608

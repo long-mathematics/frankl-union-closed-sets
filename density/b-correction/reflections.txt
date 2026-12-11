@@ -1,0 +1,6 @@
+n=3, directly checked 256 sets in every direction
+n=4, directly checked 65536 sets in every direction
+n=6, directly checked 256 sets in every direction
+n=7, directly checked 256 sets in every direction
+n=8, directly checked 256 sets in every direction
+Verified reflected-profile bound on all 289 admissible size/imbalance pairs in dimension six.
