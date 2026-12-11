@@ -6,7 +6,7 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Hexagon submissions](#hexagon-submissions) · [Feedback between frequency, entropy and incidence](#feedback-between-frequency-entropy-and-incidence) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Hexagon submissions](#hexagon-submissions) · [Feedback between frequency, entropy and incidence](#feedback-between-frequency-entropy-and-incidence) · [Frankl-completeness](#frankl-completeness) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Hexagon submissions
 
@@ -35,7 +35,7 @@ A separate trace argument classifies the sizes of two disjoint members that forc
 | --- | --- | --- |
 | How many sets? | **At least 151**, using the fourteen-element theorem and exact computational certificates | [Exact 151-set and fourteen-point replays](entropy/finite/universal-frontier/universal151/certificates/README.md) · [Fourteen-point proof replay](entropy/finite/fourteen/README.md) |
 | How many distinct elements? | **At least 15** after identifying points that always occur together. With 151–154 sets, **at least 16** are needed. | [Fourteen-point proof and replay](entropy/finite/fourteen/README.md) · [The size bound on fifteen points](entropy/finite/fifteen/size153/README.md) |
-| What frequency is guaranteed? | **$p>0.49$ through 161 sets** and **$p>0.48$ through 172 sets**. Larger ranges include $p>0.450$ through $e^{15}$, $p>0.403$ through $e^{90}$, $p>0.400$ through $e^{109}$ and $p>0.390$ through $10^{100}$ | [Exact degree-cap induction](research/feedback/README.md) · [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
+| What frequency is guaranteed? | **$p>0.49$ through 161 sets** and **$p>0.48$ through 172 sets**. Larger ranges include $p>0.450$ through $e^{15}$, $p>0.403$ through $e^{90}$, $p>0.400$ through $10^{47}$ (indeed $e^{109}$) and $p>0.390$ through $10^{100}$ | [Exact degree-cap induction](research/feedback/README.md) · [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
 | How sparse can the family be? | $`m>5.26931742202774\ldots\,n`$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
 | How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Sharpness of the final scalar inequality](density/scalar-sharpness.md) |
 | What happens on fifteen elements? | A separating counterexample has at least **27** members of sizes 3–5 and **39** of sizes 3–6. With the fourteen-element theorem the bounds are **33** and **59**, respectively. | [Principal-filter inequalities and 62 exact certificates](research/feedback/ranks/README.md) · [Fifteen-point results and open cases](entropy/finite/fifteen/README.md) · [Earlier rank and entropy manuscript](entropy/finite/rank-entropy/README.md) |
@@ -58,6 +58,8 @@ $$
 N\le e^{106}\implies m\ge6n+2,\qquad
 9\le\ln N\le40\implies m\ge7n+2.
 $$
+
+In a counterexample minimizing first $m$ and then $n$, let $r_i$ count full-family pairs differing only at coordinate $i$ and $s_i$ count such pairs in the residual family. The [five-pair theorem](entropy/deletion/frankl_general.md#3-five-pairs-in-each-direction) gives $r_i\ge5$ and $s_i\ge\lfloor r_i/2\rfloor\ge2$ in every direction.
 
 The [directional argument](entropy/deletion/edge_entropy.md) gives $\liminf m/n>12.295$ for sequences of separating counterexamples with $n\to\infty$ **provided** each direction has at least five pairs differing only at that coordinate, including two pairs among the remaining sets. [Section 3 of the deletion paper](entropy/deletion/frankl_general.pdf) establishes these conditions at a lexicographic minimum. The asymptotic result supplies no finite cutoff.
 
@@ -141,9 +143,23 @@ The [chart](generators/plot_bounds.py) converts the degree-three mean bounds int
 
 The [incidence matrix bound](generators/two-laws/spectral.md) and [entropy comparison](generators/two-laws/prediction/proof.md) allow overlapping generators. The [first layers of the generator cube](generators/two-laws/layers.md) give a mean of at least half for uniform, regular systems with constant pairwise intersection size.
 
-A [weighted criterion for Frankl-completeness](generators/two-laws/core.md) can certify an abundant point on the support of a subfamily in **every** union-closed extension. The [independent sampling obstruction](generators/two-laws/obstruction.md) shows why support and point-frequency caps alone can give too weak an entropy upper bound, even for the family generated by all triples.
+The [independent sampling obstruction](generators/two-laws/obstruction.md) shows why support and point-frequency caps alone can give too weak an entropy upper bound, even for the family generated by all triples.
 
-The standalone Frankl-completeness draft gives a necessary and sufficient condition for linear systems, testable by a polynomial-size linear program. For linear $k$-uniform, $d$-regular systems with $k\ge2$, the exact threshold is $d\ge\lceil(2^{k-1}-1)/(k-1)\rceil$. An average degree of $(2^{k-1}-1)/(k-1)$ suffices without regularity. On at most $n\ge3$ points, the maximum size of a non-Frankl-complete linear triple system is $\lfloor4n/9\rfloor$. The separate triple-systems paper treats arbitrary intersections. [Manuscript](generators/completeness/linear-frankl-completeness.pdf) · [Examples and verifier](generators/completeness/README.md)
+## Frankl-completeness
+
+Frankl-completeness (FC) requires an abundant point on the original support in **every** union-closed extension, not just in the family of distinct unions. The [local recognition theorem](generators/completeness/README.md) characterizes FC for linear systems by point weights and petal capacities; its linear program has size $O(\sum_e |e|^3)$.
+
+For linear $k$-uniform, $d$-regular systems with $k\ge2$, the exact threshold is
+
+$
+d\ge\left\lceil\frac{2^{k-1}-1}{k-1}\right\rceil.
+$
+
+Average point degree at least $(2^{k-1}-1)/(k-1)$ suffices without regularity. The fractional criterion allows arbitrary intersections. For linear triples, non-FC systems are precisely disjoint unions of intersection-graph paths of at most four triples each, giving the sharp extremal count $\lfloor4n/9\rfloor$ on at most $n\ge3$ points.
+
+The distinction between the two questions is strict: the five vertex stars of $K_5$ have every point in 19 of 27 distinct unions, but an explicit extension with 7,371 members has every original point in only 3,663. The extension has abundant new points and is not a counterexample to Frankl.
+
+[Linear recognition manuscript](generators/completeness/linear-frankl-completeness.pdf) · [Theorems, examples and verifier](generators/completeness/README.md) · [Triple systems with arbitrary intersections and sharp marked frequencies](entropy/finite/fifteen/triples/README.md) · [Earlier weighted sufficient criterion](generators/two-laws/core.md)
 
 ## Reproduce the checks
 
