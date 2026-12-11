@@ -1,14 +1,14 @@
 # Boolean cube density, determinants and union roots
 
-The [density manuscript](frankl_density.pdf) gives a proof draft of Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
+The [density manuscript](frankl_density.pdf) proves Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
 
 ```math
 |\mathcal F|\ge \frac{17}{48}\,2^n.
 ```
 
-The argument controls the odd Fourier levels by rounding the even part of a Boolean function to a quadratic polynomial. It applies antipodal isoperimetry to both the intersection and the union of a set with its antipode. The two external inputs are [Karpas, Theorem 1.3](https://arxiv.org/abs/1708.01434) and [Ellis and Leader, Theorem 2](https://arxiv.org/abs/1609.04270). The final inequality follows by recursion on a continuous triangle. No enumeration is needed for this proof.
+The argument controls the odd Fourier levels by rounding the even part of a Boolean function to a quadratic polynomial. It applies antipodal isoperimetry to both the intersection and the union of a set with its antipode. The two external inputs to the proof are [Karpas, Theorem 1.3](https://arxiv.org/abs/1708.01434) and [Ellis and Leader, Theorem 2](https://arxiv.org/abs/1609.04270). The final inequality follows by recursion on a continuous triangle. No enumeration is needed for this proof.
 
-The [source](frankl_density.tex) and the [alternate proof at density 91/256](alternate/proof91.pdf) ([source](alternate/proof91.tex)) are available for independent review. The alternate proof uses a finite interpolation table. For related work see the [December 2026 dense-family argument and review](https://www.gokhanmergen.com/agentic-information-theory/problems/union-closed-sets-conjecture.html).
+The [source](frankl_density.tex) and the [alternate proof at density 91/256](alternate/proof91.pdf) ([source](alternate/proof91.tex)) are available for independent review. The alternate proof uses a finite interpolation table. The Agentic Information Theory project reports the earlier threshold $1/2-1/200000$ using Karpas’s shadow bound. Its December 6 review identifies a gap in a separate claim that would avoid Karpas’s bound. [December 5 argument](https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-05-gemini-4-neon-explicit-dense-frankl.md) · [December 6 review](https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-06-claude-opus-5-5-referee-dense-frankl.md)
 
 The final scalar comparison is sharp at $17/48$. An explicit sequence of dyadic pairs approaches the threshold from below and violates the required scalar inequality at every step. Whether union-closed families realize those pairs remains open. [Derivation](scalar-sharpness.md)
 
@@ -43,4 +43,4 @@ python3 frankl_determinant_check.py --cyclic | diff -u determinants.txt -
 * [Five-bit enumeration](check_boolean_5.cpp) checks all 1,610,324,760 functions in the mean range of Theorem 2 up to negating the output. The [counts](boolean_5.csv) use 16 times the sum of influence and absolute singleton coefficients. All 720 equality cases have vanishing singleton coefficients.
 * [The determinant checker](frankl_determinant_check.py) enumerates families up to relabeling through five points, then families invariant under a fixed cycle on six, seven and eight points. The [census](determinants.txt) records zero failures of the proposed weighted inequality in those classes. Omitting `--cyclic` runs only the first seven output lines.
 
-To rebuild the two manuscripts with Tectonic, run `tectonic frankl_density.tex` and `(cd alternate && tectonic proof91.tex)`.
+To reproduce the submission PDF, run `pdflatex -halt-on-error frankl_density.tex` twice. The alternate manuscript builds with `(cd alternate && tectonic proof91.tex)`.

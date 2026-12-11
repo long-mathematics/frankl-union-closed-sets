@@ -1,37 +1,48 @@
 \documentclass[11pt]{article}
-\usepackage[letterpaper,top=.96in,bottom=.94in,left=1.10in,right=1.10in,headheight=14pt]{geometry}
-\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,fancyhdr,hyperref}
-\definecolor{ink}{HTML}{173752}
-\definecolor{teal}{HTML}{09685E}
-\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,pdftitle={Frankl's conjecture at density 17/48}}
-\pagestyle{fancy}\fancyhf{}
-\fancyhead[L]{\footnotesize\sffamily\color{ink}UNION-CLOSED FAMILIES}
-\fancyhead[R]{\footnotesize\sffamily\color{ink}RESEARCH DRAFT \quad 10 DECEMBER 2026}
-\fancyfoot[C]{\small\color{ink}\thepage}
+\usepackage[T1]{fontenc}
+\usepackage[letterpaper,left=1.06in,right=1.06in,top=.91in,bottom=.97in]{geometry}
+\usepackage{mathpazo,amsmath,amssymb,amsthm,microtype,xcolor,hyperref}
+\definecolor{link}{HTML}{174F69}
+\hypersetup{colorlinks=true,urlcolor=link,linkcolor=link,citecolor=link,
+ pdftitle={Frankl's conjecture at cube density 17/48},pdfauthor={Christopher D. Long}}
 \newcommand{\E}{\mathbb E}
 \newcommand{\F}{\mathcal F}
 \newcommand{\cH}{\mathcal H}
 \newcommand{\ff}{\widehat f}
-\newcommand{\sect}[1]{\subsection*{\color{teal}#1}}
 \newtheorem{thm}{Theorem}
-\newtheorem{lem}[thm]{Lemma}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{1em}
+\setlength{\parskip}{2pt}
 \raggedbottom
+\title{Frankl's conjecture at cube density $17/48$}
+\author{Christopher D. Long}
+\date{December 10, 2026}
 \begin{document}
-\noindent{\LARGE\bfseries\color{ink} Frankl's conjecture at density 17/48}\par
-\smallskip
-\noindent{\large Antipodal sets, quadratic rounding and parity}\par
-\medskip
-\noindent\textbf{Status.} Proof draft for independent review. The argument gives an explicit density threshold. It leaves the unrestricted conjecture open.
+\maketitle
+\begin{abstract}
+We prove that a union-closed family occupying at least $17/48$ of the
+Boolean cube on its union has an element in at least half its members.
+The proof combines Karpas's bound on the external upper shadow with a
+Boolean influence inequality. We bound the odd Fourier mass by rounding
+the even part to a quadratic polynomial, then apply the antipodal
+edge-isoperimetric theorem of Ellis and Leader to two families.
+The constant $17/48$ is sharp for the final comparison of boundary profiles.
+\end{abstract}
 
+A family $\F$ is union-closed if $A\cup B\in\F$ whenever $A,B\in\F$.
+Its cube density is $|\F|/2^n$, where $n$ is the size of its union. Write $[n]=\{1,\dots,n\}$.
 \begin{thm}\label{main}
 Let $\F$ be a finite union-closed family with nonempty union $[n]$. If
 $|\F|\ge (17/48)2^n$, some element belongs to at least half the members.
 \end{thm}
-Karpas proved a density threshold of $1/2-c$ for an absolute $c>0$ \cite{K}. The argument below uses his cover bound and a separate sharp isoperimetric theorem of Ellis and Leader \cite{EL}. The key is to apply the latter twice, to the intersection and union of a set with its antipode. We then use the parity of an integer-valued quadratic to show that the odd levels cannot carry too much Fourier mass.
+Balla, Bollob\'as and Eccles proved the conclusion at cube density $2/3$ \cite{BBE}.
+Eccles lowered the threshold to $2/3-1/104$ \cite{E}. Karpas obtained
+$1/2-c$ for an unspecified absolute $c>0$ \cite[Theorem 1.4]{K}.
+Two recent working notes give explicit thresholds of $127/256$
+\cite{Asaka} and $1/2-1/200000$ \cite[Claim 4(a)]{AIT}.
+Gendler extended the half-density theorem to product measures \cite{Gendler}.
+Our proof uses Karpas's external-shadow bound and a Boolean inequality
+that applies to arbitrary subsets of the cube.
 
-\sect{1. A Boolean inequality}
+\section{A Boolean inequality}
 Use the uniform measure on $\{-1,1\}^n$. For $f$ with values in $\{-1,1\}$ let $\ff(S)=\E[f(x)\prod_{i\in S}x_i]$ and let
 \[
  I(f)=\sum_i\Pr(f(x)\ne f(x^{\oplus i}))=\sum_S |S|\ff(S)^2,\qquad
@@ -41,12 +52,12 @@ Here $x^{\oplus i}$ reverses bit $i$. For a set $A$, we use $I(A)=I(2\mathbf1_A-
 \begin{thm}\label{bool}
 If $0<|\E f|\le 7/24$ and $I(f)+B\le2$, then $I(f)=2$ and $B=0$.
 \end{thm}
-\noindent\textit{Proof of Theorem 2, first part.}
+\noindent\textit{Proof of Theorem~\ref{bool}.}
 Negating $f$ if necessary, take $\E f=-m$ with $0<m\le7/24$. Write $a_i=|\ff(\{i\})|$. Parseval and the hypothesis give
 \begin{equation}\label{tail}
  \sum_{|S|\ge3}(|S|-2)\ff(S)^2+\sum_i a_i(1-a_i)\le2m^2.
 \end{equation}
-Each $a_i\le1-m$ by conditioning on bit $i$, hence $mB\le 2m^2$ and $B\le2m\le7/12$. As $B(1-B)\le 2m^2\le 2(7/24)^2$, we have $B<1/2$ (the interval $[1/2,7/12]$ is excluded). Consequently
+Each $a_i\le1-m$ by conditioning on bit $i$, hence $mB\le 2m^2$ and $B\le2m\le7/12$. As $B(1-B)\le 2m^2\le 2(7/24)^2$, we have $B<1/2$ because on $[1/2,7/12]$ the left side is at least $35/144>2(7/24)^2$. Consequently
 \begin{equation}\label{nu}
  \nu:=\Pr(f(x)\ne f(-x))=\sum_{|S|\ \mathrm{odd}}\ff(S)^2\le2m^2.
 \end{equation}
@@ -56,14 +67,13 @@ Put $A=\{f=1\}$ and $-A=\{-x:x\in A\}$. Both $C=A\cap(-A)$ and $D=A\cup(-A)$ are
 \[
  c=\frac{1-m-\nu}{2},\qquad d=\frac{1-m+\nu}{2}.
 \]
-Thus $0\le c\le d\le1/2$. Edge boundary is submodular, as is seen on each edge separately. Hence
+Since $\nu\le2m^2\le m$, we have $0\le c\le d\le1/2$. Edge boundary is submodular, as is seen on each edge separately. Hence
 \begin{equation}\label{sub}
  2I(f)= I(A)+I(-A)\ \ge\ I(C)+I(D).
 \end{equation}
 We will show that the right side is at least $4$, forcing $I(f)=2$ and $B=0$.
 
-\newpage
-\sect{2. Rounding the even part}
+\section{Rounding the even part}
 The next two sections prove the strengthened estimate
 \begin{equation}\label{improved}
                           \nu\le1/8 .
@@ -102,14 +112,13 @@ by the pointwise inequality $(k\pm1/4)^2\ge1/16+|k|/2$ for integers $k$. If $L\n
                          W+R\ge\tau(1-\tau).
 \end{equation}
 
-For the original $G$ we also claim $D\ge1/4-\nu$. If $Q$ is integer-valued, its polynomial in the bits $z_i$ has integer coefficients by Boolean inversion. Thus the probability that $Q$ is even is zero or at least $1/4$, since $1+Q$ modulo two has degree at most two. For a nonzero binary polynomial, fix all bits outside a monomial of maximal degree. Its coefficient stays nonzero, so some assignment of the remaining bits gives one. Here $\Pr(G\text{ even})=\nu\in(1/8,1/4)$, which proves the claim in this case.
-\newpage
+For the original $G$ we also claim $D\ge1/4-\nu$. If $Q$ is integer-valued, its polynomial in the bits $z_i$ has integer coefficients by Boolean inversion. Thus the probability that $Q$ is even is zero or at least $1/4$, since $1+Q$ modulo two has degree at most two. For a nonzero binary polynomial, fix all bits outside a monomial of maximal degree. Its coefficient stays nonzero, so some assignment of the remaining bits gives one. Here $\Pr(G\text{ even})=\nu\in(1/8,1/4)$, so its distance from any such probability is at least $1/4-\nu$. A parity mismatch costs at least one unit of squared error.
 Strict half-integers on at least half the cube cost at least $1/8$. For odd constant the integer polynomial $Q_0$ still has degree at most two modulo two in the $z_i$, since terms of degree $k\ge3$ from $\chi_L/4$ are multiples of $2^{k-2}$. Hence $D\ge1/16+(1/4-\nu)/2\ge1/4-\nu$. Together with \eqref{R} this yields
 \begin{equation}\label{lower}
  W\ge1/4-2(7/24)^2-(1/24)^2+R=5/64+R .
 \end{equation}
 
-\sect{3. Controlling all fourth-degree terms together}
+\section{Controlling all fourth-degree terms together}
 Write $y_e=8\epsilon_e\in[0,1]$, $H=\sum_e y_e^2=64W$, and $w(y)=y/(2-y)$. We have $R>0$ by \eqref{var} and \eqref{lower}. Put
 \[
  p=\frac{W}{R}\ge1+\frac{5}{64R}\ge\frac{58}{13},\qquad
@@ -125,12 +134,11 @@ We use $w(y)\le y$ and $9w(y)\le1+8y^2$, the latter by $(1-y)(1-2y)^2\ge0$ after
 \[
  v_S\le\frac{2}{9(k-2)}\left(\binom{k}{2}+8H\right)\le\lambda .
 \]
-For $k\ge10$, Cauchy--Schwarz gives $v_S\le2\sqrt{\binom{k}{2}H}/(k-2)\le\sqrt{45H}/4\le\lambda$. The last comparisons follow by substituting $H\le13p/9$ and checking $p=58/13$, since the upper bounds divided by $p$ are nonincreasing. In the closest comparison, $\sqrt{290}/4<277/65$.
+For $k\ge10$, Cauchy--Schwarz gives $v_S\le2\sqrt{\binom{k}{2}H}/(k-2)\le\sqrt{45H}/4\le\lambda$. The factor $\sqrt{\binom{k}{2}}/(k-2)$ decreases for $k\ge 4$. The last comparisons follow by substituting $H\le13p/9$ and checking $p=58/13$, since the upper bounds divided by $p$ are nonincreasing. In the closest comparison, $\sqrt{290}/4<277/65$.
 
 Two distinct exceptional four-sets must share a triple. If they meet in at most two points, they share at most one pair, so their $v$-sum is at most $(12+8(H+1))/9<2\lambda$. A collection of four-sets pairwise meeting in triples either shares a common triple or is contained in a five-set. Indeed, fix two members $T\cup\{i\},T\cup\{j\}$ with common triple $T$. Any member missing a point of $T$ must contain both $i,j$ and two points of $T$. Its presence forces every member containing $T$ to be one of the first two.
 
 For five members with a common triple, the $v$-sum is at most $(30+8(H+12))/9$, counting the three common pairs four extra times. For all five four-subsets of a five-set it is at most $(30+24H)/9$, since each pair occurs three times. Both bounds are below $5\lambda$, again by $H\le13p/9$ and $p\ge58/13$. This proves the assertion.
-\newpage
 \noindent\textbf{Bounding the four possible exceptions.}
 For each four-set $S$ let $x=|\ff(S)|$. Subtract from $G$ the indicator that all four bits of $S$ agree, multiplied by the sign of $\ff(S)$ (take sign $+1$ at zero). The indicator has coefficient $1/8$ at each even subset of $S$ and zero elsewhere. The new function $G'$ is even and integral. Its corresponding parameters are
 \[
@@ -147,14 +155,14 @@ Write $s=(32R-1)p+16/9+1/5$. For an exception,
 \[
              0<b_S(v_S-\lambda)\le x^2(s-8x)\le s^3/432
 \]
-if $x>0$, by maximizing at $x=s/12$. Zero coefficients have no effect. If $R\le19/1000$, then $s<0$ by $p\ge1+5/(64R)$, so no positive contribution is possible. Otherwise $s\le(32R_*-1)(58/13)+16/9+1/5=48/65<739/1000$. We obtain from \eqref{weighted}
+if $x>0$, by maximizing at $x=s/12$. Zero coefficients have no effect. Because $32R-1<0$, we have $s\le h(R):=(32R-1)(1+5/(64R))+16/9+1/5$. The derivative $h'(R)=32+5/(64R^2)$ is positive. If $R\le19/1000$, then $s\le h(19/1000)<0$, so no positive contribution is possible. Otherwise $s\le(32R_*-1)(58/13)+16/9+1/5=48/65<739/1000$. We obtain from \eqref{weighted}
 \[
  \frac R5\le\sum_S b_S(v_S-\lambda)
  \le\frac4{432}(739/1000)^3 <\frac{19}{5000}<\frac R5.
 \]
 This contradiction proves \eqref{improved}.
 
-\sect{4. The boundary estimate}
+\section{The boundary estimate}
 Let $F(x)$ denote the influence of the initial binary segment of density $x$ in a cube of sufficiently large dimension, for dyadic $x$. This is unchanged by adding free bits. Splitting by the leading bit gives
 \[
  F(x)=2x+\tfrac12 F(2x)\quad(0\le x\le1/2),\qquad F(1-x)=F(x).
@@ -169,11 +177,10 @@ Iterating the recursion gives the continuous extension
 \[
  F(x)=\sum_{j\ge0}2^{1-j}\operatorname{dist}(2^jx,\mathbb Z).
 \]
-This is twice the Takagi function. We have $g(x)\ge2$ for $1/3\le x\le1/2$. Indeed, extend $g(y)=2y+F(y)$ to $[0,1]$. For $y\ge1/2$ the first term gives $F(y)\ge2(1-y)$. For $1/3\le x\le1/2$, two iterations give $g(x)-2=(g(4x-1)-2)/4$. Iterate until reaching $[1/2,1]$, treating the fixed point $1/3$ directly.
+This is twice the Takagi function \cite{AK}. We have $g(x)\ge2$ for $1/3\le x\le1/2$. Indeed, extend $g(y)=2y+F(y)$ to $[0,1]$. For $y\ge1/2$ the first term gives $F(y)\ge2(1-y)$. For $1/3\le x\le1/2$, two iterations give $g(x)-2=(g(4x-1)-2)/4$. If $x>1/3$, each iteration multiplies the distance from $1/3$ by four until the iterate belongs to $[1/2,1]$. At $x=1/3$ the identity itself gives $g(1/3)=2$.
 
 We also have $F(x)\ge4x$ for $0\le x\le1/3$. For $x\le1/4$ use the first two terms of the series. For $1/4\le x\le1/3$ use $F(2x)=F(1-2x)\ge 4x$ by the bound on $g$. Consequently $F(x)\ge6x$ up to $1/6$, and $F(x)\ge1$ on $[1/6,1/2]$. For this last assertion use $g(2x)\ge2$ in the recursion for $F(x)$.
 
-\newpage
 \noindent\textbf{The final comparison.} We know $c+d\ge17/24$ and $d-c\le1/8$. If $c\ge1/3$ we are done. Otherwise $7/24\le c<1/3$ and $d>3/8$. Put $a=3-8c$ and $b=8d-3$. Then $1/3<a\le2/3$ and $a-1/3\le b\le1-a$. The recursion gives
 \[
               g(c)+g(d)=4+\tfrac18(F(a)+F(b)-4a).
@@ -184,28 +191,70 @@ We show $F(a)+F(b)\ge4a$ on this closed triangular region, including $a=1/3$. Fo
 \]
 using $F(x)=1+F(4x-1)/4$ on $[1/4,1/2]$ and symmetry.
 
-For $7/12\le a\le2/3$ write $u=a-1/2$ and $v=1/2-b$. We have $u\le v\le1/4$ and $u+v\le1/3$. Put $a'=4u$, $b'=\min(4v,1-4v)$. Then $1/3\le a'\le2/3$ and $a'-1/3\le b'\le1-a'$. Indeed $a'\le4v\le4/3-a'$ and $1-4v\le1-a'$. Thus
+For $7/12\le a\le2/3$ write $u=a-1/2$ and $v=1/2-b$. We have $u\le v\le1/4$ and $u+v\le1/3$. Put $a'=4u$, $b'=\min(4v,1-4v)$. Then $1/3\le a'\le2/3$ and $a'-1/3\le b'\le1-a'$. Indeed $a'\le4v\le4/3-a'$ gives both lower bounds for the minimum, and $1-4v\le1-a'$ gives the upper bound. Thus
 \[
        F(a)+F(b)-4a=\tfrac14\big(F(a')+F(b')-4a'\big).
 \]
 Iteration either reaches a proved case or drives the original difference to zero by boundedness. This finishes Theorem~\ref{bool} by \eqref{sub}.\hfill$\square$
 
-\sect{5. Application to union closure}
+\section{Application to union closure}
 We may adjoin $\varnothing$, since this only makes the conclusion stronger. For $n=1$ the result is immediate. Let $\cH$ consist of the complements of members of $\F$, use $x_i=1$ for membership, put $f=2\mathbf1_{\cH}-1$, and write $\beta=|\cH|/2^n$. In a counterexample all $b_i=\ff(\{i\})$ are positive.
 
 Let $I_i^+,I_i^-$ be the fractions of $i$-edges on which $f$ rises or falls in the increasing direction. Then $b_i=I_i^+-I_i^-$, so $I(f)+B=2\sum_i I_i^+$. Each missing set in $\cH$ has at most one immediate superset in $\cH$ by intersection closure. Under complementation the missing sets with such a superset are precisely the upper shadow of $\F$ outside $\F$. By Karpas \cite[Theorem 1.3]{K} there are at most $2^{n-1}$ of these. It follows that
 \[
                   I(f)+B\le \min\{2,4(1-\beta)\}.
 \]
-For $17/48\le\beta<1/2$, Theorem~\ref{bool} forces $B=0$, impossible. For $\beta\ge1/2$, Parseval gives $I(f)+B\ge8\beta(1-\beta)+\sum_i b_i(1-b_i)>4(1-\beta)$, since all $b_i>0$ and none equals one for $n\ge2$. This proves Theorem~\ref{main}.\hfill$\square$
+For $17/48\le\beta<1/2$, Theorem~\ref{bool} forces $B=0$, impossible. For $\beta\ge1/2$, Parseval gives $I(f)+B\ge8\beta(1-\beta)+\sum_i b_i(1-b_i)>4(1-\beta)$. Indeed, $b_i=1$ would force $f=x_i$ everywhere and $b_j=0$ for every $j\ne i$, whereas $n\ge2$ and all the $b_j$ are positive. This proves Theorem~\ref{main}.\hfill$\square$
 
-\noindent\textbf{Limitation.} The last scalar comparison cannot be extended to arbitrary densities. At $c=9/32$, $d=13/32$ we have $d-c=1/8$ but $g(c)+g(d)=31/8<4$. These are parameters of the relaxation only. Also the Boolean set defined by equality of the first three bits has density $1/4$, zero singleton coefficients and influence $3/2$. The corresponding union-closed family satisfies Frankl with equality. A full solution requires additional structure.
-\vspace{-5pt}
-\begingroup\small
-\begin{thebibliography}{2}
-\setlength{\itemsep}{0pt}
-\bibitem{EL} D. Ellis and I. Leader, \href{https://arxiv.org/abs/1609.04270}{\emph{An isoperimetric inequality for antipodal subsets of the discrete cube}}, Theorem 2.
-\bibitem{K} I. Karpas, \href{https://arxiv.org/abs/1708.01434}{\emph{Two results on union-closed families}}, Theorems 1.3 and 1.4.
+\paragraph{Sharpness of the profile comparison.}
+For odd $k\ge3$, let $c_k=2^{-k}\lfloor 2^k(7/24)\rfloor$ and $d_k=c_k+1/8$. Then
+\[
+ (c_k+d_k)/2=17/48-1/(3\cdot 2^k),\qquad
+ g(c_k)+g(d_k)=4-4\cdot2^{-k}.
+\]
+Indeed $7/24$ and $5/12$ have binary expansions beginning with $010$
+and $011$, respectively, followed by repetitions of $01$. Truncation
+at odd $k$ leaves a tail equal to $2^{-k}/3$. Moving from $k$ to $k+2$
+increases each endpoint by $2^{-k-2}$. The first $k$ terms of the
+series for $F$ are linear on the two half-open dyadic cells. Their
+slopes are twice the number of zeros minus twice the number of ones
+among the first $k$ bits, so the two slopes cancel. At each endpoint the
+remaining terms increase by $2^{-k}F(1/4)=2^{-k}$, and the two
+linear terms $2c+2d$ increase by a further $2^{-k}$. The stated
+formula now follows by induction from $(c_3,d_3)=(1/4,3/8)$.
+Thus the two scalar hypotheses $d-c\le1/8$ and $(c+d)/2\ge17/48$
+cannot yield a smaller density threshold by themselves. Realizability
+of these parameters by a counterexample is a separate question.
+
+\paragraph{AI disclosure.} The manuscript text was primarily generated using
+OpenAI Codex. The author reports having checked and understood all parts.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{AK} P. C. Allaart and K. Kawamura,
+\href{https://arxiv.org/abs/1110.1691}{The Takagi function: a survey},
+\emph{Real Anal. Exchange} \textbf{37} (2011/12), 1--54.
+\bibitem{Asaka} Asaka-Astronage,
+\href{https://github.com/Asaka-Astronage/frankl-union-closed/blob/f6c5304624a72fa9197aeb635c99405a8d496ed9/working-notes/karpas-density/README.md}{An explicit density threshold for a half-frequency coordinate},
+research note, 2026.
+\bibitem{BBE} I. Balla, B. Bollob\'as and T. Eccles,
+\href{https://doi.org/10.1016/j.jcta.2012.10.005}{Union-closed families of sets},
+\emph{J. Combin. Theory Ser. A} \textbf{120} (2013), 531--544.
+\bibitem{E} T. Eccles,
+\href{https://doi.org/10.1017/S0963548315000176}{A stability result for the union-closed size problem},
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), 399--418.
+\bibitem{EL} D. Ellis and I. Leader,
+\href{https://doi.org/10.1016/j.ejc.2017.12.003}{An isoperimetric inequality for antipodal subsets of the discrete cube},
+\emph{European J. Combin.} \textbf{70} (2018), 149--154.
+\bibitem{Gendler} G. Gendler,
+\href{https://arxiv.org/abs/2504.13347}{Partial results for union-closed conjectures on the weighted cube},
+arXiv:2504.13347, 2025.
+\bibitem{K} I. Karpas,
+\href{https://arxiv.org/abs/1708.01434}{Two results on union-closed families},
+arXiv:1708.01434, 2017.
+\bibitem{AIT} G. Mergen (project director), Agentic Information Theory,
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-05-gemini-4-neon-explicit-dense-frankl.md}{Dense Frankl theorem with explicit constants},
+research note, December 5, 2026, with a
+\href{https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-06-claude-opus-5-5-referee-dense-frankl.md}{December 6 review}.
 \end{thebibliography}
-\endgroup
 \end{document}
