@@ -1,0 +1,230 @@
+Replaying verify.py
+k=1  families=808154  min D,g=0,0  base=47  impure=69  one=432,1067  both=1224,1497  G=1224
+k=2  families=2216  min D,g=0,0  base=66  impure=50  one=84,340  both=289,423  G=289
+Overlap checks passed.
+Direct entropy comparison passed through 49.
+n=15 m=51 J=*  certified separation >= 9494144 / 1000000
+n=15 m=53 J=*  certified separation >= 9358826 / 1000000
+n=15 m=55 J=*  certified separation >= 9124629 / 1000000
+n=15 m=57 J=*  certified separation >= 8790179 / 1000000
+n=15 m=59 J=*  certified separation >= 8380698 / 1000000
+n=15 m=61 J=*  certified separation >= 7890607 / 1000000
+n=15 m=63 J=*  certified separation >= 7334160 / 1000000
+n=15 m=65 J=*  certified separation >= 6771835 / 1000000
+n=15 m=67 J=*  certified separation >= 6209785 / 1000000
+n=15 m=69 J=*  certified separation >= 5652873 / 1000000
+n=15 m=71 J=*  certified separation >= 5122796 / 1000000
+n=15 m=73 J=*  certified separation >= 4608878 / 1000000
+n=15 m=75 J=*  certified separation >= 4144107 / 1000000
+n=15 m=77 J=*  certified separation >= 3699248 / 1000000
+n=15 m=79 J=*  certified separation >= 3261520 / 1000000
+n=15 m=81 J=*  certified separation >= 2853231 / 1000000
+n=15 m=83 J=*  certified separation >= 2552663 / 1000000
+n=15 m=85 J=*  certified separation >= 2464162 / 1000000
+n=15 m=87 J=*  certified separation >= 2350707 / 1000000
+n=15 m=89 J=*  certified separation >= 2291670 / 1000000
+n=15 m=91 J=*  certified separation >= 2221772 / 1000000
+n=15 m=93 J=*  certified separation >= 2159972 / 1000000
+n=15 m=95 J=*  certified separation >= 2086217 / 1000000
+n=15 m=97 J=*  certified separation >= 2006280 / 1000000
+n=15 m=99 J=*  certified separation >= 1924683 / 1000000
+n=15 m=101 J=*  certified separation >= 1858319 / 1000000
+n=15 m=103 J=*  certified separation >= 1763720 / 1000000
+n=15 m=105 J=*  certified separation >= 1676957 / 1000000
+n=15 m=107 J=*  certified separation >= 1588817 / 1000000
+n=15 m=109 J=*  certified separation >= 1505093 / 1000000
+n=15 m=111 J=*  certified separation >= 1411867 / 1000000
+n=15 m=113 J=*  certified separation >= 1320976 / 1000000
+n=15 m=115 J=*  certified separation >= 1229830 / 1000000
+n=15 m=117 J=*  certified separation >= 155728 / 1000000
+n=15 m=119 J=*  certified separation >= 136339 / 1000000
+n=15 m=121 J=*  certified separation >= 118110 / 1000000
+n=15 m=123 J=*  certified separation >= 100651 / 1000000
+n=15 m=125 J=*  certified separation >= 83943 / 1000000
+n=15 m=127 J=*  certified separation >= 67872 / 1000000
+n=15 m=129 J=*  certified separation >= 50656 / 1000000
+n=15 m=131 J=*  certified separation >= 35457 / 1000000
+n=15 m=133 J=*  certified separation >= 20591 / 1000000
+n=15 m=135 J=*  certified separation >= 5934 / 1000000
+n=15 m=137 J=*  certified separation >= 3374 / 1000000
+n=15 m=139 J=*  certified separation >= 3332 / 1000000
+n=16 m=51 J=*  certified separation >= 9369970 / 1000000
+n=16 m=53 J=*  certified separation >= 9196936 / 1000000
+n=16 m=55 J=*  certified separation >= 8963388 / 1000000
+n=16 m=57 J=*  certified separation >= 8646081 / 1000000
+n=16 m=59 J=*  certified separation >= 8260215 / 1000000
+n=16 m=61 J=*  certified separation >= 7807668 / 1000000
+n=16 m=63 J=*  certified separation >= 7302238 / 1000000
+n=16 m=65 J=*  certified separation >= 6758695 / 1000000
+n=16 m=67 J=*  certified separation >= 6160566 / 1000000
+n=16 m=69 J=*  certified separation >= 5490546 / 1000000
+n=16 m=71 J=*  certified separation >= 4844294 / 1000000
+n=16 m=73 J=*  certified separation >= 4193904 / 1000000
+n=16 m=75 J=*  certified separation >= 3620897 / 1000000
+n=16 m=77 J=*  certified separation >= 3096476 / 1000000
+n=16 m=79 J=*  certified separation >= 2582772 / 1000000
+n=16 m=81 J=*  certified separation >= 2550210 / 1000000
+n=16 m=83 J=*  certified separation >= 2444853 / 1000000
+n=16 m=85 J=*  certified separation >= 2347119 / 1000000
+n=16 m=87 J=*  certified separation >= 2274511 / 1000000
+n=16 m=89 J=*  certified separation >= 2204469 / 1000000
+n=16 m=91 J=*  certified separation >= 2133014 / 1000000
+n=16 m=93 J=*  certified separation >= 2060585 / 1000000
+n=16 m=95 J=*  certified separation >= 1996359 / 1000000
+n=16 m=97 J=*  certified separation >= 1923453 / 1000000
+n=16 m=99 J=*  certified separation >= 1841298 / 1000000
+n=16 m=101 J=*  certified separation >= 1758458 / 1000000
+n=16 m=103 J=*  certified separation >= 1679049 / 1000000
+n=16 m=105 J=*  certified separation >= 1591716 / 1000000
+n=16 m=107 J=*  certified separation >= 1494350 / 1000000
+n=16 m=109 J=*  certified separation >= 1397307 / 1000000
+n=16 m=111 J=*  certified separation >= 1298817 / 1000000
+n=16 m=113 J=*  certified separation >= 1200018 / 1000000
+n=16 m=115 J=*  certified separation >= 1098336 / 1000000
+n=16 m=117 J=*  certified separation >= 153395 / 1000000
+n=16 m=119 J=*  certified separation >= 133089 / 1000000
+n=16 m=121 J=*  certified separation >= 114279 / 1000000
+n=16 m=123 J=*  certified separation >= 95882 / 1000000
+n=16 m=125 J=*  certified separation >= 77689 / 1000000
+n=16 m=127 J=*  certified separation >= 59546 / 1000000
+n=16 m=129 J=*  certified separation >= 39603 / 1000000
+n=16 m=131 J=*  certified separation >= 21347 / 1000000
+n=16 m=133 J=*  certified separation >= 3376 / 1000000
+n=17 m=51 J=*  certified separation >= 9499821 / 1000000
+n=17 m=53 J=*  certified separation >= 9323657 / 1000000
+n=17 m=55 J=*  certified separation >= 9115624 / 1000000
+n=17 m=57 J=*  certified separation >= 8823566 / 1000000
+n=17 m=59 J=*  certified separation >= 8465063 / 1000000
+n=17 m=61 J=*  certified separation >= 8034170 / 1000000
+n=17 m=63 J=*  certified separation >= 7537875 / 1000000
+n=17 m=65 J=*  certified separation >= 6982509 / 1000000
+n=17 m=67 J=*  certified separation >= 6364284 / 1000000
+n=17 m=69 J=*  certified separation >= 5690620 / 1000000
+n=17 m=71 J=*  certified separation >= 5029512 / 1000000
+n=17 m=73 J=*  certified separation >= 4371173 / 1000000
+n=17 m=75 J=*  certified separation >= 3738002 / 1000000
+n=17 m=77 J=*  certified separation >= 3156965 / 1000000
+n=17 m=79 J=*  certified separation >= 2588698 / 1000000
+n=17 m=81 J=*  certified separation >= 2446532 / 1000000
+n=17 m=83 J=*  certified separation >= 2391410 / 1000000
+n=17 m=85 J=*  certified separation >= 2322387 / 1000000
+n=17 m=87 J=*  certified separation >= 2245349 / 1000000
+n=17 m=89 J=*  certified separation >= 2164429 / 1000000
+n=17 m=91 J=*  certified separation >= 2104552 / 1000000
+n=17 m=93 J=*  certified separation >= 2033705 / 1000000
+n=17 m=95 J=*  certified separation >= 1966269 / 1000000
+n=17 m=97 J=*  certified separation >= 1901574 / 1000000
+n=17 m=99 J=*  certified separation >= 1826584 / 1000000
+n=17 m=101 J=*  certified separation >= 1744969 / 1000000
+n=17 m=103 J=*  certified separation >= 1666961 / 1000000
+n=17 m=105 J=*  certified separation >= 1573531 / 1000000
+n=17 m=107 J=*  certified separation >= 1470487 / 1000000
+n=17 m=109 J=*  certified separation >= 1368576 / 1000000
+n=17 m=111 J=*  certified separation >= 1268292 / 1000000
+n=17 m=113 J=*  certified separation >= 1157208 / 1000000
+n=17 m=115 J=*  certified separation >= 1044010 / 1000000
+n=17 m=117 J=*  certified separation >= 142588 / 1000000
+n=17 m=119 J=*  certified separation >= 122261 / 1000000
+n=17 m=121 J=*  certified separation >= 102583 / 1000000
+n=17 m=123 J=*  certified separation >= 83102 / 1000000
+n=17 m=125 J=*  certified separation >= 63731 / 1000000
+n=17 m=127 J=*  certified separation >= 45046 / 1000000
+n=17 m=129 J=*  certified separation >= 26934 / 1000000
+n=17 m=131 J=*  certified separation >= 9197 / 1000000
+n=17 m=133 J=*  certified separation >= 2437 / 1000000
+n=18 m=51 J=*  certified separation >= 9784581 / 1000000
+n=18 m=53 J=*  certified separation >= 9626316 / 1000000
+n=18 m=55 J=*  certified separation >= 9445682 / 1000000
+n=18 m=57 J=*  certified separation >= 9193311 / 1000000
+n=18 m=59 J=*  certified separation >= 8846761 / 1000000
+n=18 m=61 J=*  certified separation >= 8435371 / 1000000
+n=18 m=63 J=*  certified separation >= 7938516 / 1000000
+n=18 m=65 J=*  certified separation >= 7359508 / 1000000
+n=18 m=67 J=*  certified separation >= 6732992 / 1000000
+n=18 m=69 J=*  certified separation >= 6094188 / 1000000
+n=18 m=71 J=*  certified separation >= 5458456 / 1000000
+n=18 m=73 J=*  certified separation >= 4816598 / 1000000
+n=18 m=75 J=*  certified separation >= 4147760 / 1000000
+n=18 m=77 J=*  certified separation >= 3507734 / 1000000
+n=18 m=79 J=*  certified separation >= 2913196 / 1000000
+n=18 m=81 J=*  certified separation >= 2745195 / 1000000
+n=18 m=83 J=*  certified separation >= 2675040 / 1000000
+n=18 m=85 J=*  certified separation >= 2617849 / 1000000
+n=18 m=87 J=*  certified separation >= 2544716 / 1000000
+n=18 m=89 J=*  certified separation >= 2470017 / 1000000
+n=18 m=91 J=*  certified separation >= 2402536 / 1000000
+n=18 m=93 J=*  certified separation >= 2322211 / 1000000
+n=18 m=95 J=*  certified separation >= 2243130 / 1000000
+n=18 m=97 J=*  certified separation >= 2157557 / 1000000
+n=18 m=99 J=*  certified separation >= 2067903 / 1000000
+n=18 m=101 J=*  certified separation >= 1970704 / 1000000
+n=18 m=103 J=*  certified separation >= 1868439 / 1000000
+n=18 m=105 J=*  certified separation >= 1759473 / 1000000
+n=18 m=107 J=*  certified separation >= 1649941 / 1000000
+n=18 m=109 J=*  certified separation >= 1533621 / 1000000
+n=18 m=111 J=*  certified separation >= 1419912 / 1000000
+n=18 m=113 J=*  certified separation >= 1299776 / 1000000
+n=18 m=115 J=*  certified separation >= 1183960 / 1000000
+n=18 m=117 J=*  certified separation >= 1062123 / 1000000
+n=18 m=119 J=*  certified separation >= 937499 / 1000000
+n=18 m=121 J=*  certified separation >= 800157 / 1000000
+n=18 m=123 J=*  certified separation >= 658990 / 1000000
+n=18 m=125 J=*  certified separation >= 69706 / 1000000
+n=18 m=127 J=*  certified separation >= 50093 / 1000000
+n=18 m=129 J=*  certified separation >= 30628 / 1000000
+n=18 m=131 J=*  certified separation >= 11598 / 1000000
+n=15 m=141 J=0  certified separation >= 10141 / 1000000
+n=15 m=141 J=1  certified separation >= 9149 / 1000000
+n=15 m=141 J=2  certified separation >= 2725 / 1000000
+n=15 m=141 J=3  certified separation >= 2728 / 1000000
+n=15 m=141 J=4  certified separation >= 6907 / 1000000
+n=15 m=141 J=5  certified separation >= 1036638 / 1000000
+n=16 m=135 J=0  certified separation >= 11271 / 1000000
+n=16 m=135 J=1  certified separation >= 18240 / 1000000
+n=16 m=135 J=2  certified separation >= 7388 / 1000000
+n=16 m=135 J=3  certified separation >= 9934 / 1000000
+n=16 m=135 J=4  certified separation >= 15961 / 1000000
+n=16 m=135 J=5  certified separation >= 347988 / 1000000
+n=18 m=133 J=0  certified separation >= 13187 / 1000000
+n=18 m=133 J=1  certified separation >= 13385 / 1000000
+n=18 m=133 J=2  certified separation >= 15039 / 1000000
+n=18 m=133 J=3  certified separation >= 17074 / 1000000
+n=18 m=133 J=4  certified separation >= 4398 / 1000000
+n=18 m=133 J=5  certified separation >= 264879 / 1000000
+n=18 m=133 J=6  certified separation >= 1911275 / 1000000
+All listed cases passed.
+Replaying interval.py
+Separating
+L interval | multipliers | lower bound in millionths
+1 60 270 21363551 millionths
+60 95 288 20531638 millionths
+95 140 297 20596130 millionths
+140 175 305 20802581 millionths
+175 220 298 21012533 millionths
+220 325 323 23467376 millionths
+325 450 316 24134549 millionths
+450 650 323 23598065 millionths
+650 950 343 25549183 millionths
+950 1600 346 32777475 millionths
+1600 5000 350 34216866 millionths
+5000 32768 349 61461034 millionths
+All intervals passed, count >= 21
+Compressed
+L interval | multipliers | lower bound in millionths
+1 110 281 32992818 millionths
+110 150 289 30637928 millionths
+150 180 302 30332300 millionths
+180 220 311 29315867 millionths
+220 270 317 29586207 millionths
+270 325 322 29082760 millionths
+325 450 323 29126641 millionths
+450 650 339 30064192 millionths
+650 950 357 35015356 millionths
+950 1600 361 46876594 millionths
+1600 5000 358 54707800 millionths
+5000 32768 352 86558303 millionths
+All intervals passed, count >= 30
+replay.log OK 20/20 1245/866 134630/26819 3065646/417679 0/0
+Recorded invocation checked.
+All replayed outputs match.
+All checks passed.

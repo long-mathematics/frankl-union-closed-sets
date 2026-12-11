@@ -1,6 +1,6 @@
 # Small members of union-closed families on fifteen points
 
-The manuscript proves lower bounds on the number of small members of every separating fifteen-point counterexample. Write $K_b$ for the number of members of sizes three through $b$, measured after identifying duplicate incidence columns. [Paper](small-members.pdf) · [pdfLaTeX source](small-members.tex)
+The manuscript proves lower bounds on the number of small members of every separating fifteen-point counterexample. Write $K_b$ for the number of members of sizes three through $b$, measured after identifying duplicate incidence columns. [Paper](small-members.pdf) · [pdfLaTeX source](small-members.tex) · [Proof and reference audit](publication-audit.md)
 
 | Hypothesis | $K_5$ | $K_6$ |
 |---|---:|---:|

@@ -1,0 +1,11 @@
+PASS 1 1 0
+PASS 2 2 0
+PASS 3 2 0
+PASS 4 3 0
+5 4 3 Counter({'nodes': 13, 'tuples': 2, 'compatible': 2})
+PASS 5 4 13
+12 8 4 Counter({'nodes': 200, 'tuples': 8, 'compatible': 7})
+12 8 5 Counter({'nodes': 13706, 'tuples': 64, 'compatible': 40})
+12 8 6 Counter({'nodes': 111619, 'tuples': 1024, 'compatible': 357})
+12 8 7 Counter({'nodes': 288145, 'tuples': 32768, 'compatible': 4824})
+PASS 12 8 413670

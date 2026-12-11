@@ -1,0 +1,53 @@
+{
+  "contributor": "Christopher D. Long",
+  "orcid": "0009-0002-7614-381X",
+  "license": "CC BY 4.0",
+  "text_origin": "Primarily AI-generated",
+  "human_understanding": "All parts",
+  "works": [
+    {
+      "title": "A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture",
+      "version": "2612.01184v1",
+      "url": "https://hexagonmath.org/2612.01184v1",
+      "received_at_utc": "2026-12-11 01:10:43",
+      "source_tree_sha256": "3f5961c6191c40863c3b25640760ff3067285e7c3a884b75469b4bafc5c025c3",
+      "tex_sha256": "b56756c489a96672bc6223c8c78e7852e0286f39ee56020ed6bd11f226226cc9",
+      "source": "entropy/finite/universal-frontier/universal151/frankl151.tex",
+      "manuscript": "entropy/finite/universal-frontier/universal151/frankl151.pdf",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/167c59ee8097e7a718e96c7d6b34a3449b2b3345/entropy/finite/universal-frontier/universal151"
+    },
+    {
+      "title": "Frankl's conjecture at cube density 17/48",
+      "version": "2612.01185v1",
+      "url": "https://hexagonmath.org/2612.01185v1",
+      "received_at_utc": "2026-12-11 01:10:48",
+      "source_tree_sha256": "3cf44ca40eef629ea12a43f9a09416de09a693d0000d868fd51b65c6202e63f5",
+      "tex_sha256": "40b99e1899a64f17f0f6a7609a654139a626f1ec7b4ae0d044f2dd98f8329c41",
+      "source": "density/frankl_density.tex",
+      "manuscript": "density/frankl_density.pdf",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0b80fd2b77d8a4df669aca06ed11bcce3b73b143/density"
+    },
+    {
+      "title": "Frankl-completeness of linear set systems",
+      "version": "2612.01186v1",
+      "url": "https://hexagonmath.org/2612.01186v1",
+      "received_at_utc": "2026-12-11 01:10:53",
+      "source_tree_sha256": "25d7397eb67cfad471cb3ec64751630a971a99e5099f00545fb71e1254f1e43d",
+      "tex_sha256": "f84944602358336321abc87db2c86630b558c2d08ccac48bfb8f398928deb3da",
+      "source": "generators/completeness/linear-frankl-completeness.tex",
+      "manuscript": "generators/completeness/linear-frankl-completeness.pdf",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0bcfd33357573e7d56dfe05401c66ebd911d420b/generators/completeness"
+    },
+    {
+      "title": "Small members of union-closed families on fifteen points",
+      "version": "2612.01187v1",
+      "url": "https://hexagonmath.org/2612.01187v1",
+      "received_at_utc": "2026-12-11 01:13:51",
+      "source_tree_sha256": "e709cf07debb9f2b010cc40b0650ac7c241ef96133887aae7c6ff051523bbae0",
+      "tex_sha256": "e11f09c73da17a4db83b6a29a4d1e0d91db4f2e795605b4ce59d5b4230613419",
+      "source": "entropy/finite/rank-entropy/small-members.tex",
+      "manuscript": "entropy/finite/rank-entropy/small-members.pdf",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/5ff487c5da29edb1cf8cc03e3668557f679e5d03/entropy/finite/rank-entropy"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+PASS 1 (225, 240) distinct capacities 90
+PASS 1 (231, 244) distinct capacities 92
+PASS 2 (265, 280) distinct capacities 88
+PASS 2 (269, 284) distinct capacities 90
