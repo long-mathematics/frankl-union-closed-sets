@@ -1,6 +1,6 @@
 # Exact certificate replay for the 151-set lower bound
 
-The first package verifies the ground-size theorem through fourteen points. The second verifies all computational exclusions needed to show that a counterexample on any ground has at least **151 distinct sets**. Both packages include their pinned inputs and run offline.
+The first package verifies the ground-size theorem through fourteen points. The second verifies all computational exclusions needed to show that a counterexample on any ground has at least **151 distinct sets**. Both packages include their pinned inputs and run offline. [Fourteen-point package](frankl14-certificate-replay.tar.gz) · [151-set package](frankl151-exact.tar.gz) · [SHA-256 digests](SHA256SUMS)
 
 ## Requirements and replay
 

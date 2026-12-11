@@ -1,6 +1,6 @@
 # Verification of the 151-set manuscript
 
-The 10 December 2026 audit checked the mathematical scope of the numerical claim, the final case split and the source attributions against the papers and the fixed computational archive. The 103 conic inputs have numerical decisions. An exact certificate for each numerical exclusion remains open.
+The 10 December 2026 audit checked the mathematical scope of the numerical claim, the final case split and the source attributions against the papers and the fixed computational archive. That audit records the numerical evidence for the original manuscript. The revised manuscript supplies 1,555 exact certificates for these and the earlier cases. Both the universal member bound and the fourteen-point ground-size input have offline replays. [Exact certificates and logs](certificates/README.md)
 
 ## Replays and scope
 

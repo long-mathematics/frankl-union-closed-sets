@@ -1,6 +1,6 @@
 # Universal counterexample size
 
-**Every counterexample has at least 151 distinct members**, using the reproduced fourteen-point theorem and computer verification. On fifteen points the bound is **155**. [Universal 151 and replay](universal151/README.md) · [Fifteen-point calculation](../fifteen/size153/README.md)
+**Every counterexample has at least 151 distinct members**, using the reproduced fourteen-point theorem and exact computational certificates. On fifteen points the bound is **155**. [Universal 151](universal151/README.md) · [Exact replay instructions](universal151/certificates/README.md) · [Fifteen-point calculation](../fifteen/size153/README.md)
 
 ## Why the 137-member search suffices for 139
 
@@ -11,7 +11,7 @@ Choose a counterexample with as few members $m$ as possible, then as few distinc
 | 17 | Exact integer contradictions at 2, 3, 4, 5 triples | Gurobi reported infeasible for 293 compressed column orders at each of 0 and 1 triples. |
 | 18 | Exact integer contradictions at 2, 3, 4, 5, 6 triples | Gurobi reported infeasible for 381 compressed column orders at each of 0 and 1 triples. |
 
-The numerical part comprises 1,348 orders across these four branches. Each row of the coverage file records which LP sufficed. CPLEX independently re-solved one 17-point LP that required the full closure constraints. [Models, partition coverage and receipts](marked/README.md) · [Independent CPLEX and orbit checks](marked/audit/README.md)
+The original LP search covered 1,348 orders across these four branches. The 151-set package now verifies an exact certificate for each order. Each row of the coverage file records which LP sufficed. CPLEX independently re-solved one 17-point LP that required the full closure constraints. [Models, partition coverage and receipts](marked/README.md) · [Independent CPLEX and orbit checks](marked/audit/README.md)
 
 ## Excluding 139 members
 

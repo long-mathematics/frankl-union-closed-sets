@@ -8,6 +8,8 @@ The mathematical audit corrects the duality statement and empty-family issue in 
 
 ## Replay
 
+The companion to the 151-set manuscript bundles both upstream ZIP files and the independent checkers for offline replay. [Download, commands and replay logs](../universal-frontier/universal151/certificates/README.md)
+
 From the root of this repository, run the following in Bash. The upstream programs use Python 3.10 or later and a C++20 compiler for the catalogue check. The separate avoidance-row audit requires NumPy. The integer verification of the shorter certificate uses the Python standard library.
 
 ```bash

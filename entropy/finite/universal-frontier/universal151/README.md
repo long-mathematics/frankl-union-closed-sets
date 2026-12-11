@@ -1,8 +1,8 @@
 # Every counterexample has at least 151 sets
 
-**Computer-verified theorem.** Every finite union-closed family with nonempty union and at most 150 distinct members has an element belonging to at least half its members. The ground set is unrestricted. The calculation uses the reproduced fourteen-point theorem, exact combinatorial reductions and floating-point infeasibility decisions by MOSEK 12.0.1 and COPT 8.0.7. The stronger bound of 155 members on fifteen points still applies. [Fourteen-point replay and assumptions](../../fourteen/README.md) · [Audit of the written reductions](../../fourteen/audit/README.md) · [Fifteen-point result](../../fifteen/size153/README.md)
+**Computer-assisted theorem with exact certificates.** Every finite union-closed family with nonempty union and at most 150 distinct members has an element belonging to at least half its members. The ground set is unrestricted. The two offline replays verify the fourteen-point ground-size input and all computational exclusions for the universal bound. The stronger bound of 155 members on fifteen points has a separate proof. [Exact certificates and replay guide](certificates/README.md) · [Fourteen-point assumptions](../../fourteen/audit/README.md) · [Fifteen-point result](../../fifteen/size153/README.md)
 
-[Manuscript (PDF)](frankl151.pdf) · [pdfLaTeX source](frankl151.tex) · [Publication replay log](publication-replay.txt) · [Audit and references](publication-audit.md)
+[Manuscript (PDF)](frankl151.pdf) · [pdfLaTeX source](frankl151.tex) · [Original numerical replay log](publication-replay.txt) · [Audit and references](publication-audit.md)
 
 ## Why 149 is the decisive size
 
@@ -22,11 +22,15 @@ The order compares columns by inclusion. If two are comparable, revealing them f
 
 In an antichain on 18 or 19 points, one input per ground excludes at most nine four-sets. If ten four-sets meet pairwise in at most one point, the unions of subcollections of up to three are all distinct. Another four-set would meet such a union in at most three points. Including the empty member gives at least 176 sets. Hence a pair intersects in two or three points. Choosing a pair of maximum intersection and then a third four-set of maximum overlap with its union restricts all remaining placements. Three placements across the two grounds require distinguishing a fourth four-set. Every union of the distinguished sets is a known row, giving exact constraints on union counts. The checker enumerates the possible placements as actual subsets. [18- and 19-point models and overlap proof](inner/README.md) · [17- and 20-point case splits](outer/README.md)
 
-## Replay and evidence
+## Exact verification
 
-The 103 new primary inputs consist of 12 on the outer two grounds, 89 antichain inputs on the inner two grounds, and two weighted inputs. MOSEK reported primal infeasibility on all 103 inputs. COPT independently reported infeasibility on 101 of the same inputs. On the other two, both 20-point antichain branches, COPT encountered numerical difficulties or timed out. The first decisive MOSEK report per input has stall termination on 95 inputs, including the two MOSEK-only cases, and normal termination on eight. Each has both primal-infeasible problem status and a primal-infeasibility certificate status. Neither engine reported feasibility on any primary input. Each solver used one thread. The records retain input dimensions, SHA-256 hashes, solver versions, settings and inconclusive attempts. The integer checks and byte-for-byte rebuilds are reproducible. The final cone decisions use floating point and still require exact certificates for a fully rigorous proof.
+The 151-set package contains 1,555 exact certificates. These include all 1,348 earlier LP exclusions at 137 sets and every one of the 103 final cases. In the conic cases the checker combines integer Gram inequalities with rational bounds on entropy and uses the known ranges of the count variables to obtain a strict contradiction. A second package includes the thirteen- and fourteen-point certificates, their independent checks, and both upstream ZIP files. [Offline commands and checksums](certificates/README.md) · [151-set replay log](certificates/frankl151-exact-replay.txt) · [Fourteen-point replay log](certificates/frankl14-exact-replay.txt)
 
-From this directory, run the following with assertions enabled. The second command requires MOSEK Fusion and also regenerates all 103 new primary inputs.
+## Original numerical runs
+
+The 103 new primary inputs consist of 12 on the outer two grounds, 89 antichain inputs on the inner two grounds, and two weighted inputs. MOSEK reported primal infeasibility on all 103 inputs. COPT independently reported infeasibility on 101 of the same inputs. On the other two, both 20-point antichain branches, COPT encountered numerical difficulties or timed out. The first decisive MOSEK report per input has stall termination on 95 inputs, including the two MOSEK-only cases, and normal termination on eight. Each has both primal-infeasible problem status and a primal-infeasibility certificate status. Neither engine reported feasibility on any primary input. Each solver used one thread. The records retain input dimensions, SHA-256 hashes, solver versions, settings and inconclusive attempts. The new exact verifier checks a strictly positive contradiction in each of these cases.
+
+To inspect the historical solver records from this directory, run the following with assertions enabled. The second command requires MOSEK Fusion and also regenerates all 103 new primary inputs.
 
 ~~~sh
 python3 -B check.py

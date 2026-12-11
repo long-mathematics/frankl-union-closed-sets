@@ -11,14 +11,14 @@
 \newcommand{\F}{\mathcal F}
 \newcommand{\R}{\mathcal R}
 \newcommand{\sets}[1]{\lvert #1\rvert}
-\newcommand{\archive}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226/entropy/finite/#1}{#2}}
+\newcommand{\archive}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/fe73ddea25fe686e3f79c7509e6bc6c42c03b1b2/entropy/finite/#1}{#2}}
 \title{A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture}
 \author{Christopher D. Long}
 \date{December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-Every finite union-closed family with nonempty union and at most 150 distinct sets has a point in at least half its sets, according to a computer-assisted exclusion. The ground size is unrestricted. The decisive case has 149 members. When the incidence columns form an antichain, selecting up to four four-element members forces rows and pair counts in a conic relaxation. When columns are comparable, placing extra probability mass on the empty set strengthens a conditional entropy bound. On the 103 new conic inputs MOSEK reported primal infeasibility in every case and COPT independently reported infeasibility in 101. The final exclusions use floating-point arithmetic. The proof uses the previously reported fourteen-element theorem, whose separate certificate archive we replayed. A consequence is that the second-most frequent distinct incidence column of any counterexample occurs in at least 75 members.
+Every finite union-closed family with nonempty union and at most 150 distinct sets has a point in at least half its sets. The ground size is unrestricted. The decisive case has 149 members. When the incidence columns form an antichain, selecting up to four four-element members forces rows and pair counts. When columns are comparable, placing extra probability mass on the empty set strengthens a conditional entropy bound. We give exact certificates for all 103 final cases and for the earlier numerical exclusions. A separate certificate replay verifies the fourteen-point ground-size theorem used in the reduction. A consequence is that the second-most frequent distinct incidence column of any counterexample occurs in at least 75 members.
 \end{abstract}
 
 \section{The two sizes of a counterexample}
@@ -26,10 +26,10 @@ Every finite union-closed family with nonempty union and at most 150 distinct se
 Let $m$ count the distinct members of a finite family $\F$ of finite sets, including the empty set when present. The family is union-closed if $A\cup B\in\F$ for every $A,B\in\F$. An element is abundant if its degree, the number of members containing it, is at least $m/2$. We assume throughout that the union of $\F$ is nonempty. The incidence column of a point records the members containing it. Identifying points that always occur together preserves the distinct members, their unions, and the degrees of the surviving points. Write $n$ for the number of distinct nonzero columns.
 
 \begin{theorem}[Computer-assisted]\label{main}
-Assuming the correctness of the numerical infeasibility decisions identified below and the fourteen-point theorem, every counterexample to Frankl's conjecture has $m\ge151$.
+Every counterexample to Frankl's conjecture has $m\ge151$.
 \end{theorem}
 
-Here and below a numerical exclusion means that the stated solver declared a necessary conic relaxation infeasible in floating-point arithmetic. The theorem rests on these decisions and the fourteen-point result. Exact arithmetic verifies the discrete reductions and a number of linear certificates, including all the positive-triple leaves at the last stage. Section~\ref{evidence} identifies the numerical steps and how to inspect them.
+The proof uses the fourteen-point theorem, structural reductions for a minimum counterexample, and finite computations. The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/e4cea889c4928c1c1db4ac0142023a70783cabb1/entropy/finite/universal-frontier/universal151/certificates}{certificate packages} allow both computations to be checked offline. Section~\ref{evidence} describes the exact contradictions and their replay.
 
 Two separate lines of work precede this computation. Lo Faro \cite{lo} and later Roberts and Simpson \cite{rs} proved $m\ge4q-1$, where $q$ is the least ground size among all counterexamples. Peng \cite{peng} and Correia \cite{correia} give computational verifications through 62 and 66 members, respectively. Astronage's public archive \cite{asaka} gives a verification through 68 members. These are member counts. By contrast, Vučković and Živković \cite{twelve} verified the conjecture through twelve ground elements. Koňařík's thesis, Theorem~2.7.1 \cite{thesis}, states the fourteen-point result as joint work with Chrastinová, Kabela, and Teska. Koňařík and Teska \cite{czech} describe the method. Our ground-size input is supported by a replay of Astronage's independently developed thirteen- and fourteen-point proof packages \cite{asaka}; our \archive{fourteen/audit}{audit of the written reductions} identifies the local Frankl-completeness inputs and two corrections to the original thesis formulation.
 
@@ -63,7 +63,7 @@ Largest $n$ left by the prefix test &18&19&20&20&20&20&21\\
 \label{prefix}
 \end{table}
 
-The \archive{rank-extension}{rank and entropy calculation through 136} supplies the starting size. Table~\ref{prefix} gives the upper bounds from the \archive{universal-frontier/prefix}{prefix enumeration}, which partitions the input rows by the bits on a few distinguished coordinates and compares the entropy of their union with the possible output multiplicities. The test at $(m,n)=(149,21)$ timed out, so the 21-point ground is retained. The \archive{universal-frontier}{fixed-size computations at 137 through 147} cover the lower grounds at each intervening odd size using exact rank inequalities and grouped linear or conic relaxations. For example, the 137-member calculation on 17 and 18 points includes 1,348 Gurobi LP infeasibility verdicts over the zero- and one-triple orders. Their \archive{universal-frontier/marked}{saved records} are numerical. The \archive{universal-frontier/sixteen151}{sixteen-point exclusions} and the \archive{universal-frontier/sixteen149}{sixteen-point case at 149} leave $17\le n\le21$ at 149.
+The \archive{rank-extension}{rank and entropy calculation through 136} supplies the starting size. Table~\ref{prefix} gives the upper bounds from the \archive{universal-frontier/prefix}{prefix enumeration}, which partitions the input rows by the bits on a few distinguished coordinates and compares the entropy of their union with the possible output multiplicities. The test at $(m,n)=(149,21)$ timed out, so the 21-point ground is retained. The \archive{universal-frontier}{fixed-size computations at 137 through 147} cover the lower grounds at each intervening odd size using exact rank inequalities and grouped linear or conic relaxations. For example, the 137-member calculation on 17 and 18 points includes 1,348 Gurobi LP infeasibility verdicts over the zero- and one-triple orders. The verifier now checks an integer certificate for each of those 1,348 orders, using its marked counts and orbit capacities. The \archive{universal-frontier/sixteen151}{sixteen-point exclusions} and the \archive{universal-frontier/sixteen149}{sixteen-point case at 149} leave $17\le n\le21$ at 149.
 
 \section{Counting the 149-member families}
 
@@ -84,7 +84,7 @@ $n$ & Eligible orders & Ruled out by packing & Remaining comparable & New compar
 21 &747&393&353&0&0\\
 \bottomrule
 \end{tabular}
-\caption{Triple-free cases. The third numerical column counts orders with a strict comparison after packing. One antichain also remains per ground. The last two columns count new solver inputs. Zero denotes coverage by an earlier grouped computation.}
+\caption{Triple-free cases. The third numerical column counts orders with a strict comparison after packing. One antichain also remains per ground. The last two columns count final certificate cases. Zero denotes coverage by an earlier grouped computation.}
 \label{order}
 \end{table}
 
@@ -133,11 +133,25 @@ Split on a nonconstant coordinate to obtain the recurrence; the number of cross-
 
 The upper entropy calculation must use the same law. Each ordinary output gains $2c$ ordered weight from pairs with the empty set, the empty output has weight $c^2$, and the marked nonempty outputs keep their old weights. A known output of multiplicity $w$ contributes via $w+2c$; on each pooled ordinary rank $u$ the numerator gains $2cF_u$. Comparing this upper bound with the lower bound yields one infeasible conic relaxation on each ground. An independent \archive{universal-frontier/universal151/stars}{unweighted two-input check} also covers the 18-point comparable orders.
 
-\section{Evidence and consequences}\label{evidence}
+\section{Exact verification and consequences}\label{evidence}
 
-Together the two four-set calculations use $6+54+35+6=101$ antichain inputs. The two comparable-pair inputs bring the total to 103 at the last stage. Every input regenerated with its archived SHA-256 digest and dimensions. MOSEK 12.0.1 reported primal infeasibility with a primal-infeasibility certificate status on each input. COPT 8.0.7 returned infeasible on 101 of the identical inputs. On the 20-point high-pair-score branches $11\le Q\le14$ and $15\le Q\le17$, COPT encountered numerical difficulty or reached its time limit. For one decisive MOSEK report per input, 95 terminations were reported as stalled and eight as normal. Both MOSEK-only cases have stall termination together with the explicit primal-infeasible problem and certificate statuses. We rely on those numerical decisions. Each solver used a single thread. A hash verifies input identity; it does not establish infeasibility. A fully exact verification of the result would require, in particular, checked replacements for the floating-point exclusions at this and earlier stages.
+The 101 antichain cases and the two comparable-pair cases at 149 members each have an exact certificate. Two illustrative cases are the 20-point high-pair-score branches $11\le Q\le14$ and $15\le Q\le17$. The original MOSEK runs stalled after reporting primal infeasibility, and COPT was inconclusive. For each branch the verifier now constructs a strictly positive integer contradiction from inequalities satisfied by an actual family.
 
-Taking the reported exclusions establishes Theorem~\ref{main}: every permissible column order, positive triple count, and ground size at 149 is excluded. Smaller odd sizes have the exclusions above, and the even sizes follow by deletion. The bound gives a statement about the original family as well.
+For a harmonic Gram matrix $G$, each stored integer vector $v$ specifies a valid inequality $v^{T}Gv\ge0$. The verifier expands it using the unscaled integer kernel. For a pooled output rank with pair mass $Y$ and population $C$, a stored rational $t>0$ gives the tangent bound
+\[
+  Y\log\!\frac{Y}{LC} \;\ge\; Y(1+\log t)-LCt.
+\]
+This follows by convexity of $x\log x$ at $t$ after multiplication by $LC$. An empty rank has $Y=C=0$ and contributes zero. The weighted branches use their corresponding pair masses. The checker bounds the logarithms by rational intervals and rounds each coefficient outward to preserve the inequality on nonnegative variables.
+
+After clearing denominators, the checked multipliers give a sum $a\cdot x\le b$ with integer coefficients. Multipliers of inequalities have the required sign. In the final cases every actual variable is between zero and $149^2$, including pair counts and order indicators. Hence
+\[
+  a\cdot x \;\ge\;149^2\sum_i\min(a_i,0).
+\]
+The verifier accepts only if this lower bound exceeds $b$. This test permits a residual coefficient of either sign and proves the contradiction with integer arithmetic.
+
+The 1,555 new certificates comprise 1,348 compressed-order exclusions at 137 members, 36 earlier one-triple cases, 51 groups of triple-free orders, 17 additional antichain cases at 147, and the 103 final cases. Earlier certificates for ranks and positive triple counts and the prefix enumerations complete the computation. The verifier checks the integer case ranges and enumerates the required four-set placements. The original solver records remain available for comparison.
+
+Together these checks exclude every permissible column order, triple count and ground size at 149. The preceding checks cover the smaller odd sizes, and deletion covers the even sizes. This proves Theorem~\ref{main}.
 
 \begin{corollary}
 In every counterexample the second greatest degree among distinct nonzero columns is at least 75. If its relative frequency is strictly below $45\%$, the family has at least 167 sets.
@@ -148,10 +162,10 @@ Let the two highest degrees be $a\ge b$. Delete $a-b$ rows containing a most fre
 Norton and Sarvate \cite{ns} proved a three-maximum-degree result for a minimum-size counterexample under their convention of nonempty members. The trimming argument here applies to every counterexample, including those larger than the minimum.
 
 \paragraph{Reproduction.}
-The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/6f4bceac318009fbe9ce4bc460463527a0ed7226}{versioned research archive} contains the mathematical reductions, model generators, solver records, and exact certificates. From the \archive{universal-frontier/universal151}{final verification directory} run \texttt{python3 -B check.py} with assertions enabled. It checks the final inventory and earlier positive-triple and grouped-order records. Adding \texttt{--rebuild} in a Python environment with MOSEK Fusion regenerates the 103 final inputs. The \archive{universal-frontier/universal151}{reproduction guide} also gives a single-input export and separate command for a live solve, and links the prerequisites of the computation through 148.
+The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/e4cea889c4928c1c1db4ac0142023a70783cabb1/entropy/finite/universal-frontier/universal151/certificates}{versioned replay guide} supplies both archives, their SHA-256 digests, the full commands and the observed logs. With the archives extracted, run \texttt{python3 -IB verify.py -{}-archives ./archives} in \texttt{ground14}, and \texttt{python3 -B verify\_all.py} in \texttt{frankl151-exact}. Use Python 3.10 or later with assertions enabled, NumPy for the ground-size checks, GNU patch and a C++20 compiler supporting signed 128-bit integers. Both replays run without an optimization solver. The ground-size replay uses the published twelve-point theorem, the cited local Frankl-completeness results and the written case reductions. It directly checks the small-family frequency bounds used at fourteen points. It also checks the saved census logs and catalogues of an older, broader result, for which the guide gives an optional exhaustive rerun.
 
 \paragraph{AI disclosure.}
-The text was primarily AI-generated. OpenAI Codex assisted in developing the arguments, constructing the computations and preparing the manuscript. The contributor reports having checked and understood all parts.
+The text was primarily AI-generated. OpenAI Codex assisted in developing the arguments, constructing the computations and preparing the manuscript. The original Hexagon submission records the contributor's declaration of full human understanding for that version. This repository revision adds the exact certificates and their replay.
 
 \begin{thebibliography}{99}
 \bibitem{asaka} A. Astronage, \emph{Frankl union-closed sets, public proof packages}, 2026. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Fixed archive}, including the 68-set and fourteen-element packages.
