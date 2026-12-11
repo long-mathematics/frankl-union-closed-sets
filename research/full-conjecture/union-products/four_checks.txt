@@ -1,0 +1,5 @@
+Path integer comparisons 133142
+Generators 2 total 0 packing 0 equal 0 unequal 0 path 0
+Generators 3 total 9 packing 6 equal 3 unequal 0 path 0
+Generators 4 total 875 packing 743 equal 130 unequal 1 path 1
+PASS

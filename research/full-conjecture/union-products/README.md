@@ -4,7 +4,7 @@ Research draft for independent review · 11 December 2026 · [Ongoing research](
 
 We give an inequality for two possibly different union-closed families on up to five points. It extends to products on arbitrarily many points. Applied to the fibres of a larger family it compares **the actual sizes of the fibres** and their point frequencies. A proof of this inequality in all dimensions would imply Frankl. We give a ten-point obstruction to this particular choice of weights.
 
-A [different argument](components.md) allows arbitrary structure on one side of a coordinate split. It forces a component on at least seven points among the generators avoiding **each** point of a counterexample.
+A [different argument](components.md) allows arbitrary structure on one side of a coordinate split. For **each** point of a counterexample, the generators avoiding it must have a component with [at least five generators on at least seven points](transfer.md). At least one of these generators must lack a private point within the component.
 
 ## 1. The weights and the theorem
 

@@ -4,6 +4,14 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Generator overlaps after restricting the family
+
+The [component comparison](full-conjecture/union-products/transfer.md) strengthens the seven-point restriction. After avoiding **any** point of a counterexample, there must be one connected component spanning at least seven points, with **at least five generators**, in which some generator has no private point. A private point belongs to just that generator within the component. There is no bound on the size of the individual generators.
+
+The private-point proof gives a [lower bound on repeated unions](full-conjecture/union-products/transfer.md#3-counting-repeated-unions) in terms of the degree of the avoided point. The [four-generator replay](full-conjecture/union-products/four_checks.txt) uses integer arithmetic on 875 four-generator patterns and 133,142 cases in one remaining path calculation. No optimization software is needed to replay it.
+
+The possible generalization compares the number of members of a family with the geometric mean size of families stable under adjoining its members. The [precise implication](full-conjecture/union-products/transfer.md#1-a-local-question-sufficient-for-frankl) would suffice for the full conjecture. Its general validity is open. The deductions and finite calculations need independent review.
+
 ## 11 December 2026 — Splitting the family at a point
 
 In any strict counterexample, for **each** point $x$ the generators avoiding $x$ must have a connected component spanning at least **seven points**, where generators are joined when they intersect. The [proof](full-conjecture/union-products/components.md) allows arbitrary structure among the sets containing $x$. It applies to any restriction to a subground that keeps at least half the members after including the empty member. The [six-point check](full-conjecture/union-products/component_checks.txt) classifies 271,993,251 local systems. The ten exceptional cases split into two disjoint triples.
