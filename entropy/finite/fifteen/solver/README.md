@@ -57,6 +57,17 @@ kissat --time=120 fifteen.cnf
 python -B mip.py 15 --minimum 4 --sections 1 --known-bounds --threads 1 --seconds 90
 ```
 
+## Five-minute whole-family runs
+
+Kissat 4.0.4 returned UNKNOWN after 300.04 seconds on the full CNF. Gurobi 14.0.0 reached 300 seconds without a solution on the original binary model. A second Gurobi run used the fifteen-point lower bound of 155 members and required one point to attain the maximum degree of a smallest counterexample. It also reached the 300-second limit without a solution. Each run used one solver thread on one logical CPU. [Input hashes, settings, timings and verdicts](five-minute-runs.json)
+
+For a smallest counterexample, deleting an inclusion-minimal set gives an odd size $m$ and a point of degree $(m-1)/2$. In an unanchored model this point may be relabelled 0. Its former inequality $2d_0-m\le-1$ becomes $2d_0-m=-1$ without adding variables or rows. If a minimum-size member has already been fixed by label, the marked point may lie inside or outside it, and a complete search must cover both placements when distinct. [Proof of the maximum-degree normalization](../../universal-frontier/universal145/minimality.md) · [Fifteen-point size bound](../size153/README.md)
+
+```sh
+python -B closure_mps.py 15 normalized.mps --known-bounds --maximum-point 0 --minimum-members 155
+python -B compare.py gurobi normalized.mps --seconds 300
+```
+
 [The bit-vector SMT encoding](bitvectors.py) stores the membership indicators in one bit vector, indexed by subset mask. For each point, shifts along the other coordinates propagate coverage upwards. The intersection of the coverage conditions gives the masks that must be present. Binary field sums compute the total size and each point degree. The fifteen-point SMT-LIB file is about 312 KiB. Bitwuzla 0.11.1 and cvc5 1.5.0 returned UNSAT at four and five points. Bitwuzla returned UNKNOWN at 15 with a 60-second setting. The 15-point cvc5 run was stopped without a verdict. On the six-point control cvc5's global time limit triggered its timeout handler and a process core dump. Mallob 2.0.0 with the CaDiCaL backend and one worker on one logical CPU returned UNSAT on the five-point CNF and reached a 60-second limit on the full fifteen-point CNF.
 
 ```sh

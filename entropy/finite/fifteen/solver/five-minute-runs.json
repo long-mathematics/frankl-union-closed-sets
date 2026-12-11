@@ -1,0 +1,41 @@
+[
+  {
+    "solver": "kissat",
+    "version": "4.0.4",
+    "threads": 1,
+    "limit_seconds": 300,
+    "seconds": 300.04,
+    "variables": 540604,
+    "clauses": 3605677,
+    "status": "UNKNOWN",
+    "conflicts": 670763,
+    "sha256": "1777d4015d15cfb9e34b6ee6f46a50c654036c8186b6c014c9f835b405a6730e",
+    "generator": "boolean.py 15 fifteen.cnf"
+  },
+  {
+    "solver": "gurobi",
+    "version": "14.0.0",
+    "threads": 1,
+    "limit_seconds": 300,
+    "sha256": "20b44f35609ba3a12c075728d775f0ce9cd81b518e8fb7f2a98bba20c6008b40",
+    "columns": 278528,
+    "rows": 278546,
+    "status": "time limit",
+    "seconds": 300.097,
+    "solution_count": 0,
+    "generator": "closure_mps.py 15 fifteen.mps --known-bounds"
+  },
+  {
+    "solver": "gurobi",
+    "version": "14.0.0",
+    "threads": 1,
+    "limit_seconds": 300,
+    "sha256": "2f75dffc7ad1a157b3d23a2d8f612cdf095fd5f59fe9f1f31cd27b0d4bc3a478",
+    "columns": 278528,
+    "rows": 278546,
+    "status": "time limit",
+    "seconds": 300.114,
+    "solution_count": 0,
+    "generator": "closure_mps.py 15 fifteen.mps --known-bounds --maximum-point 0 --minimum-members 155"
+  }
+]

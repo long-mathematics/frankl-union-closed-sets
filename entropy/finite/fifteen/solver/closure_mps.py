@@ -11,7 +11,11 @@ def bits(s):
         s ^= i
 
 
-def write_model(path, n, minimum, known):
+def write_model(path, n, minimum, known, *, maximum_point=None, minimum_members=None):
+    if maximum_point is not None and not 0 <= maximum_point < n:
+        raise ValueError("maximum point must label a ground point")
+    if minimum_members is not None and (not known or minimum_members < 151):
+        raise ValueError("a stronger member bound requires the known fifteen-point bounds")
     top = (1 << n) - 1
 
     # Short names also work with fixed-format MPS readers.
@@ -21,7 +25,8 @@ def write_model(path, n, minimum, known):
     with path.open("w") as out:
         out.write("NAME          Closure\nROWS\n N  OBJ\n")
         for i in bits(top):
-            out.write(f" L  R{i:x}\n")
+            sense = "E" if maximum_point == i.bit_length() - 1 else "L"
+            out.write(f" {sense}  R{i:x}\n")
         if known:
             out.write(" G  MLO\n L  MHI\n G  SM5\n G  SM6\n")
         for s in range(1, top + 1):
@@ -54,7 +59,7 @@ def write_model(path, n, minimum, known):
         out.write("RHS\n")
         column("rhs", [(f"R{i:x}", -1) for i in bits(top)])
         if known:
-            column("rhs", [("MLO", 151), ("MHI", 11605), ("SM5", 30), ("SM6", 55)])
+            column("rhs", [("MLO", minimum_members or 151), ("MHI", 11605), ("SM5", 30), ("SM6", 55)])
         column(
             "rhs",
             (
@@ -84,9 +89,12 @@ if __name__ == "__main__":
     p.add_argument("output", type=Path)
     p.add_argument("--minimum", type=int)
     p.add_argument("--known-bounds", action="store_true")
+    p.add_argument("--maximum-point", type=int, help="require this labelled point to occur in (m-1)/2 sets")
+    p.add_argument("--minimum-members", type=int, help="strengthen the known fifteen-point lower bound")
     a = p.parse_args()
     if a.known_bounds and a.n != 15:
         p.error("archived bounds require fifteen points")
     if a.minimum and not 3 <= a.minimum <= a.n:
         p.error("invalid minimum")
-    write_model(a.output, a.n, a.minimum, a.known_bounds)
+    write_model(a.output, a.n, a.minimum, a.known_bounds,
+                maximum_point=a.maximum_point, minimum_members=a.minimum_members)
