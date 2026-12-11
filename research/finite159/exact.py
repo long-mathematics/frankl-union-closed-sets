@@ -46,7 +46,7 @@ def replay(case,data,system=None,verbose=False):
     else:
         assert not v
     # Bound aggregate rounding error by the total number of each kind of row.
-    limit={'y':L*L,'F':L,'S':n+1,'w':(n+1)*L,'pairs':L,'cube':L,'o':L,'order':1,'extra':L,'env':L*20,'tail':L*L*20}
+    limit={'y':L*L,'F':L,'S':n+1,'w':(n+1)*L,'pairs':L,'cube':L,'o':L,'order':1,'seven':L,'extra':L,'env':L*20,'tail':L*L*20}
     least={g:0 for g in limit}
     worst={}
     for z,a in weights.items():

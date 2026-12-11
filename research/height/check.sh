@@ -11,3 +11,4 @@ check_result check_intervals.py checks6.txt
 check_result checks7.py checks7.txt
 check_result checks_lines.py checks_lines.txt
 check_result checks_bounds.py checks_bounds.txt
+check_result check_transfer.py checks_transfer.txt

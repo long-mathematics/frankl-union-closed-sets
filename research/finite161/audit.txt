@@ -1,0 +1,12 @@
+Triple table 18 845 977 examined 334057 retained summaries 248
+Direct OR matches 18 845 977 248
+Triple table 18 520 652 examined 40041 retained summaries 70
+Direct OR matches 18 520 652 70
+Triple table 19 810 919 examined 229078 retained summaries 167
+Direct OR matches 19 810 919 167
+Triple table 19 520 629 examined 23244 retained summaries 38
+Direct OR matches 19 520 629 38
+Triple table 20 775 849 examined 147735 retained summaries 91
+Direct OR matches 20 775 849 91
+Triple table 20 520 594 examined 14847 retained summaries 16
+Direct OR matches 20 520 594 16

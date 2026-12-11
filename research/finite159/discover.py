@@ -3,11 +3,11 @@ import scipy.sparse as sp
 from mosek.fusion import Model, Domain, Expr, Matrix, ObjectiveSense,AccSolutionStatus
 import sys, os
 from exact import *
-def solve(case):
+def solve(case, system=None, destination=None):
     n,m,T,branch,c,price,cut=case
     D=m//2
     t=D-n; L=m-n-2
-    r,A,groups,lin,rhs=system=problem(*case)
+    r,A,groups,lin,rhs=system=problem(*case) if system is None else system
     coeff={v:0 for row,b in r.values() for v,w in row}
     keys=list(coeff)
     index={k:i for i,k in enumerate(keys)}
@@ -55,7 +55,7 @@ def solve(case):
         margin=replay(case,data,system,verbose=bool(os.getenv("INFO")))
         print('margin',case,round(margin/DEN,6),flush=True)
         if margin>0:
-            with gzip.GzipFile(ROOT/('caps' if branch=='cap' else 'frontier' if m>=157 else 'certs')/('-'.join(map(str,case))+'.gz'),'wb',mtime=0) as g:
+            with gzip.GzipFile(destination if destination is not None else ROOT/('caps' if branch=='cap' else 'frontier' if m>=157 else 'certs')/('-'.join(map(str,case))+'.gz'),'wb',mtime=0) as g:
                 g.write(json.dumps([case,data],separators=(',',':')).encode())
             return True
         return False

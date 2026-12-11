@@ -80,7 +80,7 @@ def _limit(t,s):
 
 
 @cache
-def general_correction(n,L,k,edge_floor=2,reserve=0,price=25,priced_floor=None, bonus=0, distance=3):
+def general_correction(n,L,k,edge_floor=2,reserve=0,price=25,priced_floor=None, bonus=0, distance=3, carry=False):
     """Return D in whole units, less price times sum_i(priced_floor-e_i)_+."""
     if priced_floor is None:
         priced_floor=edge_floor+2
@@ -98,7 +98,7 @@ def general_correction(n,L,k,edge_floor=2,reserve=0,price=25,priced_floor=None, 
     h=[_split(i+1,1) for i in range(L+1)]
 
     @cache
-    def step(j,d,x,extra):
+    def step0(j,d,x,extra):
         Q=q+extra
         # x is the number of splits in the immediately preceding deletion.
         # At least x cells are nonsingletons and the current direction had
@@ -120,6 +120,15 @@ def general_correction(n,L,k,edge_floor=2,reserve=0,price=25,priced_floor=None, 
                     z=min(z,(Q-b)*((r-w-1)*e11+w*e21+h[b-r-w]))
             value=min(value,G*z+max(0,priced_floor-r)*price*den)
         return value
+
+    @cache
+    def step(j,d,x,extra):
+        old=step0(j,d,x,extra)
+        # Charge the additional empty weight even after it can share a
+        # splitting history. Proof in ../finite161/README.md, Section 3.
+        if carry and d>=2:
+            return max(old,step0(j+bonus,d,x,bonus))
+        return old
 
     @cache
     def best(s,j,x):

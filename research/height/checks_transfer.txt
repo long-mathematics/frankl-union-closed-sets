@@ -1,0 +1,9 @@
+Core 9 exterior 6 lower 47 upper 42
+Core 10 exterior 6 lower 98 upper 42
+Core 10 exterior 7 lower 113 upper 64
+Core 10 exterior 8 lower 249/2 upper 93
+Core 11 exterior 6 lower 265 upper 42
+Core 11 exterior 7 lower 302 upper 64
+Core 11 exterior 8 lower 339 upper 93
+Core 11 exterior 9 lower 367 upper 130
+Passed arithmetic in the short-line transfer

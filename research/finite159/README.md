@@ -8,6 +8,8 @@ The proof extends the [151-set argument](https://github.com/long-mathematics/fra
 
 ## What survives at 159
 
+**Update.** The [161-set continuation](../finite161/README.md) covers the remaining cases listed below and raises the third-degree bound to 80. This page records the first stage and its separate replay.
+
 Minimize the number of members and then the number of distinct nonzero columns, and stabilize the column order. At 159 members only the following possibilities survive these certificates. A triple is a three-element member in this representative.
 
 | Distinct columns | Possible number of triples | Additional restriction |

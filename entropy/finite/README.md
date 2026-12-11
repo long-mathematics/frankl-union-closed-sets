@@ -4,7 +4,7 @@
 
 Let $m$ count distinct sets, including the empty set if present, and $n$ count distinct nonzero incidence columns. The following member counts use Frankl’s conjecture through fourteen points. Koňařík’s thesis states that theorem, and Asaka-Astronage gives a separate computational proof. We replayed the latter’s thirteen- and fourteen-point certificates using the published twelve-point theorem and the written reductions. [Thesis, Theorem 2.7.1](https://hdl.handle.net/11025/57294) · [Replay and dependencies](fourteen/README.md)
 
-The [new draft](../../research/finite159/README.md) proposes a minimum of **159 members on any ground** and **161 on at most 17 distinct columns**. The [ongoing research page](../../research/ongoing.md) lists the remaining 159-member cases.
+The [new draft](../../research/finite161/README.md) proposes a minimum of **161 members on any ground**. The [ongoing research page](../../research/ongoing.md) describes the remaining problems.
 
 | Scope | Earlier minimum number of members |
 | --- | ---: |
