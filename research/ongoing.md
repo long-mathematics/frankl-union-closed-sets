@@ -16,7 +16,7 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 $$
 \liminf\frac{m}{n\log_2 R}\ge 1 .
 $$
-Thus at fixed height a counterexample sequence cannot have bounded $m/n$. The [proof](full-conjecture/entropy-cubes/asymptotic.md) does not rely on the separate [conditional calculation](full-conjecture/entropy-cubes/transfer.md) adapting Yang and Zhang's comparisons to nonuniform laws. We have not verified those external comparisons or their full applicability to nonuniform laws. The numerical frequency improvement in that note remains conditional.
+Thus at fixed height a counterexample sequence cannot have bounded $m/n$. The [average version](full-conjecture/entropy-cubes/extensions.md) replaces the longest chain by the mean number of independent additions available above a row. For example if $m\le6n+1$, the number of ordered comparable pairs would have to be $\Omega(m^{1+.0195\ln 2})$. The [proof](full-conjecture/entropy-cubes/asymptotic.md) does not rely on the separate [conditional calculation](full-conjecture/entropy-cubes/transfer.md) adapting Yang and Zhang's comparisons to nonuniform laws. We have not verified those external comparisons or their full applicability to nonuniform laws. The numerical frequency improvement in that note remains conditional.
 
 **Further work.** The equality cases in the replacement calculation need constraints on which projected bases contain one another. The entropy argument needs a way to use the forced cubes when height is comparable to $\ln m$ or larger. For six additional generators the five-mask theorem forces every additional slot to meet the combined support of any union of triple components containing at least three triples.
 

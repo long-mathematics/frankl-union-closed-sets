@@ -24,7 +24,7 @@ The [projection and edge-base argument](projection/) transfers an abundant point
 
 ## Entropy
 
-The [cube argument](entropy-cubes/) gives a Boolean cube preserving unions of dimension at least $c(p)\ln m$ if all frequencies are bounded by a fixed $p<1/2$. The [height and sparsity consequences](entropy-cubes/asymptotic.md) are independent of the separate [conditional nonuniform transfer](entropy-cubes/transfer.md).
+The [cube argument](entropy-cubes/) gives a Boolean cube preserving unions of dimension at least $c(p)\ln m$ if all frequencies are bounded by a fixed $p<1/2$. The [average bound](entropy-cubes/extensions.md) counts independent additions over a random start and implies a lower bound on the number of comparable pairs. The [height and sparsity consequences](entropy-cubes/asymptotic.md) are independent of the separate [conditional nonuniform transfer](entropy-cubes/transfer.md).
 
 The [coupling theorem](entropy/) gives the finite-displacement result and the sharp second-order entropy cost of leaving the diagonal coupling. The [explicit obstructions](entropy/obstruction.md) quantify how small a profitable displacement can be.
 

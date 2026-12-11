@@ -21,6 +21,8 @@ In particular a sequence of counterexamples at height seven, or any fixed height
 
 These are necessary conditions. Neither one excludes fixed-height counterexamples of arbitrarily large size. They use the elementary part of the cube argument and are independent of the conditional transfer.
 
+A [stronger version](extensions.md#strengthening-the-height-restriction) replaces maximum height by the average number of independent additions available at a member.
+
 ## Proof
 
 Use the [finite cube inequality](README.md#proof). Denote binary entropy in nats by $h_2$ here. Put $s=1-p$ and $\Lambda=\ln R$. To contradict the frequency assertion, pass to a subsequence with

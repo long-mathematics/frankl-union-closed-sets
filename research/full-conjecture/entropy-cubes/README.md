@@ -41,6 +41,8 @@ d\ \ge\ \frac{a\,(gH-\Delta)}{(g+b)h(p)} .
 $$
 When the right hand side is positive, the chosen projection is nonempty. The proof works more generally if the input support is contained in a union-closed output space of size $m$.
 
+The [average version](extensions.md) permits the bottom of the cube to be the actual sampled row. It forces many comparable pairs and strengthens the height restriction using the average number of independent additions.
+
 ## Numerical choices
 
 The table gives conservative lower bounds for $c(p)=ag/((g+b)h(p))$.

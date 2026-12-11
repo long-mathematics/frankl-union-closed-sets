@@ -1,0 +1,3 @@
+Closed families with full union 4642
+Starting rows 35423
+Projections at starting rows 563390
