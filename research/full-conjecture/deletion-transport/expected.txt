@@ -1,0 +1,5 @@
+Rounding obstruction: 21 members, degrees 13,17 repeated four times.
+Layer-tail missing-union probability lies in (3.67e-17, 3.68e-17).
+Layer coupling: exact uniform 210 parent atoms and 252 output atoms.
+Quotient fiber and covariance examples passed.
+2321 families, 14230 proper nonempty members: exact hitting identities passed.

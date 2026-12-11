@@ -29,6 +29,8 @@ At cube density **at least one third**, Frankl’s conjecture holds if any two i
 
 A separate trace argument classifies the sizes of two disjoint members that force an abundant point on their union if every generator partially meeting either also meets the other. The projection and entropy arguments give restrictions for arbitrary families, with explicit examples showing where the proposed proof steps fail. [Two-member classification](research/full-conjecture/paired-members/) · [Projection and tight columns](research/full-conjecture/projection/) · [Coupled unions and entropy](research/full-conjecture/entropy/)
 
+The [deletion and global union transport note](research/full-conjecture/deletion-transport/) develops exact dual prices for collective irreducible deletion and constrained union couplings. A rounding obstruction and an almost-closed layer example (with missing-union probability below $4\cdot10^{-17}$ at 10,000 coordinates, but extensive optimized entropy gain) show why generic rounding and typical sampled closure are insufficient. The leading open targets are a three-tight-coordinate transfer theorem and a theorem converting failed transport into a valid structural reduction. The note also compares quotient, multivariate degree-cap, exact consistency, graph-switching and random-walk approaches.
+
 ## Restrictions on a counterexample
 
 | Question | Bound in the drafts | Proof and verification |
@@ -176,6 +178,7 @@ python3 density/verify_density.py
 python3 entropy/face-compression/verify.py
 python3 entropy/finite/rank-entropy/replay.py
 python3 -B research/feedback/replay.py
+python3 -B research/full-conjecture/deletion-transport/check.py
 python3 -B tensor/amplification/check.py
 ```
 

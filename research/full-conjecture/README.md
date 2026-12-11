@@ -1,6 +1,6 @@
-# Three attempts at the unrestricted union-closed sets conjecture
+# Approaches to the unrestricted union-closed sets conjecture
 
-The unrestricted conjecture remains open in this work. The three arguments use different features of a hypothetical counterexample and apply without an a priori bound on its ground size. The strongest positive result concerns the generators.
+The unrestricted conjecture remains open in this work. The arguments use different features of a hypothetical counterexample and apply without an a priori bound on its ground size. The strongest positive result concerns the generators.
 
 | Approach | What the argument proves | What prevents a general proof |
 | --- | --- | --- |
@@ -25,3 +25,7 @@ The [projection and edge-base argument](projection/) transfers an abundant point
 The [coupling theorem](entropy/) gives the finite-displacement result and the sharp second-order entropy cost of leaving the diagonal coupling. The [explicit obstructions](entropy/obstruction.md) quantify how small a profitable displacement can be.
 
 A [conditioned union-count inequality](conditioned-counts.md) applies Reimer's theorem to the rows that merge after joining with one specified member. It constrains point frequencies, pair counts and the frequency of the whole member. An 18-point example passes every such constraint with at most three marked coordinates and fails one at four. Its missing unions show why those tests alone do not certify the full conjecture.
+
+## Collective deletion and global union transport
+
+The [deletion and transport note](deletion-transport/) compares eight directions and gives exact dual formulations, obstruction examples, and finite checks. Its two open targets are a uniform three-coordinate transfer lemma and a conversion of transport obstructions into structural reductions. It links to the existing projection, entropy, and cap arguments instead of reproducing their proofs.
