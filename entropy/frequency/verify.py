@@ -105,7 +105,7 @@ def boundQ(p,q,r,s,V,a):
         best=min(best,roof(C,M)+roof(2*(S-p)-C,V))
     return best
 
-def check(H1,H2,P,L,tests,residual=False):
+def check(H1,H2,P,L,tests,residual=False,*,moment_bound=boundQ):
     # all arguments scaled, tests in fixed point
     tests=[(A,B,envelope(L,A,B)) for A,B in tests]
     leaves=pairs=0
@@ -167,7 +167,7 @@ def check(H1,H2,P,L,tests,residual=False):
                 while todo:
                     r,s=todo.pop()
                     pairs+=1
-                    Q=boundQ(p,q,r,s,V,a)
+                    Q=moment_bound(p,q,r,s,V,a)
                     if r>=S//10:g=0
                     else:g=bonus(p,q,r,s)
                     if any(el(b+g-roof(B,Q))>u for b,B,u in values):continue

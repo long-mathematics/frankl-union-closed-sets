@@ -8,6 +8,9 @@ for program in frequency/verify.py symmetric/verify403.py asymptotic/verify.py; 
     python3 "$program" | diff -u "${program%/*}/verification.txt" -
     echo "Passed $program"
 done
+python3 -IB frequency/strict_cutoffs.py | diff -u frequency/strict_cutoffs.txt -
+echo "Passed the strict maximum-frequency cutoffs"
+python3 -IB frequency/check_runner_up.py
 python3 finite/check_receipts.py
 temp=$(mktemp -d)
 trap 'rm -rf "$temp"' EXIT

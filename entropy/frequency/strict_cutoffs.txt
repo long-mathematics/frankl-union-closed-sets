@@ -1,0 +1,9 @@
+verified 13.0 15.0 0.45 8.0 1359 27766
+verified 106.0 107.0 0.4 55.0 393 6591
+Verified the symmetric triangle bound on [3/8, 21/50].
+verified 107.0 108.0 0.4 55.0 527 8957
+verified 108.0 109.0 0.4 57.0 1567 47657
+Strict ordinary-frequency bounds: 45% through ln(m)=15, 40% through ln(m)=109.
+verified 15.0 17.0 0.4444444444444445 8.0 835 13175
+verified 17.0 18.0 0.4444444444444445 9.0 2395 75928
+Maximum frequency >4/9 through ln(m)=18. A counterexample with runner-up below 40% requires at least 72,955,523 sets and 33 distinct points.

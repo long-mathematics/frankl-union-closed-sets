@@ -23,12 +23,14 @@ Read each half of the table independently. Each row applies to every smaller fam
 | $\ln m\le$ | Includes $m\le$ | $p_*>$ | $\ln m\le$ | Includes $m\le$ | $p_*>$ |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 10 | $10^4$ | .455 | 90 | $10^{39}$ | .403 |
-| 13 | $10^5$ | .450 | 106 | $10^{46}$ | .400 |
-| 15 | $10^6$ | .445 | 155 | $10^{67}$ | .395 |
-| 22 | $10^9$ | .435 | 231 | $10^{100}$ | .390 |
-| 32 | $10^{13}$ | .425 | 300 | $10^{130}$ | .389 |
-| 45 | $10^{19}$ | .416 | 470 | $10^{204}$ | .387 |
-| 60 | $10^{26}$ | .410 | 692 | $10^{300}$ | .3855 |
+| 15 | $10^6$ | .450 | 109 | $10^{47}$ | .400 |
+| 22 | $10^9$ | .435 | 155 | $10^{67}$ | .395 |
+| 32 | $10^{13}$ | .425 | 231 | $10^{100}$ | .390 |
+| 45 | $10^{19}$ | .416 | 300 | $10^{130}$ | .389 |
+| 60 | $10^{26}$ | .410 | 470 | $10^{204}$ | .387 |
+| 75 | $10^{32}$ | .405 | 692 | $10^{300}$ | .3855 |
+
+The extended 45% and 40% rows apply to the maximum frequency in the original family. A further interval gives $p_*>4/9$ through $\ln m\le18$. Deleting sets containing the leading point then shows that a counterexample whose runner-up occurs in under 40% of its sets would need at least 72,955,523 sets. The runner-up also gives an upper bound on the fraction of the Boolean cube occupied. [Extended cutoff verifier and scope](frequency/strict_cutoffs.md) · [Second-highest frequency and sparsity](frequency/runner-up.md)
 
 The [overlap argument](deletion/quadratic.md) adds $`p_*>.405`$ through $`\ln m\le75`$ and $`p_*>.4001`$ through $\ln m\le105$. For the unbounded range, the [transfer note](transfer/README.md) states precisely which external certificate inequalities it uses to obtain $p_*>.3850915633$.
 
