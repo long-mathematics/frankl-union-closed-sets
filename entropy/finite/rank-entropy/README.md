@@ -1,5 +1,9 @@
 # Small members of union-closed families on fifteen points
 
+The [feedback research note](../../../research/feedback/frankl_feedback.pdf) strengthens the bounds to **$K_5\ge27$ and $K_6\ge39$** for every separating fifteen-point counterexample. With the fourteen-point theorem they become **$K_5\ge33$ and $K_6\ge59$**. Principal-filter inequalities lift into the existing incidence variables, and 62 exact rational certificates cover every family size. [Proof, hypotheses and replay](../../../research/feedback/ranks/README.md)
+
+## Small-members preprint
+
 The manuscript proves lower bounds on the number of small members of every separating fifteen-point counterexample. Write $K_b$ for the number of members of sizes three through $b$, measured after identifying duplicate incidence columns. [Paper](small-members.pdf) · [pdfLaTeX source](small-members.tex) · [Proof and reference audit](publication-audit.md)
 
 | Hypothesis | $K_5$ | $K_6$ |

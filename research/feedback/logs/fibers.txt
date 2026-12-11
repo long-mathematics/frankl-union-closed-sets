@@ -1,0 +1,2 @@
+Exact scalar comparisons passed 1408950
+Union-closed families and all coordinate fibers passed 5096

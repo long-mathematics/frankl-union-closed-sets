@@ -20,18 +20,21 @@ At 149 members the remaining triple-free cases on 17 through 20 points are exclu
 
 The 16-point verification covers every triple count and every compressed order at 143, 145, 147 and 149 members. Together with the earlier lower bound and the even-size reduction, this excludes every size through 150 on at most sixteen points. [Proof and checks for 143, 145 and 147](universal-frontier/sixteen151/README.md) · [149-member check](universal-frontier/sixteen149/README.md) · [Seventeen-point exclusion at 141](universal-frontier/sixteen151/seventeen141/README.md)
 
-On fifteen distinct incidence columns, at least 21 members have sizes 3–5 and at least 31 have sizes 3–6. Using the fourteen-point theorem strengthens these lower bounds to 30 and 55. Rational certificates check the intervals across all family sizes. [Rank-and-entropy manuscript and replay](rank-entropy/README.md) · [Fifteen-point results and open cases](fifteen/README.md)
+For a counterexample on fifteen distinct incidence columns, at least **27** members have sizes 3–5 and at least **39** have sizes 3–6. Using the fourteen-point theorem strengthens these lower bounds to **33** and **59**. The 62 rational certificates cover all family sizes. [Principal-filter inequalities and replay](../../research/feedback/ranks/README.md) · [Earlier rank-and-entropy manuscript](rank-entropy/README.md) · [Fifteen-point results and open cases](fifteen/README.md)
+
+The [degree-cap induction](../../research/feedback/README.md) proves upper family sizes of 152, 154, 157, 159, 162, 164, 167 and 169 at maximum degrees 75 through 82, respectively. Earlier cap bounds force more directional edges and strengthen the next entropy calculation. The exact replay covers every ground with 96 certificates and 394 scalar cases. In a globally minimum counterexample of odd size from 151 through 159, choosing a representative with the fewest distinct nonzero columns and applying stable compression restricts every star to at most three vertices, including its center. These results preserve the universal minimum of 151. [Compressed-order proof](../../research/feedback/orders/star_note.md) · [Research note](../../research/feedback/frankl_feedback.pdf)
 
 In a counterexample with $n\ge15$ and a triple $S$, the avoidance argument requires at least 14 nonempty members disjoint from $S\cup\{p\}$ for every point $p$ outside $S$, and at least 32 nonempty members disjoint from $S$ on fifteen points. [Support and dimension bounds](fifteen/avoidance/README.md) Separately, counting overlapping triples shows that all triples must be disjoint when $m\le230$, and two triples can meet in at most one point when $m\le268$. [Assumptions, proofs and bounds by parity](fourteen/context/frankl_restrictions.md)
 
 ### Reproduce the rank and entropy results
 
-Run the following from the repository root with Python 3.10 or later and `g++` supporting C++17 and signed 128-bit integers. The replay checks all 213 rank certificates and reruns the larger-dimension search. The [separate ground-set replay](fourteen/README.md) checks the certificates through fourteen points starting from the twelve-point theorem.
+Run the following from the repository root with Python 3.10 or later and `g++` supporting C++17 and signed 128-bit integers. The original rank-and-entropy replay checks 213 rank certificates and reruns the larger-dimension search. The feedback replay additionally checks the strengthened degree-cap, small-member and compressed-order results. The [separate ground-set replay](fourteen/README.md) checks the certificates through fourteen points starting from the twelve-point theorem.
 
 ```bash
 python3 entropy/finite/rank-entropy/replay.py
 python3 -B entropy/finite/rank-extension/check.py
 python3 -B entropy/finite/fifteen/integer-ranks/check.py
+python3 -B research/feedback/replay.py
 ```
 
 ## Earlier prefix search with two residual pairs

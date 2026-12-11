@@ -7,6 +7,10 @@ These notes develop structural conditions for a hypothetical counterexample. **F
 | [Recursive residual entropy](recursive.md) | Exact projected-multiplicity recursion, directional face entropy, conditional face-packing sparsity estimates, near-clone entropy loss and regular padding |
 | [Directional witnesses and compression](compression.md) | Sharp directional-edge counting inequality, fixed-deficit compression, multiple-witness signatures, moment tests and affine-rank compression |
 | [Determinants and conditional coupling](other-routes.md) | Regular counterexample to a sufficient auxiliary determinant-entropy inequality, Möbius matching, and sharp scalar conditional coupling |
+| [Degree caps, full faces and projection losses](../../research/feedback/feedback/projection_feedback.md) | Cap bounds force additional collisions outside a known top face. An exact scalar cancellation identifies the common incidence losses required for leading-order improvement. |
+| [Local intersection moments and entropy](../../research/feedback/feedback/fiber_feedback.md) | Every cap theorem yields intersection inequalities in closed fibers, coupled to an exact conditional-entropy decomposition. |
+
+The [feedback package](../../research/feedback/README.md) implements an induction from smaller degree caps through stronger directional edge counts and entropy. It gives eight exact cap bounds and a multiplicity recurrence valid for every residual edge floor at least two. The full-face and fiber transfers above are proved separately and have not yet been combined in that numerical model.
 
 The main open problem is a global progress theorem linking the witness moment tests to entropy-weighted deletions or frequency-safe compression. The conditional face-packing estimates do not replace the existing unconditional finite bounds. Regular padding uses the external exact regularization theorem reported by Peng; no Lean replay is included.
 

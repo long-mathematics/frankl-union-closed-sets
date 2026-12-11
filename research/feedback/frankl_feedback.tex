@@ -1,0 +1,541 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=0.95in]{geometry}
+\usepackage{xcolor,hyperref}
+\hypersetup{colorlinks=true,urlcolor=blue!50!black,linkcolor=blue!40!black,
+pdftitle={Entropy, rank inequalities and feedback for Frankl's conjecture}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\M}{\mathcal M}
+\newcommand{\ph}{\varphi}
+\title{Entropy, rank inequalities and feedback\\for Frankl's conjecture}
+\author{Research note prepared with AI assistance}
+\date{10 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We develop an induction that transfers a family-size bound at smaller maximum
+element degrees into stronger directional edge counts, then into stronger
+entropy and incidence inequalities at the next degree cap. Eight exact
+computer-assisted steps bound family size at degree caps 75 through 82.
+Separately, principal-filter inequalities and strengthened optimization give
+small-member bounds of 27 and 39 for counterexamples on fifteen separating points, increasing
+to 33 and 59 with the fourteen-point theorem. An exact conditional-entropy
+calculation restricts every compressed star to three vertices in a normalized
+minimum counterexample of odd size from 151 through 159.
+The unrestricted conjecture remains open. The new certificate package runs
+without an optimization solver and records the earlier results used as inputs.
+\end{abstract}
+
+\section{The quantities to improve together}
+
+Let $\F$ be a finite family of distinct finite sets, closed under unions and
+with nonempty union. Put $m=|\F|$ and
+$\Delta(\F)=\max_x|\{A\in\F:x\in A\}|$. The empty set counts if present.
+Define
+\[
+ B(D)=\max\{|\F|:\Delta(\F)\le D\},\qquad D\ge1.
+\]
+The maximum is finite. Identifying equal nonzero incidence columns preserves
+the family size, degrees and closure. In the separating family the standard
+maximal-omission argument gives at most $D$ columns, hence at most $2^D$ rows.
+
+Frankl's conjecture is equivalent to $B(D)\le2D$ for every $D$.
+The repository's 151-set theorem \cite{prior151} gives
+\[
+ B(D)\le2D\qquad(1\le D\le74).
+ \tag{1}
+\]
+Indeed a larger family with maximum degree $D$ can be reduced to $2D+1$
+members by deleting inclusion-minimal members. Closure and the degree cap
+survive, as does the nonempty top.
+
+The useful recursive data are upper bounds $B(D)\le2D+b(D)$.
+They affect both the number of directional edges and the entropy of a union.
+This retains the integer cap and the actual projection operation. A lower
+bound for the largest marginal alone gives less information.
+
+\section{An induction lemma for projections}
+
+Suppose $b(c)$ is nondecreasing for $1\le c<D$ and
+$B(c)\le2c+b(c)$ has already been proved for these caps.
+Fix $s\ge1$ with $s>\max_{c<D}b(c)$. If a family with $m=2D+s$ members
+and maximum degree at most $D$ exists, choose one with the fewest distinct
+nonzero incidence columns. Replace a minimal member by the empty set when
+needed, and apply the stable column compression of the earlier rank
+argument \cite{rank}. Its order is a disjoint union of stars.
+
+The marked members are the full set and the maximum member $M_i$ omitting
+each point $i$. Delete these and the empty set to obtain the residual family
+$\R$ of size $L=m-n-2$.
+
+\begin{theorem}[Capped-degree projection]
+For $D\ge3$, every direction in this representative has at least
+\[
+ \boxed{r_i\ge s-b(D-2)+4}
+ \qquad\text{full-family edges}
+\]
+and at least
+\[
+ \boxed{e_i\ge s-b(D-2)+1}
+ \qquad\text{edges entirely inside }\R .
+\]
+An edge in direction $i$ is a pair of sets differing exactly at $i$.
+The conclusion applies to either parity of $m$.
+\end{theorem}
+
+\begin{proof}
+Write $f_z$ for the degree of $z$, $\delta_z=D-f_z$, and let $P$ be the
+lower endpoints of the $r$ edges in a fixed direction $i$.
+Put $j_z=|\{A\in P:z\in A\}|$ and
+$d=\min_{z\ne i}(\delta_z+j_z)$.
+If $r=0$, projecting away $i$ preserves all rows and the cap, contradicting
+minimality of $n$. Union with an edge shows $M_i\in P$.
+If $j_z=0$, then $\delta_z\ge\delta_i+r$, so $d\ge1$.
+The projection has $m-r$ rows and maximum degree $D-d<D$. Thus
+\[
+ r\ge 2d+s-b(D-d)\ge2d+1. \tag{2}
+\]
+
+For completeness, the exceptional case $j_z=1$ can also be excluded using
+earlier caps. Such a minimizing $z$ appears only in the lower endpoint $M_i$.
+Let $\mathcal D$ consist of the members containing $z$ properly below $M_i$.
+Counting the other upper endpoints gives
+$|\mathcal D|\ge r-2+\delta_i-\delta_z$.
+Every point $y$ with $\delta_y+j_y<r$ belongs to all members of $\mathcal D$.
+If $|\mathcal D|\ge r-2d$, delete that many members in increasing size from
+the projection. A deleted member and its proper projected subsets have no
+lift containing $i$. Any expression of it as a union has a proper member
+containing $z$ that was deleted earlier. Closure therefore survives.
+
+The remaining family has maximum degree
+$c=D-r+d<D$ and size $2c+s$. Its nonempty top survives.
+This contradicts the earlier bound at cap $c$ when $c\ge1$, and is
+impossible directly when $c\le0$. Consequently
+$|\mathcal D|\le r-2d-1$, giving
+$\delta_z\ge\delta_i+2d-1$. This contradicts
+$\delta_z=d-1$. Every minimizing point has $j_z\ge2$, so $d\ge2$.
+
+Choose a minimizing point maximal in the column order. Among the $r-j_z$
+edges omitting it, at most one has an endpoint in the marked family.
+No edge meets the empty set. Hence at least $r-j_z-1\ge r-d-1$ edges
+are residual. Equation (2), $d\ge2$ and monotonicity of $b$ give both bounds.
+The accompanying detailed proof checks the endpoint exclusions.
+\end{proof}
+
+This is an induction on $D$. It uses a previously proved cap theorem only
+after proving that the projected cap is strictly smaller.
+
+\section{Feeding the new edges into entropy}
+
+Put $k=D-n$, $q=L-k$, and give each residual row weight one.
+The empty row may receive an additional weight $c\ge0$, with $N=L+c$.
+Let $Z$ be the union of two independent draws from the normalized weights.
+Write $d_i$ for the residual degree of point $i$ and $\ph=(1+\sqrt5)/2$.
+If $e_i\ge e$ in every direction, then
+\[
+ N^2H(Z)\ge
+ \ph(q+c)(N\log N-c\log c)
+ +2e\ph\log2\sum_i(k-d_i)+\mathcal D .
+ \tag{3}
+\]
+All logarithms are natural and $0\log0=0$.
+The first term follows from the binary Chase--Lovett inequality
+\cite{cl} by conditioning on the two input histories.
+Each of the $e$ residual edges contributes $2\log2$ to the unnormalized
+input entropy conditioned on all other bits. This gives the second term.
+
+The nonnegative correction $\mathcal D$ retains deterministic absences
+during successive projections. The new recurrence also retains information
+about the sizes of the projection fibers. If $j$ rows have been identified
+and a direction has $d$ split fibers, their total weight is at most $j+2d$.
+Their weighted matching count $\sum\min(u,v)$ is at least the original
+edge floor. The preceding deletion supplies further constraints on that
+matching and on the number of nonsingleton fibers. These restrictions
+rule out combinations of small split entropies that the earlier recurrence
+allowed independently at consecutive steps.
+
+A second constraint is useful at every projection stage. For $t$ distinct
+Boolean rows with directional edge counts $r_i$,
+\[
+ \sum_{i:r_i>0}\frac{2r_i-1}{1+\log_2r_i}\le t-1.
+ \tag{4}
+\]
+Downward compression preserves the number of rows and cannot reduce an
+edge count. Applying the downset generating-function inequality to each
+link and integrating over $[0,1]$ proves (4), as detailed in the repository
+\cite{faces}. Applied within each deleted-coordinate fiber, the same argument
+gives a lower bound on the cumulative number of identifications.
+The full recurrence, including interval arithmetic and its proof for every
+$e\ge2$, is included in the package.
+
+For an upper bound on $H(Z)$, count pairs by both input ranks and output
+rank, impose the harmonic Gram inequalities, and retain the full rank
+entropy tangents. The weights in the input and output calculations agree.
+Additional constraints count leaf lifts, one-point extensions and triple
+fibers. The model and its integer verification are described in the package.
+
+\section{Eight exact steps}
+
+\begin{theorem}[Computer-assisted]
+Assuming the repository's 151-set and fourteen-point results,
+the following bounds hold for all finite union-closed families with
+nonempty union.
+\[
+\begin{array}{c|rrrrrrrr}
+D&75&76&77&78&79&80&81&82\\ \hline
+B(D)\text{ at most}&152&154&157&159&162&164&167&169
+\end{array}
+\]
+\end{theorem}
+
+Set $s=3+\lfloor(D-75)/2\rfloor$ at each step.
+The target size is $2D+s$, and excluding it proves
+$B(D)\le2D+s-1$ by deletion.
+The edge floors supplied by the preceding theorem are four for $D=75,76$
+and three for $D=77,\ldots,82$.
+Each target is checked on all grounds. The fourteen-point theorem covers
+$n\le14$. There are 96 new certificates for $15\le n\le26$ and
+394 exact scalar comparisons for the remaining admissible grounds.
+The bound $n\le D-e$ completes coverage.
+Every certificate has a strictly positive integer contradiction.
+No optimizer is needed for replay.
+
+For example, (1) forces seven full edges and four residual edges in each
+direction if $D=75,m=153$. These strengthen the entropy and rank test
+enough to exclude that case. The resulting $B(75)\le152$ then enters
+the next cap calculation. The proof proceeds through all eight steps.
+
+\begin{corollary}
+Every family with at most 161 members has a point in more than $49\%$
+of its members. Every family with at most 172 members has a point in
+more than $48\%$ of its members.
+\end{corollary}
+These follow by integer degree rounding from the table and the established
+half-frequency result through 150 sets. They are not asserted to be sharp.
+
+\section{Rank inequalities in principal filters}
+
+For a nonempty member $A$, define
+\[
+ \mathcal G_A=\{B\setminus A:B\in\F,\ A\subseteq B\}.
+\]
+It is union-closed and contains both the empty set and its full ground.
+Let $g_h(A)$ count its members of size $h$.
+
+\begin{lemma}
+For all integers $j\ge0$ and $h\ge2$,
+\[
+ \boxed{g_h(A)\ge
+ \binom jh+\binom j{h-1}(g_1(A)-j).}
+ \tag{5}
+\]
+Every valid rank inequality for union-closed families containing their
+full ground also applies to $\mathcal G_A$.
+\end{lemma}
+\begin{proof}
+If there are $v=g_1(A)$ singletons, their unions give all $2^v$ subsets.
+Thus $g_h(A)\ge\binom vh$. The forward differences of the sequence
+$\binom vh$ are nondecreasing, so its line through the values at
+$j,j+1$ is a lower supporting line at every integer $v\ge0$.
+\end{proof}
+
+For residual anchors of rank $a$, the sum of $g_h(A)$ is already represented
+by $Y_{a,a+h,a+h}+W_{a,a+h,a+h}$. Consequently (5) and the checked
+three- through six-point rank cones enter the existing model without
+new incidence variables.
+
+Let $K_b$ count members of sizes three through $b$ after identifying equal
+columns. Every separating strict counterexample on fifteen points obeys
+the following improved lower bounds, proved by exact interval certificates.
+\[
+\begin{array}{l|rr|rr}
+&\multicolumn{2}{c|}{K_5}&\multicolumn{2}{c}{K_6}\\
+\text{Hypothesis}&\text{Earlier}&\text{Now}&\text{Earlier}&\text{Now}\\ \hline
+\text{Separation alone}&21&27&31&39\\
+\text{Also the fourteen-point theorem}&30&33&55&59
+\end{array}
+\]
+The package contains 62 rational certificates covering all family sizes.
+The first line uses no smaller-ground theorem.
+The second line uses the earlier odd-size and compression reductions.
+These operations do not increase $K_b$, so the bounds transfer back to
+the original family.
+
+The $K_6$ checks use the previously established $K_5\ge21$ and
+$K_5\ge30$ bounds, respectively. The conditional check also uses the
+earlier $m\ge143$ result. The trace models retain the existing restrictions
+on triples. Thus the reported $K_6$ conclusions do not depend on the new
+$K_5$ bounds.
+
+The computational improvements combine the principal-filter inequalities,
+optimization of the full positive semidefinite blocks, finer interval
+divisions and previously established triple constraints.
+The experiments do not attribute the entire gain to a single ingredient.
+Using the new $K_5$ bounds as additional input to the $K_6$ calculations
+did not change the integer conclusions at their limiting intervals.
+
+\section{Smaller compressed orders}
+
+A center $x$ with $\ell$ leaves has a particularly rigid collection of
+directional lifts. If $r_x$ is its full directional edge count, then
+\[
+ f_x-f_y\ge2^{\ell-1}r_x\quad\text{for each leaf }y,
+ \qquad
+ f_x\ge(2^\ell-1)r_x+n-\ell+\lfloor r_x/2\rfloor .
+ \tag{6}
+\]
+These inequalities apply to the normalized minimum used below.
+Every lower endpoint of an $x$-edge avoids the entire star.
+Adjoining $x$ and any subset of leaves gives distinct cube lifts.
+For the second inequality, count the marked rows in the full-star cell
+and use a maximal projected-degree witness to count additional lifts
+outside those marks.
+
+\begin{theorem}[Computer-assisted]
+Choose a counterexample minimizing first its family size and then its number
+of distinct nonzero columns. Assume $n\ge15$. If its size is odd and lies from 151 through 159,
+every star in the stably compressed column order has at most three
+vertices, including its center.
+\end{theorem}
+
+Equation (6) and $r_x\ge5$ exclude four or more leaves.
+Three leaves are excluded by a conditional-entropy calculation which
+retains the whole star as a prefix and uses a projection witness when needed.
+The input assigns weight 14 to the empty member.
+
+The reusable output estimate is elementary. Sort any union-closed family
+in an inclusion-compatible order. If its input weights are $u_i$ and
+its ordered union masses are $w_i$, then
+\[
+ \sum_{j\le i}w_j\le
+ \left(\sum_{j\le i}u_j\right)^2. \tag{7}
+\]
+Both parents precede their union. With $k$ independent inputs the same
+argument gives exponent $k$. Taking the lower convex envelope of the
+cumulative upper bounds in (7) bounds $\sum_iw_i\log w_i$ from below.
+Tangents to $x\log x$ and summation by parts prove the bound.
+It retains information that is lost when a prefix cell is represented only
+by its population.
+
+The replay checks all star count arrays, all relevant dimensions and
+all required witness arrays. Its certified smallest margins in the
+unnormalized entropy units are respectively $84,29,34,22,2$.
+The number of unfiltered order partitions on $n=15,\ldots,21$ is thereby
+reduced to $27,30,33,37,40,44,48$.
+This theorem concerns a normalized minimum, and supplies no exclusion of
+all families in the stated size range.
+
+\section{Further feedback throughout the setting}
+
+\subsection{Weights and local Frankl-completeness}
+
+A system of generators is Frankl-complete if every union-closed extension
+has an abundant point on the designated generator support.
+For a linear system with all edges of size at least two, the repository
+characterization \cite{fc} uses the map
+\[
+ T_v(w)=\sum_{e\ni v}
+ \min_{\varnothing\ne A\subseteq e\setminus\{v\}}
+ \frac{w(A)}{2^{|A|}-1}.
+\]
+The system is Frankl-complete exactly when some nonzero $w\ge0$ satisfies
+$w\le T(w)$. The map is monotone and positively homogeneous.
+
+\begin{lemma}[Monotone ratio iteration]
+For a monotone positively homogeneous map positive on positive vectors,
+put
+\[
+ a(w)=\min_v\frac{T_v(w)}{w_v},\qquad
+ b(w)=\max_v\frac{T_v(w)}{w_v},\qquad
+ w'=\frac{T(w)}{\sum_vT_v(w)}.
+\]
+Then $a(w')\ge a(w)$ and $b(w')\le b(w)$.
+If $a(w)\ge1$, then $w\le T(w)$.
+If $b(w)<1$, no nonzero $u\ge0$ satisfies $u\le T(u)$.
+\end{lemma}
+\begin{proof}
+Apply $T$ to $a(w)w\le T(w)\le b(w)w$ and use homogeneity.
+For the last assertion take $c=\max_v u_v/w_v$. At a maximizing
+coordinate, $u_v\le T_v(u)\le cT_v(w)<cw_v=u_v$.
+\end{proof}
+
+Starting with all-one weights, exact rational iteration on the four-triple
+linear path reaches $[a,b]=[395/408,235/237]$ after five updates, proving
+non-completeness. The five-triple path reaches $[1,538/531]$ after six,
+proving completeness. These recover the repository's path transition.
+Non-completeness permits extensions whose abundant points lie elsewhere,
+and supplies no counterexample to Frankl's conjecture.
+
+For arbitrary intersections, replace the explicit $T_v$ by the optimum
+of the local credit-allocation program in the weighted sufficient
+criterion \cite{fc}. The resulting map is still monotone and homogeneous,
+so the same ratio bounds improve under iteration. A lower crossing
+certifies completeness. An upper crossing excludes that sufficient
+criterion only. The package proves this generalization and verifies the
+two linear examples. No convergence assertion is made.
+
+\subsection{Degree bounds reused inside every closed fiber}
+
+If $B(c)$ is any valid cap bound, deletion of minimal members containing
+an over-cap point gives, for every union-closed family $\mathcal H$,
+\[
+ |\mathcal H|\le B(c)+
+ \sum_i\bigl(d_i(\mathcal H)-c\bigr)_+ . \tag{8}
+\]
+Degenerate empty-union families satisfy the inequality directly.
+The integer inequality
+\[
+ (d-c)_+\le\frac{\binom d2}{2c-1}
+\]
+therefore yields
+\[
+ (2c-1)(|\mathcal H|-B(c))
+ \le\sum_i\binom{d_i(\mathcal H)}2. \tag{9}
+\]
+The right side is the sum of intersection sizes over unordered distinct
+pairs of members. Thus every new degree-cap theorem gives a new linear
+moment inequality. It applies to principal filters, principal ideals,
+and fixed-exterior fibers, all of which retain union closure.
+Summing over fibers gives corresponding constraints on same-fiber pairs.
+This transfer is proved here. It has not been incorporated into the
+eight reported cap calculations.
+
+There is also exact entropy accounting for the same fibers. Fix a coordinate
+block $S$. Let $t_R$ count rows with exterior pattern $R$, and let $Y_R$
+be uniform on their traces in $S$. For independent uniform $X,X'\in\F$,
+put $R=X\setminus S$, $T=X'\setminus S$, $W=R\cup T$ and $Z=X\cup X'$.
+Then
+\[
+ H(Z)=H(W)+\sum_{R,T}\frac{t_Rt_T}{m^2}H(Y_R\cup Y_T)
+       +I(Z\cap S;(R,T)\mid W).
+\]
+The two conditional draws in each summand are independent. Since
+$H(Z)\le\log m$ and the mutual information is nonnegative, lower bounds
+on local union entropy give an upper budget for the same fiber populations.
+This connects the new local moment restrictions to a global entropy test.
+
+\subsection{Adaptive dictionaries of known unions}
+
+Fix a point $i$ and known members containing it. For any dictionary
+$\mathcal L$ of their distinct joins, put
+$b_C=d_C$ and $G_{CD}=d_{C\cup D}$, where
+$d_C=|\{A\in\F:C\subseteq A\}|$.
+The repository's event-union inequality gives $d_i\ge b^\mathsf TG^{-1}b$
+\cite{joins}. Add a distinct join $H$ and put $g_C=d_{C\cup H}$.
+The Schur complement identity gives the exact gain
+\[
+ \frac{(d_H-g^\mathsf TG^{-1}b)^2}
+ {d_H-g^\mathsf TG^{-1}g}\ge0. \tag{10}
+\]
+The denominator is positive for a new independent indicator.
+This supplies a rule for selecting a new join that responds directly to
+the present certificate's residual error.
+With all minimal members through $i$ as anchors, joins of order at most
+$\lfloor\log_2(d_i+1)\rfloor$ recover the degree exactly \cite{joins}.
+This is exactness for a specified family's complete data, and gives
+no complexity or termination guarantee for the unrestricted conjecture.
+
+\subsection{Full faces and projection collisions}
+
+Suppose $\F$ contains the full top face
+$\{U\setminus A:A\subseteq T\}$, where $|T|=t<|U|$.
+Write $r_0=2^t-1$ and let $R_T=m-|\pi_{U\setminus T}\F|$ be the
+total number of rows lost on projecting away $T$.
+All $2^t$ rows of the known face merge, so each retained degree drops
+by at least $r_0$. The projected family remains union-closed and has
+nonempty union. Any certified cap bound therefore gives
+\[
+ \boxed{R_T\ge m-B(D-r_0).} \tag{11}
+\]
+If $B(c)\le2c+b(c)$ and $\sigma=m-2D$, this gives
+$R_T\ge2r_0+\sigma-b(D-r_0)$.
+For $m=153,D=75$, a top three-face forces at least 17 collisions.
+Seven occur within that face, leaving at least ten in other fibers.
+The earlier cap theorems thus force higher-dimensional multiplicities
+that can be returned to the recursive entropy model.
+
+\subsection{A cancellation that identifies a missing statistic}
+
+Assume all co-singletons belong to $\F$. Suppose a projection deletes
+$k$ coordinates, loses $k+s$ rows, and decreases every retained degree
+by at least $k+u$. For the transported cap, put
+\[
+ N=m-n-1,\quad a=D-n,\quad
+ P=\ph a-(\ph-1)N.
+\]
+Here $P$ is the leading scalar expression in the sparse residual
+entropy estimate. The new residual parameters are $N'=N-s$ and
+$a'=a-u$, so
+\[
+ P'-P=(\ph-1)s-\ph u. \tag{12}
+\]
+Deleting only shell redundancies has $s=u=0$ and leaves this expression
+unchanged. A strict improvement requires
+$u>(3-\sqrt5)s/2$. Finite support terms can still improve in the
+invariant case. The identity shows why a useful projection model should
+retain common incidence losses alongside row losses. A frequency
+improvement alone supplies no corresponding leading-order entropy gain.
+
+\section{What the feedback achieves and what remains}
+
+The degree-cap induction supplies a concrete instance of one bound improving
+another, followed by a return to the first bound.
+Each step has an explicit earlier input and an exact certificate.
+The principal-filter inequalities extend this idea to local union-closed
+families naturally present inside the incidence model.
+
+The certified upper bounds remain strictly above $2D$.
+These steps do not exclude a 151- or 152-member
+family with maximum degree 75, and they do not increase the universal
+151-set lower bound. No convergence to one-half has been proved.
+An unrestricted argument would need an improvement that remains effective
+as the degree cap and dimension increase. The detailed degree profile,
+fiber sizes, local ranks and compressed orders are plausible additional
+quantities to retain when a scalar iteration stops improving.
+
+\paragraph{Verification and scope.}
+The new replays use Python 3.10 or later. The independent enumeration of
+the small trace profiles additionally uses a C++17 compiler.
+The package contains the full commands, passing logs and integer data.
+The cap calculation relies on the existing 151-set and fourteen-point
+results and the disjoint-triple restriction below 231 sets.
+The two large upstream archives were not rerun in this pass.
+Their repository guide provides the separate exact replays.
+The new rank and star certificates have the more specific dependencies
+listed above. All statements remain research drafts for independent review.
+
+\paragraph{AI assistance.}
+AI systems assisted in developing the arguments, numerical discovery,
+verification code and this note. Independent mathematical review is still
+needed.
+
+\begin{thebibliography}{9}
+\bibitem{cl} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture},
+2022. \href{https://arxiv.org/abs/2211.11689}{arXiv 2211.11689},
+Corollary 3.2.
+\bibitem{prior151} C. D. Long, \emph{A computer-assisted lower bound of 151 sets
+for a counterexample to Frankl's conjecture}, research manuscript and exact
+certificate packages, December 2026.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/entropy/finite/universal-frontier/universal151/certificates}{Repository replay guide}.
+\bibitem{rank} C. D. Long, \emph{Rank counts and entropy in union-closed
+families}, and \emph{Small members of union-closed families on fifteen points},
+research manuscripts, December 2026.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/entropy/finite/rank-entropy}{Repository proofs and certificates}.
+\bibitem{faces} C. D. Long, \emph{Directional witnesses and block compression},
+research note, December 2026.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/entropy/face-compression/compression.md}{Repository proof}.
+\bibitem{fc} C. D. Long, \emph{Frankl-completeness of linear set systems},
+and \emph{A weighted sufficient condition for Frankl-completeness},
+research notes, December 2026.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/generators/completeness}{Linear characterization}.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/main/generators/two-laws/core.md}{General sufficient criterion}.
+\bibitem{joins} C. D. Long, \emph{Frequency cuts from counts of unions of
+marked members}, research note, December 2026.
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/main/research/potential-capacity/union-counts}{Repository inequality and exactness bound}.
+\end{thebibliography}
+\end{document}

@@ -12,11 +12,13 @@ For a finite union-closed family with nonempty union, let $m$ count distinct mem
 
 Remove the empty set, the full union and the largest member avoiding each point. Draw two independent uniform members from the remaining family. Counting pairs by the sizes of both inputs and their union bounds the output entropy. Positive semidefinite inequalities relate the different input sizes.
 
-On fifteen points, the interval certificates force at least 21 members of sizes 3 through 5 in every separating counterexample. With the fourteen-point theorem, compression raises that count to 30. Extending the interval calculation gives at least 55 members of sizes 3 through 6. [Extended interval certificates](finite/fifteen/ranks-through-six/README.md)
+On fifteen points, principal-filter inequalities and exact interval certificates force at least **27** members of sizes 3 through 5 and **39** of sizes 3 through 6 in every separating counterexample. With the fourteen-point theorem the bounds increase to **33** and **59**. [Proof and 62 exact certificates](../research/feedback/ranks/README.md) · [Earlier interval extension](finite/fifteen/ranks-through-six/README.md)
 
 The three possible minimum nonempty sizes 3, 4 and 5 remain open here. [Interval certificates](finite/rank-entropy/intervals.txt) · [Fourteen-point replay](finite/fourteen/README.md)
 
 ## Strict frequency guarantees
+
+The [degree-cap induction](../research/feedback/README.md) gives **$p_*>0.49$ through 161 members** and **$p_*>0.48$ through 172 members**. It starts from the existing half-frequency theorem through 150 members and uses the fourteen-point theorem. Its eight steps have exact integer certificates covering every ground. The universal minimum counterexample size remains 151.
 
 Read each half of the table independently. Each row applies to every smaller family.
 
@@ -58,10 +60,14 @@ Identify equal nonzero incidence columns, leaving $n$ points. In a counterexampl
 
 The [face-or-compression notes](face-compression/README.md) preserve exact projection multiplicities, give higher-dimensional face entropy credits and quantitative clone-compression criteria, and record two independently reproducible finite obstructions. The full conjecture remains open. Run the separate Python verifier as described in that guide.
 
+The [feedback note](../research/feedback/frankl_feedback.pdf) strengthens the recurrence using larger directional edge floors and projected multiplicities. It also transfers cap bounds into intersection inequalities in every closed fiber, proves full-face collision bounds, and identifies an exact cancellation in the leading scalar estimate under shell compression. [Feedback inventory](../research/feedback/feedback_inventory.md) · [Proofs and replay](../research/feedback/README.md)
+
 ## Verification and typesetting
 
 Run `bash entropy/check.sh` from the repository root with Python 3.10 or later, assertions enabled and a C++17 compiler with signed 128-bit integers. It checks the original certificates and the additional arithmetic, audits 19 earlier and 87 extended search records, and compiles and runs selected finite cases. For the [external price checks](transfer/README.md), append the path to the pinned compressed certificate. See [full replay instructions](finite/README.md) for the separate large searches.
 
 For the rank paper, run `python3 entropy/finite/rank-entropy/replay.py` from the repository root. This separate command reproduces the fixed-size and interval certificates and the larger-dimension search. See the [rank paper build instructions](finite/rank-entropy/README.md#typesetting).
+
+Run `python3 -B research/feedback/replay.py` from the repository root to check the strengthened degree-cap, small-member and compressed-order results together with the additional exact feedback examples. The [package guide](../research/feedback/README.md) states the earlier results used as inputs.
 
 Build either paper in this directory with two passes of `xelatex -halt-on-error` on its LaTeX source. The weighted-pairs paper uses P052, Lato and Latin Modern Math. These are research drafts. Arithmetic certificates check the stated inequalities and finite cases. Independent review of the analytic reductions remains necessary.

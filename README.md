@@ -6,7 +6,7 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 Let $m$ count distinct sets, including the empty set if present, and let $p$ be the largest fraction of them containing a single element. Let $n$ count distinct nonzero incidence columns. Identifying elements that always occur together preserves $m$, $p$ and union closure.
 
-[Hexagon submissions](#hexagon-submissions) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
+[Hexagon submissions](#hexagon-submissions) · [Feedback between frequency, entropy and incidence](#feedback-between-frequency-entropy-and-incidence) · [Sharp marked frequencies in triple systems](entropy/finite/fifteen/triples/morris_triples.pdf) · [Two entropy laws for distinct unions](generators/two-laws/frankl_two_laws.pdf) · [Weighted pairs](entropy/frankl_entropy.pdf) · [Reproduce the checks](#reproduce-the-checks)
 
 ## Hexagon submissions
 
@@ -35,10 +35,10 @@ A separate trace argument classifies the sizes of two disjoint members that forc
 | --- | --- | --- |
 | How many sets? | **At least 151**, using the fourteen-element theorem and exact computational certificates | [Exact 151-set and fourteen-point replays](entropy/finite/universal-frontier/universal151/certificates/README.md) · [Fourteen-point proof replay](entropy/finite/fourteen/README.md) |
 | How many distinct elements? | **At least 15** after identifying points that always occur together. With 151–154 sets, **at least 16** are needed. | [Fourteen-point proof and replay](entropy/finite/fourteen/README.md) · [The size bound on fifteen points](entropy/finite/fifteen/size153/README.md) |
-| What frequency is guaranteed? | $p>0.450$ through $e^{15}$ sets, $p>0.403$ through $e^{90}$, $p>0.400$ through $e^{109}$ and $p>0.390$ through $10^{100}$ | [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
+| What frequency is guaranteed? | **$p>0.49$ through 161 sets** and **$p>0.48$ through 172 sets**. Larger ranges include $p>0.450$ through $e^{15}$, $p>0.403$ through $e^{90}$, $p>0.400$ through $e^{109}$ and $p>0.390$ through $10^{100}$ | [Exact degree-cap induction](research/feedback/README.md) · [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
 | How sparse can the family be? | $`m>5.26931742202774\ldots\,n`$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
 | How dense can it be? | $m<(17/48)2^n$ | [Density manuscript](density/frankl_density.pdf) · [Sharpness of the final scalar inequality](density/scalar-sharpness.md) |
-| What happens on fifteen elements? | A separating counterexample has at least **21** members of sizes 3–5 and **31** of sizes 3–6. With the fourteen-element theorem the bounds are **30** and **55**, respectively. | [Fifteen-point results and open cases](entropy/finite/fifteen/README.md) · [Rank and entropy certificates](entropy/finite/rank-entropy/README.md) |
+| What happens on fifteen elements? | A separating counterexample has at least **27** members of sizes 3–5 and **39** of sizes 3–6. With the fourteen-element theorem the bounds are **33** and **59**, respectively. | [Principal-filter inequalities and 62 exact certificates](research/feedback/ranks/README.md) · [Fifteen-point results and open cases](entropy/finite/fifteen/README.md) · [Earlier rank and entropy manuscript](entropy/finite/rank-entropy/README.md) |
 
 ### Fifteen points and the number of sets
 
@@ -46,7 +46,7 @@ Rank, entropy and compressed column orders give **$m\ge151$ on every ground** an
 
 At 149 members, distinguishing up to four four-element sets and counting their unions excluded the last antichains. In the orders with a comparable pair of columns, assigning weight two to the empty set gave one entropy test per remaining ground. Exact certificates now cover all 103 final cases, including the two 20-point cases where COPT was inconclusive. The package also certifies the earlier numerical exclusions, including all 1,348 LP cases at 137 members. Deleting a minimal member excludes 150. Every counterexample has **at least three distinct incidence columns of degree at least 75**. If the third-largest degree is strictly below 45% of the family size, the family has at least 167 sets. [Certificates, case coverage and replay instructions](entropy/finite/universal-frontier/universal151/certificates/README.md) · [Runner-up frequency and deletion](entropy/frequency/runner-up.md)
 
-A family is separating if its incidence columns are distinct. On fifteen points, exact rank and entropy certificates give the bounds of 21 and 31 at every family size under separation alone. The bound of 21 proves Frankl’s conjecture for separating fifteen-point families whose nonempty members all have size at least six. The remaining possibilities for the smallest nonempty member have size 3, 4 or 5. Member sizes here are measured after identifying equal columns. In the minimum-five case the family would need **249 to 5,816 members** (the exclusion at 247 uses Gurobi), including **53 to 991 five-sets**. A fifteen-point triple must have at least 32 nonempty members disjoint from it, and the initial classification gives 49 possible triple layers up to relabelling. All-sizes solver checks eliminate 29 of them. A fifteen-point counterexample would have at most five triples. [Triple configurations and solver runs](entropy/finite/fifteen/solver/README.md) [Fifteen-point bounds, checks and remaining cases](entropy/finite/fifteen/README.md)
+A family is separating if its incidence columns are distinct. On fifteen points, exact rank and entropy certificates give the bounds of 27 and 39 at every family size under separation alone. These imply Frankl’s conjecture for separating fifteen-point families whose nonempty members all have size at least six. The remaining possibilities for the smallest nonempty member have size 3, 4 or 5. Member sizes here are measured after identifying equal columns. In the minimum-five case the family would need **249 to 5,816 members** (the exclusion at 247 uses Gurobi), including **53 to 991 five-sets**. A fifteen-point triple must have at least 32 nonempty members disjoint from it, and the initial classification gives 49 possible triple layers up to relabelling. All-sizes solver checks eliminate 29 of them. A fifteen-point counterexample would have at most five triples. [Principal-filter certificates](research/feedback/ranks/README.md) · [Triple configurations and solver runs](entropy/finite/fifteen/solver/README.md) · [Fifteen-point bounds, checks and remaining cases](entropy/finite/fifteen/README.md)
 
 In a counterexample with $n\ge15$, two triples meeting in one point require at least 231 members if $m$ is odd and 244 if $m$ is even. Two triples meeting in two points require at least 269 and 284 respectively. These restrictions use no smaller-ground-set theorem. [Overlap proof and checker](entropy/finite/fourteen/context/frankl_restrictions.md)
 
@@ -72,6 +72,35 @@ $
 It yields bounded-multiplicity witness directions in sparse families. Multiple witnesses force clone classes outside one joint containment event, giving [frequency-improving projection and moment criteria](entropy/face-compression/compression.md). Exact residual affine-rank deficiency also permits compression in a regular counterexample. A [conditional face-packing bound](entropy/face-compression/recursive.md) gives $\liminf m/n\ge15.139146\ldots$ for regular separating counterexample sequences with disjoint five-dimensional residual faces covering every direction. The additional packing hypotheses are essential.
 
 The [determinant and coupling note](entropy/face-compression/other-routes.md) gives a Möbius matching bound, a regular-family obstruction to an auxiliary determinant-entropy inequality (not the main determinant target), and an entropy-profile criterion for strict self-coupling expansion. **A terminating face-or-compression theorem is still missing.** The new finite checks reproduce both obstruction examples without an optimizer.
+
+## Feedback between frequency, entropy and incidence
+
+Let $B(D)$ be the largest size of a union-closed family with nonempty union and maximum element degree at most $D$. Frankl's conjecture is equivalent to $B(D)\le2D$ for every $D$. An induction transfers bounds at smaller caps into stronger directional edge counts, then returns the resulting entropy exclusions as new cap bounds. [Research note](research/feedback/frankl_feedback.pdf) · [Proofs, assumptions and exact replay](research/feedback/README.md) · [Inventory of feedback mechanisms](research/feedback/feedback_inventory.md)
+
+```mermaid
+flowchart TD
+    A[Bounds at smaller degree caps] --> B[Directional edges and projection collisions]
+    B --> C[Entropy and incidence constraints]
+    C --> D[Exact certificates at the next cap]
+    D --> A
+```
+
+| Maximum degree $D$ | Certified upper bound on $B(D)$ |
+| ---: | ---: |
+| 75 | 152 |
+| 76 | 154 |
+| 77 | 157 |
+| 78 | 159 |
+| 79 | 162 |
+| 80 | 164 |
+| 81 | 167 |
+| 82 | 169 |
+
+The induction starts from the 151-set theorem and uses the fourteen-point theorem for the smaller grounds. Its 96 integer certificates and 394 scalar cases cover every ground at each cap. It implies $p>0.49$ through 161 members and $p>0.48$ through 172. The universal lower bound remains 151, and convergence to half frequency is open.
+
+Principal-filter rank inequalities give the fifteen-point bounds of **27 and 39**, increasing to **33 and 59** with the fourteen-point theorem. In a globally minimum counterexample, choosing a representative with the fewest distinct nonzero columns and applying stable compression leaves every compressed star with at most three vertices, including its center, if the family size is odd and lies from 151 through 159. These statements have separate exact replays and their stated normalization hypotheses. [Rank certificates](research/feedback/ranks/README.md) · [Compressed-order proof](research/feedback/orders/star_note.md)
+
+The same note proves transfers from cap bounds to intersection moments inside closed fibers, from full top faces to additional projection collisions, and from new join indicators to stronger degree certificates. Iterating the local generator-capacity map gives nested lower and upper ratios and recovers the four-triple versus five-triple path transition exactly. The transfer lemmas extend to arbitrary dimensions, while their combined use in a stronger global calculation remains open. [Local fibers](research/feedback/feedback/fiber_feedback.md) · [Faces and compression](research/feedback/feedback/projection_feedback.md) · [Join dictionaries](research/feedback/feedback/union_dictionary.md) · [Capacity iteration](research/feedback/feedback/README.md)
 
 ## Unions of linear generators
 
@@ -128,9 +157,12 @@ bash sparse/check.sh
 python3 density/verify_density.py
 python3 entropy/face-compression/verify.py
 python3 entropy/finite/rank-entropy/replay.py
+python3 -B research/feedback/replay.py
 ```
 
 The [rank and entropy replay](entropy/finite/rank-entropy/README.md#reproduction) checks 189 fixed-size certificates and 24 interval certificates, then reruns the prefix search for 19 or more points. It uses the Python standard library and `g++`.
+
+The [feedback replay](research/feedback/README.md) checks 96 degree-cap certificates, 62 rank certificates, 394 scalar cases, the compressed-star exclusions and the additional exact feedback examples. It uses the Python standard library and `g++`, and includes a separate dependency guide for the earlier 151-set and fourteen-point inputs.
 
 The generator checks reproduce the [two-law tables and cyclic example](generators/two-laws/replay.txt) and both charts. The short checks replay arithmetic certificates, audit archived search totals and repeat selected finite cases. See the [full finite replay](entropy/finite/README.md), [external price checks](entropy/transfer/README.md), [density enumerations](density/README.md) and [external scalar checks](sparse/endpoint/README.md) for the separate computations. The [fourteen-point replay](entropy/finite/fourteen/README.md) documents the upstream certificates, the exact checks and a smaller certificate for the four-point avoidance lemma on fourteen points.
 

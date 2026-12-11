@@ -1,0 +1,5 @@
+3 points 12 profiles 5 inequalities
+4 points 71 profiles 9 inequalities
+5 points 681 profiles 22 inequalities
+6 points 11981 profiles 87 inequalities
+All profile and binomial-support inequalities passed.
