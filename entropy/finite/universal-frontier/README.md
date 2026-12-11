@@ -1,6 +1,6 @@
 # Universal counterexample size
 
-**Every counterexample has at least 145 distinct members** using the reproduced fourteen-point theorem and the computer calculations below. The bound is **151** with at most sixteen distinct nonzero incidence columns and **153** with fifteen. The universal bound of 151 remains open.
+**Every counterexample has at least 147 distinct members** using the reproduced fourteen-point theorem and the computer calculations below. The bound is **151** with at most sixteen distinct nonzero incidence columns and **155** with fifteen. The universal bound of 151 remains open.
 
 ## Why the 137-member search suffices for 139
 
@@ -27,13 +27,16 @@ The prefix calculation bounds a normalized 141-member minimum by twenty points. 
 
 At 143 members, complete triple-free order coverage on 17 through 20 points, 34 exact one-triple certificates and 19 exact multiple-triple checks exclude all grounds that survive the earlier bounds. Deleting a minimal row excludes 144. [Universal 145 and reproduction](universal145/README.md) · [Exact cardinalities, projections and smaller families](universal145/minimality.md)
 
+## Excluding 145 and 146 members
+
+On 17, 18 and 19 points the degree-dependent entropy lower bounds and exact small-output multiplicities exclude all outstanding triple-free orders at 145. The 20-point and positive-triple cases were already excluded. Deleting an inclusion-minimal member covers 146. [All grounds, checks and numerical evidence](universal147/README.md)
+
 ## What universal 151 would require
 
-After 143, it is enough to exclude normalized minima at each remaining odd size through 149. Grounds through sixteen are already covered. The prefix calculation supplies the upper endpoint of each ground-size interval. [Sixteen-point proof and replay](sixteen151/README.md) · [High-dimensional verification](prefix/README.md) · [Fifteen-point calculation](../fifteen/README.md)
+After 145, it is enough to exclude normalized minima at each remaining odd size through 149. Grounds through sixteen are already covered. The prefix calculation supplies the upper endpoint of each ground-size interval. [Sixteen-point proof and replay](sixteen151/README.md) · [High-dimensional verification](prefix/README.md) · [Fifteen-point calculation](../fifteen/README.md)
 
 | Possible number of members | Ground sizes requiring further case analysis |
 | ---: | --- |
-| 145 | 17–19 |
 | 147 | 17–20 |
 | 149 | 17–21 |
 
@@ -41,6 +44,6 @@ At 141 members on seventeen points, a weighted row count, fixed-order checks and
 
 At 141 members on sixteen points, 31 conic groups and three exact rank certificates cover every possible number of triples. [Sixteen-point coverage at 141](grouped-cones/sixteen141/README.md)
 
-These are at most 12 pairs of ground size and member count. Every surviving normalized minimum below 151 must be triple-free. Exactly checked integer certificates exclude one or more triples in every relevant dimension. At 145 members, the triple-free calculation also closes twenty points. [Remaining orders at 145](universal145/next-orders/README.md) · [One-triple certificates at 145–149](sixteen151/structure/disjoint-stars/README.md) · [Multiple-triple certificates](universal143/interval-multiple/README.md) In the first one-thread Gurobi pass over 127 prescribed-triple rank LPs through eighteen points for sizes 137–149, 25 were infeasible and have exact positive-multiplier certificates. The other 102 admitted fractional rank counts. The later 137-member computation covers the entire first size. A separate screen of the remaining grounds from 19 through 21 gives 32 additional exact exclusions across 85 LPs. [Higher-dimensional results](higher-ranks/README.md) · [All initial LP outcomes](rank-screen.tsv) · [Exact certificates](rank-certificates.json.gz) · [Checker](check.py)
+These are at most nine pairs of ground size and member count. Every surviving normalized minimum below 151 must be triple-free. Exactly checked integer certificates exclude one or more triples in every relevant dimension. At 145 members, every triple-free order is excluded. [Coverage at 145](universal147/README.md) · [One-triple certificates at 145–149](sixteen151/structure/disjoint-stars/README.md) · [Multiple-triple certificates](universal143/interval-multiple/README.md) In the first one-thread Gurobi pass over 127 prescribed-triple rank LPs through eighteen points for sizes 137–149, 25 were infeasible and have exact positive-multiplier certificates. The other 102 admitted fractional rank counts. The later 137-member computation covers the entire first size. A separate screen of the remaining grounds from 19 through 21 gives 32 additional exact exclusions across 85 LPs. [Higher-dimensional results](higher-ranks/README.md) · [All initial LP outcomes](rank-screen.tsv) · [Exact certificates](rank-certificates.json.gz) · [Checker](check.py)
 
 At sixteen points and 149 members, 74 four-set union inequalities apply to every column order. Counting placements when necessary excludes the triple-free case. A triple must consist of three isolated points, and its exterior fibres help exclude the one-triple case. Exact integer certificates handle two through five triples. The calculation covers all 227 orders. A fixed-size transfer also excludes 148 and 150 members on at most sixteen points. [Full proof, records and reproduction](sixteen149/README.md) · [Local four-set enumeration](marked/stress149/union-counts/README.md)

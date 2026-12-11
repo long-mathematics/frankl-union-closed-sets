@@ -183,7 +183,8 @@ def mixture_layers(n, ell, mixture):
     return independent_layers(ranks, totals), known
 
 
-def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=(), mark_moments=None):
+def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl", mark_masks=(), scalar_psd=False, mark_mixture=(), mark_moments=None, extra_gram=None,
+                      resolved_outputs=None, entropy_penalty=()):
     """Export rank-pair entropy and every harmonic Gram block on the selected ground."""
     import mosek.fusion as mf
 
@@ -191,6 +192,8 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
         raise ValueError("Choose one representation of the marked Gram matrix")
     L = M - N - 2
     ranks_in_model = range(3, N - 1)
+    if resolved_outputs is None:
+        resolved_outputs = {}
     index, rows, zeros = simplify(linear_rows)
     with mf.Model(name) as model:
         x = model.variable("counts", len(index), mf.Domain.greaterThan(0.0))
@@ -265,11 +268,15 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                     else:
                         inner = known_products[b, c]
                         model.constraint(block.index(i, j), mf.Domain.equalsTo(inner / (L * norm * other)))
+            if extra_gram is not None:
+                extra_gram(model, x, index, ell, ranks, block)
         # The first two EXP coordinates are N_u/L and Y_u/L^2, respectively.
         # The third is -t_u, giving t_u >= (Y_u/L^2) log((Y_u/L^2)/(N_u/L)).
         # An identically zero numerator contributes zero to relative entropy.
         exps = []
         for u in range(3, N + 1):
+            if u in resolved_outputs:
+                continue
             numerator = [(rank.k(a, b, u), 1 / L**2) for a in ranks_in_model for b in ranks_in_model
                          if u in extension.union_sizes(N, a, b)]
             if not any(key in index for key, _ in numerator):
@@ -283,7 +290,15 @@ def write_conic_model(path, N, M, linear_rows, *, objective=None, name="frankl",
                              mf.Domain.inPExpCone())
             exps.append(z)
         bound = extension.entropy_rhs(N, L) / (rank.LOG * L**2) + 1 - log(L)
-        model.constraint(mf.Expr.add(exps), mf.Domain.lessThan(bound))
+        total = mf.Expr.add(exps)
+        if resolved_outputs or entropy_penalty:
+            # A cell with c outputs and exactly w ordered preimages per output
+            # contributes c*w*log(w/L)/L^2 to the normalized entropy loss.
+            terms = [(key, w * log(w/L) / L**2) for cells in resolved_outputs.values()
+                     for key, w in cells if w]
+            terms.extend(entropy_penalty)
+            total = mf.Expr.add(total, sparse_expr(x, index, terms))
+        model.constraint(total, mf.Domain.lessThan(bound))
         if objective is not None:
             a, sign = objective
             model.objective(mf.ObjectiveSense.Minimize, sparse_expr(x, index, [(rank.F(a), sign)]))

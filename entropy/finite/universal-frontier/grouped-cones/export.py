@@ -52,8 +52,9 @@ def orbit_bounds(rows, n, triples, shapes, marks, counts, ranks):
 
 
 def group_rows(n, m, triples, indices, envelopes=False):
-    if not 15 <= n <= 21 or not 137 <= m <= 149 or not m % 2 or not 0 <= triples <= n//3:
-        raise ValueError("expected a sub-151 frontier case")
+    historical = 15 <= n <= 21 and 137 <= m <= 149 and m % 2 == 1 and 0 <= triples <= n//3
+    if not historical and (n, m, triples) != (15, 153, 0):
+        raise ValueError("expected a supported normalized frontier case")
     orders = list(partitions(n, n-3))
     if not indices or len(set(indices)) != len(indices) or any(not 0 <= i < len(orders) for i in indices):
         raise ValueError("expected distinct indices of admissible star orders")

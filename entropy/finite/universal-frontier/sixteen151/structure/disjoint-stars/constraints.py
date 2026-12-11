@@ -15,7 +15,7 @@ from star_orders import partitions
 def star_rows(n, m, r):
     """Use the partition of B and the partition of the exterior outside B and T."""
     c = n - 3 - r
-    if not (17 <= n <= 21 and m in (145, 147, 149) and 8 <= r <= n - 3):
+    if not ((n == 15 and m == 153 or 17 <= n <= 21 and m in (145, 147, 149)) and 8 <= r <= n - 3):
         raise ValueError("Outside the high-size unique-triple cases")
     inside = [p for p in partitions(r, r - 7) if len(p) >= 5]
     outside = list(partitions(c, c))
