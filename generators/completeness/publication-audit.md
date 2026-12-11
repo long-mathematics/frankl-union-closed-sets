@@ -33,3 +33,5 @@ On 10 December 2026, Hexagon's direct catalog returned zero records for the exac
 ## Build and deliverables
 
 - The paper identifies Christopher D. Long as sole author and records his supplied disclosure of primarily AI-generated text using OpenAI Codex and complete human review and understanding. CC BY 4.0 was requested for deposit metadata. No deposit was made in this audit.
+
+The [independent small-system checker](audit/small.py) compares the recognition criterion to a direct calculation. [Observed output](audit/small.log)

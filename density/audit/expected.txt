@@ -1,0 +1,3 @@
+Boolean theorem, n=1..4, signed truth tables in range: 39008. Equality cases: 96.
+Quarter-grid rounding: 3,600 deterministic random even integral functions.
+Sharpness: 9 odd truncations through k=19 checked by binary-segment edges.
