@@ -1,0 +1,592 @@
+Verified frankl-13-publication.zip  2d8a895219478cd3812e3bf360295c00de73659a0564a5ec07084304a6c389e2
+Verified frankl-14-publication.zip  a97f4a705a7096aa44dfa7e240707db60f2c4550a3043382504cb48265c4a634
+
+Triple and graph case coverage
+Unlabelled graphs on 12 points with 0 through 5 edges: 1 1 2 5 11 26
+1 triple(s): 3 nonfull profiles, 231 labelled nonfull assignments
+2 triple(s): 19 nonfull profiles, 8648 labelled nonfull assignments
+triples-path-*: 4 linear leaves, 0 conflicts, 2617 weighted rows, count tags []
+matching-*: 14 linear leaves, 0 conflicts, 6943 weighted rows, count tags []
+mixed-triples-*: 91 linear leaves, 0 conflicts, 112173 weighted rows, count tags []
+four-pure-*: 36 linear leaves, 0 conflicts, 19535 weighted rows, count tags []
+disjoint-3-*: 93 linear leaves, 0 conflicts, 52087 weighted rows, count tags []
+intersecting-*: 95 linear leaves, 44 conflicts, 26894 weighted rows, count tags []
+triples-nonfull: 89 linear leaves, 0 conflicts, 124057 weighted rows, count tags []
+triples-four-cap-10: 35 linear leaves, 0 conflicts, 8103 weighted rows, count tags [('smallcap', 4, 4, 10)]
+final: 406 linear leaves, 0 conflicts, 249383 weighted rows, count tags [('smallcap', 4, 4, 98), ('smallfloor', 4, 11), ('triple-range', 1, 2, -1), ('triple-range', 1, 2, 1)]
+Four-set moment bound: 1118 rows, count tags [('small', 'hi', 2), ('total', 'hi', 16384)]
+41-member example: each marked degree is 20 and the full exterior is absent.
+
+
+Shorter exact avoidance certificate
+linear/00-000.json {'linear': 41}
+linear/01-000.json {'linear': 38}
+linear/02-000.json {'linear': 174}
+linear/03-000.json {'linear': 278}
+linear/04-000.json {'linear': 109}
+linear/05-000.json {'linear': 104}
+linear/06-000.json {'linear': 2}
+linear/07-000.json {'linear': 30}
+linear/08-000.json {'linear': 2}
+linear/09-000.json {'linear': 28}
+linear/10-000.json {'linear': 72}
+linear/11-000.json {'linear': 33}
+linear/12-000.json {'linear': 1}
+linear/13-000.json {'linear': 22}
+linear/14-000.json {'linear': 20}
+linear/15-000.json {'linear': 59}
+linear/16-000.json {'linear': 1}
+linear/17-000.json {'linear': 17}
+linear/18-000.json {'linear': 49}
+linear/19-000.json {'linear': 32}
+linear/19-001.json {'linear': 36}
+linear/19-002.json {'linear': 39}
+linear/19-003.json {'linear': 41}
+linear/20-000.json {'linear': 190}
+linear/21-000.json {'linear': 25}
+linear/22-000.json {'linear': 43}
+linear/23-000.json {'linear': 18}
+linear/24-000.json {'linear': 25}
+linear/25-000.json {'linear': 38}
+linear/26-000.json {'linear': 26}
+linear/27-000.json {'linear': 16}
+linear/28-000.json {'linear': 23}
+linear/29-000.json {'linear': 22}
+linear/30-000.json {'linear': 29}
+linear/31-000.json {'linear': 16}
+linear/32-000.json {'linear': 22}
+linear/33-000.json {'linear': 28}
+linear/34-000.json {'linear': 27}
+Verified 1776 linear leaves and 0 bound conflicts across 38 systems.
+
+
+Small-family frequency bounds
+PASS 1 1 0
+PASS 2 2 0
+PASS 3 2 0
+PASS 4 3 0
+5 4 3 Counter({'nodes': 13, 'tuples': 2, 'compatible': 2})
+PASS 5 4 13
+12 8 4 Counter({'nodes': 200, 'tuples': 8, 'compatible': 7})
+12 8 5 Counter({'nodes': 13706, 'tuples': 64, 'compatible': 40})
+12 8 6 Counter({'nodes': 111619, 'tuples': 1024, 'compatible': 357})
+12 8 7 Counter({'nodes': 288145, 'tuples': 32768, 'compatible': 4824})
+PASS 12 8 413670
+
+
+Four-point avoidance row reconstruction
+linear/00-000.json pass Counter({'rows': 101, 'L': 53, 'R': 52, 'matrices': 1, 'outer': 0})
+linear/01-000.json pass Counter({'rows': 197, 'L': 93, 'R': 91, 'matrices': 2, 'outer': 0})
+linear/02-000.json pass Counter({'rows': 471, 'L': 288, 'R': 277, 'I': 8, 'matrices': 3, 'outer': 0})
+linear/03-000.json pass Counter({'rows': 828, 'L': 610, 'R': 595, 'I': 11, 'matrices': 4, 'outer': 0})
+linear/04-000.json pass Counter({'rows': 1029, 'L': 743, 'R': 708, 'I': 30, 'matrices': 5, 'outer': 0})
+linear/05-000.json pass Counter({'rows': 1223, 'L': 855, 'R': 808, 'I': 41, 'matrices': 6, 'outer': 0})
+linear/06-000.json pass Counter({'rows': 1242, 'L': 859, 'R': 811, 'I': 41, 'matrices': 7, 'outer': 0})
+linear/07-000.json pass Counter({'rows': 1323, 'L': 898, 'R': 848, 'I': 42, 'matrices': 8, 'outer': 0})
+linear/08-000.json pass Counter({'rows': 1339, 'L': 901, 'R': 850, 'I': 42, 'matrices': 9, 'outer': 0})
+linear/09-000.json pass Counter({'rows': 1436, 'L': 940, 'R': 888, 'I': 42, 'matrices': 10, 'outer': 0})
+linear/10-000.json pass Counter({'rows': 1559, 'L': 1025, 'R': 972, 'I': 42, 'matrices': 11, 'outer': 0})
+linear/11-000.json pass Counter({'rows': 1660, 'L': 1066, 'R': 1011, 'I': 43, 'matrices': 12, 'outer': 0})
+linear/12-000.json pass Counter({'rows': 1671, 'L': 1067, 'R': 1011, 'I': 43, 'matrices': 13, 'outer': 0})
+linear/13-000.json pass Counter({'rows': 1742, 'L': 1094, 'R': 1037, 'I': 43, 'matrices': 14, 'outer': 0})
+linear/14-000.json pass Counter({'rows': 1799, 'L': 1120, 'R': 1062, 'I': 43, 'matrices': 15, 'outer': 0})
+linear/15-000.json pass Counter({'rows': 1906, 'L': 1192, 'R': 1133, 'I': 43, 'matrices': 16, 'outer': 0})
+linear/16-000.json pass Counter({'rows': 1917, 'L': 1193, 'R': 1133, 'I': 43, 'matrices': 17, 'outer': 0})
+linear/17-000.json pass Counter({'rows': 1976, 'L': 1216, 'R': 1155, 'I': 43, 'matrices': 18, 'outer': 0})
+linear/18-000.json pass Counter({'rows': 2095, 'L': 1282, 'R': 1220, 'I': 43, 'matrices': 19, 'outer': 0})
+linear/19-000.json pass Counter({'rows': 2184, 'L': 1323, 'R': 1260, 'I': 43, 'matrices': 20, 'outer': 3})
+linear/19-001.json pass Counter({'rows': 2284, 'L': 1376, 'R': 1312, 'I': 43, 'matrices': 21, 'outer': 3})
+linear/19-002.json pass Counter({'rows': 2371, 'L': 1415, 'R': 1350, 'I': 43, 'matrices': 22, 'outer': 3})
+linear/19-003.json pass Counter({'rows': 2476, 'L': 1466, 'R': 1400, 'I': 43, 'matrices': 23, 'outer': 3})
+linear/20-000.json pass Counter({'rows': 2792, 'L': 1702, 'R': 1635, 'I': 43, 'matrices': 24, 'outer': 3})
+linear/21-000.json pass Counter({'rows': 2861, 'L': 1728, 'R': 1660, 'I': 43, 'matrices': 25, 'outer': 3})
+linear/22-000.json pass Counter({'rows': 2954, 'L': 1774, 'R': 1705, 'I': 43, 'matrices': 26, 'outer': 3})
+linear/23-000.json pass Counter({'rows': 3022, 'L': 1795, 'R': 1725, 'I': 43, 'matrices': 27, 'outer': 3})
+linear/24-000.json pass Counter({'rows': 3093, 'L': 1826, 'R': 1755, 'I': 43, 'matrices': 28, 'outer': 3})
+linear/25-000.json pass Counter({'rows': 3199, 'L': 1879, 'R': 1807, 'I': 43, 'matrices': 29, 'outer': 3})
+linear/26-000.json pass Counter({'rows': 3265, 'L': 1907, 'R': 1834, 'I': 43, 'matrices': 30, 'outer': 3})
+linear/27-000.json pass Counter({'rows': 3327, 'L': 1925, 'R': 1851, 'I': 43, 'matrices': 31, 'outer': 3})
+linear/28-000.json pass Counter({'rows': 3396, 'L': 1952, 'R': 1877, 'I': 43, 'matrices': 32, 'outer': 3})
+linear/29-000.json pass Counter({'rows': 3461, 'L': 1978, 'R': 1902, 'I': 43, 'matrices': 33, 'outer': 3})
+linear/30-000.json pass Counter({'rows': 3544, 'L': 2013, 'R': 1936, 'I': 43, 'matrices': 34, 'outer': 3})
+linear/31-000.json pass Counter({'rows': 3613, 'L': 2034, 'R': 1956, 'I': 43, 'matrices': 35, 'outer': 3})
+linear/32-000.json pass Counter({'rows': 3681, 'L': 2059, 'R': 1980, 'I': 43, 'matrices': 36, 'outer': 3})
+linear/33-000.json pass Counter({'rows': 3756, 'L': 2091, 'R': 2011, 'I': 43, 'matrices': 37, 'outer': 3})
+linear/34-000.json pass Counter({'rows': 3832, 'L': 2123, 'R': 2042, 'I': 43, 'matrices': 38, 'outer': 3})
+PASS Counter({'rows': 3832, 'L': 2123, 'R': 2042, 'I': 43, 'matrices': 38, 'outer': 3})
+
+
+Independent moment coefficients
+all-four-moment-bound.json.gz bound 9809201079147034464661501440 / 100000000000000000000000000 integer upper 98 rows 1118
+All 2221 distinct signed coefficient inputs agree.
+
+
+Independent rank and moment arithmetic
+13, minimum six, fiber minima [4, 6, 6, 5, 6, 9, 14] states 5708
+14, minimum six, three gaps [14264, 2631839, 795427] local search states 84027
+five-final-moments rows 787 upper 1943759152121 / 10000000000 integer cap 194
+four-moment-bound rows 676 upper 932955931735916453140049 / 10000000000000000000000 integer cap 93
+all-four-moment-bound rows 1118 upper 9809201079147034464661501440 / 100000000000000000000000000 integer cap 98
+13, minimum 5 leaves 22 min gap 181940 FC inputs (rank, ground, cap) []
+13, minimum 4 leaves 33 min gap 28834 FC inputs (rank, ground, cap) [(4, 5, 4), (4, 8, 11)]
+small pure leaves 5 min gap 468738 FC inputs (rank, ground, cap) [(3, 5, 2), (3, 6, 3), (3, 7, 3), (3, 9, 4), (4, 6, 6), (4, 7, 9)]
+one triple leaves 115 min gap 14802 FC inputs (rank, ground, cap) [(4, 8, 11)]
+triple collections 2 leaves 14 min gap 123852 FC inputs (rank, ground, cap) [(4, 8, 11)]
+triple collections 3 leaves 7 min gap 273747 FC inputs (rank, ground, cap) [(3, 6, 3), (3, 7, 3), (3, 13, 6)]
+disjoint leaves 16 min gap 13482 FC inputs (rank, ground, cap) [(4, 8, 11)]
+14, 114, min 4 leaves 91 min gap 11592 FC inputs (rank, ground, cap) []
+14, 114, min 5 leaves 19 min gap 60985 FC inputs (rank, ground, cap) []
+14, five cap 50 leaves 55 min gap 12599 FC inputs (rank, ground, cap) []
+14, five cap 100 leaves 103 min gap 35511 FC inputs (rank, ground, cap) []
+14, five cap 200 leaves 105 min gap 65976 FC inputs (rank, ground, cap) []
+PASS for the listed inputs under the hypotheses in README.md.
+
+
+Thirteen-point referee
+floor6 direct {1: (0, 8, 0), 2: (0, 12, 0), 3: (20, 12, 0), 4: (15, 10, 0), 5: (6, 12, 0), 6: (7, 18, 0), 7: (1, 28, 28)}
+('min5', {'split': 21, 'leaf': 22, 'rows': 10420, 'claimed_gap_match': 22}, 181940, {}, 0.8)
+('min4', {'split': 32, 'leaf': 33, 'rows': 24367, 'claimed_gap_match': 33}, 28834, {(4, 8): 112, (4, 5): 2}, 1.2)
+('basicmax3', {'leaf': 1, 'rows': 63, 'claimed_gap_match': 1}, 4099501, {}, 0.0)
+('basicmax4', {'leaf': 1, 'rows': 65, 'claimed_gap_match': 1}, 3555042, {}, 0.0)
+('basicmax5', {'leaf': 1, 'rows': 63, 'claimed_gap_match': 1}, 3153322, {(3, 5): 1}, 0.0)
+('basicmax6', {'leaf': 1, 'rows': 56, 'claimed_gap_match': 1}, 1970029, {(3, 6): 1, (4, 6): 1, (3, 9): 1}, 0.0)
+('basicmax7', {'leaf': 1, 'rows': 59, 'claimed_gap_match': 1}, 468738, {(3, 7): 1, (4, 7): 1}, 0.0)
+pair classes 3
+('two[7, 11]', {'split': 1, 'leaf': 2, 'rows': 328, 'claimed_gap_match': 2}, 569577, {(4, 8): 1}, 0.1)
+('two[7, 25]', {'split': 1, 'leaf': 2, 'rows': 444, 'claimed_gap_match': 2}, 1991276, {}, 0.1)
+('two[7, 56]', {'split': 9, 'leaf': 10, 'rows': 4233, 'claimed_gap_match': 10}, 123852, {(4, 8): 9}, 0.3)
+triple classes 12
+('three[1408, 6656, 7168]', {'leaf': 1, 'rows': 207, 'claimed_gap_match': 1}, 1139226, {(3, 7): 1, (3, 13): 1}, 0.0)
+('three[2240, 4864, 7168]', {'leaf': 1, 'rows': 361, 'claimed_gap_match': 1}, 1290110, {(3, 13): 1}, 0.0)
+('three[224, 4864, 7168]', {'leaf': 1, 'rows': 344, 'claimed_gap_match': 1}, 513426, {(3, 13): 1}, 0.0)
+('three[2688, 4864, 7168]', {'leaf': 1, 'rows': 346, 'claimed_gap_match': 1}, 2749809, {(3, 7): 1, (3, 13): 1}, 0.0)
+('three[4288, 4864, 7168]', {'leaf': 1, 'rows': 288, 'claimed_gap_match': 1}, 1442047, {(3, 13): 1}, 0.0)
+('three[4480, 6656, 7168]', {'leaf': 1, 'rows': 267, 'claimed_gap_match': 1}, 2182064, {(3, 13): 1}, 0.0)
+('three[448, 6656, 7168]', {'leaf': 1, 'rows': 263, 'claimed_gap_match': 1}, 273747, {(3, 6): 1, (3, 13): 1}, 0.0)
+('disjoint3', {'split': 13, 'leaf': 14, 'rows': 7236, 'claimed_gap_match': 14}, 13482, {(4, 8): 21}, 0.5)
+('disjoint4', {'split': 1, 'leaf': 2, 'rows': 1129, 'claimed_gap_match': 2}, 93654, {(4, 8): 2}, 0.1)
+('unique_M8', {'split': 1, 'leaf': 2, 'rows': 159, 'claimed_gap_match': 2}, 126272, {(4, 8): 1}, 0.1)
+('unique_M9', {'split': 7, 'leaf': 8, 'rows': 2077, 'claimed_gap_match': 8}, 1203462, {(4, 8): 11}, 0.3)
+('unique_M10', {'split': 104, 'leaf': 105, 'rows': 82664, 'claimed_gap_match': 72}, 14802, {(4, 8): 341}, 4.1)
+local inequalities checked exhaustively {('rank', 5): 355, ('rank', 4): 163, ('anch', 4): 300, ('free', 4): 12, ('free', 3): 8, ('free', 5): 24, ('rank', 3): 25, ('anch', 3): 12} distinct 899 by k Counter({4: 475, 5: 379, 3: 45}) 93.3
+REFEREE: all checks passed
+
+
+Upstream proof and prior inputs
+minimum six, ground thirteen {'ok': 9, 'rows': 7, 'split': 2}
+minimum 5 {'split': 21, 'linear': 22, 'rows': 10420, 'least gap': 181940}
+minimum 4 {'split': 32, 'linear': 33, 'rows': 24367, 'least gap': 28834}
+triple, maximal pure support 3 {'linear': 1, 'rows': 63, 'least gap': 4099501}
+triple, maximal pure support 4 {'linear': 1, 'rows': 65, 'least gap': 3555042}
+triple, maximal pure support 5 {'linear': 1, 'rows': 63, 'least gap': 3153322}
+triple, maximal pure support 6 {'linear': 1, 'rows': 56, 'least gap': 1970029}
+triple, maximal pure support 7 {'linear': 1, 'rows': 59, 'least gap': 468738}
+prescribed triples 2 classes 3 labelled 40755 {'split': 11, 'linear': 14, 'rows': 5005, 'least gap': 123852}
+prescribed triples 3 classes 12 labelled 3858140 {'handled separately': 1, 'linear': 7, 'rows': 2076, 'least gap': 273747, 'FC3': 4}
+exactly 3 pairwise disjoint triples {'split': 13, 'linear': 14, 'rows': 7236, 'least gap': 13482}
+exactly 4 pairwise disjoint triples {'split': 1, 'linear': 2, 'rows': 1129, 'least gap': 93654}
+unique triple, maximal pure support 8 {'split': 1, 'linear': 2, 'rows': 159, 'least gap': 126272}
+unique triple, maximal pure support 9 {'split': 7, 'linear': 8, 'rows': 2077, 'least gap': 1203462}
+unique triple, maximal pure support 10 {'split': 104, 'linear': 105, 'rows': 82664, 'least gap': 14802}
+All thirteen-point cases passed.
+ground 14 floor 4 member cap 114 critical mask 0 {'split': 90, 'linear': 91, 'rows': 56976, 'least gap': 11592}
+ground 14 floor 5 member cap 114 critical mask 0 {'split': 18, 'linear': 19, 'rows': 6691, 'least gap': 60985}
+ground 14 floor 6 member cap unrestricted critical mask 0 {'split': 2, 'linear': 3, 'rows': 217, 'least gap': 14264}
+affine 1 certificates; 53 integer contradiction leaves.
+finite10 1 certificates; 37 integer contradiction leaves.
+u11 2 certificates; 97 integer contradiction leaves.
+u12 21 certificates; 3029 integer contradiction leaves.
+size 425 certificates; 23017 integer contradiction leaves.
+frontier13 55 certificates; 2509 integer contradiction leaves.
+focus13 60 certificates; 5248 integer contradiction leaves.
+ceiling13 7 certificates; 2370 integer contradiction leaves.
+partial116 345 certificates; 29396 integer contradiction leaves.
+Size limit 114 verified; remaining (effective exterior dimension, negative peak) for u=13 [(10, 255)]
+For u=13, possible size interval: 127 334
+Remaining parameter cases at 116 : 17
+13 negative pure sets / 9 coordinates / maximum frequency 8: two catalogued representations, one isomorphism class, three disjoint triples.
+Additive eight lemma: all 90 local traces, six deficit-one pure types, upward top and inherited singletons verified.
+Renaud 2B: 2048 column systems, five-set extremum 4, strict nonempty chain length 4.
+18 nonempty sets: frequencies [10, 10, 11, 11, 3]
+19 nonempty sets: frequencies [11, 11, 11, 12, 4]
+20 nonempty sets: frequencies [12, 12, 12, 12, 5]
+21 nonempty sets: frequencies [13, 13, 12, 12, 6]
+22 nonempty sets: frequencies [13, 13, 13, 13, 7]
+23 nonempty sets: frequencies [14, 13, 14, 13, 8]
+24 nonempty sets: frequencies [14, 14, 14, 14, 9]
+Top-extension obstruction directly verified for n = 5, 9, 10, 12, 17, 18, 19, 21, 23
+All integer certificates, case coverage and explicit examples passed. Run frequency/reproduce.py for the finite lattice enumerations.
+13_8.bin order, distinct isomorphism classes and census checked: 2
+13_9.bin order, distinct isomorphism classes and census checked: 503
+14_8.bin order, distinct isomorphism classes and census checked: 1
+14_9.bin order, distinct isomorphism classes and census checked: 29
+15_10.bin order, distinct isomorphism classes and census checked: 354
+15_8.bin order, distinct isomorphism classes and census checked: 1
+15_9.bin order, distinct isomorphism classes and census checked: 4
+16_10.bin order, distinct isomorphism classes and census checked: 31
+16_11.bin order, distinct isomorphism classes and census checked: 4051
+16_9.bin order, distinct isomorphism classes and census checked: 2
+17_10.bin order, distinct isomorphism classes and census checked: 7
+17_11.bin order, distinct isomorphism classes and census checked: 254
+18_11.bin order, distinct isomorphism classes and census checked: 38
+18_12.bin order, distinct isomorphism classes and census checked: 2754
+19_12.bin order, distinct isomorphism classes and census checked: 296
+20_12.bin order, distinct isomorphism classes and census checked: 8
+cap=8, largest size including empty=16, classes at maximum=1
+cap=9, largest size including empty=17, classes at maximum=2
+cap=10, largest size including empty=18, classes at maximum=7
+cap=11, largest size including empty=19, classes at maximum=38
+cap=12, largest size including empty=21, classes at maximum=8
+cap=13, largest size including empty=23, classes at maximum=4
+Renaud 2B: 2048 column systems, five-set extremum 4, strict nonempty chain length 4.
+18 nonempty sets: frequencies [10, 10, 11, 11, 3]
+19 nonempty sets: frequencies [11, 11, 11, 12, 4]
+20 nonempty sets: frequencies [12, 12, 12, 12, 5]
+21 nonempty sets: frequencies [13, 13, 12, 12, 6]
+22 nonempty sets: frequencies [13, 13, 13, 13, 7]
+23 nonempty sets: frequencies [14, 13, 14, 13, 8]
+24 nonempty sets: frequencies [14, 14, 14, 14, 9]
+five-final-moments.json.gz without a q bound 787 rows 794 nonconstant moments bound 1943759152121 / 10000000000 integer upper 194
+rank5-50.json.gz {'split': 54, 'linear': 55, 'rows': 58291, 'least gap': 12599}
+rank5-100.json.gz {'split': 102, 'linear': 103, 'rows': 166218, 'least gap': 35511}
+rank5-200.json.gz {'split': 104, 'linear': 105, 'rows': 184163, 'least gap': 65976}
+Verified the moment upper bound 194 and the complete exclusion through 200.
+four-moment-bound.json.gz without a q bound 676 rows 682 nonconstant moments bound 932955931735916453140049 / 10000000000000000000000 integer upper 93
+four-sets 10 {'split': 145, 'linear': 146, 'rows': 148053, 'least gap': 26927}
+five-edge graphs {'graphs': 25, 'split': 10, 'linear': 35, 'rows': 18883, 'least gap': 21768} out of 26
+star link sizes five through eleven {'split': 6, 'linear': 13, 'rows': 3653, 'least gap': 750193}
+maximum pair degree 1 {'graphs': 1, 'linear': 7, 'split': 6, 'rows': 3248, 'least gap': 11487}
+maximum pair degree 2 {'graphs': 2, 'linear': 59, 'split': 57, 'rows': 63627, 'least gap': 6730}
+maximum pair degree 3 {'graphs': 5, 'linear': 61, 'split': 56, 'rows': 59774, 'least gap': 3184}
+maximum pair degree 4 {'graphs': 11, 'linear': 42, 'split': 31, 'rows': 28802, 'least gap': 185931}
+Verified every minimum-four case and all minimum sizes of at least five.
+triples-path-1.json.gz {'split': 1, 'linear': 2, 'rows': 946, 'least gap': 229676}
+triples-path-3.json.gz {'split': 1, 'linear': 2, 'rows': 1671, 'least gap': 1227987}
+matching-002.json.gz {'linear': 1, 'rows': 231, 'least gap': 313801}
+matching-003.json.gz {'linear': 1, 'rows': 417, 'least gap': 9279803}
+matching-011.json.gz {'linear': 1, 'rows': 499, 'least gap': 55810}
+matching-012.json.gz {'linear': 1, 'rows': 938, 'least gap': 10599739}
+matching-020.json.gz {'linear': 1, 'rows': 309, 'least gap': 3911196}
+matching-021.json.gz {'linear': 1, 'rows': 565, 'least gap': 2203185}
+matching-102.json.gz {'linear': 1, 'rows': 621, 'least gap': 780038}
+matching-111.json.gz {'linear': 1, 'rows': 1144, 'least gap': 4267636}
+matching-120.json.gz {'linear': 1, 'rows': 551, 'least gap': 6419277}
+matching-201.json.gz {'linear': 1, 'rows': 373, 'least gap': 347560}
+matching-202.json.gz {'linear': 1, 'rows': 387, 'least gap': 24903517}
+matching-210.json.gz {'linear': 1, 'rows': 407, 'least gap': 1897411}
+matching-301.json.gz {'linear': 1, 'rows': 312, 'least gap': 2309695}
+matching-310.json.gz {'linear': 1, 'rows': 189, 'least gap': 2057371}
+matching components {'cases': 14, 'leaves': 14, 'rows': 6943, 'least gap': 55810}
+four-pure-0000.json.gz {'linear': 1, 'rows': 38, 'least gap': 18333332}
+four-pure-0001.json.gz {'linear': 1, 'rows': 88, 'least gap': 20249986}
+four-pure-0003.json.gz {'linear': 1, 'rows': 113, 'least gap': 20249981}
+four-pure-0011.json.gz {'linear': 1, 'rows': 129, 'least gap': 22284370}
+four-pure-0012.json.gz {'linear': 1, 'rows': 215, 'least gap': 23284137}
+four-pure-0013.json.gz {'linear': 1, 'rows': 257, 'least gap': 22283824}
+four-pure-0033.json.gz {'linear': 1, 'rows': 177, 'least gap': 22284280}
+four-pure-0111.json.gz {'linear': 1, 'rows': 123, 'least gap': 23970273}
+four-pure-0112.json.gz {'linear': 1, 'rows': 249, 'least gap': 25288083}
+four-pure-0113.json.gz {'linear': 1, 'rows': 297, 'least gap': 24087075}
+four-pure-0123.json.gz {'linear': 1, 'rows': 552, 'least gap': 25286859}
+four-pure-0133.json.gz {'linear': 1, 'rows': 351, 'least gap': 24176979}
+four-pure-0333.json.gz {'linear': 1, 'rows': 183, 'least gap': 22355942}
+four-pure-1111.json.gz {'linear': 1, 'rows': 60, 'least gap': 11949436}
+four-pure-1112.json.gz {'linear': 1, 'rows': 145, 'least gap': 26189498}
+four-pure-1113.json.gz {'linear': 1, 'rows': 161, 'least gap': 14330656}
+four-pure-1122.json.gz {'linear': 1, 'rows': 184, 'least gap': 26711585}
+four-pure-1123.json.gz {'linear': 1, 'rows': 353, 'least gap': 26419491}
+four-pure-1133.json.gz {'linear': 1, 'rows': 241, 'least gap': 16841152}
+four-pure-1233.json.gz {'linear': 1, 'rows': 408, 'least gap': 25691523}
+four-pure-1333.json.gz {'linear': 1, 'rows': 227, 'least gap': 18853295}
+four-pure-3333.json.gz {'split': 14, 'linear': 15, 'rows': 14984, 'least gap': 169463}
+four disjoint triples {'cases': 22, 'splits': 14, 'leaves': 36, 'rows': 19535, 'least gap': 169463}
+disjoint-3-00077.json.gz {'linear': 1, 'rows': 81, 'least gap': 24962983}
+disjoint-3-00167.json.gz {'linear': 1, 'rows': 373, 'least gap': 36393724}
+disjoint-3-00177.json.gz {'linear': 1, 'rows': 240, 'least gap': 26144401}
+disjoint-3-00356.json.gz {'linear': 1, 'rows': 620, 'least gap': 43436620}
+disjoint-3-00357.json.gz {'linear': 1, 'rows': 625, 'least gap': 34844808}
+disjoint-3-00377.json.gz {'linear': 1, 'rows': 237, 'least gap': 24985896}
+disjoint-3-00777.json.gz {'linear': 1, 'rows': 83, 'least gap': 11972590}
+disjoint-3-01166.json.gz {'linear': 1, 'rows': 192, 'least gap': 36548212}
+disjoint-3-01167.json.gz {'linear': 1, 'rows': 398, 'least gap': 32998289}
+disjoint-3-01177.json.gz {'linear': 1, 'rows': 263, 'least gap': 25300198}
+disjoint-3-01247.json.gz {'linear': 1, 'rows': 765, 'least gap': 50651335}
+disjoint-3-01256.json.gz {'linear': 1, 'rows': 760, 'least gap': 51959388}
+disjoint-3-01257.json.gz {'linear': 1, 'rows': 803, 'least gap': 40076981}
+disjoint-3-01277.json.gz {'linear': 1, 'rows': 635, 'least gap': 29613852}
+disjoint-3-01356.json.gz {'linear': 1, 'rows': 812, 'least gap': 43704942}
+disjoint-3-01357.json.gz {'linear': 1, 'rows': 871, 'least gap': 35063175}
+disjoint-3-01366.json.gz {'linear': 1, 'rows': 586, 'least gap': 40237699}
+disjoint-3-01367.json.gz {'linear': 1, 'rows': 840, 'least gap': 35119034}
+disjoint-3-01377.json.gz {'linear': 1, 'rows': 710, 'least gap': 25364393}
+disjoint-3-01667.json.gz {'linear': 1, 'rows': 416, 'least gap': 30994387}
+disjoint-3-01677.json.gz {'linear': 1, 'rows': 432, 'least gap': 24413426}
+disjoint-3-01777.json.gz {'linear': 1, 'rows': 244, 'least gap': 14985501}
+disjoint-3-03355.json.gz {'linear': 1, 'rows': 491, 'least gap': 33952292}
+disjoint-3-03356.json.gz {'linear': 1, 'rows': 643, 'least gap': 37793814}
+disjoint-3-03357.json.gz {'linear': 1, 'rows': 701, 'least gap': 29409950}
+disjoint-3-03377.json.gz {'linear': 1, 'rows': 270, 'least gap': 21961387}
+disjoint-3-03567.json.gz {'linear': 1, 'rows': 872, 'least gap': 30220769}
+disjoint-3-03577.json.gz {'linear': 1, 'rows': 739, 'least gap': 22820311}
+disjoint-3-03777.json.gz {'linear': 1, 'rows': 269, 'least gap': 16659691}
+disjoint-3-07777.json.gz {'linear': 1, 'rows': 91, 'least gap': 2242612}
+disjoint-3-11166.json.gz {'linear': 1, 'rows': 169, 'least gap': 36375038}
+disjoint-3-11167.json.gz {'linear': 1, 'rows': 263, 'least gap': 32826856}
+disjoint-3-11177.json.gz {'linear': 1, 'rows': 222, 'least gap': 25300124}
+disjoint-3-11246.json.gz {'linear': 1, 'rows': 600, 'least gap': 54217241}
+disjoint-3-11247.json.gz {'linear': 1, 'rows': 657, 'least gap': 47863776}
+disjoint-3-11256.json.gz {'linear': 1, 'rows': 628, 'least gap': 49487781}
+disjoint-3-11257.json.gz {'linear': 1, 'rows': 704, 'least gap': 39873315}
+disjoint-3-11266.json.gz {'linear': 1, 'rows': 476, 'least gap': 41568110}
+disjoint-3-11267.json.gz {'linear': 1, 'rows': 649, 'least gap': 37065985}
+disjoint-3-11277.json.gz {'linear': 1, 'rows': 555, 'least gap': 28727118}
+disjoint-3-11356.json.gz {'linear': 1, 'rows': 701, 'least gap': 43564636}
+disjoint-3-11357.json.gz {'linear': 1, 'rows': 805, 'least gap': 35062626}
+disjoint-3-11366.json.gz {'linear': 1, 'rows': 523, 'least gap': 38986658}
+disjoint-3-11367.json.gz {'linear': 1, 'rows': 723, 'least gap': 34700296}
+disjoint-3-11377.json.gz {'linear': 1, 'rows': 614, 'least gap': 25364235}
+disjoint-3-11666.json.gz {'linear': 1, 'rows': 148, 'least gap': 34591184}
+disjoint-3-11667.json.gz {'linear': 1, 'rows': 281, 'least gap': 27846066}
+disjoint-3-11677.json.gz {'linear': 1, 'rows': 310, 'least gap': 23508308}
+disjoint-3-11777.json.gz {'linear': 1, 'rows': 236, 'least gap': 14795983}
+disjoint-3-12345.json.gz {'linear': 1, 'rows': 795, 'least gap': 51886993}
+disjoint-3-12347.json.gz {'linear': 1, 'rows': 846, 'least gap': 42156618}
+disjoint-3-12355.json.gz {'linear': 1, 'rows': 670, 'least gap': 40285179}
+disjoint-3-12356.json.gz {'linear': 1, 'rows': 832, 'least gap': 44164502}
+disjoint-3-12357.json.gz {'linear': 1, 'rows': 924, 'least gap': 35402239}
+disjoint-3-12377.json.gz {'linear': 1, 'rows': 745, 'least gap': 25586153}
+disjoint-3-12477.json.gz {'linear': 1, 'rows': 689, 'least gap': 32337054}
+disjoint-3-12556.json.gz {'linear': 1, 'rows': 633, 'least gap': 43259078}
+disjoint-3-12557.json.gz {'linear': 1, 'rows': 720, 'least gap': 33367046}
+disjoint-3-12567.json.gz {'linear': 1, 'rows': 876, 'least gap': 36056666}
+disjoint-3-12577.json.gz {'linear': 1, 'rows': 743, 'least gap': 26026551}
+disjoint-3-12777.json.gz {'linear': 1, 'rows': 515, 'least gap': 17885659}
+disjoint-3-13355.json.gz {'linear': 1, 'rows': 595, 'least gap': 34270489}
+disjoint-3-13356.json.gz {'linear': 1, 'rows': 720, 'least gap': 37792387}
+disjoint-3-13357.json.gz {'linear': 1, 'rows': 816, 'least gap': 29711586}
+disjoint-3-13366.json.gz {'linear': 1, 'rows': 539, 'least gap': 35327744}
+disjoint-3-13367.json.gz {'linear': 1, 'rows': 782, 'least gap': 30667236}
+disjoint-3-13377.json.gz {'linear': 1, 'rows': 656, 'least gap': 22583496}
+disjoint-3-13566.json.gz {'linear': 1, 'rows': 678, 'least gap': 37071331}
+disjoint-3-13567.json.gz {'linear': 1, 'rows': 994, 'least gap': 30220527}
+disjoint-3-13577.json.gz {'linear': 1, 'rows': 841, 'least gap': 22915109}
+disjoint-3-13666.json.gz {'linear': 1, 'rows': 469, 'least gap': 36981783}
+disjoint-3-13667.json.gz {'linear': 1, 'rows': 751, 'least gap': 28649957}
+disjoint-3-13677.json.gz {'linear': 1, 'rows': 808, 'least gap': 23168698}
+disjoint-3-13777.json.gz {'linear': 1, 'rows': 602, 'least gap': 16825056}
+disjoint-3-16667.json.gz {'linear': 1, 'rows': 279, 'least gap': 29901407}
+disjoint-3-16677.json.gz {'linear': 1, 'rows': 323, 'least gap': 21318015}
+disjoint-3-16777.json.gz {'linear': 1, 'rows': 302, 'least gap': 17948685}
+disjoint-3-17777.json.gz {'linear': 1, 'rows': 214, 'least gap': 2469951}
+disjoint-3-33355.json.gz {'linear': 1, 'rows': 413, 'least gap': 31356244}
+disjoint-3-33356.json.gz {'linear': 1, 'rows': 518, 'least gap': 35573732}
+disjoint-3-33357.json.gz {'linear': 1, 'rows': 577, 'least gap': 28311625}
+disjoint-3-33377.json.gz {'linear': 1, 'rows': 272, 'least gap': 20859797}
+disjoint-3-33556.json.gz {'linear': 1, 'rows': 585, 'least gap': 32155132}
+disjoint-3-33557.json.gz {'linear': 1, 'rows': 648, 'least gap': 24169360}
+disjoint-3-33567.json.gz {'linear': 1, 'rows': 816, 'least gap': 26483825}
+disjoint-3-33577.json.gz {'linear': 1, 'rows': 688, 'least gap': 20278029}
+disjoint-3-33777.json.gz {'linear': 1, 'rows': 278, 'least gap': 14053519}
+disjoint-3-35677.json.gz {'linear': 1, 'rows': 873, 'least gap': 21688756}
+disjoint-3-35777.json.gz {'linear': 1, 'rows': 658, 'least gap': 17041613}
+disjoint-3-37777.json.gz {'linear': 1, 'rows': 256, 'least gap': 4588753}
+disjoint-3-77777.json.gz {'split': 2, 'linear': 3, 'rows': 1822, 'least gap': 817935}
+disjoint 3 {'cases': 91, 'leaves': 93, 'splits': 2, 'rows': 52087, 'least gap': 817935}
+mixed-triples-1.json.gz {'split': 27, 'linear': 28, 'rows': 30878, 'least gap': 149501}
+mixed-triples-2.json.gz {'split': 62, 'linear': 63, 'rows': 81295, 'least gap': 145049}
+intersecting-1-00-033333333.json.gz {'count': 1}
+intersecting-1-00-123333333.json.gz {'count': 1}
+intersecting-1-00-133333333.json.gz {'count': 1}
+intersecting-1-00-333333333.json.gz {'count': 1}
+intersecting-1-01-013333333.json.gz {'count': 1}
+intersecting-1-01-033333333.json.gz {'count': 1}
+intersecting-1-01-112333333.json.gz {'count': 1}
+intersecting-1-01-113333333.json.gz {'count': 1}
+intersecting-1-01-123333333.json.gz {'count': 1}
+intersecting-1-01-133333333.json.gz {'count': 1}
+intersecting-1-01-233333333.json.gz {'count': 1}
+intersecting-1-01-333333333.json.gz {'count': 1}
+intersecting-1-02-011333333.json.gz {'count': 1}
+intersecting-1-02-013333333.json.gz {'count': 1}
+intersecting-1-02-033333333.json.gz {'linear': 1, 'rows': 134, 'least gap': 28606227}
+intersecting-1-02-111233333.json.gz {'count': 1}
+intersecting-1-02-111333333.json.gz {'count': 1}
+intersecting-1-02-112333333.json.gz {'count': 1}
+intersecting-1-02-113333333.json.gz {'count': 1}
+intersecting-1-02-123333333.json.gz {'count': 1}
+intersecting-1-02-133333333.json.gz {'count': 1}
+intersecting-1-02-233333333.json.gz {'linear': 1, 'rows': 144, 'least gap': 28895966}
+intersecting-1-02-333333333.json.gz {'linear': 1, 'rows': 75, 'least gap': 16173780}
+intersecting-1-11-003333333.json.gz {'linear': 1, 'rows': 343, 'least gap': 35723071}
+intersecting-1-11-012333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-11-013333333.json.gz {'linear': 1, 'rows': 453, 'least gap': 35894899}
+intersecting-1-11-033333333.json.gz {'linear': 1, 'rows': 214, 'least gap': 19563083}
+intersecting-1-11-112233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-1-11-112333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-11-113333333.json.gz {'linear': 1, 'rows': 343, 'least gap': 33385868}
+intersecting-1-11-123333333.json.gz {'linear': 1, 'rows': 435, 'least gap': 36634316}
+intersecting-1-11-133333333.json.gz {'linear': 1, 'rows': 227, 'least gap': 22727753}
+intersecting-1-11-333333333.json.gz {'linear': 1, 'rows': 131, 'least gap': 13912039}
+intersecting-1-12-001333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-003333333.json.gz {'linear': 1, 'rows': 239, 'least gap': 26402352}
+intersecting-1-12-011233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-1-12-011333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-012333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-013333333.json.gz {'linear': 1, 'rows': 326, 'least gap': 21477435}
+intersecting-1-12-023333333.json.gz {'linear': 1, 'rows': 338, 'least gap': 28042762}
+intersecting-1-12-033333333.json.gz {'linear': 1, 'rows': 172, 'least gap': 14017975}
+intersecting-1-12-111223333.json.gz {'linear': 1, 'rows': 1, 'least gap': 13000000}
+intersecting-1-12-111233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-1-12-111333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-112233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-1-12-112333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-113333333.json.gz {'linear': 1, 'rows': 234, 'least gap': 18253663}
+intersecting-1-12-122333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-1-12-123333333.json.gz {'linear': 1, 'rows': 346, 'least gap': 24532444}
+intersecting-1-12-133333333.json.gz {'linear': 1, 'rows': 181, 'least gap': 14556232}
+intersecting-1-12-223333333.json.gz {'linear': 1, 'rows': 261, 'least gap': 25087636}
+intersecting-1-12-233333333.json.gz {'linear': 1, 'rows': 180, 'least gap': 16922835}
+intersecting-1-12-333333333.json.gz {'linear': 1, 'rows': 95, 'least gap': 9170857}
+intersecting-1-22-000333333.json.gz {'linear': 1, 'rows': 203, 'least gap': 16037502}
+intersecting-1-22-001233333.json.gz {'linear': 1, 'rows': 609, 'least gap': 27299076}
+intersecting-1-22-001333333.json.gz {'linear': 1, 'rows': 353, 'least gap': 14622650}
+intersecting-1-22-003333333.json.gz {'linear': 1, 'rows': 175, 'least gap': 1979538}
+intersecting-1-22-011223333.json.gz {'linear': 1, 'rows': 717, 'least gap': 32252155}
+intersecting-1-22-011233333.json.gz {'linear': 1, 'rows': 561, 'least gap': 20745440}
+intersecting-1-22-011333333.json.gz {'linear': 1, 'rows': 327, 'least gap': 9469882}
+intersecting-1-22-012333333.json.gz {'linear': 1, 'rows': 448, 'least gap': 12046249}
+intersecting-1-22-013333333.json.gz {'linear': 1, 'rows': 226, 'least gap': 4252571}
+intersecting-1-22-033333333.json.gz {'linear': 1, 'rows': 134, 'least gap': 902491}
+intersecting-1-22-111222333.json.gz {'linear': 1, 'rows': 520, 'least gap': 44091273}
+intersecting-1-22-111223333.json.gz {'linear': 1, 'rows': 475, 'least gap': 27199043}
+intersecting-1-22-111233333.json.gz {'linear': 1, 'rows': 414, 'least gap': 19538293}
+intersecting-1-22-111333333.json.gz {'linear': 1, 'rows': 231, 'least gap': 8582513}
+intersecting-1-22-112233333.json.gz {'linear': 1, 'rows': 466, 'least gap': 15001718}
+intersecting-1-22-112333333.json.gz {'linear': 1, 'rows': 365, 'least gap': 10288125}
+intersecting-1-22-113333333.json.gz {'linear': 1, 'rows': 187, 'least gap': 2008675}
+intersecting-1-22-123333333.json.gz {'linear': 1, 'rows': 235, 'least gap': 5247714}
+intersecting-1-22-133333333.json.gz {'linear': 1, 'rows': 161, 'least gap': 2237908}
+intersecting-1-22-333333333.json.gz {'split': 6, 'linear': 7, 'rows': 5179, 'least gap': 129720}
+intersecting 1 {'cases': 73, 'count': 20, 'linear': 59, 'rows': 16878, 'split': 6, 'least gap': 129720}
+intersecting-2-00-0033333333.json.gz {'count': 1}
+intersecting-2-00-0123333333.json.gz {'count': 1}
+intersecting-2-00-0133333333.json.gz {'count': 1}
+intersecting-2-00-0333333333.json.gz {'count': 1}
+intersecting-2-00-1122333333.json.gz {'count': 1}
+intersecting-2-00-1123333333.json.gz {'count': 1}
+intersecting-2-00-1133333333.json.gz {'count': 1}
+intersecting-2-00-1233333333.json.gz {'count': 1}
+intersecting-2-00-1333333333.json.gz {'count': 1}
+intersecting-2-00-3333333333.json.gz {'count': 1}
+intersecting-2-01-0013333333.json.gz {'count': 1}
+intersecting-2-01-0033333333.json.gz {'linear': 1, 'rows': 126, 'least gap': 25638885}
+intersecting-2-01-0112333333.json.gz {'count': 1}
+intersecting-2-01-0113333333.json.gz {'count': 1}
+intersecting-2-01-0123333333.json.gz {'count': 1}
+intersecting-2-01-0133333333.json.gz {'count': 1}
+intersecting-2-01-0233333333.json.gz {'linear': 1, 'rows': 145, 'least gap': 27370570}
+intersecting-2-01-0333333333.json.gz {'linear': 1, 'rows': 60, 'least gap': 13681602}
+intersecting-2-01-1112233333.json.gz {'count': 1}
+intersecting-2-01-1112333333.json.gz {'count': 1}
+intersecting-2-01-1113333333.json.gz {'count': 1}
+intersecting-2-01-1122333333.json.gz {'count': 1}
+intersecting-2-01-1123333333.json.gz {'count': 1}
+intersecting-2-01-1133333333.json.gz {'count': 1}
+intersecting-2-01-1223333333.json.gz {'count': 1}
+intersecting-2-01-1233333333.json.gz {'count': 1}
+intersecting-2-01-1333333333.json.gz {'count': 1}
+intersecting-2-01-2233333333.json.gz {'linear': 1, 'rows': 113, 'least gap': 25718904}
+intersecting-2-01-2333333333.json.gz {'linear': 1, 'rows': 80, 'least gap': 15228344}
+intersecting-2-01-3333333333.json.gz {'linear': 1, 'rows': 35, 'least gap': 12664340}
+intersecting-2-11-0003333333.json.gz {'linear': 1, 'rows': 156, 'least gap': 10406220}
+intersecting-2-11-0012333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-2-11-0013333333.json.gz {'linear': 1, 'rows': 245, 'least gap': 11833187}
+intersecting-2-11-0033333333.json.gz {'linear': 1, 'rows': 130, 'least gap': 219267}
+intersecting-2-11-0112233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-2-11-0112333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-2-11-0113333333.json.gz {'linear': 1, 'rows': 222, 'least gap': 7453416}
+intersecting-2-11-0123333333.json.gz {'linear': 1, 'rows': 342, 'least gap': 9839672}
+intersecting-2-11-0133333333.json.gz {'linear': 1, 'rows': 164, 'least gap': 1812105}
+intersecting-2-11-0333333333.json.gz {'split': 1, 'linear': 2, 'rows': 563, 'least gap': 365281}
+intersecting-2-11-1112223333.json.gz {'linear': 1, 'rows': 1, 'least gap': 13000000}
+intersecting-2-11-1112233333.json.gz {'linear': 1, 'rows': 1, 'least gap': 8000000}
+intersecting-2-11-1112333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-2-11-1113333333.json.gz {'linear': 1, 'rows': 164, 'least gap': 6479185}
+intersecting-2-11-1122333333.json.gz {'linear': 1, 'rows': 2, 'least gap': 500000}
+intersecting-2-11-1123333333.json.gz {'linear': 1, 'rows': 223, 'least gap': 7571814}
+intersecting-2-11-1133333333.json.gz {'linear': 1, 'rows': 145, 'least gap': 3381344}
+intersecting-2-11-1233333333.json.gz {'linear': 1, 'rows': 181, 'least gap': 8038311}
+intersecting-2-11-1333333333.json.gz {'split': 1, 'linear': 2, 'rows': 588, 'least gap': 1871665}
+intersecting-2-11-3333333333.json.gz {'split': 8, 'linear': 9, 'rows': 6323, 'least gap': 110594}
+intersecting 2 {'cases': 50, 'count': 24, 'linear': 36, 'rows': 10016, 'split': 10, 'least gap': 110594}
+1 triples {'cases': 3, 'split': 64, 'linear': 67, 'count': 0, 'rows': 117448, 'least gap': 65750}
+2 triples {'cases': 19, 'split': 3, 'linear': 22, 'count': 0, 'rows': 6609, 'least gap': 18602}
+1 triples {'cases': 4, 'split': 10, 'linear': 14, 'count': 0, 'rows': 3093, 'least gap': 69505}
+2 triples {'cases': 20, 'split': 1, 'linear': 21, 'count': 0, 'rows': 5010, 'least gap': 1259183}
+all-four-moment-bound.json.gz q interval [0, 2] 1118 rows 1270 nonconstant moments bound 9809201079147034464661501440 / 100000000000000000000000000 integer upper 98
+with-triples-nonstar-5 nonstar {'cases': 25, 'split': 57, 'linear': 82, 'count': 0, 'rows': 57462, 'least gap': 23383}
+with-triples-stars-5 stars {'cases': 7, 'split': 12, 'linear': 19, 'count': 0, 'rows': 4825, 'least gap': 43325}
+with-triples-exact-4 exact {'cases': 11, 'split': 136, 'linear': 147, 'count': 0, 'rows': 97222, 'least gap': 22653}
+with-triples-exact-3 exact {'cases': 5, 'split': 121, 'linear': 126, 'count': 0, 'rows': 73111, 'least gap': 2169}
+with-triples-disjoint-two-2 disjoint-two {'cases': 1, 'split': 24, 'linear': 25, 'count': 0, 'rows': 14050, 'least gap': 50591}
+with-triples-vertex-two-2 vertex-two {'cases': 6, 'split': 0, 'linear': 6, 'count': 0, 'rows': 2617, 'least gap': 673370}
+with-triples-linear-1 linear {'cases': 1, 'split': 0, 'linear': 1, 'count': 0, 'rows': 96, 'least gap': 2169010}
+Verified all fourteen-point cases, given the earlier finite lemmas.
+Replayed the earlier computational inputs and the fourteen-point proof.
+
+
+Fourteen-point alternate audit
+complete links 1 edges 1 orbits 66 labelled graphs
+complete links 2 edges 2 orbits 2145 labelled graphs
+complete links 3 edges 5 orbits 45760 labelled graphs
+complete links 4 edges 11 orbits 720720 labelled graphs
+complete links 5 edges 26 orbits 8936928 labelled graphs
+disjoint triples 1 pure-base profiles 4 labelled assignments 232
+disjoint triples 2 pure-base profiles 20 labelled assignments 8649
+disjoint triples 3 pure-base profiles 91 labelled assignments 17576
+disjoint triples 4 pure-base profiles 22 labelled assignments 256
+intersecting triples 1 pure-base profiles 73 labelled assignments 53824
+intersecting triples 2 pure-base profiles 50 labelled assignments 53824
+matching templates 14 plus the four disjoint triples
+five-final-moments.json.gz bound 1943759152121 / 10000000000 integer upper 194 rows 787
+four-moment-bound.json.gz bound 932955931735916453140049 / 10000000000000000000000 integer upper 93 rows 676
+all-four-moment-bound.json.gz bound 9809201079147034464661501440 / 100000000000000000000000000 integer upper 98 rows 1118
+q 50 {'split': 54, 'leaf': 55, 'rows': 58291, 'claimed_gap_match': 55} least gap 12599 seconds 4.7
+q 100 {'split': 102, 'leaf': 103, 'rows': 166218, 'claimed_gap_match': 103} least gap 35511 seconds 14.0
+q 200 {'split': 104, 'leaf': 105, 'rows': 184163, 'claimed_gap_match': 105} least gap 65976 seconds 23.3
+six-dimensional integer Horn checks 7
+catalogue {3: 122, 4: 4960, 5: 2771104} local inequalities 671
+exhaustive local checks {('rank', 5): 651, ('free', 5): 14, ('free', 3): 4, ('free', 4): 2} seconds 137.6
+check_four_range {'witnessed nodes': 291, 'split': 145, 'leaf': 146, 'rows': 148053, 'claimed_gap_match': 146} 410 local inequalities 8.4 seconds
+check_no_four {'witnessed nodes': 337, 'split': 156, 'leaf': 181, 'rows': 156156, 'claimed_gap_match': 181} 459 local inequalities 11.7 seconds
+independent catalogue checks {('rank', 4): 138, ('anch', 4): 135, ('rank', 5): 145, ('free', 4): 7, ('free', 3): 2, ('free', 5): 9, ('rank', 3): 22, ('anch', 3): 1} six-point checks 0
+Completed bounds {'witnessed nodes': 337, 'split': 156, 'leaf': 181, 'rows': 156156, 'claimed_gap_match': 181} 65.2 seconds
+check_triple_paths {'witnessed nodes': 6, 'split': 2, 'leaf': 4, 'rows': 2617, 'claimed_gap_match': 4} 20 local inequalities 0.2 seconds
+check_templates {'witnessed nodes': 20, 'split': 2, 'leaf': 18, 'rows': 9560, 'claimed_gap_match': 18} 34 local inequalities 1.5 seconds
+check_four {'witnessed nodes': 70, 'split': 16, 'leaf': 54, 'rows': 29095, 'claimed_gap_match': 54} 68 local inequalities 8.0 seconds
+check_disjoint {'witnessed nodes': 165, 'split': 18, 'leaf': 147, 'rows': 81182, 'claimed_gap_match': 147} 83 local inequalities 23.5 seconds
+check_mixed_triples {'witnessed nodes': 345, 'split': 107, 'leaf': 238, 'rows': 193355, 'claimed_gap_match': 238} 281 local inequalities 28.9 seconds
+check_intersecting {'witnessed nodes': 456, 'split': 123, 'leaf': 333, 'rows': 220249, 'claimed_gap_match': 333, 'count': 44} 345 local inequalities 33.5 seconds
+independent catalogue checks {('rank', 3): 62, ('anch', 3): 16, ('free', 3): 9, ('free', 5): 24, ('free', 4): 8, ('rank', 5): 90, ('rank', 4): 46, ('anch', 4): 90} six-point checks 0
+Completed triples {'witnessed nodes': 456, 'split': 123, 'leaf': 333, 'rows': 220249, 'claimed_gap_match': 333, 'count': 44} 65.1 seconds
+check_no_four {'witnessed nodes': 156, 'leaf': 89, 'rows': 124057, 'claimed_gap_match': 89, 'split': 67} 264 local inequalities 11.0 seconds
+independent catalogue checks {('rank', 3): 21, ('anch', 3): 1, ('rank', 5): 113, ('rank', 4): 62, ('anch', 4): 46, ('free', 5): 18, ('free', 4): 3} six-point checks 0
+Completed pure {'witnessed nodes': 156, 'leaf': 89, 'rows': 124057, 'claimed_gap_match': 89, 'split': 67} 58.0 seconds
+check_pair_links {'witnessed nodes': 64, 'leaf': 48, 'rows': 22536, 'claimed_gap_match': 48, 'split': 16} 115 local inequalities 2.5 seconds
+check_exact_links {'witnessed nodes': 383, 'leaf': 217, 'rows': 177987, 'claimed_gap_match': 217, 'split': 166} 381 local inequalities 11.7 seconds
+independent catalogue checks {('rank', 4): 162, ('anch', 4): 181, ('free', 5): 24, ('free', 4): 9, ('free', 3): 5} six-point checks 0
+Completed minimum4 {'witnessed nodes': 383, 'leaf': 217, 'rows': 177987, 'claimed_gap_match': 217, 'split': 166} 24.9 seconds
+check_global_links {'witnessed nodes': 139, 'leaf': 82, 'rows': 57462, 'claimed_gap_match': 82, 'split': 57} 168 local inequalities 4.6 seconds
+check_global_links {'witnessed nodes': 170, 'leaf': 101, 'rows': 62287, 'claimed_gap_match': 101, 'split': 69} 207 local inequalities 5.4 seconds
+check_global_links {'witnessed nodes': 453, 'leaf': 248, 'rows': 159509, 'claimed_gap_match': 248, 'split': 205} 340 local inequalities 13.5 seconds
+check_global_links {'witnessed nodes': 700, 'leaf': 374, 'rows': 232620, 'claimed_gap_match': 374, 'split': 326} 452 local inequalities 20.1 seconds
+check_global_links {'witnessed nodes': 749, 'leaf': 399, 'rows': 246670, 'claimed_gap_match': 399, 'split': 350} 474 local inequalities 21.3 seconds
+check_global_links {'witnessed nodes': 755, 'leaf': 405, 'rows': 249287, 'claimed_gap_match': 405, 'split': 350} 490 local inequalities 21.8 seconds
+check_global_links {'witnessed nodes': 756, 'leaf': 406, 'rows': 249383, 'claimed_gap_match': 406, 'split': 350} 490 local inequalities 21.9 seconds
+independent catalogue checks {('rank', 4): 236, ('anch', 4): 88, ('free', 3): 6, ('free', 4): 10, ('free', 5): 20, ('rank', 3): 59, ('anch', 3): 2, ('rank', 5): 69} six-point checks 0
+Completed final {'witnessed nodes': 756, 'leaf': 406, 'rows': 249383, 'claimed_gap_match': 406, 'split': 350} 53.3 seconds
+All alternative fourteen-point checks passed.
+
+PASS. The thirteen- and fourteen-point certificate and coverage checks completed.
+Mathematical inputs include the published twelve-point theorem, local FC results and the written reductions.
+Historical lattice enumeration mode: archived census and catalogues, plus direct small-frequency checks
