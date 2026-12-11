@@ -44,6 +44,6 @@ To regenerate a single input, choose a zero-based archive index in `outer` (0–
 "$COPT_PYTHON" -B ../../fifteen/solver/conic_solve.py copt /tmp/frankl-149-on-18.cbf --seconds 60
 ~~~
 
-## Consequence for the second-most frequent element
+## Three distinct columns of degree at least 75
 
-In any counterexample, the second-highest degree among distinct columns is at least 75. If its value is $b$, first delete members containing a most frequent point until its degree drops to $b$. Each time choose a minimal member containing that point. The remaining family has at least $2b+1$ members, and trimming to that size preserves closure and the cap $b$. It would be a counterexample of size $2b+1$, so $2b+1\ge151$. A counterexample whose second-highest frequency is strictly below 45% therefore needs at least 167 sets. [Deletion argument and further frequency bounds](../../../frequency/runner-up.md)
+Order the degrees of the distinct nonzero incidence columns as $d_1\ge d_2\ge d_3\ge\cdots$ and set $c=d_3$. While a point has degree greater than $c$, delete an inclusion-minimal member containing it. This preserves closure and reduces the total degree excess above $c$ by at least one. The initial excess is $d_1+d_2-2c$. Since $d_1+d_2<m$ in a counterexample, at least $2c+1$ members survive, all with degrees at most $c$. Further minimal deletions leave a counterexample of exactly $2c+1$ members. Hence $2c+1\ge151$ and **$d_3\ge75$**. If $d_3/m<0.45$, then $m\ge167$. The repository manuscript strengthens the second-degree conclusion of Hexagon v2. [Frequency bounds and deletion](../../../frequency/runner-up.md)

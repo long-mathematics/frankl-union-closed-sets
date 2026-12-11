@@ -18,7 +18,7 @@
 \begin{document}
 \maketitle
 \begin{abstract}
-Every finite union-closed family with nonempty union and at most 150 distinct sets has a point in at least half its sets. The ground size is unrestricted. The decisive case has 149 members. When the incidence columns form an antichain, selecting up to four four-element members forces rows and pair counts. When columns are comparable, placing extra probability mass on the empty set strengthens a conditional entropy bound. We give exact certificates for all 103 final cases and for the earlier numerical exclusions. A separate certificate replay verifies the fourteen-point ground-size theorem used in the reduction. A consequence is that the second-most frequent distinct incidence column of any counterexample occurs in at least 75 members.
+Every finite union-closed family with nonempty union and at most 150 distinct sets has a point in at least half its sets. The ground size is unrestricted. The decisive case has 149 members. When the incidence columns form an antichain, selecting up to four four-element members forces rows and pair counts. When columns are comparable, placing extra probability mass on the empty set strengthens a conditional entropy bound. We give exact certificates for all 103 final cases and for the earlier numerical exclusions. A separate certificate replay verifies the fourteen-point ground-size theorem used in the reduction. Consequently every counterexample has at least three distinct incidence columns of degree at least 75.
 \end{abstract}
 
 \section{The two sizes of a counterexample}
@@ -33,7 +33,7 @@ The proof uses the fourteen-point theorem, structural reductions for a minimum c
 
 Two separate lines of work precede this computation. Lo Faro \cite{lo} and later Roberts and Simpson \cite{rs} proved $m\ge4q-1$, where $q$ is the least ground size among all counterexamples. Peng \cite{peng} and Correia \cite{correia} give computational verifications through 62 and 66 members, respectively. Astronage's public archive \cite{asaka} gives a verification through 68 members. These are member counts. By contrast, Vučković and Živković \cite{twelve} verified the conjecture through twelve ground elements. Koňařík's thesis, Theorem~2.7.1 \cite{thesis}, states the fourteen-point result as joint work with Chrastinová, Kabela, and Teska. Koňařík and Teska \cite{czech} describe the method. Our ground-size input is supported by a replay of Astronage's independently developed thirteen- and fourteen-point proof packages \cite{asaka}; our \archive{fourteen/audit}{audit of the written reductions} identifies the local Frankl-completeness inputs and two corrections to the original thesis formulation.
 
-\begin{corollary}
+\begin{corollary}\label{ground-size}
 Every counterexample has $n\ge15$. If $151\le m\le154$, it has $n\ge16$.
 \end{corollary}
 \begin{proof}
@@ -154,10 +154,16 @@ The 1,555 new certificates comprise 1,348 compressed-order exclusions at 137 mem
 Together these checks exclude every permissible column order, triple count and ground size at 149. The preceding checks cover the smaller odd sizes, and deletion covers the even sizes. This proves Theorem~\ref{main}.
 
 \begin{corollary}
-In every counterexample the second greatest degree among distinct nonzero columns is at least 75. If its relative frequency is strictly below $45\%$, the family has at least 167 sets.
+In every counterexample the third-largest degree among distinct nonzero incidence columns is at least 75. If the third-largest degree is strictly below $45\%$ of the family size, then the family has at least 167 sets.
 \end{corollary}
 \begin{proof}
-Let the two highest degrees be $a\ge b$. Delete $a-b$ rows containing a most frequent point $x$, each time taking a row minimal among those containing $x$. A union of retained proper subsets cannot produce that row: some constituent would contain $x$. All remaining degrees are at most $b$ and $m-a+b\ge2b+1$ since $a+b\le2a<m$. Delete inclusion-minimal rows until $2b+1$ remain. Their top is nonempty and every degree is still at most $b$. The resulting counterexample forces $2b+1\ge151$. The strict inequality $b/m<0.45$ now gives $m\ge167$.
+Identify equal columns and write the remaining degrees as $d_1\ge d_2\ge d_3\ge\cdots$. There are at least fifteen columns by Corollary~\ref{ground-size}. Set $c=d_3$. While some point has degree greater than $c$, delete a member minimal among those containing that point. If two retained members had the deleted member as their union, one would be a proper subset containing the chosen point, contrary to minimality. Thus the retained family is union-closed.
+
+Each deletion decreases the total excess above $c$ by at least one, and no degree increases. The initial excess is $(d_1-c)+(d_2-c)$, including when degrees tie. Since $d_1+d_2<m$ in a counterexample, at least
+\[
+    m-(d_1-c)-(d_2-c)\ \ge\ 2c+1
+\]
+members remain when every degree is at most $c$. Delete inclusion-minimal members until exactly $2c+1$ remain. This family is union-closed and has nonempty union since $c\ge1$. Each degree is at most $c$, so it is a counterexample. Theorem~\ref{main} gives $2c+1\ge151$, hence $d_3\ge75$. If $d_3/m<0.45$, then $m>75/0.45=500/3$, giving $m\ge167$.
 \end{proof}
 Norton and Sarvate \cite{ns} proved a three-maximum-degree result for a minimum-size counterexample under their convention of nonempty members. The trimming argument here applies to every counterexample, including those larger than the minimum.
 
@@ -165,7 +171,7 @@ Norton and Sarvate \cite{ns} proved a three-maximum-degree result for a minimum-
 The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/e4cea889c4928c1c1db4ac0142023a70783cabb1/entropy/finite/universal-frontier/universal151/certificates}{versioned replay guide} supplies both archives, their SHA-256 digests, the full commands and the observed logs. With the archives extracted, run \texttt{python3 -IB verify.py -{}-archives ./archives} in \texttt{ground14}, and \texttt{python3 -B verify\_all.py} in \texttt{frankl151-exact}. Use Python 3.10 or later with assertions enabled, NumPy for the ground-size checks, GNU patch and a C++20 compiler supporting signed 128-bit integers. Both replays run without an optimization solver. The ground-size replay uses the published twelve-point theorem, the cited local Frankl-completeness results and the written case reductions. It directly checks the small-family frequency bounds used at fourteen points. It also checks the saved census logs and catalogues of an older, broader result, for which the guide gives an optional exhaustive rerun.
 
 \paragraph{AI disclosure.}
-The text was primarily AI-generated. OpenAI Codex assisted in developing the arguments, constructing the computations and preparing the manuscript. The original Hexagon submission records the contributor's declaration of full human understanding for that version. This repository revision adds the exact certificates and their replay.
+The text was primarily AI-generated. OpenAI Codex assisted in developing the arguments, constructing the computations and preparing the manuscript. The contributor declared full human understanding of Hexagon v2, which includes the exact certificates and their replay. The present revision strengthens the degree corollary.
 
 \begin{thebibliography}{99}
 \bibitem{asaka} A. Astronage, \emph{Frankl union-closed sets, public proof packages}, 2026. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Fixed archive}, including the 68-set and fourteen-element packages.
