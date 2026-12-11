@@ -1,0 +1,137 @@
+m=137  prefix n<=18  scalar n<=32
+m=139  prefix n<=19  scalar n<=32
+m=141  prefix n<=20  scalar n<=33
+m=143  prefix n<=20  scalar n<=33
+m=145  prefix n<=20  scalar n<=33
+m=147  prefix n<=20  scalar n<=34
+m=149  prefix n<=21  scalar n<=34
+18-141-2: new profile certificate, 557 positive integer multipliers
+18-141-3: transferred certificate, 641 positive integer multipliers
+18-141-4: transferred certificate, 708 positive integer multipliers
+18-141-5: initial rank certificate, 424 positive integer multipliers
+18-141-6: initial rank certificate, 410 positive integer multipliers
+19-141-2: new profile certificate, 598 positive integer multipliers
+19-141-3: transferred certificate, 698 positive integer multipliers
+19-141-4: initial rank certificate, 484 positive integer multipliers
+19-141-5: initial rank certificate, 505 positive integer multipliers
+19-141-6: initial rank certificate, 489 positive integer multipliers
+20-141-2: new profile certificate, 642 positive integer multipliers
+20-141-3: new profile certificate, 332 positive integer multipliers
+20-141-4: initial rank certificate, 551 positive integer multipliers
+20-141-5: initial rank certificate, 611 positive integer multipliers
+20-141-6: initial rank certificate, 549 positive integer multipliers
+18 points and 141 members with one triple: 8 maximal-base ranks verified exactly.
+19 points and 141 members with one triple: 9 maximal-base ranks verified exactly.
+20 points and 141 members with one triple: 10 maximal-base ranks verified exactly.
+18 points, 141 members: 41 large-star exclusions, copt, mosek excluded the other 340 orders in one model.
+19 points, 141 members: 41 large-star exclusions, copt, mosek excluded the other 445 orders in one model.
+20 points, 141 members: 41 large-star exclusions, copt, mosek excluded the other 582 orders in one model.
+Every triple count at 141 members is covered on the three remaining grounds.
+Eleven inputs cover all 21452 order / four-count pairs.
+34 exact cube-rank certificates and four pure-star inventories verified.
+143 members: all 19 multiple-triple cases verified in integers
+m=137  prefix n<=18  scalar n<=32
+m=139  prefix n<=19  scalar n<=32
+m=141  prefix n<=20  scalar n<=33
+m=143  prefix n<=20  scalar n<=33
+m=145  prefix n<=20  scalar n<=33
+m=147  prefix n<=20  scalar n<=34
+m=149  prefix n<=21  scalar n<=34
+17 points, 143 members: 41 large-star exclusions, copt excluded the other 252 orders in one model.
+19 points, 143 members: 41 large-star exclusions, copt excluded the other 445 orders in one model.
+20 points, 143 members: 41 large-star exclusions, copt excluded the other 582 orders in one model.
+Every triple count at 143 members is covered on 17 through 20 points.
+5-point outputs: 5 triple-free profiles, 31 labelled configurations checked.
+6-point outputs: 181 triple-free profiles, 73878 labelled configurations checked.
+251 non-antichain orders covered simultaneously, plus the earlier antichain exclusion.
+Independent route covers 12,700 remaining order/count cells with 105 inputs.
+18 points, 145 members, no triples: 167 exact packing exclusions and 18 further orders covered numerically. This check leaves 155 eligible orders open.
+18 points, 145 members, no triples: all 340 eligible orders covered. Both solvers exclude the final group of 155 orders together.
+19 points, 145 members, no triples: 257 packing exclusions and 188 further orders covered at every four-count 0..124.
+Verified entropy gain 479 and two matching pairs of strict MOSEK/COPT infeasibility reports.
+All 623 orders and all four-set counts 0..123 covered across 41 omission, 321 packing and 261 numerical exclusions.
+145 members and one triple: 34 exact disjoint-base certificates verified.
+145 members: all 19 multiple-triple cases verified in integers
+m=137  prefix n<=18  scalar n<=32
+m=139  prefix n<=19  scalar n<=32
+m=141  prefix n<=20  scalar n<=33
+m=143  prefix n<=20  scalar n<=33
+m=145  prefix n<=20  scalar n<=33
+m=147  prefix n<=20  scalar n<=34
+m=149  prefix n<=21  scalar n<=34
+All 145-member grounds and triple counts left by the earlier universal and 16-point bounds are covered.
+18 broad inputs checked. All non-antichains at 147 are excluded on grounds 17–20, as is the 20-point antichain.
+At 149, the broad exclusions cover non-antichains on 17, 20 and 21 points and the antichain on 21 points.
+All 129 four-set counts covered on 17 points at 147 members in the antichain order.
+Five inputs cover the entire triple-free 18-point antichain at 147 members, including all 128 four-set counts.
+Six numerical inputs cover all 127 four-counts in the 19-point, 147-member antichain.
+147 members and one triple: 34 exact disjoint-base certificates verified.
+147 members: all 19 multiple-triple cases verified in integers
+m=137  prefix n<=18  scalar n<=32
+m=139  prefix n<=19  scalar n<=32
+m=141  prefix n<=20  scalar n<=33
+m=143  prefix n<=20  scalar n<=33
+m=145  prefix n<=20  scalar n<=33
+m=147  prefix n<=20  scalar n<=34
+m=149  prefix n<=21  scalar n<=34
+All 147-member cases left by the universal 147 and sixteen-point bounds are excluded.
+Verified 73 integer support inequalities on 885 profiles and the rank-eight complement bound.
+5-point outputs: verified 16 local profiles
+6-point outputs: verified 1006 local profiles
+Verified 57 MOSEK exclusions. COPT independently excludes 38 on identical inputs.
+143 members, zero triples: 41 large-star exclusions, 7 models plus 0 packing-only groups covering 167 orders, and 19 further fixed-order exclusions.
+145 members, zero triples: 41 large-star exclusions, 32 models plus 0 packing-only groups covering 167 orders, and 19 further fixed-order exclusions.
+147 members, zero triples: 41 large-star exclusions, 49 models plus 0 packing-only groups covering 167 orders, and 19 further fixed-order exclusions.
+143 members: 138 analytic exclusions and 89 orders covered by 7 groups, 13 fixed-order conic checks, and 0 exact presolve contradictions.
+145 members: 138 analytic exclusions and 89 orders covered by 8 groups, 27 fixed-order conic checks, and 0 exact presolve contradictions.
+147 members: 138 analytic exclusions and 89 orders covered by 8 groups, 45 fixed-order conic checks, and 0 exact presolve contradictions.
+143 members, 2 triples: exact contradiction, 437 prices
+143 members, 3 triples: exact contradiction, 514 prices
+143 members, 4 triples: exact contradiction, 571 prices
+143 members, 5 triples: exact contradiction, 158 prices
+145 members, 2 triples: exact contradiction, 442 prices
+145 members, 3 triples: exact contradiction, 508 prices
+145 members, 4 triples: exact contradiction, 278 prices
+145 members, 5 triples: exact contradiction, 174 prices
+147 members, 2 triples: exact contradiction, 457 prices
+147 members, 3 triples: exact contradiction, 508 prices
+147 members, 4 triples: exact contradiction, 298 prices
+147 members, 5 triples: exact contradiction, 165 prices
+All eighteen size and triple-count cases at 143, 145 and 147 members passed.
+Verified 73 integer support inequalities on 885 profiles and the rank-eight complement bound.
+Order 208: all 132 integer counts covered (3 solver inputs).
+Order 209: all 132 integer counts covered (1 solver inputs).
+Order 210: all 132 integer counts covered (1 solver inputs).
+Order 211: all 132 integer counts covered (1 solver inputs).
+Order 212: all 132 integer counts covered (1 solver inputs).
+Order 213: all 132 integer counts covered (1 solver inputs).
+Order 214: all 132 integer counts covered (7 solver inputs).
+Order 215: all 132 integer counts covered (7 solver inputs).
+Order 216: all 132 integer counts covered (14 solver inputs).
+Order 217: all 132 integer counts covered (3 solver inputs).
+Order 218: all 132 integer counts covered (1 solver inputs).
+Order 219: all 132 integer counts covered (3 solver inputs).
+Order 220: all 132 integer counts covered (1 solver inputs).
+Order 221: all 132 integer counts covered (1 solver inputs).
+Order 222: all 132 integer counts covered (28 solver inputs).
+Order 223: all 132 integer counts covered (13 solver inputs).
+Order 225: all 132 integer counts covered (11 solver inputs).
+Verified 97 numerical records for 17 orders.
+0..20 four-sets: 429 positive prices, exact contradiction
+21..21 four-sets: 483 positive prices, exact contradiction
+22..22 four-sets: 466 positive prices, exact contradiction
+23..23 four-sets: 508 positive prices, exact contradiction
+24..24 four-sets: 458 positive prices, exact contradiction
+25..25 four-sets: 451 positive prices, exact contradiction
+26..131 four-sets: 502 positive prices, exact contradiction
+Zero triples: all 227 orders covered. Unrestricted model outcomes: {'integer presolve': 10, 'copt': 127, 'mosek': 31}.
+5-point outputs: verified 16 local profiles
+6-point outputs: verified 1006 local profiles
+227 orders covered, with 138 analytic exclusions, 2 exact presolve contradictions,
+and 87 orders excluded by explicit numerical infeasibility verdicts.
+A separate five-bin exclusion at order 224 uses the original model.
+16 points, 149 members, 2 triples: exact contradiction, 434 positive prices
+16 points, 149 members, 3 triples: exact contradiction, 520 positive prices
+16 points, 149 members, 4 triples: exact contradiction, 560 positive prices
+Five triples: exact contradiction.
+Covered every triple count from zero through five at 16 points and 149 members.
