@@ -2,6 +2,8 @@
 
 A union-closed family with exactly two half-frequency columns cannot have those columns arbitrarily close if every smaller family satisfies Frankl. With $2h$ members, their Hamming distance is at least $2\lceil(\sqrt{4h+1}-1)/2\rceil$, provided all other columns have degree less than $h$ and $h\ge2$. The argument also yields conditional cuts for a smallest counterexample on any ground. A different idea, transferring a shared abundant column across deletion of a specified coordinate, fails on a 20-member example and can fail with arbitrarily many edges in that direction.
 
+The [simultaneous projection argument](simultaneous.md) bounds the error in adding individual degree changes when erasing several points together. It gives a restriction on the size of point orbits in a counterexample minimal under projection. [Exact checks](simultaneous_checks.txt)
+
 ## A product of two trace layers
 
 A *basis member* is a nonempty member that cannot be expressed as the union of two proper members. Every nonempty row is the union of basis members it contains, by induction on its size. Deleting any collection of basis members preserves union closure. Here a point is *abundant* if it occurs in at least half the members.

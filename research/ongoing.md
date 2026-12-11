@@ -4,6 +4,16 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Erasing many points at once
+
+Suppose every projection onto a proper nonempty subset of points satisfies Frankl after identifying equal rows. In a counterexample with this minimality property, the [simultaneous projection bound](full-conjecture/projection/simultaneous.md) gives
+$$
+a^4<3564\,m^3(\log_2 m)^4\ln(4n),
+$$
+where $a$ is the smallest orbit of points under permutations preserving the family. When every orbit contains a positive fraction of the $n$ points, this requires $m=\Omega(n^{4/3}/(\ln n)^{5/3})$ members. The finite version also locates a small orbit among the points close to half frequency.
+
+The argument bounds the error from adding the degree changes of single erasures. It gives [one set of weights](full-conjecture/projection/simultaneous.md#4-a-common-weight-vector) that obstructs many erasures simultaneously, even without symmetry. Concentration of these weights on just a few points is still a barrier. The [exact tests](full-conjecture/projection/simultaneous_checks.txt) cover 73,428 projections and 10,974 weighted checks. The general estimates are draft proofs for review.
+
 ## 11 December 2026 — What five directional edges would force
 
 In a smallest normalized counterexample, deleting a point must merge at least five pairs of rows. The [new projection argument](full-conjecture/projection/five-edges.md) determines what happens at five. The five lower members have a common bottom, a second member above it, two incomparable extensions, and their union. The bottom is the largest member omitting two specific points and has at least four strict steps above it. Under the 151-member input it contains at least six points.

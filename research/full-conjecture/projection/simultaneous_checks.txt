@@ -1,0 +1,10 @@
+balanced 110
+families 4642
+gaps 4375
+interaction 3658
+projections 73428
+radius 141256
+samples 366700
+squares 11656
+weighted 10974
+Two-point block chain, mean absolute error 1 / 512

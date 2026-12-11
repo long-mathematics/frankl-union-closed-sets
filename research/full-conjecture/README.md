@@ -20,6 +20,8 @@ Combining this separation requirement with an exponential-moment bound on the tr
 
 ## Coordinate deletion
 
+The [simultaneous projection bound](projection/simultaneous.md) forces $m=\Omega(n^{4/3}/(\ln n)^{5/3})$ for counterexamples in which all proper nonempty projections satisfy Frankl and each point orbit has size at least a fixed positive fraction of $n$. Without symmetry the method gives necessary inequalities for one common distribution on points.
+
 The [projection and edge-base argument](projection/) transfers an abundant point if the same point works in both smaller families. A 20-member example shows what goes wrong at a specified coordinate. At 151 or more members the three maximum-degree columns of a smallest counterexample, if there are exactly three, must differ pairwise on at least 18 rows. The proof also gives rank-by-rank restrictions on the unions producing those rows.
 
 The [five-edge argument](projection/five-edges.md) forces a complementary pair closure of rank at least four in a normalized minimum if any deletion merges just five pairs. Its first step encodes a row outside the common intersection of the edge bases by the bases containing it.
