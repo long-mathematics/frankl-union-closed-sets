@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Aligning the repeated pairs
+
+The [matrix-scaling argument](frequency/resampling/alignment.md) pays for dependence between two pairs conditional on the common union. With unequal weights on the four cross-unions it gives a positive entropy contribution whenever the forecasts belong to $\{0,0.643\}$ and their mean is at least 0.598. This covers the forecast pattern of Mira’s local obstruction, including its mean of 0.59838. The [rational check](frequency/resampling/flags.py) covers all ten comparisons. This does not yet give 0.402 for unrestricted families.
+
 ## 12 December 2026 — Frequency above 0.4014136
 
 The [new universal draft](frequency/resampling/proof.md) reweights the two unions in [Mira's resampling proof](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex). It raises the stated guarantee from 0.4010002 to **0.4014136** without a family-size hypothesis. Fitting the weights to the label probabilities improved the [first certificate](https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3f5752cf994460b58c3821649dc0049f3f/research/frequency/resampling) at 0.4012502. The [integer verification](frequency/resampling/README.md) covers 461,448 low-entropy corner comparisons and 18,191,257 pairs of rectangles. The proof relies on Mira's analytic lemmas and awaits independent review.

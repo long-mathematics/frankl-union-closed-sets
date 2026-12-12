@@ -1,0 +1,11 @@
+AA 67 interval tests, depth 8 scaled margin >= 15271208411
+MA 1 interval tests, depth 0 scaled margin >= 681131819333828
+MM 1 interval tests, depth 0 scaled margin >= 123434623706
+WA 1 interval tests, depth 0 scaled margin >= 681131819333828
+WM 1 interval tests, depth 0 scaled margin >= 123309096566
+WW 1 interval tests, depth 0 scaled margin >= 123434623706
+OA constant, upper bound 1220693341397/1220703125000
+OM constant, upper bound 4531677717747/4882812500000
+OW constant, upper bound 4531677717747/4882812500000
+OO constant, upper bound 417139014769/610351562500
+PASS at q >= 0.598, surplus at least 4707081657 / 100000000000000
