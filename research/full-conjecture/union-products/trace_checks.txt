@@ -1,0 +1,6 @@
+Strictly negatively correlated positive 2x2 tables, counts through 16: 32352
+All products for 256 explicit two-point profiles passed
+Multiplicative inversion for 6561 three-point profiles passed
+Strict triple obstruction: marginals 217/435, joint pairs 108/435
+Every pair positive, triple negative. Exact scale: 283712235349609375000
+Exterior bits: 147

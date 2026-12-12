@@ -12,6 +12,8 @@ The [one-sided split criterion](full-conjecture/union-products/splits.md) gives 
 
 A separate [stable split](full-conjecture/union-products/splits.md#5-a-necessary-ordered-decomposition-in-a-smallest-counterexample) partitions any smallest counterexample by the first selected point present. The resulting layers must still violate the averaged product inequality. [Arithmetic and small-family checks](full-conjecture/union-products/split_checks.txt) passed. The positive layers need not support another stable split. The argument awaits independent review.
 
+The [two-coordinate descent](full-conjecture/union-products/traces.md) lets us erase any chosen point and a suitable partner in a smallest counterexample, yielding a distribution on at most four families on two fewer points that violates the averaged inequality. The [realization theorem and triple example](full-conjecture/union-products/traces.md#4-exact-realization-of-trace-proportions-with-all-products-full) show why negative pair correlations alone do not guarantee a third erasure. The example has abundant exterior points. [Exact checks](full-conjecture/union-products/trace_checks.txt)
+
 ## 12 December 2026 — Fewer than $2^{32}$ nonempty members at height seven
 
 A [weighted count of short generating lists](full-conjecture/entropy-cubes/trimming.md) brings the previous $2^{80}$ cutoff down to $2^{32}$, including families without a triple. Removing low ranks from the input improves the frequency inequality while keeping all original rows available as outputs. A long line in the complementary family forces almost half the inputs to share that line, which saves two steps in the partition for those rows.

@@ -151,6 +151,8 @@ The right side is strictly below the mean log size of the layers. This gives a t
 
 The descent does not supply stable splits inside arbitrary positive layers. Nor do the ordered containments by themselves give the needed lower bound on the products in this argument. The unrestricted conjecture remains open.
 
+The [two-coordinate argument](traces.md) starts by splitting **all four** traces of a suitable pair. It also identifies a limit on extending the same argument to three coordinates.
+
 ## Verification
 
 Run `python3 -IB check_splits.py | diff -u split_checks.txt -` here. The [checker](check_splits.py) uses integer powers for (1) and rational log intervals for (2). It covers every pair of nonempty families on three labelled points for (3), all applicable splits for the density criterion there, explicit failures of both individual tests and the product identities of the stable split. The [recorded checks](split_checks.txt) are local. The general arguments and code were prepared with AI assistance and await independent review.
