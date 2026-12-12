@@ -4,6 +4,14 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Repeated supports on triples of blocks
+
+For any number of blocks, the [square count](full-conjecture/union-products/triple-multiplicity.md) applies to **every repeated triple support**, even when some rows avoid the triple. Include the empty member and suppose every nonempty member meets at least three blocks. If a triple of blocks is the exact support of $t$ rows and each of those blocks meets strictly fewer than half the rows, then
+$$
+ m\ge 4t^2+6t^{4/3}+2t+1.
+$$
+For $t\ge2$ the triple also forces at least $t^2$ rows meeting five or more blocks. These lower bounds on larger rows add across different triples. The [tests](full-conjecture/union-products/multiplicity_checks.txt) cover seven examples and 32,265 pointwise inequalities. This draft needs independent review and leaves open the corresponding problem for four-block supports.
+
 ## 11 December 2026 — Eight maximal incidence columns
 
 The [eight-block proof](full-conjecture/union-products/eight-blocks.md) shows that every partition of the ground into at most eight blocks has a block meeting at least half the rows. Consequently Frankl holds when there are at most **eight distinct maximal incidence columns**, with any number of subordinate columns. This counts columns maximal under inclusion, a different parameter from the total of 15 in the fixed-ground calculation. [Earlier work on seven minimal parents](https://github.com/Asaka-Astronage/frankl-union-closed/blob/main/MINIMAL-PARENTS-7.md) uses the equivalent parent parameter.

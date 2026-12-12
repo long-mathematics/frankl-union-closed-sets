@@ -1,0 +1,8 @@
+pointwise tests in the two-equality argument 32265
+t 2 equalities 0 d 501 m 27331 f [14, 14, 14] b [2, 1, 2] all three partial 2197
+t 1 equalities 1 d 3001 m 24391 f [1, 12, 12] b [1, 1, 1] all three partial 0
+t 2 equalities 1 d 3001 m 38663 f [2, 18, 18] b [2, 1, 2] all three partial 289
+t 1 equalities 2 d 2001 m 15012 f [1, 4, 1] b [1, 1, 1] all three partial 0
+t 2 equalities 2 d 2001 m 35097 f [2, 12, 2] b [2, 1, 2] all three partial 11
+t 3 equalities 2 d 2001 m 63362 f [3, 24, 3] b [3, 1, 3] all three partial 92
+t 4 equalities 2 d 2001 m 99963 f [4, 40, 4] b [4, 1, 4] all three partial 351

@@ -68,6 +68,8 @@ distinct rows, numbering the triple locally. The last inequality is the three-pr
 
 The rows supplied by (3) for different $S$ are disjoint collections because the partial blocks identify $S$. This is why it matters to fill the exterior.
 
+**Extension.** The [multiplicity theorem](triple-multiplicity.md) proves the same square count for **every repeated triple support**, even with disjoint rows, for any number of blocks.
+
 ## 3. Counting the surplus
 
 Give each nonempty row of support $R$ score $|R|-b/2$. The total must be nonpositive, since $\sum_i D_i\le b(m-1)/2$. We prove it is positive. Only the rows on triples have negative score, of magnitude at most one.
