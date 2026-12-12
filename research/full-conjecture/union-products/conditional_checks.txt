@@ -1,0 +1,11 @@
+gap_checked 2747370
+labelled 2771103
+nested_equality 674
+representatives 29327
+sign of optimized projection value minus conditional entropy
+leaves 1 sign 1
+leaves 2 sign 1
+leaves 3 sign 1
+leaves 4 sign 1
+leaves 5 sign -1
+leaves 6 sign -1

@@ -14,6 +14,8 @@ The [permutation argument](union-products/equivalence.md) turns a strict violati
 
 For any list of sets, a [count of pivotal generators](union-products/pivotal.md) bounds the expected number of choices whose reversal changes the union by the log number of distinct outputs, in bits. The [marker argument](union-products/markers.md) and [two-chain extension](union-products/two-chains.md) prove the averaged inequality for arbitrary mixtures of chains and families whose generators have private points. The [sunflower bound](union-products/sunflowers.md) allows an arbitrary union-closed partner when the first family comes from a sunflower with at least 16 petals.
 
+The [conditional union entropy estimate](union-products/conditional.md) adds a correction for dependence among the columns to the lower bound on the geometric mean of the upper interval sizes. A proposed upper bound using nested projections would imply Frankl and holds through five points. Imposing all projection constraints in this stronger entropy question fails on six points.
+
 ## Maximal columns and restrictions
 
 The [eight-block theorem](union-products/eight-blocks.md) proves Frankl for at most eight distinct maximal incidence columns. It counts rows according to the blocks that are partially occupied. A triple of blocks that meets every nonempty support and occurs as a support $t$ times forces at least $t^2$ rows with those three blocks partial and at least two others full, under the counterexample hypotheses after compression.

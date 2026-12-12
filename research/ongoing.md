@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Conditional entropy and upper interval counts
+
+The [conditional union entropy bound](full-conjecture/union-products/conditional.md) strengthens the earlier superset count using joint frequencies. It gives necessary inequalities for individual upper and lower interval sizes, and a minimum-cut method to compute the correction for dependence.
+
+A proposed upper bound using nested projections would imply Frankl. The [integer replay](full-conjecture/union-products/conditional_checks.txt) verifies it on all 2,771,103 nonempty union-closed families on five labelled points. All 674 equality cases reduce to Boolean cubes after removing constants and repetitions. A stronger test using all projection constraints fails from six points onward. The nested question remains open beyond the proved cases, and the draft needs independent review.
+
 ## 11 December 2026 — How much does a repeated support cost?
 
 For any fixed number of designated blocks with a common frequency cap, a [finite optimization](full-conjecture/union-products/local-exponents.md) gives the sharp growth exponent for the family size in terms of the multiplicity of that exact support. The [values through five blocks](full-conjecture/union-products/local-values.md) include $5/4$ for five blocks at caps in $(3/8,2/5]$. The [replay](full-conjecture/union-products/local_checks.txt) checks eleven constructions and 153,136 finite product inequalities. This draft needs independent review.
