@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Accounting for overlaps of forced rows
+
+The [two-generator inequality](full-conjecture/union-products/overlap.md) raises the required component to **six generators** spanning at least seven points. For every point avoided in a strict counterexample there must be such a component among the remaining generators. At least **one quarter** of the selections of generators in that component must repeat unions. More generally this holds whenever restricting to a subground keeps at least half the members, with the empty set included.
+
+The fraction bound is analytic and applies to arbitrarily many generators. For incomparable generators the fraction must exceed 26 percent. The [integer replay](full-conjecture/union-products/overlap_checks.txt) for the generator minimum checks all 9,321,321 five-generator patterns. A [separate count](full-conjecture/union-products/orbit_check.py) by permutation averaging gives the same number. These are draft results for independent review. The general comparison remains open.
+
 ## 11 December 2026 — Generator overlaps after restricting the family
 
 The [component comparison](full-conjecture/union-products/transfer.md) strengthens the seven-point restriction. After avoiding **any** point of a counterexample, there must be one connected component spanning at least seven points, with **at least five generators**, in which some generator has no private point. A private point belongs to just that generator within the component. There is no bound on the size of the individual generators.

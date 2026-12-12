@@ -2,7 +2,7 @@
 
 Research draft for independent review · 11 December 2026 · [Companion union product argument](README.md) · [Integer checks](component_checks.txt)
 
-**Update.** The [component comparison](transfer.md) also forces at least five generators and an absence of private points for some generator in the same component.
+**Update.** The [overlap argument](overlap.md) also forces at least six generators and an absence of private points for some generator in the same component.
 
 **Theorem.** Let $\mathcal F$ be a finite union-closed family with nonempty union. Include the empty member, adjoining it first if necessary. For any set of points $V$ put
 $$

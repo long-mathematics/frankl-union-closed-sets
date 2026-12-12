@@ -10,7 +10,7 @@ The unrestricted conjecture remains open in this work. The arguments use differe
 
 ## Generators
 
-The [component restriction](union-products/transfer.md) forces the generators missing any chosen point of a counterexample to have a connected component with at least five generators spanning at least seven points. Some generator in the component has no private point there. It applies to all ground sizes. The [union product inequality](union-products/) gives a separate test on the multiplicities of projected rows using entropy weights on up to five erased points. The ten-point example there shows why a general proof needs a change to the rule for choosing the weights.
+The [component restriction](union-products/overlap.md) forces the generators missing any chosen point of a counterexample to have a connected component with at least six generators spanning at least seven points. At least a quarter of the generator selections in that component repeat unions. It applies to all ground sizes. The [union product inequality](union-products/) gives a separate test on the multiplicities of projected rows using entropy weights on up to five erased points. The ten-point example there shows why a general proof needs a change to the rule for choosing the weights.
 
 The [five-additional-generator theorem](five/) locates an abundant point on the designated triples if at least one triple is present. With three or more triples the same proof allows any number of further generators whose traces on the designated support are unions of five fixed masks. Comparing disjoint components gives restrictions that apply without a bound on generator count.
 

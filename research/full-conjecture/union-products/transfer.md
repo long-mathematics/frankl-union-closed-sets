@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Six-point argument](components.md) · [Four-generator replay](four_checks.txt)
 
+**Update.** The [overlap argument](overlap.md) raises the generator minimum to six and proves that at least one quarter of selections must repeat unions.
+
 **Theorem.** Let $\mathcal F$ be a strict counterexample, with the empty member included. Restrict to the members contained in a set of points $V$, retaining at least half the family. Among the union-irreducible nonempty generators contained in $V$, there is a **single connected component** with all the following properties.
 
 * It spans at least seven points and has at least five generators.

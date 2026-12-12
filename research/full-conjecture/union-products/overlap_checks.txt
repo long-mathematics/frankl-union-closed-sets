@@ -1,0 +1,5 @@
+Generators 2 patterns 0 single 0 pair 0 failures 0
+Generators 3 patterns 9 single 6 pair 3 failures 0
+Generators 4 patterns 875 single 739 pair 136 failures 0
+Generators 5 patterns 9321321 single 8851483 pair 469838 failures 0
+PASS
