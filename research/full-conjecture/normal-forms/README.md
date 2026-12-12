@@ -4,7 +4,7 @@
 
 Research draft for independent review · 12 December 2026
 
-**Result.** There is a test for an abundant point using just the sets of variables on the leading sides of minimal squarefree monomial relations. A second test uses one additional distinguished variable per relation. They work at arbitrary ground size. The second test succeeds on every reduced labelled example through five points. We do not know if it always succeeds.
+**Result.** There is a test for an abundant point using just the sets of variables on the leading sides of minimal squarefree monomial relations. A second test uses one additional distinguished variable per relation. They work at arbitrary ground size. The second test succeeds on every reduced labelled example through five points. On six points it can be inconclusive for a given order.
 
 The starting observation is that the [unmarked multiplication tensor](../../../tensor/frankl_tensor_methods.md#21-the-ordinary-union-tensor-forgets-the-frequency-problem) loses the point frequencies under a change of basis. We instead keep the absence indicators as named elements of an algebra. In the resulting monomial basis the trace of multiplication by an indicator counts its fixed basis vectors. The amount by which this trace exceeds half the dimension has a simple counting formula. No results on asymptotic tensor spectra are needed.
 
@@ -98,6 +98,21 @@ then some point in $I$ occurs in at least half the family. Otherwise (1) would r
 
 For instance the first test alone says that a set containing a relation with large head cannot be spent on a smaller letter, even if it has a canonical facet there. This restriction on assignments uses the order of the variables. The single fixed order used in the replay suffices for all its examples.
 
+### Dependence on the order
+
+For the **first letter**, $\mathcal P_1$ is exact. A set in that list contains a minimal nonmember and all such nonmembers in it have head 1. A rule with this head simply deletes 1. The resulting set is already canonical by the definition of $\mathcal D_1$. Thus (3) for the singleton $\{1\}$ succeeds exactly when the first point is abundant. Trying all orders would therefore amount to testing the original conclusion.
+
+For other letters a possible win need not be a real one. We can use one further bit per minimal relation, recording whether $N(E)=E\setminus\{h(E)\}$. If this fails, $E$ cannot be a win anywhere. We can also propagate exclusions downwards in $\mathcal D_i$. Indeed if $R$ wins at $i$ then every superset $R'$ in $\mathcal D_i$ wins there, by multiplying $x_R=x_{R\setminus\{i\}}$ by $x_{R'\setminus R}$. The right-hand index $R'\setminus\{i\}$ is canonical.
+
+Here are two limits of these criteria. Use digit strings for generators and include all distinct unions, including the empty union. A surviving order means that no nonempty subset of letters satisfies (3).
+
+| Generators | Rows | Degrees in the given order | Surviving orders out of 720 | After both refinements |
+| --- | ---: | --- | ---: | ---: |
+| 256, 345, 456, 26, 125, 34, 156, 346 | 19 | 8, 10, 9, 13, 14, 14 | 12 | 0 |
+| 15, 45, 256, 456, 156, 36, 2356, 26 | 21 | 10, 10, 9, 10, 17, 17 | 54 | 30 |
+
+In the displayed label order both survive the original test and the second survives both refinements. Both have abundant points. The [order checker](orders.py) compares the monomial values on the actual rows for all permutations. [Output](orders.txt).
+
 ## 5. Canonical omissions on fifteen points
 
 For each row $A$ there is exactly one $B\in K$ with $M(B)=A$, in the largest-avoiding-row notation of Section 1. This $B$ is an inclusion-minimal witness of the kind used in the [sign determinant argument](../../../tensor/marked-omissions/). The witnesses chosen here have the extra property of forming a downset. Consequently their total size admits an upper bound using directional information. The bound applies to each common choice of letter order. Choosing a largest minimal witness independently for each row is a different optimization.
@@ -140,4 +155,5 @@ out=$(mktemp -d)
 g++ -std=c++20 -O3 check.cpp -o "$out/check"
 "$out/check" | diff -u checked.txt -
 python3 -IB ranks.py | diff -u ranks.txt -
+python3 -IB orders.py | diff -u orders.txt -
 ~~~

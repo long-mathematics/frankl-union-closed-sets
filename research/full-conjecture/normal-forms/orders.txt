@@ -1,0 +1,8 @@
+generators 256 345 456 26 125 34 156 346
+size 19 degrees 8 10 9 13 14 14
+given order passes necessary tests True False
+orders passing 12 0
+generators 15 45 256 456 156 36 2356 26
+size 21 degrees 10 10 9 10 17 17
+given order passes necessary tests True True
+orders passing 54 30
