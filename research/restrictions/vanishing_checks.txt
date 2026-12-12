@@ -1,0 +1,4 @@
+Extensions per active mask [16, 625, 625, 65536]
+New point margins per paired single-condition prefixes 250
+Margin inequalities hold for every m >= 200
+Two added rows preserve union closure

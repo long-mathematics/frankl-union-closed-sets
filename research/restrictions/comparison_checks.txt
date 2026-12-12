@@ -1,0 +1,7 @@
+Comparable pair bounds passed
+Quadratics for three and four incidences passed
+Two incidences and convex tangent passed
+Discarded-selection entropy bounds passed
+Multiple comparisons passed
+Ordinary masks with at least three generators passed
+Ordinary masks with two generators passed

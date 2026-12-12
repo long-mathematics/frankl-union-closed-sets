@@ -17,7 +17,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
 | Height seven with a triple | At most 11,017 sets and 162 distinct nonzero columns in a counterexample (draft) | [Proof and checks](research/restrictions/height_triple.md) |
-| Large restrictions | More than one third of generator selections must repeat unions in every restriction retaining at least half of a counterexample (draft) | [Restriction theorem](research/restrictions/README.md) |
+| Large restrictions | More than $3/8$ of generator selections must repeat unions in every restriction retaining at least half of a counterexample (draft) | [Five-eighths proof](research/restrictions/five-eighths.md) · [Further bounds](research/restrictions/README.md) |
 | Linear set systems | A polynomial-size linear program characterizes Frankl-completeness | [Theorem and verifier](generators/completeness/README.md) |
 
 The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/README.md). The [verification guide](RESULTS.md#reproduce-the-checks) lists the assumptions and replay commands. The 199-set and height results are research drafts for independent review.

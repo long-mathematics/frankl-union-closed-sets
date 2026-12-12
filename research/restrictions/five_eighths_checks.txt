@@ -1,0 +1,5 @@
+Cost and relative entropy bounds passed
+Pair intervals 256 minimum gap in millionths 12075
+Triple rectangles 3700 maximum bisection depth 16
+Mask size 4 preorders checked 354 minimum gap in millionths 21687
+Mask size 5 preorders checked 6941 minimum gap in millionths 68515
