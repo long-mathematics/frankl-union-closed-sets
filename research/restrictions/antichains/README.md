@@ -4,7 +4,7 @@
 
 Research draft of 12 December 2026. The [earlier restriction results](https://github.com/long-mathematics/frankl-union-closed-sets/tree/092d5173a0d7842083b21df90e3c4fe36521522d/research/restrictions) supply the historical context. The manuscript includes the mathematical arguments it uses.
 
-For a restriction retaining at least half the rows of a strict counterexample, include the empty row and assume the nonempty union-irreducible generators form an antichain. The first theorem bounds the proportion of distinct unions by strictly less than $59/100$. The second gives the strict half bound under either of two explicit hypotheses on the traces on points appearing in at least three generators. The first trace condition allows up to two exceptional generators per component. Section 12B gives a more general sufficient condition. The general half bound remains open.
+For a restriction retaining at least half the rows of a strict counterexample, include the empty row and assume the nonempty union-irreducible generators form an antichain. The first theorem bounds the proportion of distinct unions by strictly less than $59/100$. The second gives the strict half bound under either of two explicit hypotheses on the traces on points appearing in at least three generators. The first trace condition allows up to two exceptional generators per component. Section 12B gives a more general sufficient condition. The [subsequent graph argument](../degree-two/README.md) handles the case of all traces empty and gives a mixed case in Section 8. The general half bound remains open.
 
 ## Replay
 

@@ -1,0 +1,32 @@
+Variance bound verified for n >= 30
+3 vertices 2 profiles 6 endpoints margin in millionths 410888
+4 vertices 2 profiles 7 endpoints margin in millionths 321838
+5 vertices 4 profiles 12 endpoints margin in millionths 244978
+6 vertices 5 profiles 15 endpoints margin in millionths 194567
+7 vertices 9 profiles 36 endpoints margin in millionths 62259
+8 vertices 11 profiles 42 endpoints margin in millionths 57301
+9 vertices 17 profiles 71 endpoints margin in millionths 78388
+10 vertices 23 profiles 112 endpoints margin in millionths 27236
+11 vertices 34 profiles 180 endpoints margin in millionths 29121
+12 vertices 44 profiles 271 endpoints margin in millionths 91796
+13 vertices 61 profiles 400 endpoints margin in millionths 81131
+14 vertices 84 profiles 658 endpoints margin in millionths 257606
+15 vertices 111 profiles 964 endpoints margin in millionths 300499
+16 vertices 147 profiles 1476 endpoints margin in millionths 397262
+17 vertices 195 profiles 2132 endpoints margin in millionths 500629
+18 vertices 256 profiles 3250 endpoints margin in millionths 536211
+19 vertices 331 profiles 4662 endpoints margin in millionths 564114
+20 vertices 432 profiles 6914 endpoints margin in millionths 702118
+21 vertices 551 profiles 9774 endpoints margin in millionths 718749
+22 vertices 709 profiles 14151 endpoints margin in millionths 908590
+23 vertices 901 profiles 20133 endpoints margin in millionths 992573
+24 vertices 1141 profiles 28530 endpoints margin in millionths 1120439
+25 vertices 1436 profiles 39908 endpoints margin in millionths 1238626
+26 vertices 1809 profiles 56018 endpoints margin in millionths 1310963
+27 vertices 2253 profiles 77595 endpoints margin in millionths 1361315
+28 vertices 2808 profiles 106381 endpoints margin in millionths 1534890
+29 vertices 3482 profiles 145522 endpoints margin in millionths 1568732
+Total profiles 16858 endpoints 519220
+Mixed small profiles 18 endpoints 60 requiring bonus [(2, 2, 2), (2, 2, 3)]
+Augmented supports 44 endpoints 225
+Direct count through 11 vertices, profiles 107

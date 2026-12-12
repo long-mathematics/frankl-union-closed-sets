@@ -11,22 +11,24 @@ Include the empty set, adjoining it before counting. In a strict counterexample 
 | None | $a<(59/100)2^g$ | 151 | Combine the antichain and comparable cases |
 | At least one comparable pair | $a<2^{g-1}$ | 127 | [Manuscript](comparable/frankl-strict-half.pdf) · [Source and checks](comparable/README.md) |
 | Antichain | $a<(59/100)2^g$ | 151 | [Manuscript](antichains/frankl-antichains.pdf) · [Source and checks](antichains/README.md) |
-| Antichain satisfying either trace test below | $a<2^{g-1}$ | 127 | [Sections 12–15](antichains/frankl-antichains.tex) |
+| Antichain satisfying a trace test below | $a<2^{g-1}$ | 127 | [Sections 12–15](antichains/frankl-antichains.tex) · [Degree two and mixed case](degree-two/README.md) |
 
 The general strict half bound remains open for antichains. More than 41% of selections repeat unions in every large restriction. The antichain proof uses entropy on private points to strengthen the packing when the nonprivate parts of generators are nested.
 
 ## High traces
 
-A point is high if it belongs to at least three generators of the restriction. A generator's high trace consists of its high points. Join generators when they intersect. Each connected component can use either test independently.
+A point is high if it belongs to at least three generators of the restriction. A generator's high trace consists of its high points. Join generators when they intersect. Each connected component can use any one of these tests independently.
 
 1. **Exceptional generators.** Set aside at most two generators, keeping the original traces fixed. All remaining traces must be nonempty and pairwise incomparable. Equivalently, the number of empty traces plus the minimum vertex cover size of the comparability graph on nonempty traces is at most two. Equal traces count as comparable. Section 12B also gives a fractional criterion.
 2. **Repeated traces.** All traces are nonempty. Group generators with equal traces. Each class has at least three generators, and each class of size three to five shares a high point with another class.
+3. **All traces empty.** Every point belongs to at most two generators. The [graph proof](degree-two/README.md) gives the strict half bound for every such restriction.
+4. **Mixed traces.** The nonempty traces are pairwise incomparable, and the graph induced by generators with empty traces admits a fractional perfect matching. See [Section 8](degree-two/README.md#8-an-extension-to-mixed-components).
 
 ## Consequences
 
 * Omitting a point belonging to $d$ of the full family's $t$ generators leaves exactly the $t-d$ avoiding generators, since a retained row uses only retained generators in any factorization. Thus $m/2<a<(59/100)2^{t-d}$. By [Knill's degree-two theorem](https://arxiv.org/abs/math/9409215), some $d\ge3$, giving $m<(59/400)2^t$.
 * With the [179-set draft](../finite179/README.md), a counterexample needs at least eleven generators and each large restriction needs at least eight. For $m\ge303$ every large restriction needs at least nine. For $m\ge255$ an eight-generator large restriction must be an antichain.
-* At $m=179$, a point avoided by exactly eight generators has degree at least **28**, or **52** in either strict half case. Subtract 151 or 127 from 179. The lower bounds on the size of a counterexample are unchanged.
+* At $m=179$, a point avoided by exactly eight generators has degree at least **28**, or **52** whenever a strict half criterion applies. Subtract 151 or 127 from 179. The lower bounds on the size of a counterexample are unchanged.
 * At least two order ideals of the generator poset are missing from the representation by rows. Equation (9) of the [two-thirds manuscript](frankl-restrictions.pdf) gives a quantitative version.
 * At nonempty height at most seven, a counterexample containing a triple has at most **11,017 rows and 162 distinct nonzero columns**. The [proof](height_triple.md) gives the precise upstream hypotheses. Neither the remaining range nor the case without a triple is excluded.
 
@@ -45,7 +47,7 @@ The [two-thirds manuscript](frankl-restrictions.pdf) and its [LaTeX source](fran
 
 ## Replay
 
-Follow the [comparable-generator replay](comparable/README.md#exact-numerical-checks) and [antichain replay](antichains/README.md#replay) in their respective subdirectories. Both require only the Python 3.10+ standard library with assertions enabled. An optional independent enumeration for the first draft uses C++17.
+Follow the [comparable-generator replay](comparable/README.md#exact-numerical-checks), [antichain replay](antichains/README.md#replay) and [graph replay](degree-two/README.md#reproduction-and-scope) in their respective subdirectories. All three require only the Python 3.10+ standard library with assertions enabled. An optional independent enumeration for the first draft uses C++17.
 
 For the earlier proofs and finite arguments run the following from this directory. All six comparisons should have empty output.
 
