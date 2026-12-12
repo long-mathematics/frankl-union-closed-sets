@@ -4,9 +4,15 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Two arbitrary chains
+
+The [grid argument](full-conjecture/union-products/two-chains.md) proves the weighted change inequality for two arbitrary chains of nested choices. This establishes the averaged inequality for arbitrary mixtures of chains and families with private points for their generators. The proof compares the minima of the rows and columns of a grid closed under coordinatewise maximum. It allows repeated levels and arbitrary intersections across the two chains.
+
+The [integer replay](full-conjecture/union-products/two_chain_checks.txt) checks 192,303 grid families and 130,385 direct pairs of chains. The argument is a draft for independent review. It leaves open the inequality for general products of three or more interacting chains and the unrestricted conjecture.
+
 ## 11 December 2026 — One chain alongside binary generators
 
-The [chain extension](full-conjecture/union-products/chain.md) counts changes between consecutive levels of an arbitrary chain together with all pivotal binary choices. A change between levels $s-1$ and $s$ receives weight $\ln((s+1)/s)$. The result proves the averaged inequality for mixtures of private-point families augmented by one fixed chain. The [integer replay](full-conjecture/union-products/chain_checks.txt) checks 99,953 closed grids and 46,656 direct lists. The proof needs independent review. The extension to several interacting chains remains open.
+The [chain extension](full-conjecture/union-products/chain.md) counts changes between consecutive levels of an arbitrary chain together with all pivotal binary choices. A change between levels $s-1$ and $s$ receives weight $\ln((s+1)/s)$. The result proves the averaged inequality for mixtures of private-point families augmented by one fixed chain. The [integer replay](full-conjecture/union-products/chain_checks.txt) checks 99,953 closed grids and 46,656 direct lists. The proof needs independent review. The subsequent two-chain proof above handles pairs of chains.
 
 ## 11 December 2026 — Large-block restrictions up to 49.5 percent
 

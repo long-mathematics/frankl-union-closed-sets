@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Binary theorem](pivotal.md) · [Exact checks](chain_checks.txt)
 
+**Update.** A [separate grid argument](two-chains.md) proves the two-chain inequality and thus covers arbitrary mixtures of chains and private-point families.
+
 **Theorem.** Start with a chain $T_0\subseteq\cdots\subseteq T_{d-1}$, with $d\ge2$. Select one of its rows and add the union of any sublist of arbitrary sets $G_1,\ldots,G_n$. Write $m$ for the number of distinct outputs. Independently choose the chain index uniformly and each binary bit fairly. Let $P_i$ be the probability that toggling binary bit $i$ changes the output. Let $Q_s$ be the probability, over the binary choices, that replacing $T_{s-1}$ by $T_s$ changes the output. Then in natural logs,
 $$
  \boxed{\quad \ln m\ \ge\ (\ln 2)\sum_i P_i+

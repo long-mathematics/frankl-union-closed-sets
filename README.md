@@ -24,7 +24,7 @@ Christopher D. Long submitted these four preprints under CC BY 4.0. Each submiss
 
 ## Attempts at the full conjecture
 
-The [two-family reduction](research/full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](research/full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [marker proof](research/full-conjecture/union-products/markers.md) covers arbitrary mixtures when each generator has a private point. The unrestricted inequalities remain open.
+The [two-family reduction](research/full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](research/full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [two-chain proof](research/full-conjecture/union-products/two-chains.md) covers arbitrary mixtures of chains and families whose generators have private points. The unrestricted inequalities remain open.
 
 For each point of a counterexample, the generators avoiding that point must have [a component with at least six generators spanning at least seven points](research/full-conjecture/union-products/overlap.md). Generators are joined when they intersect. In this component at least a quarter of the generator selections repeat unions.
 
