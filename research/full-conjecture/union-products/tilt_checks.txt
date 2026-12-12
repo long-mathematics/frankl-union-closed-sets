@@ -1,0 +1,5 @@
+N 1000 d/n lower 51/100 12 endpoints, minimum margin >= 176 / 1000000
+N 2000 d/n lower 127/250 12 endpoints, minimum margin >= 1064 / 1000000
+N 5000 d/n lower 253/500 12 endpoints, minimum margin >= 986 / 1000000
+N 50000 d/n lower 101/200 12 endpoints, minimum margin >= 85 / 1000000
+PASS

@@ -8,7 +8,7 @@ The [marker argument](markers.md) proves the averaged assertion for mixtures of 
 
 For a [sunflower with at least 16 petals](sunflowers.md), the product inequality holds against any union-closed family using an order that reads the exterior and core before the petals. The [two-sunflower theorem](sunflower-pairs.md) permits both families to use fixed weights with a small contribution from each core.
 
-The [block rising map](rising.md) proves the weighted product inequality on any ground when one family consists of all unions of disjoint blocks. For $n\ge1000$ it also establishes the local comparison for restrictions containing all unions of at least $k$ blocks when $k\le0.47n$.
+The [block rising map](rising.md) proves the weighted product inequality on any ground when one family consists of all unions of disjoint blocks. The [weighted interval proof](tilt.md) establishes the local comparison for restrictions containing all unions of at least $k$ blocks for $k\le0.49n$ with $n\ge1000$, and for $k\le0.495n$ with $n\ge50000$.
 
 We give an inequality for two possibly different union-closed families on up to five points. It extends to products on arbitrarily many points. Applied to the fibres of a larger family it compares **the actual sizes of the fibres** and their point frequencies. A proof of this inequality in all dimensions would imply Frankl. We give a ten-point obstruction to this particular choice of weights.
 

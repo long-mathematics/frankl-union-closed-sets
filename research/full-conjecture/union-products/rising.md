@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Layer comparison](shadows.md) · [Two-family formulation](equivalence.md) · [Exact checks](rise_checks.txt)
 
+**Update.** The [weighted interval proof](tilt.md) improves the bound to $k/n\le0.49$ for $n\ge1000$ and to $k/n\le0.495$ for $n\ge50000$.
+
 We extend the rising-map method of [Reimer's average set size theorem](https://doi.org/10.1017/S0963548302005230) to a partition into blocks. A row may meet a block without containing it. The estimate counts this block as incomplete, even if only one point is missing.
 
 **Consequences.**

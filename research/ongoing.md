@@ -4,6 +4,16 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Large-block restrictions up to 49.5 percent
+
+The [weighted rising argument](full-conjecture/union-products/tilt.md) improves the previous 47 percent threshold. Include the empty member and restrict to a subground retaining at least half the family. Suppose the restriction consists of unions of whole blocks and contains every union of at least $k$ of the $n$ blocks. Then Frankl holds under any of the following bounds.
+
+| $n$ at least | 1,000 | 2,000 | 5,000 | 50,000 |
+| --- | ---: | ---: | ---: | ---: |
+| $k/n$ at most | 49% | 49.2% | 49.4% | 49.5% |
+
+The proof counts an interval with weights depending on the number of incomplete blocks. The [rational replay](full-conjecture/union-products/tilt_checks.txt) checks 48 endpoints. This draft needs independent review. The half threshold is still open.
+
 ## 11 December 2026 — How many generators can change the union?
 
 For any list of sets, choose each independently with probability one half. The [pivotal-generator bound](full-conjecture/union-products/pivotal.md) gives
