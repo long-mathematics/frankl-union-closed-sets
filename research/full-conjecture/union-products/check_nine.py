@@ -111,7 +111,7 @@ def join(x, y):
                  for a, b in zip(x, y))
 
 
-def synthetic(vary, sectors):
+def synthetic(vary, sectors, exterior=3):
     # Each coordinate is empty (0), full (1) or misses a single point.
     # A partial symbol >= 2 stands for its own group of interchangeable
     # points. One independent choice of the missing point per partial
@@ -124,7 +124,7 @@ def synthetic(vary, sectors):
             sizes[i, idx] = f-1
         assert sizes.get((4, c+2), g) == g
         sizes[4, c+2] = g
-        groups.append({x+(v, 1, 1, 0, 0)
+        groups.append({x+(v,)+(1,)*(exterior-1)+(0,)*(5-exterior)
                        for x in product(*([1, idx] if j in support else [0]
                                           for j in range(4)))
                        for v in [1, 2+c]})

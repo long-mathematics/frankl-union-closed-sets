@@ -1,0 +1,6 @@
+group partitions 9 seven-index core example -21
+triple exterior tests 132651 budgets through 1000 and discriminant -1044
+four-index exterior tests 50625 possible short-exterior uses 60
+short exterior, rows 49502693 removed 4 positive excess 15400000 bound 17000164
+short exterior, rows 48902679 removed 1 positive excess 16200000 bound 17000164
+short exterior, rows 763422044 removed 3 positive excess 9000000 bound 45000018

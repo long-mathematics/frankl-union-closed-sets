@@ -136,4 +136,4 @@ since $R\le d-1$. This contradicts (3), which gives $u_j-v_j\ge Z-d+1>0$. Theref
 
 The [integer tests](check_multiplicity.py) exercise the inequalities on families with all three designated blocks deficient, including cases with disjoint rows and both one and two equalities $f_i=b_i$. In two examples with $t=1$ and $d>1$ there is no output at all with the three partial blocks. In fact the first block is always full when occupied in those examples. This explains the exception in (2) under these local hypotheses. Other blocks may be abundant. Run `python3 -IB check_multiplicity.py | diff -u multiplicity_checks.txt -` with Python 3.10 or later.
 
-The bounds do not control all four-block supports. They leave the unrestricted conjecture open. This AI-assisted proof and software need independent review.
+The [larger product estimate](nine-triples.md) strengthens these counts for use in the [nine-block theorem](nine-general.md). The unrestricted conjecture remains open. This AI-assisted proof and software need independent review.

@@ -4,11 +4,17 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Nine maximal incidence columns
+
+The [nine-block proof](full-conjecture/union-products/nine-general.md) now covers all families with at most **nine distinct maximal incidence columns**, including rows meeting just three of those columns. Equivalently every partition into at most nine blocks has a block meeting at least half the rows. The number of subordinate columns and the family size are unrestricted.
+
+Two estimates cover the remaining losses. The [distinct supports](full-conjecture/union-products/nine-support-score.md) have total score at least $-31$, and [repeated triples](full-conjecture/union-products/nine-triples.md) force enough larger rows even when a four-block support can only use shorter exterior traces. The proof uses the [fourteen-point theorem](../entropy/finite/fourteen/) to require at least six partial values. The [new replay](full-conjecture/union-products/nine_general_checks.txt) checks the counts and examples separately from that input. The proof draft needs independent review. Ten maximal columns and the unrestricted case remain open.
+
 ## 11 December 2026 — Nine blocks with minimum support four
 
 The [nine-block argument](full-conjecture/union-products/nine-blocks.md) proves Frankl with nine distinct maximal incidence columns if every nonempty row meets at least four of them. A deficit at a four-block support forces enough larger rows to cover it, even after accounting for different supports using the same partial blocks. The [checks](full-conjecture/union-products/nine_checks.txt) include 16,734 downsets, 8,733 collections of four-coordinate rows and three union-closed examples with exact multiplicities. The proof is independent of the checks and needs independent review.
 
-The remaining nine-column case has a row meeting exactly three maximal columns. This condition concerns the maximal columns only. Such a row can contain many other points.
+The case left by this initial calculation has a row meeting exactly three maximal columns. This condition concerns the maximal columns only. Such a row can contain many other points.
 
 ## 11 December 2026 — Repeated supports on triples of blocks
 

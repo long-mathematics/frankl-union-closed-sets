@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Eight blocks](eight-blocks.md) · [Triple multiplicities](triple-multiplicity.md) · [Checks](nine_checks.txt)
 
+**Update.** The [general nine-block proof](nine-general.md) now includes three-block supports. It uses Sections 3–5 below for exterior traces meeting at least three blocks.
+
 **Theorem.** Partition the union of a finite union-closed family with nonempty union into nine nonempty blocks. If every nonempty row meets at least four blocks, some block meets at least half the rows.
 
 **Consequence.** In a strict counterexample with exactly nine distinct maximal incidence columns, some nonempty row meets exactly three of those columns. Indeed assign each point to a maximal column containing its column. A row meets a block exactly when it contains the representative of its maximal column. Supports of size one and two are impossible by the [small-support injection](eight-blocks.md#1-a-normal-form-preserving-the-support-counts).
@@ -154,4 +156,4 @@ Every row of $D$ has $i$ partial, and at least two other partial blocks. At the 
 
 The [integer checks](check_nine.py) test the class bounds, projection estimates and counting rules. Among the tests are 16,734 downsets on three alphabets and 8,733 collections of four-coordinate rows. Three union-closed examples with the four designated blocks deficient exercise both alternatives in Section 3. Each uses exact multiplicities for interchangeable partial values. Filling a block when two different values unite is allowed by construction. The remaining blocks can be abundant. [Recorded output](nine_checks.txt). They supplement the proof, which does not depend on enumeration. Run `python3 -IB check_nine.py | diff -u nine_checks.txt -` with Python 3.10 or later.
 
-At nine blocks the case with a three-block support remains open here. Such rows have score $-3$, and a singleton choice can then have just two exterior blocks. Both changes affect the class count. The [triple multiplicity theorem](triple-multiplicity.md) gives additional information for this case. This research draft and software were prepared with AI assistance and need independent review.
+This argument on its own leaves the case with a three-block support. Such rows have score $-3$, and a singleton choice can then have just two exterior blocks. Both changes affect the class count. The [triple multiplicity theorem](triple-multiplicity.md) gives additional information for this case. This research draft and software were prepared with AI assistance and need independent review.
