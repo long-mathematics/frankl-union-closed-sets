@@ -1,0 +1,6 @@
+Union-closed families on four points: 4959 weighted tree checks: 29754
+Rank example: 53315 rows, degree 26470
+Errors: 26470 26470 26015 25600 25337 24765 24445 23800 23345 22561 21889 20838 19848 18264 16977 13974 13974 154
+Unmarked gap exceeds 2/5 bit per row. Both common-bias tests pass.
+Four faces: 255 rows, degree range 126 127
+Even the complete-edge lower bounds on the errors pass the entropy test.

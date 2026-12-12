@@ -73,6 +73,8 @@ The [coupling theorem](entropy/) gives the finite-displacement result and the sh
 
 A [conditioned union-count inequality](conditioned-counts.md) applies Reimer's theorem to the rows that merge after joining with one specified member. It constrains point frequencies, pair counts and the frequency of the whole member. An 18-point example passes every such constraint with at most three marked coordinates and fails one at four. Its missing unions show why those tests alone do not certify the full conjecture.
 
+A [decision-tree refinement](../../tensor/decision-trees/) uses the error of predicting each bit. It detects the 18-point example with no marked coordinates. A separate example passes the whole-family entropy bound for every adaptive tree. The proof extends to increasing masses.
+
 ## Collective deletion and global union transport
 
 The [deletion and transport note](deletion-transport/) compares eight directions and gives exact dual formulations, obstruction examples, and finite checks. The [three-coordinate question](deletion-transport/tight.md) is equivalent to Frankl even with exactly three tight points. In a minimum with precisely three such points, erasing them leaves [at least 32 missing traces](deletion-transport/replacements.md) over nonempty bases. Converting transport obstructions into structural reductions remains open. It links to the existing projection, entropy, and cap arguments instead of reproducing their proofs.

@@ -1,5 +1,7 @@
 # Overlap required when union with a member merges sets
 
+**Update.** A [prediction inequality](../../tensor/decision-trees/README.md#4-local-tests-and-limitations) reduces the right side of (1) and excludes the rank example below without fixing any coordinates.
+
 Let $F$ be a finite union-closed family. Mark any coordinates $K$, fix an occupied trace $s$ on $K$, and choose a member $B$. Let $w$ be the number of members with trace $s$. Let $c$ count members containing $B$ whose trace is $s\cup (B\cap K)$. For a uniformly chosen member $X$ in the source trace,
 $$
 \log_2(w/c)\le 2\,\mathbb E|X\cap(B\setminus K)|. \tag{1}
