@@ -133,9 +133,10 @@ def classify(P,g,rows):
     raise AssertionError((P,rows))
 
 
-print("Path integer comparisons",path())
-for g in range(2,5):
-    counts = Counter(classify(P,g,rows) for P,rows in patterns(g))
-    print("Generators",g,"total",sum(counts.values()),"packing",counts["packing"],
-          "equal",counts["equal"],"unequal",counts["unequal"],"path",counts["path"])
-print("PASS")
+if __name__ == "__main__":
+    print("Path integer comparisons",path())
+    for g in range(2,5):
+        counts = Counter(classify(P,g,rows) for P,rows in patterns(g))
+        print("Generators",g,"total",sum(counts.values()),"packing",counts["packing"],
+              "equal",counts["equal"],"unequal",counts["unequal"],"path",counts["path"])
+    print("PASS")

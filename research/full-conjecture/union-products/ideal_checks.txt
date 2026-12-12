@@ -1,0 +1,2 @@
+Generators 3 patterns 9 distributive 4 additional successes 1 unresolved by ordering 4
+Generators 4 patterns 875 distributive 157 additional successes 200 unresolved by ordering 518

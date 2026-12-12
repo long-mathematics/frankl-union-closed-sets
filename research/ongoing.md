@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Distributive restrictions
+
+Frankl holds if all the members contained in some subground form a **distributive lattice** under inclusion and account for at least half the family, with the empty member included. The [proof](full-conjecture/union-products/ideals.md) allows the intersection of two members to be absent. It assigns weights by revealing the omission of one generator at a time.
+
+After avoiding any point in a strict counterexample, the same six-or-more-generator component below must therefore contain a generator covered by a union of generators **none of which contains it**. For each ordering, two generator omissions must become negatively correlated under a specified conditioning. The [integer checks](full-conjecture/union-products/ideal_checks.txt) illustrate how far this test reaches beyond distributive lattices. This draft needs independent review.
+
 ## 11 December 2026 — Accounting for overlaps of forced rows
 
 The [two-generator inequality](full-conjecture/union-products/overlap.md) raises the required component to **six generators** spanning at least seven points. For every point avoided in a strict counterexample there must be such a component among the remaining generators. At least **one quarter** of the selections of generators in that component must repeat unions. More generally this holds whenever restricting to a subground keeps at least half the members, with the empty set included.

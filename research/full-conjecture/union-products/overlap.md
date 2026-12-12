@@ -18,6 +18,8 @@ More precisely, join the generators of the restriction when they intersect. Ther
 
 The six-generator minimum uses a finite check on incidence patterns. The seven-point minimum uses the [earlier classification](components.md). There is no upper bound on the number of points in a generator. The argument below is a sufficient test for the [local comparison question](transfer.md#1-a-local-question-sufficient-for-frankl), which remains open in general.
 
+A [further argument](ideals.md) requires the same component to be nondistributive and gives a test using conditional omission probabilities.
+
 ## 1. Entropy and the overlap of forced rows
 
 All logarithms in this note are to base two. Use the [reduction](transfer.md#1-a-local-question-sufficient-for-frankl) and let $H$ be a component where the comparison fails. Thus $H$ contains the empty set and has $l$ members on its support $U$. Write $q_i$ for the fraction of its members omitting $i$. There is a random nonempty union-closed family $W$ on $U$, stable under adjoining each member of $H$, such that for a uniform row $Z$ given $W$,
