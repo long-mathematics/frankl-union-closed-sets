@@ -1,0 +1,6 @@
+Nontrivial closed families with empty member on [4]: 2479
+Nonempty mark choices with separated generators: 12565
+Distinct completion steps including recursion: 13268
+State counts by number of marks: [2293, 9676, 2748, 140, 1]
+240 seeded tests through six marks passed
+Missing empty trace tests through seven marks passed

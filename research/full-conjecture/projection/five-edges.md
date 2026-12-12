@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Projection overview](README.md) · [Ongoing research](../../ongoing.md)
 
+**Update.** The [trace completion proof](completion.md) raises the required pair rank to five in an unrestricted minimum. It gives a different condition for a minimum within height seven.
+
 In a normalized minimum counterexample, suppose there are just five pairs of members differing only at $i$. Then their five lower members have exactly the following order, with $B,C$ incomparable.
 $$
 L\subsetneq N\subsetneq B,C\subsetneq M,\qquad B\cup C=M .

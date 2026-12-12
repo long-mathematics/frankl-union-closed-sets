@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Completing traces after projection
+
+The [trace completion theorem](full-conjecture/projection/completion.md) turns a weak half-frequency bound on $k$ marked points into a strict counterexample with at most $2^k-1$ extra members, given the stated exterior degree gap and generator condition. For two marks no generator assumption is needed.
+
+In a smallest unrestricted counterexample, a direction with exactly five complete edges now forces a complementary pair closure of rank at least **five**. For a minimum restricted to height seven there is a [separate chain condition](full-conjecture/projection/completion.md#5-if-minimality-is-restricted-to-height-seven), since completion can increase height. The [replay](full-conjecture/projection/completion_checks.txt) checked 13,268 completion steps through four points. The argument needs independent review.
+
 ## 12 December 2026 — Height seven with a three-element member
 
 A [rank-three counting argument](feedback/triple-rank.md) bounds a strict counterexample containing a triple at height seven by **129,457 members and 1,882 distinct nonzero columns**. In the members disjoint from the triple, some exterior point would have to be omitted by fewer than 1,800 nonempty members.
