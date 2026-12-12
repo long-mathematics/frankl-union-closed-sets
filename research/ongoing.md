@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Splitting one family in the two-family formulation
+
+The [one-sided split criterion](full-conjecture/union-products/splits.md) gives the exact range in which two layer sizes and the minimum size in the absent layer guarantee the entropy comparison against every partner. Explicit union-closed examples show the two requirements are individually necessary. These examples concern the proof step only.
+
+A separate [stable split](full-conjecture/union-products/splits.md#5-a-necessary-ordered-decomposition-in-a-smallest-counterexample) partitions any smallest counterexample by the first selected point present. The resulting layers must still violate the averaged product inequality. [Arithmetic and small-family checks](full-conjecture/union-products/split_checks.txt) passed. The positive layers need not support another stable split. The argument awaits independent review.
+
 ## 12 December 2026 — Fewer than $2^{32}$ nonempty members at height seven
 
 A [weighted count of short generating lists](full-conjecture/entropy-cubes/trimming.md) brings the previous $2^{80}$ cutoff down to $2^{32}$, including families without a triple. Removing low ranks from the input improves the frequency inequality while keeping all original rows available as outputs. A long line in the complementary family forces almost half the inputs to share that line, which saves two steps in the partition for those rows.

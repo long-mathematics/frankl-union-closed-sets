@@ -1,0 +1,12 @@
+All three-point products: 65025
+Universal split tests on three points: 8415
+Extra ten-point density example, partners on first three points: 255
+Thresholds at k=0 through a = 6 passed
+Negative split (a,b,k), failed test, tag length: (1, 1, 0) 1 2
+Negative split (a,b,k), failed test, tag length: (2, 6, 0) 1 4
+Negative split (a,b,k), failed test, tag length: (3, 24, 0) 1 16
+Negative split (a,b,k), failed test, tag length: (1, 4, 1) 1 8
+Negative split (a,b,k), failed test, tag length: (5, 102, 0) 2 32
+Negative split (a,b,k), failed test, tag length: (1, 40, 3) 2 2
+All 91 reversed-size witnesses through a = 14
+Stable-layer identities on three points: 5931
