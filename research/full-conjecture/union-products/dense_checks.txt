@@ -1,0 +1,3 @@
+k 2 n 12 through 102 passed
+k 3 n 21 through 102 passed
+Large n constants passed

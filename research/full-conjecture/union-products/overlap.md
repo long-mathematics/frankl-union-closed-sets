@@ -18,7 +18,7 @@ More precisely, join the generators of the restriction when they intersect. Ther
 
 The six-generator minimum uses a finite check on incidence patterns. The seven-point minimum uses the [earlier classification](components.md). There is no upper bound on the number of points in a generator. The argument below is a sufficient test for the [local comparison question](transfer.md#1-a-local-question-sufficient-for-frankl), which remains open in general.
 
-A [further argument](ideals.md) requires the same component to be nondistributive and gives a test using conditional omission probabilities.
+A [further argument](ideals.md) requires the same component to be nondistributive and gives a test using conditional omission probabilities. The [dense case](dense.md) gives an infinite class where the packing test is insufficient and a different comparison succeeds.
 
 ## 1. Entropy and the overlap of forced rows
 

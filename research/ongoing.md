@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Restrictions containing all large unions of blocks
+
+A [projection count](full-conjecture/union-products/dense.md) proves Frankl when a restriction retaining at least half the family consists of unions of whole blocks and contains **every union of at least three blocks** out of $n\ge21$. Members outside the restriction may split any blocks. More generally, for every $k\ge3$ the proof works with all unions of at least $k$ blocks once $n\ge2(k-1)(4^{k-2}+1)+1$.
+
+The proof bounds how many rows of an arbitrary stable family can have a specified collection of full blocks. This settles the local comparison for an [infinite class](full-conjecture/union-products/dense.md#6-why-the-other-tests-leave-cases-here) on which both the generator packing and ordering tests are insufficient. The [numerical replay](full-conjecture/union-products/dense_checks.txt) uses only integers and fractions. The argument needs independent review.
+
 ## 11 December 2026 — Distributive restrictions
 
 Frankl holds if all the members contained in some subground form a **distributive lattice** under inclusion and account for at least half the family, with the empty member included. The [proof](full-conjecture/union-products/ideals.md) allows the intersection of two members to be absent. It assigns weights by revealing the omission of one generator at a time.
