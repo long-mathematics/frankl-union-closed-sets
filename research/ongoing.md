@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — At least thirteen generators
+
+The [twelve-generator extension](full-conjecture/generator-masks/twelve.md) combines the 203-set bound, the three-occurrence result of Mira-Cult/math and the graph restriction argument. Counting three omissions and maximizing coverage by a pair of witness masks reduces the search to [785,018,663 node visits](full-conjecture/generator-masks/quick.txt) with no survivor. The new minimum concerns nonempty union-irreducible generators, with no upper bound on their sizes.
+
 ## 12 December 2026 — A forest bound for the sign determinant
 
 The [column correlation argument](../tensor/marked-omissions/forest/) lowers the sum of the largest minimal omission witness sizes at 245 rows on fifteen points from 971 to **964** in a normalized minimum. Each witness may be chosen separately. The proof gives a general weighted forest inequality for cube edges and a determinant bound for square submatrices of a Walsh matrix. [Integer replay](../tensor/marked-omissions/forest/checked.txt)

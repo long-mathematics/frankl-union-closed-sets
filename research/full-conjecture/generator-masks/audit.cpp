@@ -5,13 +5,14 @@
 #include <cassert>
 #include <cstdint>
 #include <iostream>
+#include <string_view>
 #include <vector>
 
 namespace {
 using U = unsigned;
 using Seed = std::array<U, 3>;
-constexpr U max_n = 11, N = 1u << max_n;
-constexpr U max_edges = 800;
+constexpr U max_n = 12, N = 1u << max_n;
+constexpr U max_edges = 1800;
 template<U words> using Bits = std::array<std::uint64_t, words>;
 template<class S> void put(S& s, U i) { s[i / 64] |= UINT64_C(1) << (i % 64); }
 bool in(U a, U b) { return (a & b) == a; }
@@ -194,17 +195,20 @@ template<U W> bool run(const Problem& p) {
     return !leaves;
 }
 }
-int main() {
+int main(int argc, char **argv) {
+    const bool twelve = argc == 2 && std::string_view(argv[1]) == "twelve";
+    if (argc > 1 && !twelve) return 2;
     std::cout << "t a r b choices seeds visits survivors\n";
-    for (U n = 1; n <= max_n; ++n)
-      for (U a = 2; a <= n; ++a)
+    for (U n = twelve ? 12 : 1; n <= (twelve ? 12 : 11); ++n)
+      for (U a = twelve ? 4 : 2; a <= n; ++a)
         for (U b = a; b >= 2; --b)
-          for (U k = 2; k <= b && a+k+3 <= n; ++k) {
+          for (U k = twelve ? 3 : 2; k <= b && a+k+3 <= n; ++k) {
               U limit = 1u << (n-a-k);
               if ((3*n+a-1)/a > limit+1) continue;
               Problem p(n,a,b,k);
               bool success = p.masks.size() <= 64 ? run<1>(p) :
-                             p.masks.size() <= 256 ? run<4>(p) : run<13>(p);
+                             p.masks.size() <= 256 ? run<4>(p) :
+                             p.masks.size() <= 832 ? run<13>(p) : run<29>(p);
               if (!success) return 1;
           }
 }

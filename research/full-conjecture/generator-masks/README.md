@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Ongoing research](../../ongoing.md) · [Replay](#6-replay)
 
+**Update.** The [extension to twelve generators](twelve.md) combines the three-point count and graph restrictions with additional inputs.
+
 **Theorem.** Let $G_1,\ldots,G_t$ be nonempty finite sets, $1\le t\le11$. Among their distinct unions, including the empty union, some point occurs in at least half.
 
 In particular **a counterexample needs at least twelve nonempty union-irreducible generators**. Adjoining the empty member to a counterexample preserves strict deficiency and does not change these generators. In a finite union-closed family every nonempty set is a union of irreducible members, by descent. The argument below also allows redundant generators, repeated sets, arbitrary overlaps and arbitrary sizes.
@@ -115,4 +117,4 @@ done
 
 [Search results](search.txt) · [Audit results](audit.txt). The column labelled “choices” counts the possible individual masks compatible with $A,B$ before choosing witnesses. Both implementations use the same mathematical reduction and were developed together. Agreement is a software cross-check. External review of both the proof and the programs is still needed.
 
-Inequalities (1)–(4) hold at every generator count. The enumeration stops at eleven. In particular this proof does not exclude twelve generators.
+Inequalities (1)–(4) hold at every generator count. This enumeration stops at eleven. For twelve see the [extension and its additional inputs](twelve.md).
