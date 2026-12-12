@@ -1,0 +1,17 @@
+15 11 agree on sign. Minimum independent numerator and leaf 196849204602337928996312967031664214022350775914912 173-all-any.gz
+171 211 agree on sign. Minimum independent numerator and leaf 968859321196551557429405047881046919148909279850 20-167--1-big-3-35-470.gz
+173 117 agree on sign. Minimum independent numerator and leaf 138319430540045835526675676338816854212807559919 20-171-1-cmp-3-35-1110_11.gz
+175 166 agree on sign. Minimum independent numerator and leaf 712331824681856005362961865782000000000000000000 2@21-173-1-cmp-3-35-1110_.gz
+177 354 agree on sign. Minimum independent numerator and leaf 25313462593963224827294274545036136486569448850 9@22-175-1-strong-3-35-411_1.gz
+179 300 agree on sign. Minimum independent numerator and leaf 23141349823744543220881743400040000000000000000 9@22-177-2-all-3-35-1110_.gz
+marked 42 agree on sign. Minimum independent numerator and leaf 333311138752700617370204910438590000000000000000 9@16-161--1-big-1-35-518_.gz
+161 leaves 24 order and triple configurations 2763 {'15': 27, 'marked': 284, '171': 2452} prefix starts at 25
+163 leaves 37 order and triple configurations 2763 {'15': 27, 'marked': 284, '171': 2452} prefix starts at 25
+165 leaves 50 order and triple configurations 2763 {'15': 27, 'marked': 284, '171': 2452} prefix starts at 25
+167 leaves 64 order and triple configurations 2763 {'15': 27, 'marked': 284, '171': 2452} prefix starts at 25
+169 leaves 66 order and triple configurations 2763 {'15': 27, 'marked': 284, '171': 2452} prefix starts at 25
+171 leaves 123 order and triple configurations 3321 {'15': 27, 'marked': 284, '173': 3010} prefix starts at 26
+173 leaves 172 order and triple configurations 3370 {'15': 27, 'marked': 333, '175': 3010} prefix starts at 26
+175 leaves 361 order and triple configurations 3434 {'15': 27, 'marked': 397, '177': 3010} prefix starts at 26
+177 leaves 304 order and triple configurations 3518 {'15': 27, 'marked': 141, '179': 3350} prefix starts at 26
+Total leaves 1201
