@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Stable-family question](transfer.md) · [Exact checks](dense_checks.txt)
 
+**Update.** The [layer comparison](shadows.md) reduces the general sufficient threshold to $\lceil16k/7\rceil+6$ and the three-block threshold to nine. It also gives an obstruction to dropping union closure in the unrestricted comparison.
+
 Here is a case of the [local comparison](transfer.md#1-a-local-question-sufficient-for-frankl) in which the number of generators, the number of blocks and their sizes can all be unbounded. It includes a class on which the [pair packing test](overlap.md) is insufficient.
 
 **Theorem.** Partition the support of $H$ into $n$ nonempty blocks. Assume every member is a union of whole blocks, the empty union belongs to $H$, and **all unions of at least $k$ blocks** belong to $H$. Additional smaller unions may occur. The local comparison holds under any of these conditions.

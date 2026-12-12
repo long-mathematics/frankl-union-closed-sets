@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — A linear threshold and a limit of projection arguments
+
+The [layer comparison](full-conjecture/union-products/shadows.md) improves the previous exponential threshold to **$n\ge\lceil16k/7\rceil+6$ blocks**. Suppose restricting to a subground keeps at least half the family, including the empty member. If the restriction consists of whole blocks and contains every union of at least $k$ blocks, the entire family satisfies Frankl under this bound. For $k=3$ the direct test needs only **nine blocks**, down from 21.
+
+The [exact checks](full-conjecture/union-products/shadow_checks.txt) include a counterexample to a relaxation of the local comparison. With only stability under adjoining the restriction, the comparison can fail even for $k/n=0.446$. The auxiliary families in the example are not union-closed. This leaves the original comparison and Frankl's conjecture unresolved. The proofs and software need independent review.
+
 ## 11 December 2026 — Restrictions containing all large unions of blocks
 
 A [projection count](full-conjecture/union-products/dense.md) proves Frankl when a restriction retaining at least half the family consists of unions of whole blocks and contains **every union of at least three blocks** out of $n\ge21$. Members outside the restriction may split any blocks. More generally, for every $k\ge3$ the proof works with all unions of at least $k$ blocks once $n\ge2(k-1)(4^{k-2}+1)+1$.
