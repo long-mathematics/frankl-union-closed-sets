@@ -2,6 +2,8 @@
 
 A union-closed family with exactly two half-frequency columns cannot have those columns arbitrarily close if every smaller family satisfies Frankl. With $2h$ members, their Hamming distance is at least $2\lceil(\sqrt{4h+1}-1)/2\rceil$, provided all other columns have degree less than $h$ and $h\ge2$. The argument also yields conditional cuts for a smallest counterexample on any ground. A different idea, transferring a shared abundant column across deletion of a specified coordinate, fails on a 20-member example and can fail with arbitrarily many edges in that direction.
 
+The [three-point completion theorem](ideals.md) drops the generator restriction when each exterior degree is at least six below half. Two local patterns survive at smaller gaps.
+
 The [pair-product refinement](pair-products.md) bounds the counts of pair rows not obtainable from singleton traces. It also gives a completion allowance based on the marks available at just one maximal defective base.
 
 The [three-point descent](three.md) applies with three distinct half-frequency columns, a missing singleton trace and an exterior degree gap of four. It gives a smaller strict counterexample. The follow-up argument forces full cubes over unions of singleton witnesses in the stated projections.

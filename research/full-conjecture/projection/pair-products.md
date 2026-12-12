@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Three half-frequency points](three.md) · [Completion](completion.md) · [Exact checks](products_checks.txt)
 
+**Update.** The [trace ideal argument](ideals.md) excludes both remaining cases at exterior degree gap six and gives two local tests at gaps four and five.
+
 Consider the [three-point projection problem](three.md#4-restrictions-in-a-projection). Let $G$ be the projection of a normalized counterexample minimized first by size, then by the number of points. Suppose the projection loses at least seven rows and there are three distinct half-frequency columns $T=\{a,b,c\}$. Assume an exterior point exists and all exterior degrees are at least four below $|G|/2$.
 
 For each pair $ij$ of marks, count the rows of trace exactly $ij$ that **cannot** be written as a union of one row of trace $i$ and one of trace $j$. Denote the count by $p_{ij}$. A product and both of its inputs are taken on the original ground of $G$.

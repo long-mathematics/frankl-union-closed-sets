@@ -1,0 +1,5 @@
+Missing-trace masks: 64 orbits: 20
+Orbit counts by edit bound: [(1, 1), (3, 6), (4, 1), (5, 6), (7, 4), (9, 1), (11, 1)]
+Explicit realizations: [('families', 64), ('steps', 64), ('with deletions', 34)]
+All labelled four-point systems including empty: [('all neutral', 794), ('families', 2480), ('steps', 1686), ('with deletions', 310)]
+Seeded seven-point systems: [('all neutral', 1), ('families', 2000), ('steps', 2625), ('with deletions', 488)]
