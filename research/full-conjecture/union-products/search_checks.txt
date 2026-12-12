@@ -1,0 +1,4 @@
+four-point cross-checks=11014
+increasing n=3 mass<=16: solved=23531 labelled=23531 above=23531 equal=0 max_prices=2
+increasing n=4 mass<=7: solved=7484 labelled=7484 above=7484 equal=0 max_prices=3
+uniform n=5: solved=29327 labelled=2771103 above=2770429 equal=674 max_prices=4

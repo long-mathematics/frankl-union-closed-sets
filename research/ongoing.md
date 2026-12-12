@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Exact search for projection certificates
+
+A strict failure of the [projection rate test](full-conjecture/union-products/rate-search.md) has a rational certificate using at most $n-1$ priced projections on $n$ points. The [exact solver](full-conjecture/union-products/rate_search.py) verifies the best score and produces an upper certificate that can be checked separately.
+
+The [finite replay](full-conjecture/union-products/search_checks.txt) found no violation among 31,015 nonuniform laws on three or four points in the stated mass ranges, or among all 2,771,103 uniform laws on five labelled points. The 674 uniform equality cases become full cubes after removing constants and repeated columns. The unrestricted search remains open and the draft needs independent review.
+
 ## 11 December 2026 — Sharp growth rates for projections and union products
 
 A [product rate theorem](full-conjecture/union-products/product-rates.md) determines the smallest possible exponent for the number of projected unions after thinning Cartesian powers while preserving union closure and losing only a subexponential factor in probability. One construction attains all projection and product rates simultaneously. The converse allows arbitrary deletions under the stated cost bound.

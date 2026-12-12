@@ -16,6 +16,8 @@ $$
 $$
 Here $A\vee B=\{a\cup b:a\in A,\ b\in B\}$. No independence of $X,Y$ is assumed in this maximization. The independence in the next theorem concerns the **choice of laws**.
 
+The [exact search](rate-search.md) reduces a strict failure to at most $n-1$ priced projections and an integer comparison. It includes an exact solver for small rational laws and a separate verification mode.
+
 ## 1. Two equivalences
 
 **Theorem.** Each of the following assertions, over all finite grounds, is equivalent to Frankl's union-closed sets conjecture.
