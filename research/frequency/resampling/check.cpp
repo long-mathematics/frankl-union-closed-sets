@@ -20,8 +20,8 @@ using std::vector;
 using std::min;
 using std::max;
 constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
-constexpr int A = 153, B = 50;  // beta = B/A, 2 kappa = A/(2B)
-constexpr Z qnum = 59850000, eps = 1000;  // divided by G
+constexpr int A = 763, B = 250;  // beta = B/A, 2 kappa = A/(2B)
+constexpr Z qnum = 59844000, eps = 300;  // divided by G
 
 void insist(bool ok, const char* message) {
     if (!ok) {
@@ -218,7 +218,7 @@ void low_entropy() {
         s.push_back(rat(input(0,G),G));
         insist(10*s.back().u<=(9*m.H[i]+m.x[i]).l,"sigma envelope");
     }
-    const I start=rat(1,1000),stop=rat(36,100),cap=k+rat(3,4);
+    const I start=rat(1,1000),stop=rat(366,1000),cap=k+rat(3,4);
     insist((9*stop+q).u<=10*rat(39,100).l,"mean sigma range");
     auto idx=knots(m.g);
     vector<double> mid;
@@ -279,7 +279,7 @@ Cell read_cell() {
     Cell x;
     for (Z& a:x.z) a=input(1,2*U);
     x.cut=input(0,U-1);
-    x.amp=input(0,8);
+    x.amp=input(0,1024);
     x.feature=input(-100,100);
     insist(x.amp==0 || x.cut>0,"signal denominator");
     return x;
@@ -293,7 +293,7 @@ Six majorants(const Cell& a,const Cell& b) {
         Big v=Big(x)*y;
         Z flat=up(v,U);
         if (d==0) return flat;
-        return up(Big(64-d)*flat+Big(d)*up(v*num,den),64);
+        return up(Big(1048576-d)*flat+Big(d)*up(v*num,den),1048576);
     };
     auto mixed=[&](const Cell& u,const Cell& v) {
         return combine(u.z[1]+u.z[2],v.z[3],max(Z(0),u.cut-v.cut),Big(u.cut)*(U-v.cut));
@@ -446,7 +446,7 @@ int main() {
     static_assert(2*B<=A && A<=4*B && A>=3*B);
     make_logs();
     low_entropy();
-    Z last=360;
+    Z last=366;
     for (Z n=input(1,1000);n>0;n--) last=block(last);
     insist(h(q).u<=rat(last,1000).l,"entropy coverage");
     std::cin>>std::ws;
