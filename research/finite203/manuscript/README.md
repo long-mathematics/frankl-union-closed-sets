@@ -2,7 +2,7 @@
 
 Christopher D. Long · 12 December 2026 · CC BY 4.0
 
-[PDF](frankl203.pdf) · [LaTeX](main.tex) · [Fixed proof and replay](https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203) · [Previous version on Hexagon](https://hexagonmath.org/2612.01184v4)
+Submitted to Hexagon · [PDF](frankl203.pdf) · [LaTeX](main.tex) · [Fixed proof and replay](https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203) · [Previous version on Hexagon](https://hexagonmath.org/2612.01184v4)
 
 The proof covers all families with nonempty union through **202 members**, counting the empty member if present. The unrestricted conjecture remains open. A counterexample has third-largest degree at least 101 among distinct nonzero incidence columns.
 

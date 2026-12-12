@@ -2,7 +2,7 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[Finite proof and replay](finite179/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[Finite proof and replay](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
@@ -13,6 +13,12 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 ## 12 December 2026 — Fewer blocks in the two-family reduction
 
 A [comparison on four positions](full-conjecture/union-products/affine/) controls every larger union product. For a suitably prepared list of $t$ families the construction can use $80t^2(t-1)$ blocks in place of $t!$ before final repetition. There is also a deterministic polynomial construction. For 16 positions with nine active entries the [explicit design](full-conjecture/union-products/affine/check.py) uses 5,760 blocks and passes all 65,536 subset checks. The reduction would turn a strict violation of the averaged inequality into a counterexample. No violation is known.
+
+## 12 December 2026 — A counterexample needs at least 203 sets
+
+The [203-set paper](finite203/manuscript/README.md) was submitted as a revision of [Hexagon v4](https://hexagonmath.org/2612.01184v4). On sixteen or more columns a quadratic tilt gives an entropy comparison sharpened by a triangle test. On fifteen columns 150 additional certificates cover the twelve odd sizes from 179 to 201. The [replay](finite203/README.md) includes both evaluations of each retained margin.
+
+The [companion notes](finite203/companions/README.md) cover maximum-degree multiplicity, finite frequency and the fifteen-point problem. They are separate research drafts. The general three-maximum case in a smallest failure and the unconditional sixteen-point bound remain open.
 
 ## 12 December 2026 — A limit on the determinant approach
 
@@ -66,7 +72,7 @@ The [height-seven calculation with a triple](restrictions/height_triple.md) redu
 
 ## 12 December 2026 — A draft lower bound of 179 sets
 
-The [179-set manuscript](finite179/manuscript/README.md) extends [Hexagon v3](https://hexagonmath.org/2612.01184v3), which remains current at 161 sets. The draft counts ordered pairs in principal ideals and uses 1,201 retained certificates for the nine additional odd sizes. A counterexample with 178 members would yield one with 177 by minimal deletion.
+The [179-set manuscript](finite179/manuscript/README.md) extends [Hexagon v3](https://hexagonmath.org/2612.01184v3) and appeared as [Hexagon v4](https://hexagonmath.org/2612.01184v4). It counts ordered pairs in principal ideals and uses 1,201 retained certificates for the nine additional odd sizes. A counterexample with 178 members would yield one with 177 by minimal deletion.
 
 The [replay guide](finite179/README.md) explains the [marked-output correction](finite179/notes/MARKED-OUTPUTS.md) to intermediate calculations and the 42 replacement cases. The correction leaves the v3 proof unchanged.
 

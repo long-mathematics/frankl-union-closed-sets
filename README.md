@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** The new computer-assisted **draft** raises the lower bound for a counterexample to **179 distinct sets**, with no restriction on the ground size. The current [Hexagon v3](https://hexagonmath.org/2612.01184v3) gives the 161-set bound.
+**The unrestricted conjecture remains open.** The [203-set paper](research/finite203/manuscript/README.md) proves that every union-closed family with nonempty union and at most **202 distinct sets** has an element in at least half of them. There is no restriction on the size of the ground set.
 
-[Read the 179-set draft](research/finite179/manuscript/frankl179.pdf) · [LaTeX source](research/finite179/manuscript/main.tex) · [Reproduce the proof](research/finite179/manuscript/README.md#checking-the-proof) · [Detailed results](RESULTS.md)
+[Read the paper](research/finite203/manuscript/frankl203.pdf) · [LaTeX source](research/finite203/manuscript/main.tex) · [Reproduce the proof](research/finite203/README.md) · [Detailed results](RESULTS.md)
 
 ## Main results
 
@@ -12,19 +12,19 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 
 | Scope | Result | Details |
 | --- | --- | --- |
-| Any ground size | At least 179 sets in a counterexample (draft) | [Proof and inputs](research/finite179/README.md) |
-| $n\le15$ | At least 199 sets in a counterexample | [Fixed-ground proof and checks](research/fifteen199/README.md) |
+| Any ground size | At least **203 sets** in a counterexample | [Proof and inputs](research/finite203/README.md) |
+| $n\le15$ | At least 245 sets in a counterexample (separate draft) | [Fixed-ground proof and checks](research/finite203/companions/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
 | Height seven with a triple | At most 11,017 sets and 162 distinct nonzero columns in a counterexample (draft) | [Proof and checks](research/restrictions/height_triple.md) |
 | Large restrictions | A restriction retaining at least half of a counterexample has $a<(59/100)2^g$ rows for $g$ generators. A comparable pair or maximum point degree two among generators gives $a<2^{g-1}$ (drafts) | [Bounds and checks](research/restrictions/README.md) · [Antichains](research/restrictions/antichains/frankl-antichains.pdf) · [Comparable generators](research/restrictions/comparable/frankl-strict-half.pdf) · [Degree two](research/restrictions/degree-two/README.md) |
 | Linear set systems | A polynomial-size linear program characterizes Frankl-completeness | [Theorem and verifier](generators/completeness/README.md) |
 
-The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/README.md). The [verification guide](RESULTS.md#reproduce-the-checks) lists the assumptions and replay commands. The 199-set and height results are research drafts for independent review.
+The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/README.md). The [verification guide](RESULTS.md#reproduce-the-checks) lists the assumptions and replay commands. The 245-set and height results are research drafts for independent review.
 
 ## Hexagon submissions
 
-The [161-set paper](research/finite161/manuscript/README.md) is current as [Hexagon v3](https://hexagonmath.org/2612.01184v3). The [179-set revision](research/finite179/manuscript/README.md) is a draft. [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
+The [203-set revision](research/finite203/manuscript/README.md) has been submitted to Hexagon and is under review. [Version 4](https://hexagonmath.org/2612.01184v4) is the latest public version. [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
 
 ## Ongoing research
 

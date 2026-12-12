@@ -1,10 +1,10 @@
 # Verification of the 179-set lower bound
 
-12 December 2026 · [Draft manuscript](manuscript/README.md) · [PDF](manuscript/frankl179.pdf) · [Current Hexagon version, v3](https://hexagonmath.org/2612.01184v3) · [Earlier proof](../finite161/manuscript/README.md)
+12 December 2026 · [Manuscript](manuscript/README.md) · [PDF](manuscript/frankl179.pdf) · [Hexagon v4](https://hexagonmath.org/2612.01184v4) · [203-set extension](../finite203/README.md) · [Earlier proof](../finite161/manuscript/README.md)
 
-**Verdict.** The corrected computer-assisted argument establishes Frankl's conjecture for families of at most 178 distinct finite sets with nonempty union, counting the empty set when present, subject to the inputs of the previous proof. A counterexample must have **at least 179 sets**. This leaves size 179 open.
+**Verdict.** The corrected computer-assisted argument establishes Frankl's conjecture for families of at most 178 distinct finite sets with nonempty union, counting the empty set when present, subject to the inputs of the previous proof. A counterexample must have **at least 179 sets**. The 203-set extension covers the next twelve odd sizes.
 
-A [subsequent five-set estimate](../restrictions/finite179.md) tightens the constraints in some branches at size 179. It is separate from the certificates below and leaves size 179 open.
+A [subsequent five-set estimate](../restrictions/finite179.md) tightens the constraints in some branches at size 179. It is separate from the certificates below and predates the 203-set extension.
 
 ## Proof and inputs
 

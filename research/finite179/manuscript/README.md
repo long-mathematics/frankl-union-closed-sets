@@ -1,10 +1,10 @@
 # A computer-assisted lower bound of 179 sets for a counterexample to Frankl's conjecture
 
-**Draft revision of [Hexagon v3](https://hexagonmath.org/2612.01184v3)** · [PDF](frankl179.pdf) · [LaTeX](main.tex) · [Verification materials](../README.md)
+**[Hexagon v4](https://hexagonmath.org/2612.01184v4)** · [PDF](frankl179.pdf) · [LaTeX](main.tex) · [Verification materials](../README.md)
 
 Christopher D. Long · 12 December 2026 · CC BY 4.0
 
-The current Hexagon version proves the 161-set bound. This draft extends the proof to all families of at most 178 distinct finite sets with nonempty union. Count the empty set if present. A counterexample would have at least three distinct incidence columns of degree at least 89. If the third-largest degree is strictly below 45% of the family size, at least 198 sets are necessary.
+The [203-set revision](../../finite203/manuscript/README.md) supersedes this version. Version 4 extends the proof to all families of at most 178 distinct finite sets with nonempty union. Count the empty set if present. A counterexample would have at least three distinct incidence columns of degree at least 89. If the third-largest degree is strictly below 45% of the family size, at least 198 sets are necessary.
 
 ## Changes since v3
 
