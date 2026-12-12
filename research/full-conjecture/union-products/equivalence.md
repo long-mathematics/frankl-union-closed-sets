@@ -166,6 +166,8 @@ The [earlier local condition](transfer.md#1-a-local-question-sufficient-for-fran
 
 The [block rising argument](rising.md) proves the weighted pair inequality for any pair in which one family consists of all unions of disjoint blocks. Thus (1) holds for arbitrary laws supported on families of this type, even with different partitions.
 
+The [sunflower proof](sunflowers.md) also allows a common core and at least 16 petals, with fixed weights for both sides of [every sunflower pair](sunflower-pairs.md).
+
 The [five-point pair theorem](README.md) implies (1) for arbitrary laws on up to five points. Average that theorem and use independence to get $J\ge 2\sum_i\mathbb E w_i(A)(1-p_i)\ge2(1-p)L$. This argument also works when every pair in the support satisfies that theorem's weighted inequality. Its ten-point example disproves a particular choice of weights for a pointwise inequality. It does not disprove (1).
 
 The equivalences above use no enumeration. The [small replay](check_ensemble.py) checks the subtuple inequality, the permuted product construction on explicit lists, and the projection calculation on small examples. It uses integer arithmetic. These tests check the proof's ingredients on those examples. They do not establish the unrestricted inequalities.

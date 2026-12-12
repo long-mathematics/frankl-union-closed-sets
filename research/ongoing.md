@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Products with overlapping generators
+
+The [sunflower argument](full-conjecture/union-products/sunflowers.md) extends the two-family bound to generators with a common core and **at least 16 disjoint petals**. The other family can be any nonempty union-closed family. The proof uses a quantitative consequence of near equality in the block rising bound. It allows arbitrary sizes of the core and petals.
+
+For mixtures of different sunflowers, a [separate counting argument](full-conjecture/union-products/sunflower-pairs.md) allows both sides to charge their cores. The [integer replay](full-conjecture/union-products/sunflower_checks.txt) checks small core traces and bipartite overlap patterns, including the case of hidden petals on just one side. These drafts need independent review. The general inequality remains open.
+
 ## 11 December 2026 — A block version of the rising argument
 
 For **$n\ge1000$ blocks and $k\le0.47n$**, the [block rising map](full-conjecture/union-products/rising.md) proves Frankl when a restriction retaining at least half the family consists of unions of these blocks and contains every union of at least $k$ blocks. The proof uses union closure to go beyond a [counterexample at $k/n=0.446$](full-conjecture/union-products/shadows.md#5-why-union-closure-matters-beyond-the-threshold) to a relaxation that requires only stability.
