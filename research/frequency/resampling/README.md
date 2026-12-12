@@ -2,9 +2,9 @@
 
 [Proof](proof.md) · [Integer checker](check.cpp) · [Rational data](weights.txt) · [Replay output](verified.txt) · [Research log](../../ongoing.md)
 
-**Draft of 12 December 2026.** Every finite union-closed family with nonempty union has a point in strictly more than **0.4012502** of its members. No size, height or generator hypothesis is used. This is a computer-assisted argument awaiting independent review. It does not reach 0.425 or settle Frankl's conjecture.
+**Draft of 12 December 2026.** Every finite union-closed family with nonempty union has a point in strictly more than **0.4014136** of its members. No size, height or generator hypothesis is used. This is a computer-assisted argument awaiting independent review. It does not reach 0.425 or settle Frankl's conjecture.
 
-Mira's [12 December paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) obtains $>0.4010002$ by combining the entropy of an independent union with the entropy of a union across two resampled pairs. We keep the four orientations and the signal. The price of the independent union changes from $4/5$ to $39/50$. This changes both the low-entropy curvature constraint and the exponent in the large-entropy norm. The table proves a common gain of $10^{-6}$ times input entropy at omission probability $479/800$. The [proof](proof.md) states the analytic inputs explicitly. The only external mathematical dependencies specific to this method are in [§3](proof.md#3-small-conditional-entropy).
+Mira's [12 December paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) obtains $>0.4010002$ by combining the entropy of an independent union with the entropy of a union across two resampled pairs. We keep the four orientations and the signal. The price of the independent union changes from $4/5$ to $77/100$. This changes both the low-entropy curvature constraint and the exponent in the large-entropy norm. The table proves a common gain of $6\cdot10^{-5}$ times input entropy at omission probability $2993/5000$. The [proof](proof.md) states the analytic inputs explicitly. The only external mathematical dependencies specific to this method are in [§3](proof.md#3-small-conditional-entropy).
 
 ## Replay
 
@@ -22,15 +22,15 @@ Omit `-fopenmp` for a serial build. We replayed with GCC 15.2.0 and Clang 21.1.8
 | Entropy interval | Planes | Rectangles per plane | Comparison count |
 | --- | ---: | ---: | ---: |
 | $[0.001,0.35]$ | 17 | 6,786 | 461,448 corners |
-| $[0.35,0.445]$ | 10 | 3,655 | 6,681,340 pairs |
-| $[0.445,0.57]$ | 11 | 2,211 | 2,445,366 pairs |
-| $[0.57,0.674]$ | 12 | 2,278 | 2,595,781 pairs |
+| $[0.35,0.445]$ | 5 | 3,741 | 6,999,411 pairs |
+| $[0.445,0.57]$ | 8 | 3,655 | 6,681,340 pairs |
+| $[0.57,0.674]$ | 15 | 3,003 | 4,510,506 pairs |
 
 The first 0.001 of the entropy range is covered analytically. For entropy from 0.001 to 0.35, the 17 planes partition the mean of $\sigma$. The other planes partition entropy itself. Each pair comparison simultaneously covers all planes of the block by taking the minimum of their price sums. Self-pairs are included.
 
 ## What is checked
 
-* `weights.txt` is whitespace-delimited integer data, SHA-256 `2bd93053c14a0390b4e03048c25963616427b9e8db426ad195b3b14725366d58`. All grids and index lists begin with their lengths. Grid coordinates, $\sigma$ values and the first three entries of each small-entropy plane use denominator $10^8$. Polynomial coefficients and knot values use denominator $10^{10}$.
+* `weights.txt` is whitespace-delimited integer data, SHA-256 `ea034e2fffdfb8d7957690fbe0d6e07a8513ac70abc526bc83fee16db1f26203`. All grids and index lists begin with their lengths. Grid coordinates, $\sigma$ values and the first three entries of each small-entropy plane use denominator $10^8$. Polynomial coefficients and knot values use denominator $10^{10}$.
 * First come the small-entropy grid, $\sigma$ values, interior knot indices (zero-based), and number of planes. Each plane stores the two endpoints, $\lambda$, six polynomial coefficients, four $\sigma$ coefficients and the interior values of $V$.
 * The remaining data start with the number of blocks. Each block gives a grid and a count of planes. Each plane gives its endpoints in thousandths, an interior knot index list, six polynomial coefficients and the interior values of $W,V_+,V_-$ in that order. All functions specified on interior knots extend linearly with endpoint values zero.
 * Each block ends with rows in order $0\le j\le i$, increasing $i$ first as the outer loop. These give four positive trial weights, the signal cut, amplitude and feature. The denominators are $2^{40}$ for the first five entries, 8 for amplitude and 100 for the feature.
@@ -48,5 +48,16 @@ For fixed cells, write $J_{I,a}$ for a corner score and $B_{I,a}$ for a candidat
 ```
 
 are linear. Start with self-pairs. For a candidate solution, find the smallest residual $J-B$ on each cell and look for a partner that violates the displayed comparison. Add the offending corners and solve again. Use nonnegative values for both parts of $V$ so that its mean correction is linear even before the signs are known. We used Gurobi to maximize the surplus over $(1+\kappa)e$, adjusted the constant terms to leave room for rounding, and checked the exported rational coefficients from scratch. The search results and optimizer tolerances play no part in accepting the certificate.
+
+### Fitting the trial vectors
+
+The [previous version](https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3f5752cf994460b58c3821649dc0049f3f/research/frequency/resampling) gave $>0.4012502$. This revision fits trial vectors to the label probabilities at the centers of the rectangles. Let $t$ be a proposed mass on common omission and let $r_j$ be the three label probabilities conditional on its complement. Write $D_{jk}$ for the signal overlaps of a rectangle with itself. Starting with the predicted orientation probabilities $p_{jk}$, form a symmetric matrix $V$ from $D$ by multiplying each entry with $j,k\le2$ by $(p_{jk}/(1-p_{jk}))^\beta$. Iterate a symmetric diagonal scaling so that the rows of $\operatorname{diag}(d)V\operatorname{diag}(d)$ have sums close to $(1-t)r_j$. Update the four probabilities to $t+d_jV_{jk}d_k$ and repeat. The resulting trial is
+
+```math
+ z_0=\sqrt{t/\prod_i p_i^\beta},\qquad
+ z_j=d_j\left(e^{f^2}\prod_i(1-p_i)^\beta\right)^{-1/2}\quad (1\le j\le3).
+```
+
+The initial $t$ is the forecast product. If $z_0>1$, search for a smaller $t$ to satisfy the necessary self-pair test at the all-ones corner. The search also adjusts the signal strength and the forecast grid. This procedure only suggests the numbers stored in the table. It need not converge to an optimum. All pairs, including rectangles of different types, go through the interval verifier.
 
 Mira's [local obstruction](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md) applies at membership 0.40162 to a coordinatewise comparison of this kind. It puts no such limit on a comparison using information from other coordinates.

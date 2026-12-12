@@ -1,5 +1,5 @@
-Low entropy: 17 planes, 461448 corner checks, minimum gap 21693152/2^45
-Entropy 350..445 / 1000: 10 planes, 3655 cells, 6681340 pairs, 39663880 interval tests, max depth 18
-Entropy 445..570 / 1000: 11 planes, 2211 cells, 2445366 pairs, 20663578 interval tests, max depth 17
-Entropy 570..674 / 1000: 12 planes, 2278 cells, 2595781 pairs, 18917127 interval tests, max depth 17
-PASS  q = 59875000/100000000, kappa = 78/100, epsilon = 100/100000000
+Low entropy: 17 planes, 461448 corner checks, minimum gap 17707635/2^45
+Entropy 350..445 / 1000: 5 planes, 3741 cells, 6999411 pairs, 63955231 interval tests, max depth 15
+Entropy 445..570 / 1000: 8 planes, 3655 cells, 6681340 pairs, 77418004 interval tests, max depth 15
+Entropy 570..674 / 1000: 15 planes, 3003 cells, 4510506 pairs, 40801948 interval tests, max depth 15
+PASS  q = 59860000/100000000, kappa = 77/100, epsilon = 6000/100000000

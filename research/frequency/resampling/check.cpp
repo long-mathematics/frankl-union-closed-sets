@@ -20,8 +20,8 @@ using std::vector;
 using std::min;
 using std::max;
 constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
-constexpr int A = 78, B = 25;  // beta = B/A, 2 kappa = A/(2B)
-constexpr Z qnum = 59875000, eps = 100;  // divided by G
+constexpr int A = 77, B = 25;  // beta = B/A, 2 kappa = A/(2B)
+constexpr Z qnum = 59860000, eps = 6000;  // divided by G
 
 void insist(bool ok, const char* message) {
     if (!ok) {

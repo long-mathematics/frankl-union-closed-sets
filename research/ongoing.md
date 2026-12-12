@@ -6,9 +6,9 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
-## 12 December 2026 — Frequency above 0.4012502
+## 12 December 2026 — Frequency above 0.4014136
 
-The [new universal draft](frequency/resampling/proof.md) reweights the two unions in [Mira's resampling proof](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex). It raises the stated guarantee from 0.4010002 to **0.4012502** without a family-size hypothesis. The [integer verification](frequency/resampling/README.md) covers 461,448 low-entropy corner comparisons and 11,722,487 pairs of rectangles. The proof relies on Mira's analytic lemmas and awaits independent review.
+The [new universal draft](frequency/resampling/proof.md) reweights the two unions in [Mira's resampling proof](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex). It raises the stated guarantee from 0.4010002 to **0.4014136** without a family-size hypothesis. Fitting the weights to the label probabilities improved the [first certificate](https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3f5752cf994460b58c3821649dc0049f3f/research/frequency/resampling) at 0.4012502. The [integer verification](frequency/resampling/README.md) covers 461,448 low-entropy corner comparisons and 18,191,257 pairs of rectangles. The proof relies on Mira's analytic lemmas and awaits independent review.
 
 ## 12 December 2026 — At least twelve generators
 
@@ -369,7 +369,7 @@ The [nine-block proof](full-conjecture/union-products/nine-general.md) shows tha
 
 ### Union products and entropy
 
-The [two-pair resampling draft](frequency/resampling/README.md) gives a universal lower bound above 0.4012502. [Proof](frequency/resampling/proof.md) · [Certificate](frequency/resampling/weights.txt) · [Verifier](frequency/resampling/check.cpp)
+The [two-pair resampling draft](frequency/resampling/README.md) gives a universal lower bound above 0.4014136. [Proof](frequency/resampling/proof.md) · [Certificate](frequency/resampling/weights.txt) · [Verifier](frequency/resampling/check.cpp)
 
 The [product rate theorem](full-conjecture/union-products/product-rates.md) yields [two equivalent entropy tests](full-conjecture/union-products/rate-equivalence.md). The [two-family reduction](full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [two-chain proof](full-conjecture/union-products/two-chains.md) covers arbitrary mixtures of chains and families whose generators have private points. The unrestricted inequalities remain open.
 
