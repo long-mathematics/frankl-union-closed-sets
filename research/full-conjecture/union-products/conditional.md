@@ -94,6 +94,8 @@ Consequently (3) would imply Frankl. If no point exceeds half, then $C=0$, so th
 
 The inequality passes an [exact check](check_conditional.py) on five labelled points. It is also preserved by Cartesian products on disjoint grounds, since the two conditional entropies add and the two ordered lists can be merged without changing any projection ratio. Thus it holds on products of arbitrarily many factors of up to five points. Inserting fixed or duplicate coordinates leaves (3) unchanged. We do not have a proof in general.
 
+The [one-exception proof](one-exception.md) establishes (3) in arbitrary dimension when all points except possibly one can be added freely to every row. It gives an explicit error estimate for general families.
+
 The expression $G$ is the maximum of $\sum_i p_i w_i$ over nonnegative weights totalling $L$ subject only to the **nested** constraints $\sum_{i\le j}w_i\le\log M_j$. This follows by summation by parts. Requiring these constraints on all subsets leads to a different question.
 
 ## 4. A stronger comparison fails on six points

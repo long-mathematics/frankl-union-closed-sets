@@ -1,0 +1,6 @@
+base=0 upsets=2 cases=3 equal=3
+base=1 upsets=3 cases=8 equal=6
+base=2 upsets=6 cases=35 equal=12
+base=3 upsets=20 cases=399 equal=24
+base=4 upsets=168 cases=28223 equal=48
+scalar comparisons 1770

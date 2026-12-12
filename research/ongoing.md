@@ -4,6 +4,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Nested projections with one exceptional point
+
+The [conditional entropy inequality](full-conjecture/union-products/one-exception.md) holds in arbitrary dimension if all but one point can be added freely to every row. Equality requires a full cube after deleting constant points. Ordinary abundance already follows in this class by pairing. The argument gives an explicit correction for missing additions in any family. The [integer replay](full-conjecture/union-products/exception_checks.txt) includes all 28,223 nonempty families obtained from two upward-closed layers on four base points. The proof draft needs independent review.
+
 ## 11 December 2026 — Conditional entropy and upper interval counts
 
 The [conditional union entropy bound](full-conjecture/union-products/conditional.md) strengthens the earlier superset count using joint frequencies. It gives necessary inequalities for individual upper and lower interval sizes, and a minimum-cut method to compute the correction for dependence.

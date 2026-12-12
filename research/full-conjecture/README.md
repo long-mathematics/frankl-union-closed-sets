@@ -16,6 +16,8 @@ For any list of sets, a [count of pivotal generators](union-products/pivotal.md)
 
 The [conditional union entropy estimate](union-products/conditional.md) adds a correction for dependence among the columns to the lower bound on the geometric mean of the upper interval sizes. A proposed upper bound using nested projections would imply Frankl and holds through five points. Imposing all projection constraints in this stronger entropy question fails on six points.
 
+The [one-exception theorem](union-products/one-exception.md) proves the proposed upper bound whenever every point except possibly one can be added freely to any row. The proof also gives a numerical test using the number of absent points whose addition would leave the family.
+
 ## Maximal columns and restrictions
 
 The [eight-block theorem](union-products/eight-blocks.md) proves Frankl for at most eight distinct maximal incidence columns. It counts rows according to the blocks that are partially occupied. A triple of blocks that meets every nonempty support and occurs as a support $t$ times forces at least $t^2$ rows with those three blocks partial and at least two others full, under the counterexample hypotheses after compression.
