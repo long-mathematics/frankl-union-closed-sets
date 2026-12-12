@@ -1,0 +1,8 @@
+Entropy error coefficient < 263/1000 on 1000 intervals
+49 rank pairs, maximum charge < 545969 / 10^6
+Encoding exceptions < 1/10000, rank exceptions < 1/10^10
+Total upper bound < 548/1000
+15 stopping rates, minimum final remainder > 1/10^7
+Integrated lower bound 17617/32000 > 550/1000
+All nonempty union-closed families of nonempty subsets of [4]: 2479
+Ordered pairs for the rank, coding and collision checks: 131839

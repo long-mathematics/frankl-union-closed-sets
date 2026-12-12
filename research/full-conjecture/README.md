@@ -52,7 +52,7 @@ The [five-edge argument](projection/five-edges.md) forces a complementary pair c
 
 ## Entropy
 
-The [height argument](entropy-cubes/adaptive.md) bounds counterexample size explicitly at each height. At height seven the bound is fewer than $2^{360}$ nonempty members, still far too large for enumeration. A [direct projection inequality](entropy-cubes/supersets.md) forces more than $m^{3/2}$ ordered comparable pairs and improves the earlier counting consequence of the cube bound.
+The [height argument](entropy-cubes/collision.md) bounds counterexample size explicitly at each height. At height seven the bound is fewer than $2^{80}$ nonempty members, still far too large for enumeration. A [direct projection inequality](entropy-cubes/supersets.md) forces more than $m^{3/2}$ ordered comparable pairs and improves the earlier counting consequence of the cube bound.
 
 The [cube argument](entropy-cubes/) gives a Boolean cube preserving unions of dimension at least $c(p)\ln m$ if all frequencies are bounded by a fixed $p<1/2$. The [average bound](entropy-cubes/extensions.md) counts independent additions over a random start and implies a lower bound on the number of comparable pairs. The [height and sparsity consequences](entropy-cubes/asymptotic.md) are independent of the separate [conditional nonuniform transfer](entropy-cubes/transfer.md).
 

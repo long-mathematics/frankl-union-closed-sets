@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Fewer than $2^{80}$ nonempty members at height seven
+
+The [collision and rank argument](full-conjecture/entropy-cubes/collision.md) reduces the earlier exponent of 360 to 80. Two independent inputs need a class label only when they land in the same class. For rows at adjacent ranks, counting their common neighbors also shows that the union almost always has strictly fewer steps left above it than either input.
+
+The [rational checks](full-conjecture/entropy-cubes/collision_checks.txt) verify the constants and test the counting rules on all 2,479 nonempty union-closed families of nonempty subsets of four labelled points. For growing height the new leading coefficient of $h2^h$ in the bound on $\log_2 m$ is $0.263/(2\ln 2)$, down from $1/2$. Height seven remains open. The draft needs independent review.
+
 ## 11 December 2026 — Exact search for projection certificates
 
 A strict failure of the [projection rate test](full-conjecture/union-products/rate-search.md) has a rational certificate using at most $n-1$ priced projections on $n$ points. The [exact solver](full-conjecture/union-products/rate_search.py) verifies the best score and produces an upper certificate that can be checked separately.
@@ -295,7 +301,7 @@ The [five-generator proof](full-conjecture/five/) covers any number of triples a
 
 ### Height and deletion
 
-The [height bound](full-conjecture/entropy-cubes/adaptive.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have fewer than $2^{360}$ nonempty members. In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
+The [height bound](full-conjecture/entropy-cubes/collision.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have fewer than $2^{80}$ nonempty members. In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
 
 ### Density
 

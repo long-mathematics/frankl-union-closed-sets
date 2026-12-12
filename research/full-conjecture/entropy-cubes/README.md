@@ -4,7 +4,7 @@ Research draft · 11 December 2026 · [Height and sparsity](asymptotic.md) · [C
 
 **Update.** The [chain and partition proof](cutoff.md) gives a finite size cutoff at every fixed height. A [projection argument](supersets.md) strengthens the count of comparable pairs.
 
-The [adaptive thresholds](adaptive.md) reduce the cutoff at height seven to fewer than $2^{360}$ nonempty members and strengthen the mean chain bound.
+The [collision and rank argument](collision.md) reduces the cutoff at height seven to fewer than $2^{80}$ nonempty members. The [adaptive thresholds](adaptive.md) also give a bound using the mean chain length.
 
 The [tournament examples](tournaments.md) test how strongly the height estimate depends on uniform counting.
 

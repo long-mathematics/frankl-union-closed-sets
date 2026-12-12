@@ -2,6 +2,8 @@
 
 Research draft for review · 11 December 2026 · [Previous cutoff](cutoff.md) · [Exact checks](adaptive_checks.txt)
 
+**Update.** The [collision and rank argument](collision.md) reduces the exponent at height seven to 80 and improves the coefficient for growing height.
+
 Let $\mathcal F$ be union-closed with $m$ **nonempty** members and nonempty height at most $h\ge3$. Remove the empty member throughout. Suppose every point occurs in at most half the $m$ members. We prove
 $$
 \boxed{\quad h=7\quad\Longrightarrow\quad m<2^{360}.\quad}
