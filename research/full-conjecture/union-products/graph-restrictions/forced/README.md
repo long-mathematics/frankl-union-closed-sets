@@ -4,6 +4,8 @@
 
 Research draft for independent review · 12 December 2026
 
+**Update.** [Grouping the comparable generators](../pendants/) also settles the degree-one case.
+
 **Theorem.** Let a finite union-closed family include the empty set and have nonempty union. Restrict to all rows contained in a fixed set of points, retaining at least half the rows. Suppose each point of the restriction belongs to at most two generators, and every generator without a private point meets at least **two** other generators. Then some point occurs in at least half the whole family.
 
 In particular this holds whenever the restriction has generator degree at most two and its nonempty union-irreducible generators form an antichain. Indeed, without a private point a generator with just one neighbor is contained in it. The result covers cycles of arbitrary length. It removes the density condition in the [strict half theorem](../../../../restrictions/degree-two/README.md) in the antichain case.

@@ -16,7 +16,7 @@ The [comparable-generator proof](../comparable/README.md) handles every restrict
 
 [Knill's graph-generated theorem](https://arxiv.org/abs/math/9409215) gives Frankl's conclusion for a whole family generated with maximum point degree two. Here the ambient family can have arbitrary generator degrees. An abundant point inside the restriction alone would give no half-frequency guarantee in the ambient family. The argument below uses the entropy contributed by the remaining rows. It does not require the 179-set bound.
 
-The [forced-bit argument](../../full-conjecture/union-products/graph-restrictions/forced/) removes the assumption on the number of distinct unions if each generator without a private point meets at least two other generators.
+The [grouped argument](../../full-conjecture/union-products/graph-restrictions/pendants/) now excludes every such large restriction, including those with comparable generators. The [forced-bit argument](../../full-conjecture/union-products/graph-restrictions/forced/) removes the assumption on the number of distinct unions if each generator without a private point meets at least two other generators.
 
 ## 1. Passing to one component
 

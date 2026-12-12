@@ -21,7 +21,7 @@ A point is high if it belongs to at least three generators of the restriction. A
 
 1. **Exceptional generators.** Set aside at most two generators, keeping the original traces fixed. All remaining traces must be nonempty and pairwise incomparable. Equivalently, the number of empty traces plus the minimum vertex cover size of the comparability graph on nonempty traces is at most two. Equal traces count as comparable. Section 12B also gives a fractional criterion.
 2. **Repeated traces.** All traces are nonempty. Group generators with equal traces. Each class has at least three generators, and each class of size three to five shares a high point with another class.
-3. **All traces empty.** Every point belongs to at most two generators. The [graph proof](degree-two/README.md) gives the strict half bound for every such restriction. The [forced-bit argument](../full-conjecture/union-products/graph-restrictions/forced/) excludes the restriction altogether when each generator without a private point meets at least two other generators.
+3. **All traces empty.** Every point belongs to at most two generators. The [graph proof](degree-two/README.md) gives the strict half bound for every such restriction. The [grouped argument](../full-conjecture/union-products/graph-restrictions/pendants/) excludes the restriction altogether, including the case of comparable generators.
 4. **Mixed traces.** The nonempty traces are pairwise incomparable, and the graph induced by generators with empty traces admits a fractional perfect matching. See [Section 8](degree-two/README.md#8-an-extension-to-mixed-components).
 
 ## Consequences

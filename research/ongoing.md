@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — All restrictions with at most two generators per point
+
+[Grouping comparable generators](full-conjecture/union-products/graph-restrictions/pendants/) removes the last neighbor condition in the graph proof. If a restriction keeps at least half the rows and each retained point lies in at most two of its generators, some point occurs in at least half the whole family. The proof uses the entropy remaining after accounting for contained generators. It includes [22 new rational comparisons](full-conjecture/union-products/graph-restrictions/pendants/checked.txt). In a counterexample, omitting **any** point must leave a point in at least three surviving generators.
+
 ## 12 December 2026 — Fewer blocks in the two-family reduction
 
 A [comparison on four positions](full-conjecture/union-products/affine/) controls every larger union product. For a suitably prepared list of $t$ families the construction can use $80t^2(t-1)$ blocks in place of $t!$ before final repetition. There is also a deterministic polynomial construction. For 16 positions with nine active entries the [explicit design](full-conjecture/union-products/affine/check.py) uses 5,760 blocks and passes all 65,536 subset checks. The reduction would turn a strict violation of the averaged inequality into a counterexample. No violation is known.
@@ -16,11 +20,11 @@ The [binary affine construction](../density/determinant-obstruction/README.md) d
 
 ## 12 December 2026 — Reading generators in random order
 
-The [forced-bit proof](full-conjecture/union-products/graph-restrictions/forced/) lowers the three-neighbor condition below to **two**. This excludes every large restriction with pairwise incomparable generators in which each point belongs to at most two generators. The information that a previously read vertex still needs support saves entropy at the supporting vertex. All [46 rational comparisons](full-conjecture/union-products/graph-restrictions/forced/checked.txt) pass. A generator contained in one neighbor still needs separate treatment.
+The [forced-bit proof](full-conjecture/union-products/graph-restrictions/forced/) lowers the three-neighbor condition below to **two**. This excludes every large restriction with pairwise incomparable generators in which each point belongs to at most two generators. The information that a previously read vertex still needs support saves entropy at the supporting vertex. All [46 rational comparisons](full-conjecture/union-products/graph-restrictions/forced/checked.txt) pass. The grouped proof above handles a generator contained in one neighbor.
 
 ## 12 December 2026 — Restrictions with at least three neighbors
 
-The [graph restriction theorem](full-conjecture/union-products/graph-restrictions/README.md) excludes a restriction retaining at least half the family if each point belongs to at most two generators and every generator without a private point meets at least three others. This works for arbitrarily many generators even if the fraction of distinct unions tends to zero. Counting deletions that leave a single vertex unsupported gives the extra saving. A [rational calculation](full-conjecture/union-products/graph-restrictions/check.py) verifies twelve entropy comparisons. Unmarked vertices of degree one or two remain to be handled.
+The [graph restriction theorem](full-conjecture/union-products/graph-restrictions/README.md) excludes a restriction retaining at least half the family if each point belongs to at most two generators and every generator without a private point meets at least three others. This works for arbitrarily many generators even if the fraction of distinct unions tends to zero. Counting deletions that leave a single vertex unsupported gives the extra saving. A [rational calculation](full-conjecture/union-products/graph-restrictions/check.py) verifies twelve entropy comparisons. The later arguments above handle unmarked vertices of degree one or two.
 
 ## 12 December 2026 — Two first-pair laws give frequency above 0.4016611
 

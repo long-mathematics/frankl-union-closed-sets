@@ -37,7 +37,7 @@ The [rank estimate](union-products/support-rank.md) bounds the log size in bits 
 
 ## Generators
 
-The [graph restriction theorem](union-products/graph-restrictions/forced/) excludes large restrictions where every point lies in at most two generators and every generator lacking a private point intersects at least two others. It imposes no lower bound on the fraction of distinct unions.
+The [graph restriction theorem](union-products/graph-restrictions/pendants/) excludes every large restriction where each point lies in at most two generators. This includes comparable generators and arbitrarily few distinct unions as a fraction of generator selections. In particular for every incidence mask $A$ in a counterexample some mask $B$ must have $|B\setminus A|\ge3$.
 
 The [incidence-mask proof](generator-masks/) gives an abundant point for arbitrary systems of at most eleven generators, with no limit on their sizes. Two points bound the number of distinct unions of incidence masks that contain neither mask in full. The [two searches](generator-masks/README.md#6-replay) use that bound and an obstruction to covering the masks through one generator.
 
