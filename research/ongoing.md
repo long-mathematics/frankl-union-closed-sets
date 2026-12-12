@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — At least twelve generators
+
+The [incidence-mask proof](full-conjecture/generator-masks/README.md) excludes every system of at most eleven generators, independently of the lower bounds on family size and ground size. An injection forces at least three masks to cover the indices sharing a point with any one generator. Counting unions of masks then bounds the number of possible continuations. [Two implementations](full-conjecture/generator-masks/README.md#6-replay) found no survivors in 45 parameter cases. The argument is a research draft awaiting independent review.
+
 ## 12 December 2026 — Empty high traces
 
 The [graph proof](restrictions/degree-two/README.md) establishes the strict half bound when every point of a large restriction belongs to at most two generators. A joint entropy estimate at a leaf allows unequal weights on intersecting generators. The proof partitions a graph into stars, pairs and odd cycles, then uses their joint distribution under fair independent bits. A variance estimate covers scores on at least 30 vertices. The [integer replay](restrictions/degree-two/scores.txt) covers 16,858 smaller profiles and a separate [mixed case](restrictions/degree-two/README.md#8-an-extension-to-mixed-components). The general antichain problem remains open.
