@@ -6,9 +6,15 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Comparable generators and antichains
+
+The [comparable-generator draft](restrictions/comparable/README.md) proves $a<2^{g-1}$ even for a single comparison and excludes equality. The [antichain draft](restrictions/antichains/README.md) gives $a<(59/100)2^g$ using additional entropy from private points. The two cases cover all large restrictions. With eight generators the ceilings are 127 and 151, respectively. The [restriction index](restrictions/README.md) gives the consequences and checks.
+
+For the strict half bound, retain only points incident with three or more generators in each generator's trace. Section 12 allows two exceptional generators per component and a more general fractional allocation. Sections 13–15 cover classes of repeated traces. The general antichain case remains open.
+
 ## 12 December 2026 — A strict five-eighths bound
 
-The [ordered entropy calculation](restrictions/five-eighths.md) strengthens the two-thirds draft below. A restriction keeping at least half of a strict counterexample has $a<(5/8)2^g$ rows for $g$ generators. [One strict containment](restrictions/comparisons.md) gives $a<(21/40)2^g$, and two or more give $a\le 2^{g-1}$. The half bound remains open for antichains and for one containment. [Proofs and reproduction](restrictions/README.md)
+The [ordered entropy calculation](restrictions/five-eighths.md) strengthens the two-thirds draft below. A restriction keeping at least half of a strict counterexample has $a<(5/8)2^g$ rows for $g$ generators. [One strict containment](restrictions/comparisons.md) gives $a<(21/40)2^g$, and two or more give $a\le 2^{g-1}$. The later [strict half proof](restrictions/comparable/README.md) settles all containments. [Proofs and reproduction](restrictions/README.md)
 
 A [conditional construction](restrictions/vanishing-fraction.md) starts from any counterexample and produces connected single-point omissions with $g\to\infty$ and $a/2^g$ bounded away from zero. Thus even a uniform $o(2^g)$ bound for those omissions would prove Frankl.
 

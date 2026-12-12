@@ -1,0 +1,557 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,array,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt,headsep=12pt]{geometry}
+\definecolor{ink}{HTML}{152940}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{rulecolor}{HTML}{ADBFBD}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Antichains in large restrictions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTES}
+\fancyhead[R]{\sffamily\small\color{ink}Union-closed families}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}12 December 2026\qquad Working draft}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}\raggedbottom
+\newcommand{\parthead}[2]{\clearpage\stepcounter{topic}\pdfbookmark[1]{#2}{sec\thetopic}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1mm}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{2mm}}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}\newcommand{\one}{\mathbf 1}
+\newcommand{\src}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/092d5173a0d7842083b21df90e3c4fe36521522d/research/#1}{#2}}
+\newcommand{\gref}[2]{\src{full-conjecture/union-products/#1.md}{#2}}
+\hypersetup{bookmarksopen=true}
+\newcounter{topic}
+\begin{document}
+\pdfbookmark[0]{Antichains in large restrictions}{theorem}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\bb}{\mathrm h}
+
+{\sffamily\bfseries\color{sea}\small FRANKL'S CONJECTURE \quad / \quad RESEARCH DRAFT\par}
+\vspace{4mm}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont Antichains in large restrictions\\of union-closed families\par}
+\bigskip
+{\color{rulecolor}\hrule}
+\bigskip
+Let $\F$ be a finite union-closed family with nonempty union and each point in fewer than half the rows. Include the empty row, adjoining it if needed. Keep all rows contained in a fixed set of points, retaining at least half of $\F$. Write $a$ for the number retained and $g$ for the number of their nonempty union-irreducible generators. Assume the generators are pairwise incomparable.
+
+\lead{Theorem 1.}
+Every such restriction satisfies
+\[
+                   \boxed{\quad a<\frac{59}{100}\,2^g.\quad}
+\]
+This improves the \src{restrictions/five-eighths.md}{previous bound of $5/8$}. With eight generators the ceiling drops from 159 to 151. If a point of a 179-row example is avoided by exactly eight generators forming an antichain, its degree must be at least $179-151=28$. Indeed every factorization of an avoiding row uses only avoiding rows, so the generators of this restriction are precisely the generators avoiding that point.
+
+\lead{Theorem 2.}
+Call a point high if it belongs to at least three generators of the restriction. The high trace of a generator is its set of high points. Then
+\[
+                             a<2^{g-1}
+\]
+under either of the following hypotheses.
+\begin{enumerate}
+\item After setting aside at most two generators, the remaining high traces are nonempty and pairwise incomparable. Compute the traces before setting any generators aside.
+\item All high traces are nonempty. Each class of generators with equal high trace has size at least three. Each class of size three, four or five shares a high point with another class.
+\end{enumerate}
+These tests can be applied separately on each intersection component. The first allows, for example, two empty traces, if all other traces are nonempty and incomparable.
+
+\lead{Scope.}
+The general half bound remains open. The proofs use entropy on private points, the cost of exceptions in a fractional packing and the number of distinct unions forced in each fibre. These results do not increase the unconditional minimum size of a counterexample.
+\parthead{01\quad COMPONENTS}{The entropy budget}
+Use base-two logarithms except for $\ln$. Join two generators when they intersect. The union family splits as a Cartesian product on disjoint supports, so $a/2^g$ is the product of the corresponding ratios. Here and throughout, each row is a union of generators by induction on its size. In a component let $\cH$ be its union family, $l=|\cH|$, $t$ its generator count and $q_i$ its fraction of rows omitting $i$.
+
+\lead{The component we need.}
+One component admits a random nonempty family $W$ on its support, stable under adjoining any row of $\cH$, such that a conditionally uniform row $Z$ of $W$ satisfies
+\[
+       \PP(i\in Z)<q_i\quad\text{for all }i,\qquad
+       \E\log |W|\le\log l.                                      \tag{1}
+\]
+Indeed put $m=|\F|$, $\alpha=a/m$. If $a<m$, sample a uniform discarded row and reveal the exterior off a component. The possible traces form a stable family $W_0$ and are conditionally uniform. A union with a component row is still discarded, since it retains a point outside the restricting set. By the entropy chain rule the sum of the mean log sizes over components is at most $\log(m-a)\le\log a$, since each trace is conditioned on the entire exterior. Choose a component with $\E\log |W_0|\le\log l$. Take $W=W_0$ with probability $2(1-\alpha)$ and $W=\cH$ otherwise. Writing $p_i$ for frequency gives $\PP(i\in Z)=2p_i(\F)-p_i(\cH)<q_i$. If $a=m$, take $W=\cH$ in any component. A strict counterexample has $m>2$, so at least one component exists.
+
+No point belongs to all its generators. Such a point would have $q_i=1/l$, whereas stability puts the full support in $W$, so $\PP(i\in Z)\ge\E(1/|W|)\ge1/l$.
+
+\lead{Packing.}
+For a generator $S$ let $K_S$ count rows of $W$ agreeing with $Z$ off $S$. Set $h_S=\E\log K_S$. Exactly one row of each fibre contains $S$. Hence
+\[
+   2^{-h_S}\le\E(1/K_S)=\PP(S\subseteq Z)<q_i\qquad (i\in S).
+                                                                  \tag{2}
+\]
+In particular $h_S>0$. Nonnegative coefficients $\gamma_S$ satisfying the pointwise load constraints obey
+\[
+ \sum_{S\ni i}\gamma_S\le1\quad\text{for all }i
+ \quad\Longrightarrow\quad \sum_S\gamma_Sh_S\le\E\log |W|.        \tag{3}
+\]
+Indeed $h_S$ is conditional entropy on $S$ given the exterior and $W$. Read points in a common order. Each term in its expansion conditions on at least the entire past. Thus a packing of value $\log l$ with all loads strict already contradicts (1), by a common increase.
+
+\lead{Reduction.}
+All component ratios are at most one, so it suffices to prove each target for this component. A point in $d$ generators has
+\[
+                   q_i\le 2^{-d}/\theta,\qquad \theta=l/2^t,
+\]
+by counting selections avoiding it. Every generator meets another. Thus any inclusion-maximal mask $M_i=\{S:i\in S\}$ has size at least two. Since our coefficients are nonnegative it suffices to check these masks.
+
+\parthead{02\quad PRIVATE POINTS}{An additional contribution to the packing}
+Write $P_S$ for the points lying only in $S$ among all generators of the component and $C_S=S\setminus P_S$ for the remaining points, called the core. Set
+\[
+  a_S=H(Z_{P_S}\mid W,Z_{\overline{P_S}}),\qquad
+  \widehat h_T=h_T+\sum_{S\ne T,\ C_S\subseteq C_T}a_S .
+\]
+In particular $a_S=0$ for empty $P_S$. We can replace $h_T$ by $\widehat h_T$ in (3). Indeed, for fixed $S$, any point of its nonempty core lies also in every $T$ receiving this contribution. The sum of their coefficients is at most $1-\gamma_S$. Assign that sum as an additional coefficient on $P_S$. Different private parts are disjoint and no other generator meets $P_S$. The same entropy chain rule proves the assertion.
+
+\lead{A quantitative gain.}
+For $C_S\subseteq C_T$ and $S\ne T$, the difference $S\setminus T=P_S$ is nonempty. Write $I_{ST}=\one_{\{S\setminus T\subseteq Z\}}$. Then
+\[
+         a_S\ge 2\PP(T\subseteq Z,I_{ST}=0)
+             =2\E[(1-I_{ST})/K_T].                              \tag{4}
+\]
+In a fibre off $P_S$ where $T$ is present, adjoining $S$ completes the private part without changing the exterior. Exactly one row has the whole private part, and $m\log m\ge2(m-1)$ for each integer fibre size $m\ge1$. This proves the inequality. Conditioning on the exterior off $T$ gives the identity.
+
+\lead{The parameters for Theorem 1.}
+Assume $\theta\ge\theta_0=.59$ and put
+\[
+ c_0=.585,\quad c=\max(0,c_0-3.5(\theta-\theta_0)),\qquad
+ \delta_0=-\log\theta_0<.762.
+\]
+Keep one selection per distinct union. Let $X$ be uniform on the remaining selections, with arbitrary uniform bits if $\theta=1$. Order the generators by decreasing $\widehat h_S$ and set
+\[
+ z_S=1-H(X_S\mid X_{\rm earlier}),\qquad
+             \gamma_S=(1-cz_S)/\widehat h_S.
+\]
+For $\theta<1$ the chain rule gives $K=\sum z_S=-\log(1-\theta)$ and $cK<-\log\theta$. For $c>0$ the pair checker verifies this on 500 equal intervals, using $c$ at the left endpoint and both $K,-\log\theta$ at the right. Thus $\sum\gamma_S\widehat h_S=t-cK\ge\log l$ including $\theta=1$. We seek strict loads everywhere.
+
+\parthead{03\quad THE LOCAL TEST}{One reference probability for each mask size}
+Fix a maximal mask $M$ at $i$ of size $d$, with generators $S_1,\dots,S_d$. Abbreviate subscripts by labels. Set
+\[
+ \begin{gathered} H_0=\sum_j 1/\widehat h_j,\qquad T_0=\sum_j1/\widehat h_j^2,\qquad
+ x_j=\widehat h_j^{-2}/T_0,\\ Q=\left(\sum_j\sqrt{x_j}\right)^2,
+ \qquad L=d-Q,\qquad w_j=\sqrt{Qx_j}.\end{gathered}
+\]
+Since $Q=H_0^2/T_0$ and $w_j=Q/(H_0\widehat h_j)$, a load at least one implies
+\[
+                 \sum_jx_j\widehat h_j=Q/H_0\le Q-c\sum_j w_jz_j. \tag{5}
+\]
+Set $q_*=2^{-d}/\theta_0$ and $\rho=\theta_0/\theta$. If $p$ is the probability that $X$ avoids all of $M$, there are exactly $lq_i$ kept selections avoiding $M$. Hence
+\[
+                 1-q_i/q_*=1-\rho+\rho\,2^d(1-\theta)p.        \tag{6}
+\]
+
+\lead{Splitting a completed row.}
+With $I_{kj}=\one_{\{S_k\setminus S_j\subseteq Z\}}$, put
+\[
+ D_j=\sum_k x_k I_{kj},\qquad
+ m_j=\sum_{k\ne j,\ C_k\subseteq C_j}(1-I_{kj}).
+\]
+Both depend only on the exterior off $S_j$. When $S_j$ is present, $D_j$ is the total weight of present generators in $M$. Splitting one unit on each covered row proportionally gives $\sum x_j\E[1/(K_j D_j)]<q_i$. Apply (4) for all the indicated terms in $m_j$. With $y=1/(K_jD_j)$, the inequality $v-1\ge\ln v$ gives
+\[
+ -\log y+2m_jD_j y\ge -\log q_*+\log(1+2q_*m_jD_j\ln2)
+                                      +(1-y/q_*)/\ln2.
+\]
+Subtract $\log D_j$, take expectations and sum to obtain
+\[
+ \sum_jx_j\widehat h_j>d-\delta_0+G+(1-q_i/q_*)/\ln2,\qquad
+ G=\sum_j x_j\E\log(1/D_j+2q_*m_j\ln2).                          \tag{7}
+\]
+For pairs we use another split in Section 5.
+
+\lead{Paying for a local correction.}
+For $c>0$, $\rho(1-\theta)/c$ increases with $\theta$, since $3.5\theta(1-\theta)>c$ at $\theta_0$ and the difference increases. Also $(1-\rho)/\ln2\ge(c_0-c)/2$. This follows from $1/(\theta\ln2)\ge3.5/2$ up to $\theta_1=\theta_0+c_0/3.5$, and monotonicity thereafter. These two inequalities let us use the same $q_*$ throughout.
+
+\parthead{04\quad SHARED POINTS}{Bounds on the two directions of a difference}
+For each label $j$ in the mask let $U_j=\{k:C_j\subseteq C_k\}$, $u_j=|U_j|$, $k_j=\#\{k:C_k=C_j\}$. Core inclusion gives a preorder, allowing ties. Not all cores can be equal. Otherwise maximality would prevent any outside generator from meeting their common core and this component would have a universal point.
+
+\lead{Directional estimates.}
+Write $b=1/(2\theta_0)=50/59$. For $j\ne k$ use the following bounds $r_{jk}$ on $\PP(I_{jk}=1)$.
+\[
+ r_{jk}=
+ \begin{cases}
+ \displaystyle\min\left(\frac12+\frac b{2^{u_j}},
+                 \frac12+\frac{b-1/2}{2^{k_j}-1}\right)
+                         &k\in U_j,\\[6pt]
+ \displaystyle b/2^{\max(1,u_j-1)} & k\notin U_j .
+ \end{cases}                                                     \tag{8}
+\]
+In the second case a nonprivate point of the difference lies in at least $\max(2,u_j)$ generators, so use (1) and the selection count.
+
+In the first case the difference is private. Adjoin $S_j$ to the rows of $\cH$ omitting its private point. This is injective on rows containing another generator above $j$ in core order, since the entire core is already present and the entire private part is absent. There are at most $2^{t-u_j}$ remaining rows. Dividing the possible losses by $2l$ and adding $1/2$ proves the first bound.
+
+For the second, let $k'=k_j$. Outside the equal-core class there are $N\le2^{t-k'}$ unions and $N'$ projections off its common core. Each nonempty choice within the class gives $N'$ rows distinguished from other choices by private points, which exist by incomparability for $k'\ge2$. For $k'=1$ the generator in question has a private point by the first-case hypothesis. Hence $l=N+(2^{k'}-1)N'$ and the private point is omitted $N+(2^{k'-1}-1)N'$ times. The claimed bound follows from $N/l\le 2b/2^{k'}$.
+
+\lead{The local target for $d\ge3$.}
+Put $w_{\min}=\min_j w_j\le1$. For $d=3,4,5,6$ let $\eta_d=.191,.091,.044,.021$ respectively and otherwise let $\eta_d=0$. Dropping outside conditioning in the definition of $z_j$ shows that $\sum_{j\in M}z_j$ dominates the relative entropy of $X_M$ from uniform. Grouping the all-zero string against the others gives $D_2(p\Vert 2^{-d})\ge\eta_d-8p$ by the tangent at $.001$ for the four small sizes. Here $D_2$ is binary relative entropy in bits. Since $2^d(1-\theta_0)/\ln2>8c_0$, Section 3 covers the loss in $p$. As $\eta_d w_{\min}\le1/2$, (5)--(7) now require only
+\[
+                       L+G+c_0\eta_d w_{\min}\ge\delta_0.        \tag{9}
+\]
+
+\parthead{05\quad TWO GENERATORS}{The gain from a private difference}
+For a maximal pair $S,T$, all common points are in these two generators alone. Both differences cannot be entirely private, since that would isolate this pair as a component with a universal point. Let $r,s$ be upper bounds for $\PP(T\setminus S\subseteq Z),\PP(S\setminus T\subseteq Z)$ respectively. Set $r_0=1/(4\theta_0)$.
+
+If both differences contain nonprivate points use $(r,s)=(r_0,r_0)$. Otherwise label the private side $S\setminus T=P_S$. Adjoining $S$ to rows of $\cH$ omitting its private part is injective separately on rows meeting $S\cap T$ and rows missing it, since the former contain that whole intersection. A collision requires a row using neither $S$ nor $T$ but already containing $T\setminus S$.
+
+If some point of $T\setminus S$ belongs to just one other generator, a collision requires that generator. The loss is at most $2^{t-3}$ images and we use $(r,s)=(r_0,1/2+r_0/4)$. Otherwise a nonprivate difference point has degree at least three. Allowing $2^{t-2}$ lost images gives $(r,s)=(r_0/2,1/2+r_0/2)$.
+
+\lead{Optimizing the split.}
+Write $x,y=1-x$ for the respective weights from (5), $u=\sqrt{xy}$, $v=xr+ys$, $\lambda=xr/v$. Let $f$ denote binary entropy. With $I=I_{TS}$ and $J=I_{ST}$, splitting joint containment in proportions $\lambda,1-\lambda$ gives
+\[
+            q_i>\E[\lambda^I/K_S+(1-\lambda)^J/K_T].
+\]
+Indeed the exponent of each contribution is determined by the corresponding exterior. Put $\xi=1/(q_*\ln2)$. Multiply the display by $\xi$ and add $x\widehat h_S+y\widehat h_T$. Use (4) when the private side exists. Apply the pointwise inequality
+\[
+       w\log K+D/K\ge w\log(D\ln2/w)+w/\ln2
+\]
+with $w=x,D=\xi\lambda^I$ and $w=y,D=\xi(1-\lambda)^J+2y(1-J)$ respectively, omitting $2y(1-J)$ when both sides are nonprivate. This proves (7) with the replacement
+\[
+ G=f(x)-vf(\lambda)+B\log(1+2yq_*\ln2),
+ \quad B=\begin{cases} y(1-s)&\text{private side},\\0&\text{otherwise}.\end{cases}
+\]
+Here the extra term arises exactly when $J=0$, and $2yq_*=y/(2\theta_0)$. The entropy correction for this pair is handled on the next page.
+
+\parthead{06\quad TWO GENERATORS}{Ordering the two discarded bits}
+Put $w_-=\min(x,y)+u$, $w_+=\max(x,y)+u$. The earlier bit in the order of Section 2 has weight $w_-$, since it has the larger $\widehat h$. Write $h$ for the probability that the earlier bit is zero. Dropping conditioning outside the pair, then discarding the nonnegative contribution when the earlier bit is one, gives
+\[
+ \sum w_jz_j\ge w_-(1-f(h))+w_+h(1-f(p/h)).
+\]
+Use continuity if $h=0$. For $0<\varepsilon\le1/2$ put
+\[
+          A=\log(2(1-\varepsilon)),\qquad
+          M=\log((1-\varepsilon)/\varepsilon).
+\]
+The tangent $1-f(v)\ge A-Mv$ and $\max_h(f(h)-zh)=\log(1+2^{-z})$ give
+\[
+ \sum w_j z_j\ge V_0-Mw_+p,\qquad
+ V_0=\min\left(1/2,w_-[1-\log(1+2^{-Aw_+/w_-})]\right).
+\]
+We choose $\varepsilon$ so that $M\le4(1-\theta_0)/(c_0w_+\ln2)$. By (6) and the last paragraph of Section 3, the linear loss in $p$ is covered and the constant contribution is at least $c_0V_0$. Thus (5) is impossible if
+\[
+                     1-2u+G+c_0V_0>.762>\delta_0.              \tag{10}
+\]
+
+\lead{Interval check.}
+The pair checker bisects $[0,1]$ in $z=\sqrt{\min(x,y)/\max(x,y)}$, testing both orientations. On each interval $[a,b']$ use the endpoint bounds for $u=z/(1+z^2)$, $w_-=(z+z^2)/(1+z^2)$ and the larger weight $1/(1+z^2)$. Bound $w_+$ above by adding the separate upper bounds. Use separate upper endpoints for $R=xr$ and $S'=ys$ in $(R+S')f(R/(R+S'))$, increasing in each variable. The bonus is increasing in $y$ in the private case.
+
+The checker chooses $\varepsilon$ on the grid of thousandths to meet the slope bound over the entire interval. Since $w_+/w_-=1/z\ge1/b'$, a lower bound on $1-\log(1+2^{-A/b'})$ suffices. For $2^v$ take the degree-16 exponential sum at $\min(v,12)\cdot .6931$ with intermediate products rounded down to multiples of $10^{-7}$. All terms are nonnegative, so this is a lower bound. The three models in Section 5 require respectively 54, 249 and 34 terminal intervals. All pass (10).
+
+\parthead{07\quad THREE GENERATORS}{Three core orders requiring a sharper count}
+For $d=3$ use $G$ in (7), replacing $2q_*\ln2$ by the smaller $.277$. Label the generators $0,1,2$ and encode $U_j$ as $\sum_{k\in U_j}2^k$. Up to relabelling, the five core orders with no strictly greatest element are
+\[
+                 (1,2,4),\ (5,2,4),\ (5,2,5),\ (7,2,4),\ (7,6,6).
+\]
+Here and below we exclude the all-tied case. The remaining three orders
+\[
+                          (5,6,4),\ (7,6,4),\ (7,7,4)
+\]
+have $C_0,C_1\subsetneq C_2$, with the lower cores incomparable, strictly nested or equal. This exhausts the cases by distinguishing the number of ties and the number of comparable pairs. Start with the estimates (8) for every order. In the last three use the following refinements.
+
+\lead{An outside incidence on a lower core.}
+A point on a lower core also belonging to an outside generator cannot be common to both lower cores by maximality of the mask. After interchanging two incomparable lower labels if necessary, it is in $C_1\setminus C_0$ and also in $S_2$. Its degree is at least three, so $r_{10}\le b/4$. This case cannot arise for equal lower cores.
+
+\lead{The outside meets only the greatest core.}
+There must be such a meeting if the first case fails, by connectedness and the absence of a universal point. A point shared with at least two outsiders gives $r_{20},r_{21}\le b/4$.
+
+\lead{A unique outsider at a fixed point.}
+Otherwise choose a point of $C_2\setminus(C_0\cup C_1)$ shared with just one outsider $T$. For $j=0,1$ and $k\in U_j\setminus\{j\}$ we may now use
+\[
+                        r_{jk}\le1/2+b/2^{u_j+1}.
+\]
+Both lower generators have private points by incomparability with $S_2$. Adjoin $S_j$ on rows missing its private part. The other lower generator's selection is detected by its private point even after adjoining $S_j$. With that selection fixed, the initial trace on $S_j$ depends only on the selection of $S_2$, since no outsider meets $S_j$. Consequently each collision requires a row selecting no $S_2$ but already containing the fixed point, hence selecting $T$. This row cannot use a member of $U_j$, since that would put the whole core $C_j$ in the row, precluding a collision for that lower selection. At most $2^{t-u_j-1}$ images can be lost, proving the bound.
+
+\parthead{08\quad THREE GENERATORS}{Allowing all dependencies between two events}
+For fixed $j$ let $k,l'$ be the other labels. The two indicators $I_{kj},I_{l'j}$ determine
+\[
+ D_j=x_j+x_k I_{kj}+x_{l'}I_{l'j},\qquad
+ m_j=e_{kj}(1-I_{kj})+e_{l'j}(1-I_{l'j}),
+\]
+where $e_{kj}=\one_{\{C_k\subseteq C_j\}}$. The cost $F(u,v)=\log(1/D_j+.277m_j)$ evaluated at indicator values $u,v$ is nonnegative and decreases in both inputs. We can increase the marginal probabilities to the two upper bounds $A=r_{kj},B=r_{l'j}$ by changing some zeros to ones. The joint probability of two ones can then range from $\max(0,A+B-1)$ to $\min(A,B)$.
+
+Since $F(1,1)=0$, a lower bound on the expectation is the minimum of
+\[
+ (1-A-B+s)F(0,0)+(A-s)F(1,0)+(B-s)F(0,1)
+\]
+at the two endpoints for $s$. The endpoint formula follows by linearity. The three separate minima can be multiplied by $x_j$ and added, since allowing different couplings for the three labels can only weaken the lower bound.
+
+\lead{The certificate.}
+With this lower bound for $G$, the checker verifies
+\[
+                     L+G+.111w_{\min}>.762.                    \tag{11}
+\]
+This suffices by (9), since $.585\cdot.191>.111$. Start with the unit square for $x_0,x_1$ and put $x_2=1-x_0-x_1$. Quarter each unresolved square, skipping squares disjoint from the simplex. Bound each $x_j$ by its minimum and maximum on the intersection.
+
+Use upper endpoints to bound $Q$ above, also using $L\ge0$. Use lower endpoints for $w_{\min}$ and for the coefficients $x_j$ multiplying the nonnegative expectations. In $F(0,0),F(1,0),F(0,1)$ use upper bounds on $D_j$ from $x_j,1-x_{l'},1-x_k$ respectively. If a coefficient has lower bound zero, omit its contribution.
+
+All thirteen cases pass on a total of 74,953 terminal cells by depth ten. The artificial cut-off in the checker is depth sixteen. Reaching an unresolved cell there would stop the calculation with an error.
+
+\lead{Why the directed bounds matter.}
+A small value of $r_{kj}$ increases the probability of a missing part of $S_k$ even if the reverse probability is large. Keeping the two probabilities separately lets us count that event in the private entropy term whenever $C_k\subseteq C_j$.
+
+\parthead{09\quad LARGER MASKS}{Variance and a logarithmic remainder}
+Write $V=\sum_j(x_j-1/d)^2$. Two useful estimates from the \src{restrictions/five-eighths.md}{five-eighths argument} are
+\[
+    L\ge(d-1)V,\qquad
+    w_{\min}\ge1-L/d-\sqrt{(d-1)L/d}.                         \tag{12}
+\]
+To prove the first, maximize $Q+(d-1)V$ on the probability simplex. The maximum has no zero coordinate because transferring a little mass to it gives a gain of square-root order. In the interior $2(d-1)x_j+\sqrt Q/\sqrt{x_j}$ is constant, so there are at most two distinct values by strict convexity. The uniform case is immediate. For square roots $a,b'$ with multiplicities $k,d-k$,
+\[
+ L=k(d-k)(a-b')^2,\qquad V=k(d-k)(a^2-b'^2)^2/d.
+\]
+Cauchy gives $(a+b')^2\le1/k+1/(d-k)\le d/(d-1)$. For the second bound in (12), the square-root coordinates have mean $\sqrt Q/d$ and sum of squared deviations $L/d$. The smallest differs from the mean by at most $\sqrt{(d-1)L}/d$ by Cauchy. Multiply by $\sqrt Q\le\sqrt d$ in the error term.
+
+\lead{The matrix estimate.}
+Form $M$ with diagonal one and other entries $(r_{jk}+r_{kj})/2$. Then $P=\sum x_j\E D_j\le x^\top Mx$. By Jensen $G\ge-\log P$. For $d=4,5$ we keep more. Put $a$ equal to the mean of all entries of $M$ and $\tau=2q_*\ln2$. With $s=D_j/a$,
+\[
+ \ln(1/D_j+\tau m_j)=-\ln a+1-s+
+       \big[-\ln s+s-1+\ln(1+\tau a m_j s)\big].
+\]
+For $m_j=m$ the bracket is minimized at $s_m=2/(1+\sqrt{1+4\tau a m})$, giving $R(m)=-2\ln s_m+s_m-1$. Indeed the derivative is $1-1/(s(1+\tau a m s))$. The minimum is concave in $m$ as the infimum of concave functions, and $R(0)=0$.
+
+Let $J_j=\{k\ne j:C_k\subseteq C_j\}$ and $k=|J_j|$. Thus a lower bound for the mean bracket is $g_j=0$ when $k=0$, and otherwise
+\[
+              g_j=\frac{R(k)}{k}\sum_{i\in J_j}(1-r_{ij}).
+\]
+Any smaller nonnegative value is also valid. Consequently
+\[
+                    G\ln2\ge-\ln a+1-x^\top Mx/a+\sum_j x_jg_j. \tag{13}
+\]
+
+\parthead{10\quad FOUR AND FIVE GENERATORS}{The finite preorder test}
+Use (8), allowing the weaker bound $b/2$ when cores are incomparable. There are two refinements at size four, using the encoding of Section 7.
+
+\lead{Type $(1,3,5,11)$.}
+A point of $C_3\setminus C_2$ also lies in $S_1$ and $S_0$. Therefore $r_{32},r_{12},r_{02}\le b/4$.
+
+\lead{Type $(1,3,5,9)$.}
+The core of generator 0 strictly contains the three incomparable leaf cores. If a leaf has a noncommon core point of degree at least three, name that leaf 1 and a leaf missing this point 2. Then $r_{12},r_{02}\le b/4$. Otherwise each leaf's nonprivate points outside the common intersection have exactly that leaf and 0 as their mask. Such a point exists for each leaf by incomparability of the leaf cores. Every leaf also has a private point.
+
+Adjoining a leaf on rows missing its private part preserves the other two leaf selections as detected by their private points. With these selections fixed, the old leaf trace depends only on the selection of 0. A collision therefore needs a row using neither 0 nor the given leaf. It must use both other leaves to supply their two respective points shared with 0. At most $2^{t-4}$ images are lost, giving $r_{j0}\le1/2+b/16$ for all leaves $j$.
+
+\lead{The quadratic test.}
+Let $a_j$ be the row means of $M$, $h=\max_j\sum_k|M_{jk}-1/2|$, $z_j'=g_j-2a_j/a$, and $\bar z'$ the mean of $z_j'$. Write $\mu=c_0\eta_d$ and $\bar g$ for the mean of the $g_j$. The left side of (9) minus $\delta_0$, in natural units, is at least $AL-B\sqrt L+C$ with
+\[
+\begin{aligned}
+ A&=(1-\mu/d)\ln2-h/((d-1)a),\\
+ B&=\mu(\ln2)\sqrt{(d-1)/d}+
+                   \sqrt{\sum_j(z'_j-\bar z')^2/(d-1)},\\
+ C&=\mu\ln2+\ln(\theta_0/a)+\bar g .
+\end{aligned}
+\]
+Indeed expand (13) about uniform, applying Cauchy to the combined linear term. In the quadratic term subtract the constant $1/2$ matrix, since deviations sum to zero. The absolute row sums bound this term before division by $a$ by $hV$. Now use (12).
+
+The checker verifies $A>0$ and $4AC>B^2$ for all 354 and 6,941 nonconstant labelled preorders. The two alternatives for type $(1,3,5,9)$ give 358 tests at size four. To extend a preorder by one label, its old predecessors must be downward closed and its successors upward closed, and each predecessor must precede every successor. These conditions are sufficient and allow ties.
+
+\parthead{11\quad SIX OR MORE GENERATORS}{A bound using each core separately}
+Let $P$ have its meaning in Section 9. For label $j$ with $m=u_j$ upper neighbours including itself, (8) bounds its directional contribution $\sum_{k\ne j}x_k\PP(I_{jk}=1)$ by
+\[
+ r(1-x_j)+(p-r)\sum_{k\in U_j\setminus\{j\}}x_k,
+ \qquad p=1/2+b/2^m,\quad r=b/2^{\max(1,m-1)}.
+\]
+Set $v=(m-1)/(d-1)$, $a=vp+(1-v)r$, $a_0=1/2+b/2^d$. For $6\le d<30$ the checker verifies $a\le a_0$. By Cauchy on the other $d-1$ labels the displayed expression is at most $a(1-x_j)+(p-r)\sqrt{(m-1)(1-v)V}$. Substitute $1-x_j\ge(d-1)/d-\sqrt{(d-1)V/d}$ in the term with coefficient $a-a_0$. Multiply by $x_j$ and sum, adding $\sum x_j^2$ for the diagonal. Thus
+\[
+\begin{aligned}
+ P&\le(1-a_0)V+\max_{1\le m\le d}\{1/d+a(d-1)/d+z\sqrt V\},\\
+ z&=(p-r)\sqrt{(m-1)(1-v)}+(a_0-a)\sqrt{(d-1)/d}.
+\end{aligned}
+\]
+Take $\alpha=1/d+a_0(d-1)/d$ for $d=6$, and $\alpha=\theta_0$ otherwise. Use $G\ln2\ge-\ln\alpha+1-P/\alpha$. As in Section 10, this time multiplying the natural-unit margin by $\alpha$, (9) follows by testing $A>0,\ 4AC>B^2$ for each $m$, where $\mu=c_0\eta_d$ and
+\[
+\begin{aligned}
+ A&=\alpha(\ln2)(1-\mu/d)-(1-a_0)/(d-1),\\
+ B&=z/\sqrt{d-1}+\alpha\mu(\ln2)\sqrt{(d-1)/d},\\
+ C&=\alpha(1+\ln(\theta_0/\alpha)+\mu\ln2)-1/d-a(d-1)/d .
+\end{aligned}
+\]
+
+\lead{All $d\ge30$.}
+For $m\ge4$, $p\le.553$. For $m\le3$ use $b/2$ in place of $r$, and $(m-1)(p-b/2)\le.37$. Thus each directional contribution is at most $.553(1-x_j)+.37\max x_k$. Since $\max x_k\le1/d+\sqrt V$,
+\[
+ P\le.553+.817/d+.447V+.37\sqrt V\le\theta_0(1+L\ln2).
+\]
+The last comparison uses (12) and completing the square at $d=30$. Hence $P\le\theta_0 2^L$ as required. This concludes the proof of Theorem 1. \hfill$\square$
+
+\parthead{12A\quad THE HALF BOUND}{Incomparable traces inside one mask}
+For Theorem 2 start again at Section 1. Suppose $\theta\ge1/2$ and write $\delta=-\log\theta\in[0,1]$. At a point of degree $d$ we have $q_i\le 2^{\delta-d}$. Thus $\PP(i\in Z)<1/4$ at every high point.
+
+Fix a mask of size $d\ge3$, set $u=d-\delta\ge2$ and select $k\ge2$ of its generators whose high traces are pairwise incomparable. Each ordered difference between them contains a high point. Thus each directional probability is at most $1/4$.
+
+Form $x,Q,L,V$ as in Sections 3 and 9 with the $k$ selected generators alone, using $h_j$ in place of $\widehat h_j$. In particular $L=k-Q$. Write $H_0=\sum_j1/h_j$ over this selection. Splitting proportionally gives
+\[
+ Q/H_0=\sum_jx_jh_j>u+G,\qquad G=-\sum_jx_j\E\log D_j .
+\]
+Indeed $D_j$ uses just these $k$ generators, and $\sum_j x_j\E[1/(K_jD_j)]<q_i$ gives the claim by Jensen. Again $G\ge-\log P$, where
+\[
+             P=\sum_jx_j\E D_j\le 1/4+(3/4)(1/k+V).
+\]
+We claim $L+G\ge1$ for $k\ge3$. For $k\ge4$, (12) gives $P\le(1+L\ln2)/2\le 2^{L-1}$.
+
+\lead{The triple endpoint.}
+At $k=3$ we have $P\le(1+1.5V)/2$. For $V\ge.12$, $1+1.5V\le2^{2V}$ by comparison at $.12$ and differentiation, so this also suffices. For $V\le.12$ keep the two binary events of Section 8. For each $j$ their probabilities can be increased to $1/4$ each. The minimum of $\E[-\log D_j]$ occurs when they are disjoint, since
+\[
+         (x_j+x_a)(x_j+x_b)=x_j+x_ax_b\ge x_j
+\]
+for the other two labels $a,b$. Indeed the coefficient of their joint probability in the endpoint formula is the log of this product divided by $x_j$. Summing gives
+\[
+ G\ge -\tfrac12\sum_jx_j\log x_j-\tfrac14\sum_j(1-x_j)\log(1-x_j).
+\]
+Use the tangents to $-\log v$ at $1/3$ and $2/3$, respectively, before multiplying by the nonnegative weights. Then
+\[
+ L+G\ge\tfrac12\log3+\tfrac12\log(3/2)+
+                     \left(2-\frac{15}{8\ln2}\right)V>1
+\]
+even at $V=.12$. Hence for $k\ge3$ we have $H_0<k/(u+1)$, since $Q=k-L$ and $u+1\ge k$.
+
+\parthead{12B\quad THE HALF BOUND}{The cost of exceptional generators}
+\lead{Two selected generators.}
+For $k=2$ put $x=x_1$, $y=2\sqrt{x(1-x)}$. We have $Q=1+y$ and $G\ge(3/4)f(x)\ge(3/4)y^2$, since each directional probability is at most $1/4$. Here $f$ is binary entropy. For the last inequality put $v=2x-1$ and expand
+\[
+ (1-f(x))\ln2=\sum_{n\ge1}\frac{v^{2n}}{2n(2n-1)}\le v^2\ln2,
+\]
+using the sum at $v=1$ by continuity. Consequently
+\[
+              H_0<\frac{1+y}{u+3y^2/4}\le\frac{2}{u+2/3}.
+\]
+After clearing denominators the difference is $u(1-y)+3y^2/2-2(1+y)/3$, positive already at $u=2$ by the negative discriminant.
+
+\lead{A fractional criterion.}
+Assign numbers $\lambda_S\ge0$ of total at most one in the component. Require $\lambda_S\ge1/2$ whenever the high trace is empty. At each maximal mask of size $d\ge3$, choose $k$ generators in that mask with pairwise incomparable high traces. The choice can depend on the mask. Put $\Lambda$ equal to the sum of the $\lambda_S$ over the other $d-k$ generators in the mask. The following table gives sufficient weights.
+\[
+ \begin{array}{c|c|c}
+ k & b_k &\text{required lower bound on }\Lambda\\ \hline
+ 0&0&1\\
+ 2&2/3&1-4/(3d-1)\\
+ 3\le k\le d&1&1-k/d
+ \end{array}
+\]
+Indeed use $\gamma_S=(1-\delta\lambda_S)/h_S$. Their packing value is at least $t-\delta=\log l$. A generator meeting a high point has $h_S>2$, so has coefficient less than $1/2$. For an empty trace use $h_S>2-\delta$ from a shared point and $\lambda_S\ge1/2$ for the same conclusion. This deals with masks of size two.
+
+At larger masks (2) gives $h_S>u$ for all incident generators. Together with the selected bounds, the load is at most
+\[
+ \frac{k}{u+b_k}+\frac{d-k-\delta\Lambda}{u}\le1
+ \quad\Longleftrightarrow\quad
+ \delta(1-\Lambda)(d-\delta+b_k)\le k b_k .
+\]
+The product $\delta(1-\Lambda)(d-\delta+b_k)$ is largest at $\delta=1$, giving exactly the table. The load bound is strict if any incident coefficient is positive, and otherwise the load is zero. This contradicts (1)--(3).
+
+\parthead{12C\quad THE HALF BOUND}{Two exceptions in each component}
+Suppose the component admits a set $B$ of at most two generators such that the high traces outside $B$ are nonempty and pairwise incomparable. All degrees and traces refer to the original component. Give each generator in $B$ weight $\lambda_S=1/2$ and each other generator weight zero.
+
+For a maximal mask of size $d\ge3$ let $e$ count its generators in $B$.
+
+\begin{itemize}
+\item For $e=0$ take all $d$ generators. The required weight is zero.
+\item For $e=1$ take the other $d-1$ generators. At $d=3$ the required weight is $1-4/8=1/2$. At $d\ge4$ it is $1/d$. In either case the available $1/2$ suffices.
+\item For $e=2$ take $k=0$. The two exceptional weights already sum to one.
+\end{itemize}
+This proves the first case of Theorem 2.
+
+\lead{A graph formulation.}
+On the generators with nonempty high trace draw an edge when the two high traces are comparable, including equality. A set $B$ as above exists exactly when
+\[
+ \#\{\text{empty high traces}\}+
+           \text{minimum vertex cover size of this graph}\ \le2.
+\]
+Indeed every empty trace must be set aside, and among the others one must meet each edge. This allows arbitrarily many comparisons if two generators account for all of them. For example, it includes a single chain of three traces when all others are nonempty and incomparable to one another and to the chain.
+
+\lead{More than two exceptions.}
+The fractional criterion need not pay half a unit for each exception. Suppose every trace is nonempty, and outside a set of $r\ge3$ generators they are pairwise incomparable. Suppose every maximal mask of size at least three meeting the exceptional set has size at least $\max(4,r)$ and meets it in just one generator. Give each exception weight $1/r$. Affected masks can use $k=d-1\ge3$, and the required $1/d$ is at most $1/r$. Thus the half bound follows here as well.
+
+The second case of Theorem 2 addresses large classes of repeated traces, where a vertex cover may be large and many exceptions can occur in one mask. We turn to it next.
+
+\parthead{13\quad THE HALF BOUND}{Repeated high traces}
+For the second hypothesis of Theorem 2, keep $\theta\ge1/2$. In any fixed point order put $y_i=H(Z_i\mid W,Z_{\rm earlier})$. These sum to at most $\log l$. The entropy $h_U$ on any point set $U$ given $W$ and the exterior is at most $\sum_{i\in U}y_i$. Divide each $y_i$ equally among the incident generators.
+
+Fix a class $\mathcal G$ of $k$ equal high traces, contained in the component since it has a shared high point. Write $d$ for the maximum degree on the trace, $Y$ for the sum of weights on it, and $p$ for the sum of low-point weights over the generators of this class, counting a low point twice if it lies in two of them. The class receives a total
+\[
+                           C\ge(k/d)Y+p/2.                       \tag{14}
+\]
+
+\lead{Averaging pairs.}
+For generators $S,T$ in the class, put $r,s$ equal to the probabilities their two differences are contained in $Z$. Split the event of joint containment equally as in Section 5 and use Jensen. At a shared point of degree $d$,
+\[
+     (h_S+h_T)/2>d-1+1-(r+s)/2 .
+\]
+A nonprivate difference point gives a bound $1/2$ on that side. A private difference gives at most $3/4$ by the injection in Section 4 with $b=1$. If both differences are private, the cores agree. In a group of $m\ge2$ identical cores the counting formula of Section 4 bounds each private omission probability by $1/2+1/[2(2^m-1)]$.
+
+The gain $1-(r+s)/2$ is thus at least $3/8$ except for disjoint size-two groups of equal cores, where it is at least $1/3$. At most a fraction $1/(k-1)$ of all pairs are exceptional. Averaging yields
+\[
+               Y+p/k>d-1+\beta,\qquad
+ \beta=\begin{cases}1/3&k<6,\\11/30&k\ge6.\end{cases}           \tag{15}
+\]
+
+\lead{A joint estimate.}
+Put $U=\bigcup\mathcal G$. Let $N(Z)$ count distinct unions of residuals $S\setminus Z$ over nonempty choices in $\mathcal G$. In the fibre off $U$ of size $K_U$, adjoining these choices to $Z$ gives $N(Z)$ different rows containing a fixed shared point $i$ of degree $d$. The total number of such rows in the fibre bounds $N(Z)$ for every starting row. Thus $q_i>\E[N(Z)/K_U]$, and Jensen gives
+\[
+                     Y+p\ge h_U>d-1+\E\log N(Z).                \tag{16}
+\]
+
+\parthead{14\quad THE HALF BOUND}{How many residual unions are forced?}
+We will verify these lower bounds $\alpha$ on $\E\log N(Z)$.
+\[
+ \begin{array}{c|c|c|c}
+ k&\text{minimum }d&\alpha&\beta\\ \hline
+ 3&6&1&1/3\\
+ 4&7&5/4&1/3\\
+ 5&8&33/20&1/3\\
+ \ge6&k&39/20&11/30
+ \end{array}
+\]
+The first three degree bounds use the hypothesis of sharing a high point with another class. Let $v=k/d$. If $v\le1/2$, (14) and (16) give $C\ge v(Y+p)>k$. Otherwise put $b'=(1/2-v/k)/(1-1/k)$. By (14)--(16),
+\[
+ C\ge(v-b')(Y+p/k)+b'(Y+p)>
+       v(d-1)+(v-b')\beta+b'\alpha\ge k .
+\]
+The last inequality requires $\alpha\ge1+(1-\beta)(2k-d)/(d-2)$. The ratio decreases with $d$ and is at most $3/2$ for $d\ge k\ge6$. Thus the table suffices. Summing would give more than $t$ bits in all classes, which is impossible.
+
+\lead{Representing the low points.}
+Choose $u=\min(k,6)$ generators in the class. Label each low point by the subset of these generators containing it and ignore empty labels. The two-element labels form the edges $E$ of a simple graph. Every isolate or leaf also has a singleton label by incomparability, since all high points agree. Use one representative for each required label, choosing a degree-two point for a singleton whenever possible. Degree here counts all generators in the component.
+
+Edge representatives and degree-two singleton representatives are missing from $Z$ with probability at least $1/2$. At an isolate with only private singleton points, adjoining its generator on rows of $\cH$ missing its private part is injective on those containing any other chosen generator. All shared high points are already present. There are at most $2^{t-u}$ remaining rows, so the missing probability in $Z$ is at least $1/2-2^{-u}$. For a leaf with private singleton points, use its neighbour for the same injection, giving at least $1/4$.
+
+For a fixed $Z$, any nonempty choice among the $u$ generators gives a residual union. On missing representatives its trace records exactly which labels meet the choice. Distinct traces give distinct unions. This reduces the required estimates to finite statements about graphs on at most six vertices.
+
+\parthead{15\quad THE HALF BOUND}{The small graph inequalities}
+For $4\le u\le6$ let $I$ add the isolate singletons to $E$, and let $J$ also add the leaf singletons. For a list $F$ of labels write $H(F)$ for the entropy of the hit pattern of a uniform nonempty subset of the $u$ vertices, independent of $Z$. Restrict this pattern to the representatives missing from $Z$. For fixed $Z$ the resulting entropy is at most $\log N(Z)$.
+
+Expand the entropy in the order $E,I\setminus E,J\setminus I$. Skipping any earlier labels can only increase the conditional entropy of a retained label. Averaging and using the missing probabilities from Section 14 gives
+\[
+ \E\log N(Z)\ge 2^{-u}H(E)+(1/4-2^{-u})H(I)+H(J)/4.
+\]
+The graph checker tests this against the relevant $\alpha$ on all $64+1{,}024+32{,}768$ labelled graphs. If $m=2^u-1$ and $f$ runs over the multiplicities of distinct patterns, then $m H(F)=\log(m^m/\prod f^f)$. Clearing denominators and exponentiating gives integer comparisons.
+
+\lead{Three vertices.}
+Use these weights for each indicated label. Dashes mean no label of that kind is needed.
+\[
+ \begin{array}{l|ccc}
+ \text{Graph}&\text{Edge}&\text{Isolate singleton}&\text{Leaf singleton}\\ \hline
+ \text{Empty}&-&8/9&-\\
+ \text{One edge}&5/8&3/4&5/8\\
+ \text{Path}&3/4&-&1/2\\
+ \text{Triangle}&2/3&-&-
+ \end{array}
+\]
+For all 48 subfamilies of missing representatives the checker verifies that the number of distinct hit patterns of nonempty choices is at least two to the power of the sum of the missing labels' weights.
+
+In the one-edge case the two leaf singleton missing probabilities sum to at least $3/4$. If one representative has degree two, use $1/2+1/4$. Otherwise both leaves have private points. Adjoining a leaf on rows omitting its private part is injective on rows containing either of the other two generators. The common high points are already present and the neighbour's selection is detected by its private point, so the old trace is determined. At most $2^{t-3}$ potential losses remain, giving at least $3/8$ on each side.
+
+In each row of the table the expected weight of missing labels is at least one. This proves the last required estimate and completes Theorem 2. \hfill$\square$
+
+\parthead{16\quad PROOF CHECKS}{Reproduction and the remaining case}
+The source archive contains the editable manuscript, four Python checks, shared arithmetic routines and comparison transcripts. Use Python 3.10 or later with assertions enabled. Only the standard library is needed. In the source directory run
+\begin{verbatim}
+python3 -IB check_pairs.py | diff -u pair_checks.txt -
+python3 -IB check_triples.py | diff -u triple_checks.txt -
+python3 -IB check_large.py | diff -u large_checks.txt -
+python3 -IB check_high_classes.py | diff -u high_class_checks.txt -
+\end{verbatim}
+Each diff should be empty. The programs check numerical inequalities over the indicated domains. The mathematical reductions and coverage arguments require separate review.
+
+\lead{Arithmetic.}
+All terminating decimals are exact rationals. After extracting powers of two, let $1\le y\le2$ and $z=(y-1)/(y+1)$. The shared checker and the optimized triple checker use
+\[
+ 0\le\ln y-2\sum_{j=0}^{10}\frac{z^{2j+1}}{2j+1}
+                 \le\frac{2z^{23}}{23(1-z^2)} .
+\]
+The enclosure at $y=2$ also bounds the denominator for base-two logarithms. Logarithms and square roots use outward rounding on a grid of step $10^{-10}$, with integer square roots after scaling. In Section 9 the checker uses a lower bound for $\tau$ and an upper bound for $s_k$, since $-2\ln s+s-1$ decreases on $(0,1]$. The coefficient $R(k)/k$ is then rounded down to a multiple of $10^{-7}$.
+
+\lead{Research context.}
+The \gref{transfer}{stable-family reduction}, \gref{overlap}{overlap inequality} and \src{restrictions/five-eighths.md}{ordered entropy of repetitions} are from Christopher D. Long's Frankl project at \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/092d5173a0d7842083b21df90e3c4fe36521522d}{revision 092d517}. The arguments above include the inputs needed from those notes. No finite minimum-size theorem is used.
+
+\lead{What remains.}
+A possible failure of the half bound now requires a component with ratio in $[.5,.59)$ escaping both tests of Theorem 2. The number of empty traces plus the minimum vertex cover size from Section 12C must be at least three, and even the fractional test of Section 12B must fail. When all traces are nonempty there must also be a class of size one or two, or a class of size three to five sharing no high point with another class. It remains to control the entropy when low-degree points distinguish generators whose high traces are nested or equal, including empty traces.
+\end{document}

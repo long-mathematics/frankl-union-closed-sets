@@ -1,0 +1,14 @@
+(1, 2, 4) general 2461 7
+(5, 2, 4) general 10591 9
+(5, 2, 5) general 8443 9
+(7, 2, 4) general 19378 10
+(7, 6, 6) general 13618 10
+(5, 6, 4) shared 2734 8
+(5, 6, 4) many 1357 7
+(5, 6, 4) few 3874 8
+(7, 6, 4) shared 2563 8
+(7, 6, 4) many 1603 7
+(7, 6, 4) few 3604 8
+(7, 7, 4) many 1750 7
+(7, 7, 4) few 2977 8
+Total terminal cells 74953

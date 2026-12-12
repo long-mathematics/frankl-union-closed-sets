@@ -1,0 +1,2 @@
+Mask size 2, patterns 131072, eligible 82230, B-only cases 48
+Mask size 3, patterns 1048576, eligible 708175, final partial sum equalities 0

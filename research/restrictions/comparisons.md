@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Numerical check](check_comparisons.py) · [Transcript](comparison_checks.txt)
 
+The [subsequent strict half proof](comparable/README.md) strengthens both results below, including the equality case.
+
 For $a$ rows and $g$ generators, one strict comparison gives $a<(21/40)2^g$, and two or more give $a\le 2^{g-1}$. Count each pair $A\subsetneq B$ of generators once, including non-covering pairs. The [general five-eighths bound](five-eighths.md) applies to antichains as well.
 
 ## Two or more strict comparisons
@@ -147,7 +149,7 @@ Adjoining $S$ to rows omitting it gives an injection on each of the two parts ac
 2. If some point of $T\setminus S$ belongs to at least two other ordinary generators, or belongs to $A$, or belongs both to $B$ and another ordinary generator, we have $r\le1/(6e)$ and $s\le1/2+1/(8e)$. We may use $r=.31,s=.68$. For these bounds the left side of (C) has second derivative $1/(2u^3)-(1-rs/v)/((\ln2)u^2)>0$ since $rs/v\ge.31$. At $x=.66$ the value exceeds $.542$ and its derivative is between $0$ and $.003$. The tangent thus gives (C).
 3. In the remaining case the nonprivate points of $T\setminus S$ each lie in $B$ and no other generator besides $T$. Use $a=1/3$, $r\le10/21$, $s\le47/84$. We also improve $q_i$. Let $k$ count the unions generated without $S,T,B$, and let $b$ count the additional unions obtained using $B$ but neither $S$ nor $T$. Using no $B$ and independently adjoining $S,T$ to the first $k$ rows produces $4k$ distinct rows. Indeed the points in each difference are untouched by the initial choices and the shared points are also untouched. The extra $b$ rows avoid the shared points, so $l\ge4k+b$. We have $b\le2^{n-2}=L/12$, and $q_i=(k+b)/l\le1/4+1/(16e)\le19/56$. The right side of (C) is now at most $\log(19/14)<.45$. The coefficient $c=1-s+(s-r)/(4\ln2)$ exceeds $.46$, so the lower quadratic has minimum at least $.46$ on $0\le u\le1/2$.
 
-This completes the one-comparison bound. As a result the **only** case of a restriction with comparable generators not excluded at the half threshold is a single comparison and ratio strictly between $1/2$ and $21/40$.
+This proves the earlier one-comparison bound. The [subsequent argument](comparable/frankl-strict-half.pdf) excludes the remaining interval $[1/2,21/40)$ and treats equality with multiple comparisons.
 
 ## Verification
 

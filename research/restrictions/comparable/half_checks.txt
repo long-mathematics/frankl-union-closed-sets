@@ -1,0 +1,6 @@
+Entropy costs, tangents and endpoint estimates passed
+Pair intervals 1024 orientations per interval 4
+Raw and corrected pair margins in millionths 13337 1595
+Triple rectangles 2647 maximum bisection depth 16
+Mask size 4 preorders checked 354 minimum gap in millionths 21502
+Mask size 5 preorders checked 6941 minimum gap in millionths 55370

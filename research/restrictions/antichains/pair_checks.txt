@@ -1,0 +1,3 @@
+Pair caps 25/59 25/59 leaves 54 depth 5 gap in billionths 4311309
+Pair caps 25/59 143/236 leaves 249 depth 10 gap in billionths 4222
+Pair caps 25/118 42/59 leaves 34 depth 6 gap in billionths 3941931

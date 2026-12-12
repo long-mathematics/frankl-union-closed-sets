@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Exact check](check_five_eighths.py) · [Transcript](five_eighths_checks.txt)
 
+The [later drafts](README.md) improve the general constant to $59/100$ and give the strict half bound for comparable generators.
+
 **Theorem.** Suppose a finite union-closed family with nonempty union is a strict counterexample to Frankl's conjecture. Include the empty member, adjoining it if necessary. Keep all members contained in a set of points, retaining at least half the family. If the restriction has $a$ rows and $g$ nonempty union-irreducible generators, then
 
 $$

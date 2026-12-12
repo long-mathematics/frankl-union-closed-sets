@@ -1,0 +1,492 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,array,xcolor,fancyhdr}
+\usepackage[left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=16pt,headsep=12pt]{geometry}
+\definecolor{ink}{HTML}{152940}
+\definecolor{sea}{HTML}{00655F}
+\definecolor{rulecolor}{HTML}{ADBFBD}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea,citecolor=sea,pdftitle={Comparable generators in large restrictions}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}COMBINATORICS\quad / \quad RESEARCH NOTES}
+\fancyhead[R]{\sffamily\small\color{ink}Union-closed families}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}12 December 2026\qquad Working draft}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength\parindent{0pt}\setlength\parskip{5pt plus 1pt minus 1pt}
+\setlength\emergencystretch{2em}\raggedbottom
+\newcommand{\parthead}[2]{\clearpage\stepcounter{topic}\pdfbookmark[1]{#2}{sec\thetopic}{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1mm}{\sffamily\bfseries\color{ink}\fontsize{19}{22}\selectfont #2\par}\vspace{2mm}}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\enspace}
+\newcommand{\E}{\mathbb E}\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}\newcommand{\one}{\mathbf 1}
+\newcommand{\src}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/092d5173a0d7842083b21df90e3c4fe36521522d/research/#1}{#2}}
+\newcommand{\gref}[2]{\src{full-conjecture/union-products/#1.md}{#2}}
+\hypersetup{bookmarksopen=true}
+\newcounter{topic}
+\begin{document}
+\pdfbookmark[0]{The strict half bound}{theorem}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\ent}{\operatorname{Ent}}
+\newcommand{\bb}{\mathrm h}
+
+{\sffamily\bfseries\color{sea}\small FRANKL'S CONJECTURE \quad / \quad RESEARCH DRAFT\par}
+\vspace{4mm}
+{\sffamily\bfseries\color{ink}\fontsize{23}{27}\selectfont Comparable generators in large restrictions\\of union-closed families\par}
+\bigskip
+{\color{rulecolor}\hrule}
+\bigskip
+
+Let $\F$ be a finite union-closed family with nonempty union. Include the empty row, adjoining it if necessary. Say that $\F$ is a \emph{strict counterexample} if every point occurs in fewer than half its rows. A large restriction keeps exactly the rows contained in some fixed set of points and retains at least half of $\F$.
+
+\lead{Theorem.}
+Let a large restriction of a strict counterexample have $a$ rows and $g$ nonempty union-irreducible generators. If two generators are comparable under inclusion, then
+\[
+                         \boxed{\quad a<2^{g-1}.\quad}
+\]
+Here a generator is a nonempty row that is not a union of strictly smaller rows of the restriction. The theorem counts distinct unions, including the empty union. Equivalently, upon keeping one selection of generators for each distinct union, strictly more than half of all selections are discarded.
+
+\lead{The case of one comparison.}
+Suppose the only relation is $A\subsetneq B$. A selection on that chain has three relevant states. The earlier \src{restrictions/comparisons.md}{comparison argument} gave $a<(21/40)2^g$. The main difficulty at the half threshold is a point in just two ordinary generators and outside $B$. The packing can pay for the needed entropy correction from the weight of $A$ when $A$ meets another minimal generator. When $A$ is disjoint from all of them, the useful distribution samples repetitions among choices in the $B$ state. If that layer contributes too few new rows, a direct count suffices.
+
+\lead{Consequences.}
+With eight generators the former one-comparison ceiling of 134 becomes 127. In a hypothetical 179-row example, if exactly eight generators avoid a point and some two of those are comparable, that point has degree at least $179-127=52$. Indeed the generators of an avoidance restriction are exactly the generators avoiding the point, since every factorization of a retained row uses only retained rows. More generally, for $m\ge255$ every large restriction on eight generators must have pairwise incomparable generators.
+
+\lead{Scope and provenance.}
+Only the antichain case remains for the general half bound. The unrestricted conjecture and the minimum size of a counterexample are not settled here. This draft builds on the \src{restrictions/frankl-restrictions.pdf}{restriction manuscript}, \src{restrictions/five-eighths.md}{five-eighths argument} and \src{restrictions/comparisons.md}{weighted pairs} in Christopher D. Long's Frankl project at revision \texttt{092d517}. We give the argument from the beginning, with a rational checker for the numerical inequalities. Independent review of the proof is needed.
+
+\parthead{01\quad COMPONENTS}{The entropy budget}
+Use base-two logarithms except for $\ln$. Join two generators when they intersect. The union family splits as a Cartesian product on disjoint supports, so $a/2^g$ is the product of the corresponding ratios. Here and throughout, each row is a union of generators by induction on its size. In a component let $\cH$ be its union family, $l=|\cH|$, $t$ its generator count and $q_i$ its fraction of rows omitting $i$.
+
+\lead{The component we need.}
+One component admits a random nonempty family $W$ on its support, stable under adjoining any row of $\cH$, such that a conditionally uniform row $Z$ of $W$ satisfies
+\[
+       \PP(i\in Z)<q_i\quad\text{for all }i,\qquad
+       \E\log |W|\le\log l.                                      \tag{1}
+\]
+Indeed put $m=|\F|$, $\alpha=a/m$. If $a<m$, sample a uniform discarded row and reveal the exterior off a component. The possible traces form a stable family $W_0$ and are conditionally uniform. A union with a component row is still discarded, since it retains a point outside the restricting set. By the entropy chain rule the sum of the mean log sizes over components is at most $\log(m-a)\le\log a$, since each trace is conditioned on the entire exterior. Choose a component with $\E\log |W_0|\le\log l$. Take $W=W_0$ with probability $2(1-\alpha)$ and $W=\cH$ otherwise. Writing $p_i$ for frequency gives $\PP(i\in Z)=2p_i(\F)-p_i(\cH)<q_i$. If $a=m$, take $W=\cH$ in any component. A strict counterexample has $m>2$, so at least one component exists.
+
+No point belongs to all its generators. Such a point would have $q_i=1/l$, whereas stability puts the full support in $W$, so $\PP(i\in Z)\ge\E(1/|W|)\ge1/l$.
+
+\lead{Packing.}
+For a generator $S$ let $K_S$ count rows of $W$ agreeing with $Z$ off $S$. Set $h_S=\E\log K_S$. Exactly one row of each fibre contains $S$. Hence
+\[
+   2^{-h_S}\le\E(1/K_S)=\PP(S\subseteq Z)<q_i\qquad (i\in S).
+                                                                  \tag{2}
+\]
+In particular $h_S>0$. Nonnegative coefficients $\gamma_S$ satisfying the pointwise load constraints obey
+\[
+ \sum_{S\ni i}\gamma_S\le1\quad\text{for all }i
+ \quad\Longrightarrow\quad \sum_S\gamma_Sh_S\le\E\log |W|.        \tag{3}
+\]
+Indeed $h_S$ is conditional entropy on $S$ given the exterior and $W$. Read points in a common order. Each term in its expansion conditions on at least the entire past. Thus a packing of value $\log l$ with all loads strict already contradicts (1), by a common increase.
+
+\lead{Target.}
+We prove $l/2^t<1/2$ if this component has any comparison, and $l/2^t<2/3$ otherwise. In the latter case a comparison elsewhere contributes a factor at most $3/4$, since the smaller generator can be dropped whenever both are chosen. This will prove the theorem.
+
+\parthead{02\quad PAIRS}{Two intersecting generators}
+Suppose $i\in S\cap T$. Let $r,s$ bound the probabilities that $T\setminus S,S\setminus T$, respectively, are contained in $Z$. For any $0<b<1$ split the event that both generators are present in proportions $b,1-b$. The contribution allocated to $S$ is
+\[
+ \E\left[b^{\one_{\{T\setminus S\subseteq Z\}}}/K_S\right]\ge b^r2^{-h_S},
+\]
+by Jensen, because the exponent depends only on the exterior off $S$. Both events imply $i\in Z$. With $\bb$ the binary entropy function, weighted arithmetic--geometric mean gives, for $0<x<1$,
+\[
+\begin{aligned}
+ q_i &> b^r2^{-h_S}+(1-b)^s2^{-h_T},\\
+ xh_S+(1-x)h_T
+   &>-\log q_i+\bb(x)+xr\log b+(1-x)s\log(1-b).
+\end{aligned}\tag{4}
+\]
+With $b=x$ the gain after $-\log q_i$ is at least $c u^2$, where $u=\sqrt{x(1-x)}$ and
+\[
+ c=4(1-\max(r,s))+\frac{|r-s|}{\ln2}.
+\]
+This uses $-\ln x\ge1-x$ and $\bb(x)\ge4x(1-x)$. For the latter, $1-\bb((1+v)/2)$ has series $\sum_{j\ge1}v^{2j}/((\ln2)2j(2j-1))$ with nonnegative coefficients summing to one, so it is at most $v^2$.
+
+\lead{Unequal weights.}
+Assign positive weights $w_S$ to some incident generators, with sum $D$ at $i$, and suppose $-\log q_i\ge D-\delta$. For a pair order them so that $w=w_S/w_T\ge1$ and assume $w_T\ge1$. Then
+\[
+ D-\frac{D}{w_S+w_T}(\sqrt{w_Sx}+\sqrt{w_T(1-x)})^2
+ \ge(\sqrt{w(1-x)}-\sqrt{x})^2 .
+\]
+It therefore suffices to verify for every $x$ that
+\[
+ \Phi=(\sqrt{w(1-x)}-\sqrt{x})^2+cu^2\ge\delta.                \tag{5}
+\]
+Indeed take $x,1-x$ proportional to $w_S/h_S^2,w_T/h_T^2$. Equation (4) gives $w_S/h_S+w_T/h_T<(w_S+w_T)/D$ after cancellation. Summing over all pairs proves strict load for the coefficients $w_S/h_S$ whenever at least two such generators meet and (5) holds for each pair.
+
+\lead{Two estimates used later.}
+Put $y=1-x$. Substituting $y\ge u^2$ or $y\ge2u^2-1/8$ into $\Phi=1+(w-1)y-2\sqrt w\,u+cu^2$ and completing the square gives, for $c>0$,
+\[
+ \Phi\ge1-\frac{w}{w-1+c},\qquad
+ \Phi\ge1-\frac{w-1}{8}-\frac{w}{2(w-1)+c}.                 \tag{6}
+\]
+
+\parthead{03\quad THE SINGLE COMPARISON}{Three states and the ordinary generators}
+Assume first the component has just one comparison $A\subsetneq B$ and $l\ge 2^{t-1}$. Call the $n=t-2$ other generators ordinary. The generators are ordered by inclusion. An order ideal is a downward-closed subset of this poset. Put $N=2^n$, $\beta=l/N$. Every union comes from an ordinary subset together with one of the states $0,A,B$. These are the $L=3N$ order ideals, with the last state including both chain members. Thus $2\le\beta\le3$.
+
+We also treat a component with no comparison and $l\ge(2/3)2^t$ in parallel. Here all $n=t$ generators are ordinary, $L=N=2^n$, and there is a single state. In either case set $e=l/L\ge2/3$. Without a chain, omit both special generators and read every point as outside $B$ in the case splits below.
+
+\lead{Masks.}
+The mask at $i$ consists of every generator containing it. Check only maximal masks under inclusion, since all coefficients are nonnegative. A maximal mask has at least two generators by connectedness and the absence of a universal point. With $d$ ordinary incidences at $i$, counting ideals omitting $i$ gives
+\[
+ q_i\le
+ \begin{cases}
+  2^{-d}/\beta & i\in A,\\
+  2^{1-d}/\beta & i\in B\setminus A,\\
+  2^{-d}/e & i\notin B\text{ or there is no chain}.
+ \end{cases}                                                   \tag{7}
+\]
+Call the last kind ordinary masks. A point is private if in just one generator. On an ordinary generator $q_i\le3/4$, improved to $1/2$ at nonprivate points and to $3/8$ at points in two or more ordinary generators.
+
+\lead{The proposed packing.}
+Give $B$ coefficient zero. For ordinary $S$, take
+\[
+ \gamma_S=(1-cz_S)/h_S,\qquad c\in\{0,.18\},\qquad
+ z_S=1-\ent(X_S\mid X_{\rm earlier})\in[0,1],
+\]
+where $X$ is a random vector of ordinary selection bits in any fixed order and $\ent$ denotes Shannon entropy in bits. Write $K=\sum z_S=n-\ent(X)$. If $c=0$ the choice of $X$ is immaterial. In the chain case take
+\[
+           \gamma_A=(\log\beta+\sigma)/h_A,\qquad \sigma\ge cK.
+\]
+Then $\sum\gamma_Sh_S=n-cK+\log\beta+\sigma\ge\log l$. Without a chain we require $cK\le-\log e$ instead, giving the same conclusion. We will show all loads are strict. The correction coefficient $c$ in this construction is independent of the coefficient of $u^2$ used in (5).
+
+Ordinary masks of size at least three will work even with $c=0$. The choice of $X$ will only matter for the remaining ordinary pairs. For such a pair at $i$ write
+\[
+                \theta_i=4e q_i\le1,\qquad
+                p_i=\PP(X\text{ avoids both generators}).
+\]
+
+\parthead{04\quad THE ENTROPY CORRECTION}{Which repeated choices should we sample?}
+Our choices will ensure at every ordinary pair that either
+\[
+ c=0,\quad \log(4q_i)<.515,\qquad\text{or}\qquad
+ c=.18,\quad -\log\theta_i\ge\frac{2p_i}{3\ln2}.                \tag{8}
+\]
+If $e\ge.7$, use $c=0$ and $\sigma=0$ when applicable. Indeed $\log(4q_i)\le\log(10/7)<.515$. Suppose from now on that $e<.7$, so $\beta<2.1$ if there is a chain.
+
+\lead{All repeated choices.}
+Keep one ideal per row. Sample a uniform discarded ideal and project it to the $n$ ordinary bits to obtain $X$. The projection forgets at most $\log(L/N)$ bits, so $K\le-\log(1-e)\le\log(10/3)$. Exactly $lq_i$ kept ideals avoid an ordinary pair at $i$. Hence
+\[
+ p_i=\frac{1-\theta_i}{4(1-e)},\qquad
+ -\log\theta_i\ge\frac{4(1-e)p_i}{\ln2}.
+\]
+Use this law with $c=.18$ if there is no chain, or if $A$ meets an ordinary generator. The cost satisfies $.18K<.315$. This is less than $-\log e$ without a chain. With a chain set $\sigma=.315$.
+
+\lead{When $A$ is disjoint from all ordinary generators.}
+Let $k=uN$ be the number of ordinary unions. The first two states give $2k$ distinct rows. Let $fN$ be the number of additional rows from $B$, so
+\[
+                            \beta=2u+f.
+\]
+Every point of $A$ has $q_i=u/\beta$. Thus (2) permits any $\sigma\le-\log u$ with strict load on $A$. For $u\le.8$ use the preceding law with $\sigma=.315<-\log .8$. Otherwise $f<.5$.
+
+If $f<.2$, at most $N/4$ ordinary unions can miss the pair at $i$. Hence $q_i\le(1/2+f)/\beta\le.35$, giving $\log(4q_i)<.515$. Take $c=\sigma=0$.
+
+\lead{The remaining interval $.2\le f<.5$.}
+Use no $B$ in a representative whenever possible. Keep one $B$-choice per additional row and sample uniformly from the $(1-f)N$ remaining $B$-choices. Their ordinary bits satisfy $K=-\log(1-f)$. This time take $c=.18$ and $\sigma=-\log u$. Indeed
+\[
+ u\le1.05-f/2\le (1-f)^{.18}
+\]
+by concavity and the two endpoint checks. Among all three states there are $3N(1-\theta_i)/4$ discarded ideals avoiding the pair. Thus $(1-f)p_i\le3(1-\theta_i)/4$. Since $1-f\ge1/2$, this gives (8). Sampling only the last state has brought the cost within the amount available on $A$.
+
+\parthead{05\quad LOADS ON THE CHAIN}{Intersections with the lower generator}
+We now check the masks meeting $B$. This page is only needed in the single-comparison case.
+
+\lead{Outside $A$.}
+At a point of $B\setminus A$ in $d\ge1$ ordinary generators, each such generator has $h_S>d$ by (2) and (7). Its coefficient is at most $1/h_S$. The coefficient of $B$ is zero, giving strict load. If $d=0$ the load is zero.
+
+\lead{On $A$.}
+Disjointness of $A$ from all ordinary generators was handled on the preceding page, since $h_A>\log(\beta/u)$. In the remaining case $A$ meets an ordinary generator somewhere. Then $h_A>1+\log\beta$ by (7), so any mask with $A$ and no ordinary generator has strict load. For a mask with $A$ and $d\ge1$ ordinary generators put
+\[
+        w_A=\log\beta+\sigma,\qquad w_S=1\ \text{for ordinary }S,
+        \qquad D=d+w_A .
+\]
+Here $-\log q_i\ge D-\sigma$. If $\sigma=0$, every positive-weight generator has $h_S>D$ and we are done. Otherwise $\sigma=.315$ and $1\le w_A<1.39$. We can ignore the reductions $cz_S$ when checking this mask.
+
+\lead{Difference probabilities in (4).}
+For a pair involving $A$ the bounds are $1/2,3/4$ in some order. The same is true for two ordinary generators if either difference has a nonprivate point. Otherwise the two ordinary generators have equal nonprivate parts, or \emph{cores}. Both differences are nonempty and private. The remaining generators give $k$ unions and $k'$ projections off the common core. Choosing neither generator, just one, or both gives disjoint classes of sizes $k,k',k',k'$, distinguished by private points. Each private point has omission probability
+\[
+                    (k+k')/l=(1+2k/l)/3\le7/12,
+\]
+since $k\le L/4$ and $l\ge2L/3$. Thus we may always take $c=1.36$ in (5), using $1+1/(4\ln2)>1.36$. Here $c$ denotes the pair estimate, independently of the packing correction.
+
+\lead{The last scalar inequality.}
+For $1\le w\le1.39$, let $y=1-x$, $u^2=y-y^2$. Since $y\ge(5/2)u^2-9/40$ by $(y-.3)^2\ge0$, we have
+\[
+ \Phi\ge 1-.225(w-1)-2\sqrt w\,u+(1.36+2.5(w-1))u^2.
+\]
+The right side decreases for $u\le1/2$, as $2\sqrt w-1.36-2.5(w-1)$ decreases and stays positive. At $u=1/2$ it equals $1.34+.4(w-1)-\sqrt w$, decreasing to $1.496-\sqrt{1.39}>.315$. This proves (5) and hence the strict load on all of $A$.
+
+\parthead{06\quad ORDINARY PAIRS}{How to control the two differences}
+Fix a maximal mask consisting of two ordinary generators $S,T$. All points of $S\cap T$ lie in these two generators alone. Both differences are nonempty by incomparability. They cannot both be entirely private, since this would isolate the pair as a component with a common point. As in (4), use $r,s$ for upper bounds for $T\setminus S,S\setminus T$.
+
+\lead{Collision count.}
+If $S\setminus T$ is private, adjoin $S$ to the rows of $\cH$ omitting one of its private points. On those rows all private points of $S$ are absent. The map is injective separately on rows meeting $S\cap T$ and rows disjoint from it, since the former contain the entire intersection. Each collision requires a disjoint row already containing $T\setminus S$, since its partner must have used $T$. If at most a fraction $\lambda$ of the $L/4$ ideals without $S,T$ can yield such a row, at most $\lambda L/4$ images are lost. The image rows contain the private point, so the omission probability is at most
+\[
+                   s=\frac12+\frac{\lambda}{8e}.
+\]
+
+\lead{An ordinary or lower-chain witness.}
+Suppose a point of $T\setminus S$ is shared with another ordinary generator or lies in $A$, exchanging $S,T$ if needed. Its omission probability is at most $3/8$. If the other difference contains a nonprivate point, $s=1/2$ suffices. If it is private, distinguish two possibilities.
+
+If the point is outside $B$ and shared with exactly one other ordinary generator, a collision requires that generator, giving $\lambda=1/2$. Otherwise the point belongs to $A$, to at least three ordinary generators, or to $B$ and at least two ordinary generators. In all three cases (7) gives $r\le1/4$, and we can take $\lambda=1$. Thus it suffices to check, in either order,
+\[
+                   (r,s)=(12,19)/32,\quad (8,22)/32.           \tag{9}
+\]
+
+\lead{When only $B$ supplies the shared points.}
+Otherwise all nonprivate difference points are shared just with $B$, outside $A$. At least one exists. Take $r=1/2$ on that side. The other side has $s\le1/2$ if nonprivate, or $\lambda=1/3$ if private since a collision requires $B$. Thus $s=9/16$ suffices.
+
+Write $k$ for the number of unions without $S,T,B$ and $b$ for the additional unions using $B$ without $S,T$. All first $k$ rows avoid $S\cup T$. Adjoining $S,T$ independently to them gives $4k$ distinct rows, and the additional $b$ rows avoid the intersection. Hence $l\ge4k+b$, $b\le N/4$, and
+\[
+                    q_i=(k+b)/l\le1/4+3b/(4l)\le11/32.
+\]
+In (5) take both weights one and $\delta=\log(4q_i)\le\log(11/8)<.46$. The left side is at least $1-2u+4(.46)u^2\ge.46$ since $7/16+1/(64\ln2)>.46$. This handles the last case without a correction.
+
+\parthead{07\quad ORDINARY PAIRS}{Using the entropy of the repetitions}
+For an ordinary mask of size $d$ write $h_j,z_j$ for the corresponding parameters and set
+\[
+ H=\sum 1/h_j,\quad T_0=\sum 1/h_j^2,\quad x_j=h_j^{-2}/T_0,
+ \quad Q=\left(\sum\sqrt{x_j}\right)^2,\quad w_j=\sqrt{Qx_j}.
+\]
+Then $Q=H^2/T_0$ and $w_j=Q/(Hh_j)$. If the load is at least one, $H-c\sum z_j/h_j\ge1$ and thus
+\[
+                    \sum x_jh_j=Q/H\le Q-c\sum w_j z_j.       \tag{10}
+\]
+
+For a remaining pair in (9) relabel to make $x=x_1\ge1/2$ and put $u=\sqrt{x(1-x)}$, $v=xr+(1-x)s$. In (4) take $b=xr/v$ to get
+\[
+ xh_1+(1-x)h_2>-\log q_i+G,\qquad G=\bb(x)-v\bb(xr/v).
+\]
+Now $Q=1+2u$, $w_-=\min w_j=1-x+u\le1$. To contradict (10) we need only
+\[
+                 1-2u+G+c\sum w_jz_j\ge\log(4q_i).             \tag{11}
+\]
+
+\lead{The cost of avoiding both generators.}
+When $c=.18$, dropping all outside conditioning gives $z_1+z_2\ge2-\ent(X_1,X_2)$. This is relative entropy from the uniform pair. Grouping the zero string against the other three gives, by the log-sum inequality,
+\[
+ z_1+z_2\ge D_2(p_i\Vert1/4)\ge .385-4.04p_i.
+\]
+The last inequality is the tangent at $.02$ rounded down, with intercept $\log(98/75)$ and slope $\log(6/98)$. By (8), since $.18\cdot4.04<2/(3\ln2)$,
+\[
+              c\sum w_jz_j-\log\theta_i\ge .069w_-.
+\]
+We have $\log(4q_i)=\log\theta_i-\log e$ and $-\log e\le\log(3/2)<.585$. In the uncorrected case (8) gives the smaller target $.515$.
+
+\lead{Numerical lemma.}
+For both pairs in (9), in both orders, the rational checker proves
+\[
+               1-2u+G>.515,\qquad 1-2u+G+.069w_->.585.
+\]
+Indeed put $t'=\sqrt{(1-x)/x}$. On each of 1,024 equal closed intervals in $[0,1]$, $x=1/(1+t'^2)$ decreases while $u=t'/(1+t'^2)$, $w_-=(t'+t'^2)/(1+t'^2)$ and $\bb(x)$ increase. Use endpoint bounds, taking separate upper endpoints for $R=xr$ and $S'=(1-x)s$ in the subtracted term $(R+S')\bb(R/(R+S'))$, increasing in each argument. The margins are at least $.013337$ and $.001595$ respectively. This proves (11).
+
+\parthead{08\quad LARGER ORDINARY MASKS}{The order of the shared points}
+Let $S_1,\ldots,S_d$ be a maximal ordinary mask, $d\ge3$. Use the weights in (10). For each $Z$ put
+\[
+ R_j=S_j\setminus Z,\qquad D_j=\sum_{k:R_k\subseteq R_j}x_k,
+ \qquad G=-\sum_j x_j\E\log D_j .
+\]
+The event $R_k\subseteq R_j$ is equivalent to $S_k\setminus S_j\subseteq Z$. Thus $D_j$ depends only on the exterior off $S_j$. When $S_j\subseteq Z$, $D_j$ is the total weight of contained generators in the mask. Splitting each covered row proportionally and applying Jensen gives
+\[
+ q_i>\sum_j x_j\E[1/(K_{S_j}D_j)]\ge2^{-\sum x_jh_j+G}.
+\]
+By (7) and (10), strict load will follow from $d-Q+G\ge\log(3/2)$. We have $G\ge-\log P$ with
+\[
+ P=\sum_jx_j\E D_j=\sum_j x_j^2+\sum_{j<k}x_jx_k r_{jk},\qquad
+ r_{jk}=\PP(S_j\setminus S_k\subseteq Z)+\PP(S_k\setminus S_j\subseteq Z).
+\]
+
+\lead{Cores.}
+Let $C_S$ be all nonprivate points of $S$, counting incidences with the chain. In this mask put $m_S=\#\{T:C_T\supseteq C_S\}$ and $k_S=\#\{T:C_T=C_S\}$. Not all cores coincide. Otherwise maximality prevents any outside generator from meeting this core, isolating a component with a universal point.
+
+For distinct $S,T$ we bound $\PP(S\setminus T\subseteq Z)$. If $C_S\nsubseteq C_T$, take a point of the core difference. It lies in at least $m_S$ ordinary generators, giving the bound $\min(1/2,(3/2)2^{-m_S})$. If $C_S\subseteq C_T$, the difference is private and nonempty. In this case use
+\[
+     \min\left(\frac12+\frac3{4\cdot2^{m_S}},
+               \ \frac12+\frac1{4(2^{k_S}-1)}\right).          \tag{12}
+\]
+Indeed adjoining $S$ to rows missing its private point is injective on those containing any other generator above $S$ in core order. These rows already contain $C_S$. There are at most $L/2^{m_S}$ remaining rows. Divide this possible loss by $2l$ and add $1/2$.
+
+For the second estimate, the generators outside the class of $k=k_S$ equal cores give $a_0\le L/2^k$ unions and $a_1$ projections off that core. Each nonempty choice from the class gives $a_1$ rows, distinguished from rows for other choices by private points. Indeed for $k\ge2$ incomparability forces all class members to have private points. Thus $l=a_0+(2^k-1)a_1$, and a private point is omitted $a_0+(2^{k-1}-1)a_1$ times. Use $a_0/l\le(3/2)2^{-k}$ to get (12). For incomparable, equal and strictly nested cores this gives $r_{jk}\le1$, $7/6$ and $11/16+1/2=19/16$, respectively.
+
+\parthead{09\quad FOUR OR MORE GENERATORS}{A variance estimate and a finite check}
+Put $V=\sum_j(x_j-1/d)^2$. We first verify
+\[
+                           d-Q\ge(d-1)V.                       \tag{13}
+\]
+Maximize $Q+(d-1)V$ on the probability simplex. The maximum cannot occur at a zero coordinate, since transferring a small positive mass to it gains a term of square-root order in $Q$. At an interior maximum,
+\[
+                 2(d-1)x_j+\sqrt Q/\sqrt{x_j}
+\]
+is constant. This function of $x_j$ is strictly convex, hence there are at most two different coordinates. The uniform case is immediate. If the square roots take values $a,b$ with multiplicities $k,d-k$, then
+\[
+ d-Q=k(d-k)(a-b)^2,\qquad V=\frac{k(d-k)}d(a^2-b^2)^2.
+\]
+By Cauchy, $(a+b)^2\le 1/k+1/(d-k)\le d/(d-1)$, proving (13).
+
+\lead{Six or more.}
+For $d\ge6$ the general pair bound gives
+\[
+ P\le19/32+(13/32)(1/d+V)
+   \le(2/3)\big(1+(d-Q)\ln2\big)\le (2/3)2^{d-Q}.
+\]
+This suffices since $G\ge-\log P$.
+
+\lead{Four and five.}
+The core inclusions form a preorder, allowing ties. Form the symmetric matrix $M$ with diagonal one and off-diagonal entries half the pair bounds of Section 8, adding the two directional estimates before halving. Then $P\le x^\top Mx$. Write
+\[
+ a_j=\frac1d\sum_k M_{jk},\quad a=\frac1d\sum_j a_j,\qquad
+ b^2=4\sum_j(a_j-a)^2,\quad h=\max_j\sum_k|M_{jk}-1/2|.
+\]
+Expansion about uniform gives $P\le a+b\sqrt V+hV$. The linear term uses Cauchy. In the quadratic term one may subtract the constant matrix with entries $1/2$, since the deviations have zero sum, and then use the absolute row sum bound.
+
+For every nonconstant preorder the checker verifies
+\[
+       C=(2/3)(.6931)(d-1)-h>0,\qquad 4C(2/3-a)>b^2 .
+\]
+Completing the square gives $P\le(2/3)(1+(d-Q)\ln2)$ by (13). The enumeration adds one label at a time, choosing its old predecessors and successors. They must be downward and upward closed respectively, and each predecessor must precede every successor. These conditions are sufficient as well, allowing overlap. This gives 354 and 6,941 cases after excluding the single all-tied preorder at each size. The minimum lower bounds for $2/3-a-b^2/(4C)$ exceed $.0215$ and $.0553$.
+
+\parthead{10\quad THREE GENERATORS}{Sharper bounds for three pairs}
+For $d=3$ the three pair sums $r_{jk}$ in decreasing order have partial sums at most
+\[
+                         19/16,\qquad 35/16,\qquad 50/16.       \tag{14}
+\]
+Write $S<T$ on this page for $C_S\subsetneq C_T$, and use $\sim$ for equal cores. Every point common to all three generators occurs in no outside generator by maximality. In particular, when $S$ is a least core, rows missing a private point of $S$ either contain all of $C_S$ or miss it entirely.
+
+\lead{At most one comparable pair of cores.}
+Three incomparable cores give bounds $1,1,1$. For $S<T$ and $U$ incomparable with both, a point of $C_S\setminus C_U$ belongs to $S,T$ and hence has omission probability at most $3/8$. This gives $19/16,7/8,7/8$. The same bounds apply for $S\sim T$ incomparable with $U$.
+
+\lead{Two incomparable cores below a third.}
+If $S,T$ are incomparable below $U$, both core differences are shared with $U$, giving $r_{ST}\le3/4$. Each other pair has bound $11/16+3/8=17/16$, since $U\setminus S$ contains a point shared with $T$ and conversely.
+
+\lead{Chains and tied maxima.}
+For $S<T<U$, both pairs involving $S$ have bound $19/32+3/8=31/32$ by (12) and a point of $C_T\setminus C_S$. The third has bound $19/16$. If $S<T\sim U$, adjoining $S$ on rows missing its private point is injective. On these rows the presence of $C_S$ is equivalent to having used $T$ or $U$, detectable even after adjoining $S$ by private points of $T,U$. Both pairs with $S$ therefore have bound $1/2+3/8=7/8$, the third at most $7/6$.
+
+\lead{Two incomparable cores above $S$.}
+If either core difference above $S$ has a point in $A$ or shared with another ordinary generator, use $35/32,31/32,1$ by (12). Otherwise each has a point shared only with $B$. Adjoining $S$ is injective separately on the two alternatives for $C_S$. In any collision the row missing $C_S$ already contains $T\setminus S$ or $U\setminus S$ using none of $S,T,U$. It must select $B$, so at most $L/24$ images are lost. The private omission bound is $1/2+1/32$, giving $33/32,33/32,1$.
+
+\lead{Tied minima $S\sim T<U$.}
+In a collision on adjoining $S$, the row containing $C_S$ must use $U$, since use of $T$ is detected by its private points. The other row contains $U\setminus S$ using none of $S,T,U$. The symmetric statement holds for $T$. If $C_U\setminus C_S$ contains a point outside $B$ in just two ordinary generators, at most $L/16$ such losses are possible. Thus private bounds are $1/2+3/64$, yielding $35/32,59/64,59/64$. If a difference point is in $A$, in at least three ordinary generators, or in $B$ and at least two ordinary generators, use $7/6,5/6,5/6$ by (7) and (12). Otherwise a collision requires $B$, giving $L/24$ possible losses and bounds $17/16,33/32,33/32$. Each listed triple satisfies (14) after sorting.
+
+\parthead{11\quad THREE GENERATORS}{Keeping the remainder in Jensen's inequality}
+For the three weights write $X\ge Z'\ge Y$ in decreasing order, reusing $X$ locally. The corresponding products have order $XZ'\ge XY\ge Z'Y$. Since all products are nonnegative, rearrangement and summation by parts in (14) yield
+\[
+                 P\le P_0=1-(13XZ'+16XY+17Z'Y)/16.
+\]
+In fact the vector of successive increments in (14) is $(19,16,15)/16$. Subtract its dot product with the ordered products from twice their sum to obtain $1-P_0$.
+
+\lead{A second inclusion order.}
+For every sampled row, among the three missing sets $R_j=S_j\setminus Z$ there is either a singleton minimal equivalence class under inclusion or some set containing all three. Indeed if a minimal class has size two, the remaining set either lies above that class or is itself minimal. Therefore some $D_j$ equals either $x_j$ or one.
+
+Set $\alpha=.64$ and $g(v)=\log(\alpha/v)+(v/\alpha-1)/\ln2\ge0$. Expanding $-\log D_j$ into its tangent at $\alpha$ and the remainder $g(D_j)$ gives
+\[
+ G\ge-\log\alpha+\frac{1-P_0/\alpha}{\ln2}
+           +\min\left(Yg(1),\min_j x_jg(x_j)\right).            \tag{15}
+\]
+This lower bound retains at least one remainder on every row. Using only $-\log P_0$ would lose information near equal weights.
+
+\lead{Closed rectangle check.}
+The checker verifies $3-Q+G>.585$ with the right side of (15) in place of $G$. Begin with $X\in[1/3,1]$, $Y\in[0,1/3]$ and bisect alternating coordinates. On $X\in[a,b]$, $Y\in[c,d']$, enclose $Z'$ by
+\[
+           [1-b-d',1-a-c]\cap[c,b].
+\]
+An empty intersection needs no check. Use lower endpoints for the products in $P_0$ and the identity
+\[
+                 3-Q=\sum_{j<k}(\sqrt{x_j}-\sqrt{x_k})^2 .
+\]
+Bound each sorted difference below by the positive part of the difference of the nearer square-root endpoints. For each term $x_jg(x_j)$ use the lower endpoint for $x_j$ and the point nearest $\alpha$ for $g$, or zero if the interval includes zero. All 2,647 terminal rectangles pass by depth 16.
+
+\lead{Conclusion for zero or one comparison.}
+This proves the required strict load on all ordinary masks of size at least three. Sections 5--7 handled every other maximal mask. The packing in Section 3 contradicts (1)--(3), proving $l<2^{t-1}$ with one comparison and $l<(2/3)2^t$ without one.
+
+\parthead{12\quad MULTIPLE COMPARISONS}{The comparability graph at equality}
+Suppose the component has at least two comparisons and $l\ge2^{t-1}$. Its comparability graph joins any two comparable generators. The number $L$ of order ideals is the number of independent subsets, since an ideal is determined by its maximal elements. We have $L\ge l$ by the union map. Call minimal generators atoms.
+
+\lead{Equality with the number of ideals.}
+We record why $L=l$ is impossible. A uniform row then corresponds bijectively to a uniform order ideal. For each atom $S$, in any fixed ordering of the atoms, let $w_S$ be minus the log probability that $S$ is omitted conditioned on all earlier atoms being omitted. The sum is $\log L$ since only the empty ideal omits them all.
+
+Omissions in a uniform ideal are positively correlated. To see this, take ideals $I,J$ omitting $S,T$ respectively. In their symmetric difference join comparable elements, and swap the component of $S$ if present. Each component lies on one side, since opposite sides are incomparable. If $S$ is absent from both ideals, leave the pair unchanged. The outputs remain ideals because comparable elements in the difference move together. The second ideal now omits both elements, as $T$ could not have been in the moved component. Swapping back recovers the input. The injection proves the assertion, also under conditioning on omissions since that simply deletes their upward closures.
+
+Consequently for atoms containing a point $i$ the sum of $w_S$ is at most $-\log q_i$. Indeed conditioning on just the earlier incident atoms can only increase their weights. The sum with this reduced conditioning then telescopes to the cost of omitting all incident atoms, at most the cost of omitting every incident generator. By (2), coefficients $w_S/h_S$ on atoms give strict loads and value $\log l$, a contradiction.
+
+\lead{Remaining graphs.}
+Thus $L>2^{t-1}$. A triangle, a path on four vertices, a two-edge star disjoint from one edge, or three disjoint edges have independent fractions $1/2,1/2,15/32,27/64$ respectively. Even as non-induced subgraphs they are forbidden. A connected graph without a triangle or four-vertex path is a star or a singleton. After removing isolates we therefore have one star with $k\ge2$ leaves or two disjoint edges. Transitivity orients a star uniformly.
+
+Put $\delta=\log(L/l)$. For each case we assign atom weights totaling $\log L$ and write $D$ for their sum at the point under consideration. Under a uniform ideal the star or edges and the isolated vertices make independent choices. We will have
+\[
+                     q_i\le 2^{-D+\delta}
+\]
+by counting ideals, since each of the $lq_i$ rows omitting $i$ has a distinct representative omitting the incident atoms. An isolated vertex here means a generator comparable with no other generator. It still intersects another generator by connectedness of the intersection graph.
+
+\parthead{13\quad MULTIPLE COMPARISONS}{One star with at least two leaves}
+Here $L=(1+2^k)2^{t-k-1}$. Set $\eta=\log(1+2^{-k})$, so
+\[
+                     \delta\le\eta\le\log(5/4)<.322.
+\]
+Give all isolates weight one. If the center is least, give it weight $w_*=\log(1+2^k)=k+\eta$. If it is greatest, give one distinguished leaf weight $w_*=1+\eta$ and the other leaves weight one. In the first case the center is distinguished. Assign zero to nonatoms. These weights sum to $\log L$.
+
+In a uniform ideal a least center is omitted with probability $1/(1+2^k)$. For a greatest center the probability of omitting $j\ge1$ specified leaves is $2^{k-j}/(1+2^k)$. Multiplying by the isolate contributions gives the stated upper bound on $q_i$ and in particular $q_i\le.625$ on all atoms.
+
+\lead{Pairs at a point.}
+The two differences of distinct atoms are nonempty, so take $c=1.5$ in (5). With two unit weights, $\Phi=1-2u+1.5u^2\ge.375$. If the center is greatest and the pair involves the distinguished atom, then $1\le w\le1.322$. The second bound in (6) is concave in this interval for $c=1.5$ and exceeds $.322$ at both endpoints.
+
+For a least center and a pair involving it, the omission bound on that center improves to $2^{-k}\le1/4$. Thus use $.625,.25$ in either order, allowing $c=2$ since $\ln2<3/4$. For $k=2$ the second bound in (6) becomes $1/2-(w-1)/8>.334$. For $k\ge3$ the first gives $\Phi\ge1/(w+1)>\eta$, since $w+1<k+2$, $\eta\le2^{-k}/\ln2$ and $k+2<2^k\ln2$ by induction from $k=3$.
+
+\lead{Atoms meeting no other atom.}
+Every unit-weight atom has $h_S>1$. When it meets another atom this follows from $h_S>D-\delta$. For a unit-weight leaf, $q_i\le1/2$ throughout the leaf. An isolate meeting no other atom must meet a nonminimal generator. For a least center, omitting both this isolate and an upper leaf gives $q_i\le (1+2^{k-1})/2^{k+1}\le1/2$ there. For a greatest center, omitting both the isolate and center gives $q_i\le1/2$.
+
+Now use $\gamma_S=w_S/h_S$ on atoms unless the distinguished atom meets no other atom. All coefficients on nonminimal generators are zero. Without that exception the loads are strict by the pair and singleton bounds, and the value is $\log L$. In the exceptional case use coefficient one on that atom. Its entropy exceeds $w_*-\delta$ by (2), so the resulting feasible packing has value strictly above $\log L-\delta=\log l$. Either conclusion contradicts (1)--(3).
+
+\parthead{14\quad MULTIPLE COMPARISONS}{Two disjoint edges}
+Write $A\subsetneq B$, $C\subsetneq D'$ for the two comparisons and $n=t-4$ for the number of isolates. Here $L=9\cdot2^n$ and $\delta\le\log(9/8)<.17$. Give $A,C$ weight $\log3$ each and each isolate weight one. The chance that a uniform ideal omits the incident atoms is $2^{-D}$. Thus $q_i\le2^{-D+\delta}$ and on points of atoms $q_i\le9/16$.
+
+In any incident pair of atoms use $c=7/4$ in (5). The first bound of (6) gives $\Phi\ge(3/4)/(w+3/4)>.31$. A unit-weight atom meeting no other atom meets $B$ or $D'$ by connectedness, giving $q_i\le(1/2)(2/3)(9/8)=3/8$ there and $h_S>\log(8/3)$.
+
+As before use $w_S/h_S$ on atoms, changing to coefficient one for each of $A,C$ that meets no other atom. Unless both require this exception the value is already strictly greater than $\log l$ since $L>l$. Assume both do. In particular $A,C$ are disjoint and no isolate meets either. In this case the sum of the two losses from the original weights is strictly less than $2\delta$ by (2).
+
+\lead{At least one isolate.}
+For a point in $d\ge2$ isolates, each pair there satisfies, by (4),
+\[
+        xh_S+(1-x)h_T>d-\delta+(7/4)u^2\ge(d+.26)(1/2+u).
+\]
+The difference in the second inequality decreases on $0\le u\le1/2$ and ends at $.4375-.26-\delta>0$. Taking $x,1-x$ proportional to $h_S^{-2},h_T^{-2}$ and summing over pairs gives $\sum 1/h_S<d/(d+.26)$. Every isolate meeting another atom has $h_S>2-\delta$. Otherwise the singleton estimate gives $h_S>\log(8/3)$. Thus every isolate has $h_S>1+.26/n$. Thus we may multiply all isolate coefficients by $1+.26/n$ because $d\le n$. This gains $.26>\delta$ against a loss strictly less than $2\delta$ on the exceptional atoms, giving value greater than $\log l$.
+
+\lead{The four-generator endpoint.}
+For $n=0$ we have $8\le l<L=9$, so $l=8$. Both $h_A,h_C$ exceed $\log(8/3)$. If $A$ meets $D'$ or $C$ meets $B$, omitting the two incident generators leaves at most two ideals, raising one entropy above two. Unit coefficients on $A,C$ then suffice.
+
+Otherwise connectedness forces $B\cap D'\ne\varnothing$. There $q_i\le4/8$. The two differences contain $A,C$ respectively, so (4) with $b=x=1/2$ gives $(h_B+h_{D'})/2>1+5/8$. Every point belongs to at most two generators by the three disjointness conditions. Coefficients $1/2$ on all four therefore yield value greater than $\log(8/3)+13/8>3=\log l$.
+
+All cases contradict (1)--(3). The product argument of Section 1 now proves the theorem. \hfill$\square$
+
+\parthead{15\quad VERIFICATION}{Replaying the numerical proof}
+The accompanying \texttt{check\_half.py} uses only the Python standard library. Use Python 3.10 or later, with assertions enabled. Run from the source directory.
+\begin{verbatim}
+python3 -IB check_half.py | diff -u half_checks.txt -
+\end{verbatim}
+An empty diff indicates agreement with the supplied transcript. The computations check inequalities for entire parameter ranges. They do not enumerate putative union-closed counterexamples.
+
+\lead{Rational enclosures.}
+All finite decimal constants in the proof mean exact rationals. To enclose $\log x$, first extract a power of two to reduce the argument to $1\le y\le2$. For $z=(y-1)/(y+1)$ use
+\[
+   0\le\ln y-2\sum_{j=0}^{10}\frac{z^{2j+1}}{2j+1}
+      \le\frac{2z^{23}}{23(1-z^2)}.
+\]
+The same enclosure at $y=2$ bounds the denominator, in particular $.6931<\ln2<.6932$. Logarithms are rounded outwards to a grid of step $10^{-10}$. Square roots are bounded on the same grid by taking an integer square root after scaling. Signs are accounted for when dividing the linear term in (15) by $\ln2$. The convention is $0\log0=0$.
+
+\lead{Coverage.}
+The pair and triple tests cover continua by enclosing closed intervals and rectangles. The last two checks use all labelled preorders, including ties except the all-tied case ruled out by connectedness.
+\[
+ \begin{array}{l r l}
+ \text{Test}&\text{Count}&\text{Quantity checked}\\ \hline
+ \text{Pairs}&1{,}024\times4&\text{Both inequalities in Section 7}\\
+ \text{Triples}&2{,}647&\text{Terminal rectangles in Section 11}\\
+ \text{Four generators}&354&\text{Quadratic tests in Section 9}\\
+ \text{Five generators}&6{,}941&\text{Quadratic tests in Section 9}
+ \end{array}
+\]
+The checker also verifies the entropy costs, tangents and scalar endpoint estimates. The entropy reduction, the case splits and the packing deductions require mathematical review.
+
+\lead{Independent small cases.}
+The optional \texttt{check\_small.cpp} constructs unions directly for five labelled generators with one comparison and a specified maximal ordinary pair or triple. It checks the bounds of Sections 6 and 10 on 82,230 and 708,175 eligible incidence patterns, respectively. No such test is needed as a hypothesis of the proof.
+
+\lead{Earlier work in the project.}
+The \gref{transfer}{component reduction}, \gref{overlap}{overlap calculation} and \gref{ideals}{order-ideal argument} underpin Sections 1, 2 and 12. The \src{restrictions/five-eighths.md}{entropy of repeated selections} supplies the reciprocal weights, the two inclusion orders and the variance inequality. The \src{restrictions/comparisons.md}{earlier comparison proof} supplies the star and two-edge arguments away from equality. Here the choice of sampled layer, the estimates for ordinary masks and the treatment of equality allow a strict half bound for every comparable case.
+\end{document}

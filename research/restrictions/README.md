@@ -1,24 +1,33 @@
 # Restrictions and union fibres in Frankl's conjecture
 
-Research draft for independent review, 12 December 2026. The linked project inputs refer to [Christopher D. Long's repository at 82b2e79](https://github.com/long-mathematics/frankl-union-closed-sets/tree/82b2e79995a9d424a83012a6d2f83d138ba99032).
-
-[Five-eighths theorem](five-eighths.md) · [Comparable generators](comparisons.md) · [Two-thirds manuscript](frankl-restrictions.pdf) · [LaTeX source](frankl-restrictions.tex) · [Earlier overlap bound](../full-conjecture/union-products/overlap.md) · [Replay](#replay)
+Research drafts for independent review, 12 December 2026. [Project results](../../RESULTS.md) · [Replay](#replay)
 
 ## Main statements
 
-Include the empty set. A large restriction keeps all rows contained in a fixed set of points and retains at least half of a strict counterexample. Write $a$ for the number of retained rows and $g$ for their number of nonempty union-irreducible generators. Count strict comparisons among those generators, including all transitive pairs.
+Include the empty set, adjoining it before counting. In a strict counterexample every point occurs in fewer than half of the $m$ rows. Fix a set of points and retain exactly the rows contained in it. A restriction is **large** if its size $a$ satisfies $a\ge m/2$. Let $g$ count its nonempty union-irreducible generators. Of the $2^g$ selections, keep one per distinct union. The other $2^g-a$ selections repeat unions.
 
-| Comparisons | Distinct unions | Maximum $a$ when $g=8$ | Proof |
+| Hypothesis on a large restriction | Distinct unions | Maximum $a$ at $g=8$ | Proof |
 | --- | --- | ---: | --- |
-| No assumption | $a<(5/8)2^g$ | 159 | [Ordered entropy of repeated selections](five-eighths.md) |
-| Exactly one | $a<(21/40)2^g$ | 134 | [One strict comparison](comparisons.md#exactly-one-strict-comparison) |
-| Two or more | $a\le 2^{g-1}$ | 128 | [Weighted pairs](comparisons.md#two-or-more-strict-comparisons) |
+| None | $a<(59/100)2^g$ | 151 | Combine the antichain and comparable cases |
+| At least one comparable pair | $a<2^{g-1}$ | 127 | [Manuscript](comparable/frankl-strict-half.pdf) · [Source and checks](comparable/README.md) |
+| Antichain | $a<(59/100)2^g$ | 151 | [Manuscript](antichains/frankl-antichains.pdf) · [Source and checks](antichains/README.md) |
+| Antichain satisfying either trace test below | $a<2^{g-1}$ | 127 | [Sections 12–15](antichains/frankl-antichains.tex) |
 
-The half bound remains open for antichains and for a single comparison. The general bound keeps one representative per union and orders the remaining selection bits by the conditional entropy of the corresponding generator fibres. The proof also uses the inclusion order of the parts still missing from a sampled row.
+The general strict half bound remains open for antichains. More than 41% of selections repeat unions in every large restriction. The antichain proof uses entropy on private points to strengthen the packing when the nonprivate parts of generators are nested.
 
-* With [Knill's theorem](https://arxiv.org/abs/math/9409215), the full family on $t$ generators has $m<(5/32)2^t$ rows. Using the [179-set draft](../finite179/README.md), it needs at least eleven generators and every large restriction needs at least eight. For $m\ge319$, every large restriction needs at least nine.
-* At $m=179$, if exactly eight generators avoid a specified point, its degree must be at least **20**, **45** or **51**, respectively, in the three rows of the table. Subtract the maximum omission count from 179. These are constraints on a putative counterexample.
-* At least two order ideals of the generator poset are missing from the representation by rows. Equation (9) of the manuscript gives a quantitative version.
+## High traces
+
+A point is high if it belongs to at least three generators of the restriction. A generator's high trace consists of its high points. Join generators when they intersect. Each connected component can use either test independently.
+
+1. **Exceptional generators.** Set aside at most two generators, keeping the original traces fixed. All remaining traces must be nonempty and pairwise incomparable. Equivalently, the number of empty traces plus the minimum vertex cover size of the comparability graph on nonempty traces is at most two. Equal traces count as comparable. Section 12B also gives a fractional criterion.
+2. **Repeated traces.** All traces are nonempty. Group generators with equal traces. Each class has at least three generators, and each class of size three to five shares a high point with another class.
+
+## Consequences
+
+* Omitting a point belonging to $d$ of the full family's $t$ generators leaves exactly the $t-d$ avoiding generators, since a retained row uses only retained generators in any factorization. Thus $m/2<a<(59/100)2^{t-d}$. By [Knill's degree-two theorem](https://arxiv.org/abs/math/9409215), some $d\ge3$, giving $m<(59/400)2^t$.
+* With the [179-set draft](../finite179/README.md), a counterexample needs at least eleven generators and each large restriction needs at least eight. For $m\ge303$ every large restriction needs at least nine. For $m\ge255$ an eight-generator large restriction must be an antichain.
+* At $m=179$, a point avoided by exactly eight generators has degree at least **28**, or **52** in either strict half case. Subtract 151 or 127 from 179. The lower bounds on the size of a counterexample are unchanged.
+* At least two order ideals of the generator poset are missing from the representation by rows. Equation (9) of the [two-thirds manuscript](frankl-restrictions.pdf) gives a quantitative version.
 * At nonempty height at most seven, a counterexample containing a triple has at most **11,017 rows and 162 distinct nonzero columns**. The [proof](height_triple.md) gives the precise upstream hypotheses. Neither the remaining range nor the case without a triple is excluded.
 
 ## Can the fraction tend to zero?
@@ -27,6 +36,8 @@ The [connected-omission construction](vanishing-fraction.md) shows that even a u
 
 ## Earlier manuscript and finite arguments
 
+The [two-thirds manuscript](frankl-restrictions.pdf) and its [LaTeX source](frankl-restrictions.tex) precede the [five-eighths argument](five-eighths.md) and [earlier comparisons](comparisons.md). The table above gives the strongest bounds in these notes.
+
 * Pages 1–9 give the proposed strict two-thirds bound for the fraction of distinct unions in every restriction retaining at least half of a strict counterexample. Pages 8–9 show how the entropy of repeated selections adjusts the generator weights. The [first Python check](check_constants.py) certifies the numerical comparisons by rational arithmetic, using the positive logarithm series with a geometric remainder bound.
 * Pages 10–11 address missing order ideals and the earlier principal-ideal ratio test.
 * Page 12 and [finite179.md](finite179.md) prove additional constraints on a normalized 179-member minimum. The latter specifies the local pair and triple score hypotheses and the table enumeration. These are conditional restrictions on branches of the finite proof. The general 179 threshold and the 199 threshold through 15 columns have not been raised.
@@ -34,7 +45,9 @@ The [connected-omission construction](vanishing-fraction.md) shows that even a u
 
 ## Replay
 
-Use Python 3.10 or later with assertions enabled. Only the standard library is needed. Run from this directory. All six comparisons should have empty output.
+Follow the [comparable-generator replay](comparable/README.md#exact-numerical-checks) and [antichain replay](antichains/README.md#replay) in their respective subdirectories. Both require only the Python 3.10+ standard library with assertions enabled. An optional independent enumeration for the first draft uses C++17.
+
+For the earlier proofs and finite arguments run the following from this directory. All six comparisons should have empty output.
 
 ```sh
 python3 -IB check_constants.py | diff -u constants.txt -

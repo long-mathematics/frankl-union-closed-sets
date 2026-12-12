@@ -1,0 +1,4 @@
+Triple subfamilies checked 48
+Vertices 4 graphs 64 lower bound 5/4
+Vertices 5 graphs 1024 lower bound 33/20
+Vertices 6 graphs 32768 lower bound 39/20

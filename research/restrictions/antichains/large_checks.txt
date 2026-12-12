@@ -1,0 +1,6 @@
+Incomparable high trace bounds passed
+Relative entropy tangents and costs passed
+Sizes 6 through 29, minimum scaled margin in millionths 660
+All sizes from 30 passed
+Size 4 preorders 354 quadratics 358 margin in millionths of a nat 421
+Size 5 preorders 6941 quadratics 6941 margin in millionths of a nat 22859
