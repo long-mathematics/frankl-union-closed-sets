@@ -1,0 +1,7 @@
+Analytic constants, coding errors, two initial bits and rank exceptions passed
+Trim through rank 2 simplex pieces 515 quadratic charge < 51/200
+Trim through rank 3 simplex pieces 26 quadratic charge < 7/200
+Starting mass 1 depth 4 integral 44101/819200
+Starting mass 241/500 depth 2 integral 78293826891/512000000000
+Starting mass 517/1000 depth 4 integral 7313294329/819200000000
+Short lines > 0.05, long line > 0.16

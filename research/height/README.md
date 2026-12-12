@@ -1,6 +1,6 @@
 # Pair closures and Frankl at bounded height
 
-Research drafts, 11 December 2026. The mathematical arguments and software were prepared with AI assistance and are available for independent review. The unrestricted conjecture, including the unrestricted seven-level case, remains open in this work.
+Research drafts, 11–12 December 2026. The mathematical arguments and software were prepared with AI assistance and are available for independent review. The unrestricted conjecture, including the unrestricted seven-level case, remains open in this work.
 
 Height counts the nonempty members of a longest strict inclusion chain, including both endpoints. The strict-majority formulation assumes the empty member is absent; removing it before applying a theorem gives the ordinary at-least-half conclusion by integrality.
 
@@ -10,7 +10,7 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 
 - For a counterexample minimized at height at most seven, the [five-edge restriction](../full-conjecture/projection/five-edges.md) forces rank four for some pair closure whenever a coordinate deletion merges exactly five pairs. That projection has exactly two points at half frequency. The [completion test](../full-conjecture/projection/completion.md#5-if-minimality-is-restricted-to-height-seven) then forces a chain of eight nonempty members after completing any maximal defective base. With all pair ranks at most three, every deletion in such a minimum merges at least six pairs.
 - [Five-point lines](five-lines.md) extends the seven-level result when all complementary pair closures have rank two and at most five points. The [local version](local-lines.md) allows longer lines outside four specified configurations. [Five-point arithmetic check](check_five.py) · [Local arithmetic check](check_local_lines.py)
-- The [fixed-height cutoff](../full-conjecture/entropy-cubes/cutoff.md) gives an upper bound on counterexample size at every height and a limiting frequency strictly above half at bounded height. The [sharper cutoff](../full-conjecture/entropy-cubes/collision.md) at height seven is fewer than $2^{80}$ nonempty members. The [chain and projection bounds](../full-conjecture/entropy-cubes/supersets.md) also apply at growing heights.
+- The [fixed-height cutoff](../full-conjecture/entropy-cubes/cutoff.md) gives an upper bound on counterexample size at every height and a limiting frequency strictly above half at bounded height. At height seven, [counting low-rank generators](../full-conjecture/entropy-cubes/trimming.md) reduces the upper bound to fewer than $2^{32}$ nonempty members. [Exact checks](../full-conjecture/entropy-cubes/trimming_checks.txt) The [chain and projection bounds](../full-conjecture/entropy-cubes/supersets.md) also apply at growing heights.
 
 - [Triple support and height](../feedback/triple-support.md#disjoint-members-need-four-nonempty-levels) shows that in any seven-level counterexample the nonempty members disjoint from a given triple have height exactly four and cover its entire exterior. All eight subsets of the triple must be closed in the complementary family. [Local arithmetic](../feedback/check_support.py)
 

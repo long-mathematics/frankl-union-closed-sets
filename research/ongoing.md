@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Fewer than $2^{32}$ nonempty members at height seven
+
+A [weighted count of short generating lists](full-conjecture/entropy-cubes/trimming.md) brings the previous $2^{80}$ cutoff down to $2^{32}$, including families without a triple. Removing low ranks from the input improves the frequency inequality while keeping all original rows available as outputs. A long line in the complementary family forces almost half the inputs to share that line, which saves two steps in the partition for those rows.
+
+The [rational checks](full-conjecture/entropy-cubes/trimming_checks.txt) cover 541 pieces of the two probability simplices and three tables of stopping thresholds. Height seven remains open. The argument needs independent review.
+
 ## 12 December 2026 — Height seven with a three-element member
 
 A [count using lines and local column classes](feedback/triple-lines.md) bounds a strict counterexample containing a triple at height seven by **20,737 members and 303 distinct nonzero columns**. Some exterior point would be omitted by at most 289 nonempty members disjoint from the triple. The [previous rank argument](feedback/triple-rank.md) gave limits of 129,457 members, 1,882 columns and 1,799 omissions.
@@ -327,7 +333,7 @@ The [five-generator proof](full-conjecture/five/) covers any number of triples a
 
 ### Height and deletion
 
-The [height bound](full-conjecture/entropy-cubes/collision.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have fewer than $2^{80}$ nonempty members, with [at most 20,737 members if a triple occurs](feedback/triple-lines.md). In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
+The [height bound](full-conjecture/entropy-cubes/collision.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have [fewer than $2^{32}$ nonempty members](full-conjecture/entropy-cubes/trimming.md), with [at most 20,737 members if a triple occurs](feedback/triple-lines.md). In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
 
 ### Density
 

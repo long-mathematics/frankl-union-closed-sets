@@ -4,6 +4,8 @@ Research draft for independent review · 11 December 2026 · [Height results](..
 
 Let $\mathcal F$ be a finite union-closed family with $m>0$ nonempty members and nonempty height at most $h$. Height counts the nonempty members of a longest chain. Delete the empty member throughout. Suppose each point occurs in **at most half** the $m$ remaining members.
 
+**Update.** [Removing low ranks from the input](trimming.md) improves the height-seven cutoff to $2^{32}$ nonempty members. The growing-height estimate below still applies.
+
 **Theorem.** At height at most seven,
 $$
                               m<2^{80}.
