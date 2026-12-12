@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — How much does a repeated support cost?
+
+For any fixed number of designated blocks with a common frequency cap, a [finite optimization](full-conjecture/union-products/local-exponents.md) gives the sharp growth exponent for the family size in terms of the multiplicity of that exact support. The [values through five blocks](full-conjecture/union-products/local-values.md) include $5/4$ for five blocks at caps in $(3/8,2/5]$. The [replay](full-conjecture/union-products/local_checks.txt) checks eleven constructions and 153,136 finite product inequalities. This draft needs independent review.
+
+At cap $1/2$, three designated blocks force quadratic growth. From four blocks onward linear growth is possible when the other blocks are unrestricted. The constructions have abundant exterior points. To push the triple argument further we need to use additional information, such as the deficiencies of the exterior blocks.
+
 ## 11 December 2026 — Nine maximal incidence columns
 
 The [nine-block proof](full-conjecture/union-products/nine-general.md) now covers all families with at most **nine distinct maximal incidence columns**, including rows meeting just three of those columns. Equivalently every partition into at most nine blocks has a block meeting at least half the rows. The number of subordinate columns and the family size are unrestricted.

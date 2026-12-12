@@ -1,0 +1,13 @@
+k=2 marginal=1/2 exponent=1 collections=8 symbolic_rows=19 t=3
+k=3 marginal=1/3 exponent=2 collections=16 symbolic_rows=41 t=3
+k=3 marginal=1/2 exponent=1 collections=8 symbolic_rows=19 t=3
+k=4 marginal=1/4 exponent=3 collections=32 symbolic_rows=99 t=3
+k=4 marginal=1/3 exponent=2 collections=16 symbolic_rows=41 t=3
+k=4 marginal=2/5 exponent=1 collections=32 symbolic_rows=93 t=9
+k=5 marginal=1/5 exponent=4 collections=64 symbolic_rows=265 t=3
+k=5 marginal=1/4 exponent=3 collections=32 symbolic_rows=99 t=3
+k=5 marginal=2/7 exponent=2 collections=64 symbolic_rows=235 t=9
+k=5 marginal=3/8 exponent=5/4 collections=64 symbolic_rows=211 t=531441
+k=5 marginal=2/5 exponent=1 collections=32 symbolic_rows=94 t=9
+four-vertex subfamilies=32768 star cases=64
+family/partition cases=18604 disjoint products=153136 finite cap bounds=12300

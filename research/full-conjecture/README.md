@@ -20,6 +20,8 @@ The [eight-block theorem](union-products/eight-blocks.md) proves Frankl for at m
 
 The [nine-block proof](union-products/nine-general.md) combines the [minimum-support-four argument](union-products/nine-blocks.md) with a stronger count for repeated triples. Using the fourteen-point theorem, it proves Frankl with at most nine distinct maximal incidence columns, with arbitrary numbers of columns below them. For any number of blocks, a [repeated triple support](union-products/triple-multiplicity.md) of multiplicity $t$ in a counterexample forces at least $t^2$ rows on five or more blocks, with distinct counts for different triples.
 
+The [local exponent theorem](union-products/local-exponents.md) determines the sharp growth in family size forced by repetitions of a prescribed support when only the blocks of that support have frequency caps. At cap $1/2$ the [exact values](union-products/local-values.md) show that a quadratic bound for four blocks would need some further hypothesis. The extremal examples have abundant exterior points.
+
 The [rank estimate](union-products/support-rank.md) bounds the log size in bits of a strict counterexample by $b(b+1)$ when there are $b$ distinct inclusion-maximal incidence columns. This makes the problem finite at each such count while allowing any number of subordinate points initially. A separate [restriction theorem](union-products/restriction-profiles.md) characterizes the possible limits of normalized log counts on unions of fixed blocks, and the [fractional packing bound](union-products/restriction-packing.md) gives the best possible universal factor $\mathrm e$.
 
 ## Generators
