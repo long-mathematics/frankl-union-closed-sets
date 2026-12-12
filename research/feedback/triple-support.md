@@ -2,6 +2,8 @@
 
 Research draft for review · 11 December 2026 · [Ongoing research](../ongoing.md)
 
+**Update.** The [rank-three argument](triple-rank.md) uses the four-level disjoint family below to bound the size of a height-seven counterexample containing a triple.
+
 **Conclusion.** In a strict counterexample stable under column compression, every point of every three-element member is isolated in the column order. This holds at every family size and on any ground, including when triples overlap. The argument combines the [one-triple fibre calculation](../../entropy/finite/fifteen/triple-cuts/README.md) and the [promotion argument](../../entropy/finite/universal-frontier/sixteen151/structure/leaf_cubes.md).
 
 There are also restrictions before compression. For a fixed triple, all other triples are supported on its union with the members disjoint from it. Any outside point requiring a point of the triple occurs in fewer than a quarter of all rows. These assertions concern the ground on which the triple is specified.

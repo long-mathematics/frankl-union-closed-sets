@@ -1,0 +1,8 @@
+Union-closed trace families with full trace 90
+Exactly one impure exception at z=1, all seven nonempty traces
+Fewer than 358 local columns excluded if u >= 1800
+Intervals excluded by the triple count 882
+Remaining intervals 164 endpoint tests 656
+Long intersection test, minimum margin >= 21945 / 1000
+Final test, minimum margin >= 4520 / 1000
+Reduced intersection-closed systems with bottom through four points, rank <= 3: 2306
