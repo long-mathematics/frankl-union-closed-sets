@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Fewer blocks in the two-family reduction
+
+A [comparison on four positions](full-conjecture/union-products/affine/) controls every larger union product. For a suitably prepared list of $t$ families the construction can use $80t^2(t-1)$ blocks in place of $t!$ before final repetition. There is also a deterministic polynomial construction. For 16 positions with nine active entries the [explicit design](full-conjecture/union-products/affine/check.py) uses 5,760 blocks and passes all 65,536 subset checks. The reduction would turn a strict violation of the averaged inequality into a counterexample. No violation is known.
+
 ## 12 December 2026 — A limit on the determinant approach
 
 The [binary affine construction](../density/determinant-obstruction/README.md) disproves the proposed inequality $\Delta\ge N^{N-2d}$ even on a separating, point-transitive family. A sequence has every frequency tending to half from above and normalized determinant loss tending to a constant greater than 0.14. The [arithmetic replay](../density/determinant-obstruction/checked.txt) checks the explicit 14,400-point example by bounds and a smaller 646-row family by enumeration. The example has abundant points. Frankl’s conjecture remains open.

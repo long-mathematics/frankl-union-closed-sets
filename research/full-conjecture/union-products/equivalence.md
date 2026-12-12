@@ -100,7 +100,7 @@ $$
 $$
 All frequencies are then strictly below half. The union is nonempty since $D>1$. This gives a finite counterexample to Frankl and proves the equivalence.
 
-The use of all permutations is an existence argument. It need not be efficient for constructing a small counterexample. Importantly, (1) is proved equivalent to the **unrestricted** conjecture. A bound for deterministic families on a fixed ground does not automatically yield (1) on that same ground.
+The [four-position comparison](affine/README.md) gives an alternative to using all permutations. It needs only polynomially many blocks for a suitably prepared list and includes an explicit 5,760-block design for 16 positions with nine active entries. Importantly, (1) is proved equivalent to the **unrestricted** conjecture. A bound for deterministic families on a fixed ground does not automatically yield (1) on that same ground.
 
 ## 4. An equivalent condition on the projections of one family
 

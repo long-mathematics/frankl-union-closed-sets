@@ -13,6 +13,8 @@ The unrestricted conjecture remains open in this work. The arguments use differe
 
 The [permutation argument](union-products/equivalence.md) turns a strict violation of an averaged inequality for independent random union-closed families into a single ordinary counterexample. Equivalently, one may seek [weights for one family](union-products/equivalence.md#4-an-equivalent-condition-on-the-projections-of-one-family) whose sum is its log size, whose sum on any projection is at most the log size of that projection, and whose weighted mean point frequency is at least half. The argument also gives a precise two-draw version of the local comparison. Proving these unrestricted inequalities remains open.
 
+The [four-position comparison](union-products/affine/) replaces the factorial block count in that reduction by a cubic existence bound for a suitably prepared list. A separate polynomial construction and an explicit 16-position design are included.
+
 A [sharp split criterion](union-products/splits.md) allows one family to be replaced by its two layers against arbitrary partners. A different rule for stable families shows that every smallest counterexample admits an ordered partition into logarithmically many layers that still violate the averaged inequality.
 
 The [product rate theorem](union-products/product-rates.md) gives sharp simultaneous rates for projections and union products after discarding rows at subexponential probability cost. This gives [equivalent inequalities with smaller right sides in the projection constraints](union-products/rate-equivalence.md). They also apply to increasing input masses.

@@ -1,0 +1,14 @@
+5760 blocks, 80 masks, 72 assignments per mask
+360 per active slot at each site, 24 per ordered active pair
+size   max masks   size times max
+   2          24               48
+   3          13               39
+   4           8               32
+   5           5               25
+   6           5               30
+   7           2               14
+   8           1                8
+   9           1                9
+All 65536 subsets checked
+Tail bound and conditional variance constants passed
+PASS
