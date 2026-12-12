@@ -4,7 +4,11 @@
 
 **Verdict.** The corrected computer-assisted argument establishes Frankl's conjecture for families of at most 178 distinct finite sets with nonempty union, counting the empty set when present, subject to the inputs of the previous proof. A counterexample must have **at least 179 sets**. This leaves size 179 open.
 
-## What The audit checked
+## Proof and inputs
+
+Start with the [marked-output correction](notes/MARKED-OUTPUTS.md). Then read the arguments for [crossed splits](notes/crossed-splits.md), [rank products](notes/rank-products.md), [column distances](notes/columns.md), [five-element rows](notes/five.md) and [principal ideals](notes/README.md). The archives preserve complete runs, including superseded cases. The table below counts only the branches used for the 179-set bound.
+
+## Checks performed
 
 The verification used the [pinned repository](https://github.com/long-mathematics/frankl-union-closed-sets/tree/855edc6123cb7e6ece6f678cb31e49380284e1de/research) and the six December 12 review packages identified in `sources.sha256`. The preceding 161-set audit had run the ground, 151-set and two rank replays. The relevant code and archives are unchanged between that baseline and the pinned input. The earlier audit used the saved historical lattice census with direct small-frequency checks. Published mathematical inputs include the [Chase–Lovett entropy inequality](https://arxiv.org/pdf/2211.11689) and [Pulaj–Wood local bounds](https://arxiv.org/pdf/2301.01331). This is a computer-assisted audit. It relies on the prior reductions and results, and does not constitute a formal proof.
 
@@ -22,7 +26,7 @@ Every manifest passed. The fifteen-column replay, the five successive size repla
 |175|361|26|
 |177|304|26|
 
-The 177 row combines 300 new leaves on 16–25 columns with four on 15 columns. The smallest margin of the 300 was approximately **0.02314134982374454** at 22 columns and two triples. The full numerator over 10^48 is in `logs/179.log`. An even minimum is impossible. In particular, deleting a minimal member at 178 preserves closure and the top, leaving maximum degree at most 88 among 177 members.
+The row for 177 members combines 300 new leaves on 16–25 columns with four on 15 columns. The smallest margin of the 300 was approximately **0.02314134982374454** at 22 columns and two triples. The full numerator over 10^48 is in `logs/179.log`. An even minimum is impossible. In particular, deleting a minimal member at 178 preserves closure and the top, leaving maximum degree at most 88 among 177 members.
 
 ## Two points that matter for reproduction
 
@@ -38,11 +42,9 @@ set -e
 sha256sum -c sources.sha256
 for p in 171 173 175 177 179 marked; do
   python3 -m zipfile -e Frankl-$p-*verification.zip "$p"
-  (cd "$p" && sha256sum -c SHA256SUMS &&
-   cd research/crossed && python3 -IB check.py -j 5) > "logs/$p.combined" 2>&1
-  (cd "$p/research/crossed" && cp replay.txt "../../../logs/$p.expected")
-  tail -n "$(wc -l < "logs/$p.expected")" "logs/$p.combined" > "logs/$p.log"
-  cmp "logs/$p.log" "logs/$p.expected"
+  (cd "$p" && sha256sum -c SHA256SUMS)
+  (cd "$p/research/crossed" && python3 -IB check.py -j 5) > "logs/$p.log" 2>&1
+  cmp "logs/$p.log" "$p/research/crossed/replay.txt"
 done
 (cd research/fifteen199 && sha256sum -c SHA256SUMS &&
  python3 -IB verify15.py > ../../logs/15.log 2>&1 &&
