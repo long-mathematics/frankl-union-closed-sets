@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — A bound using only maximal incidence columns
+
+If $b$ counts distinct columns maximal under inclusion of their row supports, the [rank argument](full-conjecture/union-products/support-rank.md) bounds the number of members of a counterexample by $2^{b(b+1)}$. It applies to any partition into $b$ blocks each meeting at most half the rows. The [exact replay](full-conjecture/union-products/support_checks.txt) checks 74,729 family and partition cases. This gives a finite reduction at each fixed count of maximal columns. It does not give a practical enumeration at all such counts.
+
+A [polytope description](full-conjecture/union-products/restriction-profiles.md) characterizes the limiting normalized log sizes of all restrictions to unions of given blocks, allowing the blocks to grow. The [sharp fractional packing constant](full-conjecture/union-products/restriction-packing.md) for log restriction sizes is $\mathrm e$. A 383-member example rules out constant one. These statements concern restrictions, which differ from projections. The proofs and software need independent review.
+
 ## 11 December 2026 — Two arbitrary chains
 
 The [grid argument](full-conjecture/union-products/two-chains.md) proves the weighted change inequality for two arbitrary chains of nested choices. This establishes the averaged inequality for arbitrary mixtures of chains and families with private points for their generators. The proof compares the minima of the rows and columns of a grid closed under coordinatewise maximum. It allows repeated levels and arbitrary intersections across the two chains.

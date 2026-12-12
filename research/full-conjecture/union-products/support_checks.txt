@@ -1,0 +1,8 @@
+Points 1 rank cases 1
+Points 2 rank cases 18
+Points 3 rank cases 565
+Points 4 rank cases 74145
+Binary width profiles 16
+Packing obstruction, points 21 members 383 sizes [65, 65, 65]
+Incidence counts 18379
+PASS
