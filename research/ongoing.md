@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Sharp growth rates for projections and union products
+
+A [product rate theorem](full-conjecture/union-products/product-rates.md) determines the smallest possible exponent for the number of projected unions after thinning Cartesian powers while preserving union closure and losing only a subexponential factor in probability. One construction attains all projection and product rates simultaneously. The converse allows arbitrary deletions under the stated cost bound.
+
+The resulting [two equivalent formulations of Frankl](full-conjecture/union-products/rate-equivalence.md) apply to increasing probability weights and can give tighter constraints than the earlier log cardinalities. The [integer checks](full-conjecture/union-products/rate_checks.txt) find a strict improvement in 52,436 of 79,344 labelled four-point family and projection cases. The draft needs independent review. Proving either equivalent inequality in full is still open.
+
 ## 11 December 2026 — An obstruction to the proposed upper bound
 
 The [permutation construction](full-conjecture/union-products/conditional-obstruction.md) disproves the general nested projection inequality. For independent uniform members $X,Y$, the ratio $H(X\cup Y\mid Y)/\ln |F|$ can exceed the largest point frequency $p$. Even its excess over half divided by $p-1/2$ is unbounded as $p$ approaches half from above.

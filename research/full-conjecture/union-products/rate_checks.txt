@@ -1,0 +1,3 @@
+projections=79344 below_log_count=52436 strictly_intermediate=16680
+projected products with exact-type witnesses 24
+conditional circular samplers 2415

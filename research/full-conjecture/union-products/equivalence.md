@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Earlier inequality through five points](README.md) · [Stable families](transfer.md) · [Exact checks](ensemble_checks.txt)
 
+**Update.** The [rate formulation](rate-equivalence.md) replaces log cardinalities by optimized entropies and includes probability weights increasing under inclusion. It follows by applying these equivalences to [large products](product-rates.md).
+
 **Theorem.** On a finite nonempty ground $U$, let $A,B$ be **independent draws from the same arbitrary law on nonempty union-closed families** of subsets of $U$. Write
 $$
  p=\max_{i\in U}\mathbb E\frac{|\{X\in A:i\in X\}|}{|A|},
