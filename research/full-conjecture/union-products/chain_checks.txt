@@ -1,0 +1,9 @@
+Chain 3 bits 3 closed grids 70780 step tuples 1166
+Chain 4 bits 2 closed grids 3043 step tuples 303
+Chain 5 bits 2 closed grids 19697 step tuples 544
+Chain 8 bits 1 closed grids 6433 step tuples 259
+Points 3 chain 3 bits 3 lists 13824
+Points 3 chain 4 bits 2 lists 4096
+Points 3 chain 5 bits 2 lists 8000
+Points 4 chain 3 bits 2 lists 20736
+PASS

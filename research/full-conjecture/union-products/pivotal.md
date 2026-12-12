@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Marker bound](markers.md) · [Integer replay](pivotal_checks.txt)
 
+**Update.** The [chain extension](chain.md) permits one extra factor of any number of nested choices, with a weighted charge for changes between successive levels.
+
 **Theorem.** Let $G_1,\ldots,G_n$ be any finite list of sets. Take a uniformly random subset $S$ of the indices and put $U(S)=\bigcup_{j\in S}G_j$. Call $i$ pivotal if toggling its bit changes $U(S)$. With $m$ the number of distinct unions including the empty union,
 $$
  \boxed{\quad

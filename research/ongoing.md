@@ -4,6 +4,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — One chain alongside binary generators
+
+The [chain extension](full-conjecture/union-products/chain.md) counts changes between consecutive levels of an arbitrary chain together with all pivotal binary choices. A change between levels $s-1$ and $s$ receives weight $\ln((s+1)/s)$. The result proves the averaged inequality for mixtures of private-point families augmented by one fixed chain. The [integer replay](full-conjecture/union-products/chain_checks.txt) checks 99,953 closed grids and 46,656 direct lists. The proof needs independent review. The extension to several interacting chains remains open.
+
 ## 11 December 2026 — Large-block restrictions up to 49.5 percent
 
 The [weighted rising argument](full-conjecture/union-products/tilt.md) improves the previous 47 percent threshold. Include the empty member and restrict to a subground retaining at least half the family. Suppose the restriction consists of unions of whole blocks and contains every union of at least $k$ of the $n$ blocks. Then Frankl holds under any of the following bounds.
