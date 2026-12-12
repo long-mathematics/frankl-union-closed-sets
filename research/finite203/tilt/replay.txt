@@ -1,0 +1,27 @@
+triple 365 390 270 13 1370
+triple 365 390 275 19 1059
+triple 365 390 280 26 807
+triple 365 390 285 34 587
+triple 365 390 290 45 500
+triple 365 390 295 57 390
+triple 365 390 300 72 257
+triple 390 400 270 11 839
+triple 390 400 275 16 634
+triple 390 400 280 22 459
+triple 390 400 285 30 359
+triple 390 400 290 39 286
+triple 390 400 295 50 198
+triple 390 400 300 63 164
+triple 400 415 270 9 1431
+triple 400 415 275 14 1320
+triple 400 415 280 19 870
+triple 400 415 285 26 753
+triple 400 415 290 34 517
+triple 400 415 295 43 355
+triple 400 415 300 54 261
+lower.json odd sizes 33 through 99 planes 74 pair mode 29 required triangles 0 empty cells 6
+upper.json odd sizes 101 through 201 planes 110 pair mode 64 required triangles 17 empty cells 7
+PASS: every odd size 33 to 201, at least 16 distinct nonzero columns, empty member present
+Rational three-bit laws checked 745
+Separating four-point examples checked 1807
+Sampled exponential, logarithm and entropy enclosures passed

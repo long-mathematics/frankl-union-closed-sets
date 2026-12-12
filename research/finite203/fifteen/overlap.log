@@ -1,0 +1,15 @@
+overlap 1 fibres 808154 min g by (cubes, pure) [((1, False), 1067), ((1, True), 432), ((2, False), 1497), ((2, True), 1224)]
+Refinements enabled False
+q >= 15, overlap 1 parity 1 excluded through 223 minimum slack 1
+q >= 15, overlap 1 parity 0 excluded through 238 minimum slack 1
+Refinements enabled True
+q >= 15, overlap 1 parity 1 excluded through 229 minimum slack 1
+q >= 15, overlap 1 parity 0 excluded through 242 minimum slack 1
+overlap 2 fibres 2216 min g by (cubes, pure) [((1, False), 340), ((1, True), 84), ((2, False), 423), ((2, True), 289)]
+Refinements enabled False
+q >= 15, overlap 2 parity 1 excluded through 263 minimum slack 1
+q >= 15, overlap 2 parity 0 excluded through 278 minimum slack 1
+Refinements enabled True
+q >= 15, overlap 2 parity 1 excluded through 267 minimum slack 1
+q >= 15, overlap 2 parity 0 excluded through 282 minimum slack 1
+PASS
