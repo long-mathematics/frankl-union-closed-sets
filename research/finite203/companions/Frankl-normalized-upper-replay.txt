@@ -1,0 +1,5 @@
+Minimum 4 rows 121013 blocks 4010 upper 16160581413576133255433632345785/10000000000000000000000000000 floor 1616
+Minimum 3 rows 238772 blocks 7850 upper 18121359641227309181126682438248/10000000000000000000000000000 floor 1812
+Minimum allowed 5 actual rows 311 reachable histories 625 PASS
+Minimum allowed 4 actual rows 177 reachable histories 2251 PASS
+Minimum allowed 3 actual rows 29 reachable histories 151 PASS

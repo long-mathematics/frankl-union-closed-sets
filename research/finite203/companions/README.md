@@ -17,6 +17,10 @@ The first two notes distinguish a size-dependent bound on the number of columns 
 | [Ten possible stable orders on fifteen columns](Frankl-ten-orders.md) | [Archive](Frankl-ten-orders-verification.zip) | [Log](Frankl-ten-orders-replay.txt) |
 | [Recursive deletion and the 1,826 upper bound](Frankl-deletion.md) | [Archive](Frankl-deletion-verification.zip) | [Log](Frankl-deletion-replay.txt) |
 
+## How far the fifteen-point reduction goes
+
+A [further calculation](Frankl-normalized-upper.md) gives $245\le m\le1811$ for the least normalized failure on fifteen points. Without triples the upper bound is 1,615. Oddness leaves 784 and 686 possible sizes, respectively, before other constraints. These are ranges for the minimum. See the [two certificates](Frankl-normalized-upper-verification.zip) and [integer replay](Frankl-normalized-upper-replay.txt).
+
 ## Dependencies and scope
 
 For fifteen columns start with the [marked-output corrections](../../finite179/notes/MARKED-OUTPUTS.md) and the earlier [archives and checksums](../../finite179/sources.sha256). Use [crossed splits](../../finite179/notes/crossed-splits.md) through 227, [rank products](../../finite179/notes/rank-products.md) through 233 and [column constraints](../../finite179/notes/columns.md) through 235 before the calculations at 237, 239, 241 and 243. The archived notes reflect the bounds at the time of each calculation. The historical targets and superseded certificates in those archives do not determine the current bound.
