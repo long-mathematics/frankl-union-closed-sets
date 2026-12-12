@@ -4,6 +4,16 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Three equivalent forms of the full conjecture
+
+The [new reduction](full-conjecture/union-products/equivalence.md) gives an equivalent inequality for two independent draws $A,B$ from the same law on nonempty union-closed families. If $p$ is the largest **mean** point frequency, then the proposed inequality is
+$$
+ \mathbb E\log|A\vee B|\ge2(1-p)\,\mathbb E\log|A|.
+$$
+The product $A\vee B$ consists of all distinct unions of a row of $A$ and a row of $B$. The proof shows how a strict violation would give an ordinary counterexample.
+
+The [projection formulation](full-conjecture/union-products/equivalence.md#4-an-equivalent-condition-on-the-projections-of-one-family) uses a linear program on the projection sizes and point frequencies of just one family. The [local formulation](full-conjecture/union-products/equivalence.md#5-the-local-question-with-two-stable-families) uses the pairwise unions of two independent stable families. Each is equivalent to Frankl. The [small checks](full-conjecture/union-products/ensemble_checks.txt) verify examples of the construction and 4,959 projection certificates. The equivalences are drafts for independent review and the general inequalities remain unproved.
+
 ## 11 December 2026 — A linear threshold and a limit of projection arguments
 
 The [layer comparison](full-conjecture/union-products/shadows.md) improves the previous exponential threshold to **$n\ge\lceil16k/7\rceil+6$ blocks**. Suppose restricting to a subground keeps at least half the family, including the empty member. If the restriction consists of whole blocks and contains every union of at least $k$ blocks, the entire family satisfies Frankl under this bound. For $k=3$ the direct test needs only **nine blocks**, down from 21.

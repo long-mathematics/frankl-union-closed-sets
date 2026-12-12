@@ -1,0 +1,5 @@
+Three-point triples up to input order 302621
+List length 3 sizes by order 36 16 1 distinct rows 154
+List length 4 sizes by order 64 16 1 1 distinct rows 347
+Four-point families with projection certificates 4959
+PASS

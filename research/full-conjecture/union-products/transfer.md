@@ -41,6 +41,8 @@ $$
 $$
 Here $H_{\rm ent}$ denotes Shannon entropy in nats. If every component obeyed (1), summing the conditional entropies over the disjoint supports would give $\ln b>\ln a$, by the chain rule. If $b=0$, just take $W=H$, a direct failure of (1) in any component. No component at all would give $a=1$, hence at most two rows, impossible.
 
+A [related two-draw comparison](equivalence.md#5-the-local-question-with-two-stable-families) replaces $\mathbb E\ln|W|$ by $\mathbb E\ln|W\vee W'|$ for an independent copy $W'$. That statement is equivalent to Frankl.
+
 The [large-block examples](shadows.md#5-why-union-closure-matters-beyond-the-threshold) disprove the variant of (1) where the auxiliary families are only required to be stable. They do not satisfy the union-closure hypothesis on $W$.
 
 This identifies the scope of the local question. Proving (1) for every connected $H$ with nonempty support and the empty member would prove Frankl. We have not proved the converse. Knowing one abundant point of $H$ leaves open what happens in the other stable families. For one useful special case, if a point is common to all nonempty members of $H$ then $q_i(H)=1/l$ there. Since $p_i(W)\ge1/|W|$, Jensen gives (1).
