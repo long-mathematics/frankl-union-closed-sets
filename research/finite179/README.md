@@ -4,6 +4,8 @@
 
 **Verdict.** The corrected computer-assisted argument establishes Frankl's conjecture for families of at most 178 distinct finite sets with nonempty union, counting the empty set when present, subject to the inputs of the previous proof. A counterexample must have **at least 179 sets**. This leaves size 179 open.
 
+A [subsequent five-set estimate](../restrictions/finite179.md) tightens the constraints in some branches at size 179. It is separate from the certificates below and leaves size 179 open.
+
 ## Proof and inputs
 
 Start with the [marked-output correction](notes/MARKED-OUTPUTS.md). Then read the arguments for [crossed splits](notes/crossed-splits.md), [rank products](notes/rank-products.md), [column distances](notes/columns.md), [five-element rows](notes/five.md) and [principal ideals](notes/README.md). The archives preserve complete runs, including superseded cases. The table below counts only the branches used for the 179-set bound.

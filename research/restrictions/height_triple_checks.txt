@@ -1,0 +1,66 @@
+Trace families 90
+Nested pairs of pure trace families 423
+Pass with U = 170 and E = 23/22
+Small (r,N) cases 127606
+Closed rectangles [('line costs', 27), ('line length', 64), ('quadratic', 145)] maximum depth 14
+Bounds on u, m, n 169 12097 178
+Pass with U = 169 and E = 3857/3718
+Small (r,N) cases 127630
+Closed rectangles [('integer', 20), ('line costs', 25), ('line length', 59), ('quadratic', 108)] maximum depth 14
+Bounds on u, m, n 168 12025 177
+Pass with U = 168 and E = 639/616
+Small (r,N) cases 127654
+Closed rectangles [('integer', 20), ('line costs', 27), ('line length', 57), ('quadratic', 109)] maximum depth 13
+Bounds on u, m, n 167 11953 176
+Pass with U = 167 and E = 3811/3674
+Small (r,N) cases 127678
+Closed rectangles [('integer', 20), ('line costs', 26), ('line length', 59), ('quadratic', 111)] maximum depth 13
+Bounds on u, m, n 166 11881 175
+Pass with U = 166 and E = 947/913
+Small (r,N) cases 127702
+Closed rectangles [('integer', 20), ('line costs', 26), ('line length', 64), ('quadratic', 119)] maximum depth 13
+Bounds on u, m, n 165 11809 174
+Pass with U = 165 and E = 251/242
+Small (r,N) cases 127726
+Closed rectangles [('integer', 2), ('line costs', 29), ('line length', 66), ('quadratic', 103)] maximum depth 14
+Bounds on u, m, n 164 11737 173
+Pass with U = 164 and E = 1871/1804
+Small (r,N) cases 127750
+Closed rectangles [('integer', 2), ('line costs', 30), ('line length', 69), ('quadratic', 109)] maximum depth 14
+Bounds on u, m, n 163 11665 172
+Pass with U = 163 and E = 3719/3586
+Small (r,N) cases 127774
+Closed rectangles [('integer', 2), ('line costs', 30), ('line length', 68), ('quadratic', 116)] maximum depth 14
+Bounds on u, m, n 162 11593 171
+Pass with U = 162 and E = 28/27
+Small (r,N) cases 127798
+Closed rectangles [('integer', 2), ('line costs', 31), ('line length', 70), ('quadratic', 119)] maximum depth 14
+Bounds on u, m, n 161 11521 169
+Pass with U = 161 and E = 3673/3542
+Small (r,N) cases 127822
+Closed rectangles [('integer', 3), ('line costs', 31), ('line length', 73), ('quadratic', 125)] maximum depth 15
+Bounds on u, m, n 160 11449 168
+Pass with U = 160 and E = 365/352
+Small (r,N) cases 127846
+Closed rectangles [('integer', 6), ('line costs', 33), ('line length', 74), ('quadratic', 127)] maximum depth 15
+Bounds on u, m, n 159 11377 167
+Pass with U = 159 and E = 1209/1166
+Small (r,N) cases 127870
+Closed rectangles [('integer', 6), ('line costs', 33), ('line length', 77), ('quadratic', 139)] maximum depth 15
+Bounds on u, m, n 158 11305 166
+Pass with U = 158 and E = 901/869
+Small (r,N) cases 127894
+Closed rectangles [('integer', 7), ('line costs', 34), ('line length', 80), ('quadratic', 142)] maximum depth 16
+Bounds on u, m, n 157 11233 165
+Pass with U = 157 and E = 3581/3454
+Small (r,N) cases 127918
+Closed rectangles [('integer', 7), ('line costs', 35), ('line length', 80), ('quadratic', 155)] maximum depth 16
+Bounds on u, m, n 156 11161 164
+Pass with U = 156 and E = 593/572
+Small (r,N) cases 127942
+Closed rectangles [('integer', 13), ('line costs', 38), ('line length', 85), ('quadratic', 146)] maximum depth 17
+Bounds on u, m, n 155 11089 163
+Pass with U = 155 and E = 707/682
+Small (r,N) cases 127966
+Closed rectangles [('integer', 13), ('line costs', 39), ('line length', 90), ('quadratic', 153)] maximum depth 18
+Bounds on u, m, n 154 11017 162

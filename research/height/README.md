@@ -6,7 +6,7 @@ Height counts the nonempty members of a longest strict inclusion chain, includin
 
 ## Results
 
-- [Height seven with a triple](../feedback/triple-lines.md) gives an upper bound of 20,737 members and 303 distinct nonzero incidence columns for a strict counterexample containing a three-element member. It sharpens the [earlier rank argument](../feedback/triple-rank.md) by pairing supersets of a line with rows that must inherit their traces. [Rational checks](../feedback/triple_lines_checks.txt)
+- [Height seven with a triple](../restrictions/height_triple.md) gives an upper bound of **11,017 members and 162 distinct nonzero columns**. It strengthens the [line argument](../feedback/triple-lines.md) by tracking seven traces even when a union splits a column class. [Exact checks](../restrictions/height_triple_checks.txt)
 
 - For a counterexample minimized at height at most seven, the [five-edge restriction](../full-conjecture/projection/five-edges.md) forces rank four for some pair closure whenever a coordinate deletion merges exactly five pairs. That projection has exactly two points at half frequency. The [completion test](../full-conjecture/projection/completion.md#5-if-minimality-is-restricted-to-height-seven) then forces a chain of eight nonempty members after completing any maximal defective base. With all pair ranks at most three, every deletion in such a minimum merges at least six pairs.
 - [Five-point lines](five-lines.md) extends the seven-level result when all complementary pair closures have rank two and at most five points. The [local version](local-lines.md) allows longer lines outside four specified configurations. [Five-point arithmetic check](check_five.py) · [Local arithmetic check](check_local_lines.py)

@@ -1,0 +1,4 @@
+Comparable pair bounds passed
+Quadratics for three and four incidences passed
+Two incidences and convex tangent passed
+Discarded-selection entropy bounds passed
