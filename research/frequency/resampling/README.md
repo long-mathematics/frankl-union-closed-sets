@@ -6,6 +6,8 @@
 
 Mira's [12 December paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) obtains $>0.4010002$ by combining the entropy of an independent union with the entropy of a union across two resampled pairs. We keep the four orientations and the signal. The price of the independent union changes from $4/5$ to $763/1000$. This changes both the low-entropy curvature constraint and the exponent in the large-entropy norm. The table proves a common gain of $3\cdot10^{-6}$ times input entropy at omission probability $14961/25000$. The [proof](proof.md) states the analytic inputs explicitly. The only external mathematical dependencies specific to this method are in [§3](proof.md#3-small-conditional-entropy).
 
+A [second experiment with dependent rows](mixture/README.md) raises the draft bound to **0.4016611**.
+
 ## Replay
 
 From this directory, with GCC and a 64-bit target supporting signed 128-bit integers, run
@@ -64,4 +66,4 @@ Let $t$ be a proposed mass on common omission and let $r_j$ be the three label p
 
 The initial $t$ is the forecast product. If $z_0>1$, search for a smaller $t$ to satisfy the necessary self-pair test at the all-ones corner. The search also adjusts the signal strength and the forecast grid. This procedure only suggests the numbers stored in the table. It need not converge to an optimum. All pairs, including rectangles of different types, go through the interval verifier.
 
-Mira's [local obstruction](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md) applies at membership 0.40162 to a coordinatewise comparison of this kind. It puts no such limit on a comparison using information from other coordinates. Our [alignment lemma](alignment.md) changes the conditional coupling and gives a positive contribution for the obstruction’s two-valued forecasts. Extending the new inequality to general forecasts remains open.
+Mira's [local obstruction](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md) applies at membership 0.40162 to this local comparison with an independent first pair. The [two-experiment proof](mixture/proof.md) changes that hypothesis. Our [alignment lemma](alignment.md) changes the conditional coupling and gives a positive contribution for the obstruction’s two-valued forecasts. Extending the alignment lemma to general forecasts remains open.

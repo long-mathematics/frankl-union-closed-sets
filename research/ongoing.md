@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Two first-pair laws give frequency above 0.4016611
+
+The [two-experiment proof](frequency/resampling/mixture/proof.md) combines independent rows with a pair whose joint law stays positive semidefinite. This lets one transfer a lower bound between the experiments at every coordinate. The draft gives **$p>0.4016611$** for every family with nonempty union. It passes the 0.40162 obstruction for the independent first-pair method by changing the first-pair law. The [replay](frequency/resampling/mixture/README.md) checks 104,963,546 pairs of rectangles across the experiments. The mathematics still awaits independent review.
+
 ## 12 December 2026 — Aligning the repeated pairs
 
 The [matrix-scaling argument](frequency/resampling/alignment.md) pays for dependence between two pairs conditional on the common union. With unequal weights on the four cross-unions it gives a positive entropy contribution whenever the forecasts belong to $\{0,0.643\}$ and their mean is at least 0.598. This covers the forecast pattern of Mira’s local obstruction, including its mean of 0.59838. The [rational check](frequency/resampling/flags.py) covers all ten comparisons. This does not yet give 0.402 for unrestricted families.
@@ -373,7 +377,7 @@ The [nine-block proof](full-conjecture/union-products/nine-general.md) shows tha
 
 ### Union products and entropy
 
-The [two-pair resampling draft](frequency/resampling/README.md) gives a universal lower bound above 0.4015606. [Proof](frequency/resampling/proof.md) · [Certificate](frequency/resampling/weights.txt) · [Verifier](frequency/resampling/check.cpp)
+The [two-experiment draft](frequency/resampling/mixture/README.md) gives a universal lower bound above 0.4016611. [Proof](frequency/resampling/mixture/proof.md) · [Certificate](frequency/resampling/mixture/weights.txt) · [Verifier](frequency/resampling/mixture/check.cpp)
 
 The [product rate theorem](full-conjecture/union-products/product-rates.md) yields [two equivalent entropy tests](full-conjecture/union-products/rate-equivalence.md). The [two-family reduction](full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [two-chain proof](full-conjecture/union-products/two-chains.md) covers arbitrary mixtures of chains and families whose generators have private points. The unrestricted inequalities remain open.
 

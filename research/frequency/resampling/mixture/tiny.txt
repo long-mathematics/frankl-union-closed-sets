@@ -1,0 +1,2 @@
+Checked 117 intervals and the tail from 14.
+PASS  excess per unit of entropy at least 20463/25000000
