@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Triple support](triple-support.md) · [Height overview](../height/README.md) · [Exact checks](triple_rank_checks.txt)
 
+**Update.** A [second count using lines](triple-lines.md) reduces the following bounds to 20,737 members and 303 distinct nonzero columns.
+
 **Theorem.** Suppose a strict counterexample to Frankl's conjecture has nonempty height at most seven and contains a three-element member. It has at most **129,457 members** and at most **1,882 distinct nonzero incidence columns**. In particular its size is below $2^{17}$.
 
 The [general height-seven argument](../full-conjecture/entropy-cubes/collision.md) gives fewer than $2^{80}$ nonempty members. Here a triple lets us work with intersections of rank at most three. We use the degree bounds both on the whole exterior of the triple and inside a largest row of this intersection family. The resulting finite range is still large. The proof does not exclude triples at height seven.

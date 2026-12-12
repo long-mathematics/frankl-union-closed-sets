@@ -6,7 +6,7 @@ This package gives exact certificates and transfer lemmas connecting element deg
 
 [Research note](frankl_feedback.pdf) · [LaTeX source](frankl_feedback.tex) · [Feedback inventory](feedback_inventory.md) · [Passing replay](logs/replay.txt)
 
-The [rank-three counting proof](triple-rank.md) gives upper bounds of 129,457 members and 1,882 distinct nonzero incidence columns at height seven when a triple occurs. [Exact checks](triple_rank_checks.txt)
+The [line and trace argument](triple-lines.md) lowers the [rank-three bounds](triple-rank.md) to 20,737 members and 303 distinct nonzero incidence columns at height seven when a triple occurs. [Exact checks](triple_lines_checks.txt)
 
 The [triple-support argument](triple-support.md) gives isolation of triple points in a stabilized counterexample at every family size. The [omission argument](triple-support.md#disjoint-members-need-four-nonempty-levels) also forces a chain of four nonempty members disjoint from every given triple. See the [ongoing research page](../ongoing.md) for the subsequent 161-set draft and updated cap table. The numbers below describe the original feedback calculation.
 

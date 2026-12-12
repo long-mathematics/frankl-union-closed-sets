@@ -1,0 +1,5 @@
+Trace families: 90
+Nested pairs of pure trace families: 423
+Small (r,N) cases: 116220
+Closed rectangles: [('line costs', 37), ('line length', 172), ('quadratic', 644)] maximum depth: 28
+Bounds on u, m, n: 289 20737 303

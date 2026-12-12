@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Height seven with a three-element member
+
+A [count using lines and local column classes](feedback/triple-lines.md) bounds a strict counterexample containing a triple at height seven by **20,737 members and 303 distinct nonzero columns**. Some exterior point would be omitted by at most 289 nonempty members disjoint from the triple. The [previous rank argument](feedback/triple-rank.md) gave limits of 129,457 members, 1,882 columns and 1,799 omissions.
+
+The [exact checks](feedback/triple_lines_checks.txt) cover 423 pairs of nested trace families, 116,220 small parameter cases and 853 rectangles of normalized parameters. The proof uses the earlier affine omission bound. The remaining cases with a triple and the case without triples are open. The draft needs independent review.
+
 ## 12 December 2026 — Sampling rows to find a frequent point
 
 The [sampling theorem](full-conjecture/samples/) gives an equivalent form of Frankl's conjecture. From an odd-sized family of $m\ge3$ rows draw $\lceil\log_2 m\rceil$ without replacement. The largest **whole-family** degree of a point varying in the sample should average at least $m/2$.
@@ -25,12 +31,6 @@ For a family containing the empty member with at least four points, the [three-p
 The [trace completion theorem](full-conjecture/projection/completion.md) turns a weak half-frequency bound on $k$ marked points into a strict counterexample with at most $2^k-1$ extra members, given the stated exterior degree gap and generator condition. For two marks no generator assumption is needed.
 
 In a smallest unrestricted counterexample, a direction with exactly five complete edges now forces a complementary pair closure of rank at least **five**. For a minimum restricted to height seven there is a [separate chain condition](full-conjecture/projection/completion.md#5-if-minimality-is-restricted-to-height-seven), since completion can increase height. The [replay](full-conjecture/projection/completion_checks.txt) checked 13,268 completion steps through four points. The argument needs independent review.
-
-## 12 December 2026 — Height seven with a three-element member
-
-A [rank-three counting argument](feedback/triple-rank.md) bounds a strict counterexample containing a triple at height seven by **129,457 members and 1,882 distinct nonzero columns**. In the members disjoint from the triple, some exterior point would have to be omitted by fewer than 1,800 nonempty members.
-
-The [checks](feedback/triple_rank_checks.txt) include the exceptional base with all seven nonempty traces, the rational inequalities and 2,306 small intersection systems. The proof uses the earlier affine omission bound. It leaves the smaller cases and families without triples open and needs independent review.
 
 ## 11 December 2026 — Fewer than $2^{80}$ nonempty members at height seven
 
@@ -327,7 +327,7 @@ The [five-generator proof](full-conjecture/five/) covers any number of triples a
 
 ### Height and deletion
 
-The [height bound](full-conjecture/entropy-cubes/collision.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have fewer than $2^{80}$ nonempty members, with [at most 129,457 members if a triple occurs](feedback/triple-rank.md). In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
+The [height bound](full-conjecture/entropy-cubes/collision.md) gives an explicit upper limit at **every fixed height**. At height seven a counterexample would have fewer than $2^{80}$ nonempty members, with [at most 20,737 members if a triple occurs](feedback/triple-lines.md). In a smallest counterexample with exactly three points of maximum degree, erasing them must leave [at least 32 missing traces](full-conjecture/deletion-transport/replacements.md) over nonempty projected sets.
 
 ### Density
 
