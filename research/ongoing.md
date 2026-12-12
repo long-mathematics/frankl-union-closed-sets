@@ -8,6 +8,8 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 ## 12 December 2026 — Completing traces after projection
 
+For a family containing the empty member with at least four points, the [three-point descent](full-conjecture/projection/three.md) gives a **smaller** strict counterexample when three distinct columns are at half, all other degrees are at least four below half, and one of the three never occurs without at least one of the others. It uses no condition on the generators. [Local replay](full-conjecture/projection/three_checks.txt)
+
 The [trace completion theorem](full-conjecture/projection/completion.md) turns a weak half-frequency bound on $k$ marked points into a strict counterexample with at most $2^k-1$ extra members, given the stated exterior degree gap and generator condition. For two marks no generator assumption is needed.
 
 In a smallest unrestricted counterexample, a direction with exactly five complete edges now forces a complementary pair closure of rank at least **five**. For a minimum restricted to height seven there is a [separate chain condition](full-conjecture/projection/completion.md#5-if-minimality-is-restricted-to-height-seven), since completion can increase height. The [replay](full-conjecture/projection/completion_checks.txt) checked 13,268 completion steps through four points. The argument needs independent review.
