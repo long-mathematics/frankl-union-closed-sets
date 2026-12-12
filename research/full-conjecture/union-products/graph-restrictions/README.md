@@ -4,6 +4,8 @@
 
 **Research draft for independent review, 12 December 2026.**
 
+**Update.** Counting [bits forced by earlier observations](forced/README.md) lowers the threshold in hypothesis 2 to **two** neighbors, covering all antichains in this setting.
+
 **Theorem.** Include the empty set in a finite union-closed family with nonempty union. Keep all rows contained in a fixed set of points. Suppose that this restriction retains at least half the rows and has a list of nonempty generators with the following properties.
 
 1. Each point in the restriction belongs to at most two generators.

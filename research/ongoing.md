@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Reading generators in random order
+
+The [forced-bit proof](full-conjecture/union-products/graph-restrictions/forced/) lowers the three-neighbor condition below to **two**. This excludes every large restriction with pairwise incomparable generators in which each point belongs to at most two generators. The information that a previously read vertex still needs support saves entropy at the supporting vertex. All [46 rational comparisons](full-conjecture/union-products/graph-restrictions/forced/checked.txt) pass. A generator contained in one neighbor still needs separate treatment.
+
 ## 12 December 2026 — Restrictions with at least three neighbors
 
 The [graph restriction theorem](full-conjecture/union-products/graph-restrictions/README.md) excludes a restriction retaining at least half the family if each point belongs to at most two generators and every generator without a private point meets at least three others. This works for arbitrarily many generators even if the fraction of distinct unions tends to zero. Counting deletions that leave a single vertex unsupported gives the extra saving. A [rational calculation](full-conjecture/union-products/graph-restrictions/check.py) verifies twelve entropy comparisons. Unmarked vertices of degree one or two remain to be handled.
