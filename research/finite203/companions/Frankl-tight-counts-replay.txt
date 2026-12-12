@@ -1,0 +1,34 @@
+triple 365 390 270 13 1370
+triple 365 390 275 19 1059
+triple 365 390 280 26 807
+triple 365 390 285 34 587
+triple 365 390 290 45 500
+triple 365 390 295 57 390
+triple 365 390 300 72 257
+triple 390 400 270 11 839
+triple 390 400 275 16 634
+triple 390 400 280 22 459
+triple 390 400 285 30 359
+triple 390 400 290 39 286
+triple 390 400 295 50 198
+triple 390 400 300 63 164
+triple 400 415 270 9 1431
+triple 400 415 275 14 1320
+triple 400 415 280 19 870
+triple 400 415 285 26 753
+triple 400 415 290 34 517
+triple 400 415 295 43 355
+triple 400 415 300 54 261
+few3m231.json odd sizes 203 through 231 planes 111 pair mode 63 required triangles 17 empty cells 7
+PASS: at least 4 distinct tight columns for odd sizes 203 through 231 on 16 or more columns
+few4m219.json odd sizes 203 through 219 planes 90 pair mode 42 required triangles 8 empty cells 7
+PASS: at least 5 distinct tight columns for odd sizes 203 through 219 on 16 or more columns
+few5m213.json odd sizes 203 through 213 planes 89 pair mode 41 required triangles 8 empty cells 7
+PASS: at least 6 distinct tight columns for odd sizes 203 through 213 on 16 or more columns
+few6m209.json odd sizes 203 through 209 planes 84 pair mode 38 required triangles 7 empty cells 7
+PASS: at least 7 distinct tight columns for odd sizes 203 through 209 on 16 or more columns
+few7m205.json odd sizes 203 through 205 planes 84 pair mode 38 required triangles 7 empty cells 7
+PASS: at least 8 distinct tight columns for odd sizes 203 through 205 on 16 or more columns
+Rational three-bit laws checked 745
+Separating four-point examples checked 1807
+Sampled exponential, logarithm and entropy enclosures passed

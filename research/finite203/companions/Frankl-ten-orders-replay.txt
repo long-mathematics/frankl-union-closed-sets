@@ -1,0 +1,5 @@
+Leaves 3 linear rows 274459 blocks 7862 constant 9999999999987677421581283532370246161392 error 59315834748493641662532502274211 margin 9999999940671842673087641869837743887181
+PASS under the stated mathematical inputs.
+Other centers 0 members 207 ordered pairs 42849 PASS
+Other centers 1 members 251 ordered pairs 63001 PASS
+Other centers 2 members 241 ordered pairs 58081 PASS

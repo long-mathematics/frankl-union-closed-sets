@@ -1,0 +1,15 @@
+H <= 90001/1000 frequency > 2051/5000 boxes 336 1180 minimum margins * 10^9 rounded down 14773583 130342139 11625
+H <= 231 frequency > 8113/20000 boxes 696 195 minimum margins * 10^9 rounded down 68284341 841695266 254143
+PASS
+verified 5.18 5.6 0.46 3.6 495 11170
+verified 5.6 6.2 0.46 3.6 579 10418
+verified 6.2 6.908 0.464 3.8 507 6797
+183 closest n 26 gap 0.327750 n=22 required 0.448023 supplied 0.033575
+185 closest n 26 gap 0.333428 n=22 required 0.454741 supplied 0.033560
+187 closest n 26 gap 0.339248 n=22 required 0.461429 supplied 0.033544
+189 closest n 26 gap 0.345185 n=22 required 0.468082 supplied 0.033529
+191 closest n 26 gap 0.351217 n=22 required 0.474697 supplied 0.033514
+193 closest n 26 gap 0.357323 n=22 required 0.481271 supplied 0.033499
+195 closest n 26 gap 0.363488 n=22 required 0.487801 supplied 0.033485
+197 closest n 26 gap 0.369697 n=22 required 0.494284 supplied 0.033471
+199 closest n 26 gap 0.375938 n=22 required 0.500720 supplied 0.033457

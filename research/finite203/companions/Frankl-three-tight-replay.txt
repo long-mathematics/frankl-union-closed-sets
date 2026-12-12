@@ -1,0 +1,4 @@
+Local tests 88 PASS
+Counting example 183 degrees [91, 91, 91] largest exterior degree 182
+NOT a counterexample
+Layered families 1747 component moves 1636 PASS

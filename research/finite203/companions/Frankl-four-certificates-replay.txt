@@ -1,0 +1,28 @@
+Directory six
+Rows 213009 nonzero weights 196021
+Constant 9999999382 error 699665 margin 9999299717
+PASS under the stated mathematical inputs.
+Directory five
+Centers 5 linear rows 487031 blocks 7855 constant 9999998842329336616350017592416636349369 error 9187070896941169456970894650009733 margin 9999989655258439675180560621521986339636
+PASS under the stated mathematical inputs.
+Directory four
+Centers 4 linear rows 433443 blocks 7891 constant 9999999999716126480178549106266932832001 error 140204456480746474672254131573448 margin 9999999859511669999432074434012801258553
+PASS under the stated mathematical inputs.
+Directory minimum
+Minimum 5 objective stable linear rows 56601 blocks 2026 upper bound 118778097430961083286937268570/10000000000000000000000000000 floor 11
+PASS
+Directory six
+Extra relations [] members 222 ordered pairs 49284 PASS
+Extra relations [(0, 12)] members 268 ordered pairs 71824 PASS
+Extra relations [(12, 13)] members 243 ordered pairs 59049 PASS
+Directory five
+Extra relations [] members 456 ordered pairs 207936 PASS
+Extra relations [(0, 10)] members 181 ordered pairs 32761 PASS
+Extra relations [(0, 10), (0, 11), (2, 12)] members 505 ordered pairs 255025 PASS
+Directory four
+Extra relations [] members 291 ordered pairs 84681 PASS
+Extra relations [(0, 10)] members 519 ordered pairs 269361 PASS
+Extra relations [(0, 10), (0, 11), (2, 12)] members 437 ordered pairs 190969 PASS
+Directory minimum
+Minimum allowed 5 actual rows 311 reachable histories 625 PASS
+PASS

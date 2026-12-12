@@ -1,0 +1,15 @@
+Minimum 5 objective q linear rows 56558 blocks 2026 upper bound 1230461594147189161141277028581/10000000000000000000000000000 floor 123
+Minimum 4 objective q linear rows 113710 blocks 4010 upper bound 702386843708510436549556119199/10000000000000000000000000000 floor 70
+Minimum 5 objective all linear rows 56558 blocks 2026 upper bound 8112881013941966638728887593558/10000000000000000000000000000 floor 811
+Minimum 3 objective all linear rows 225091 blocks 7850 upper bound 18262786343542447014522096069054/10000000000000000000000000000 floor 1826
+Minimum 5 objective coat linear rows 56558 blocks 2026 upper bound 131773482297708467574126314389/10000000000000000000000000000 floor 13
+Minimum 5 objective stable linear rows 56601 blocks 2026 upper bound 118778097430961083286937268570/10000000000000000000000000000 floor 11
+Minimum 5 objective small linear rows 56612 blocks 2026 upper bound -3738681405077433210897749753272/10000000000000000000000000000 floor -374
+Blocks (2, 2, 2, 2, 2, 2) capacity 191
+Blocks (3, 2, 2, 2, 2) capacity 185
+Blocks (4, 2, 2, 2) capacity 173
+Blocks (3, 3, 2, 2) capacity 180
+PASS under the stated mathematical inputs.
+Minimum allowed 5 actual rows 311 reachable histories 625 PASS
+Minimum allowed 4 actual rows 177 reachable histories 2251 PASS
+Minimum allowed 3 actual rows 29 reachable histories 151 PASS
