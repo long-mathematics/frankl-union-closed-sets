@@ -23,6 +23,8 @@ $$
 $$
 Every unordered pair is counted once. This would imply (1) by growing the sample in random order. We verify (2) through six points, with equality characterized, and give two ways to extend these checks to unbounded grounds. The proof of (1) alone cannot establish (2).
 
+**Update.** The [split argument](split.md) proves (2) for any family whose inclusion order is a distributive lattice, with no bound on size or ground. Equality forces a Boolean cube after removing constant and duplicate columns.
+
 ## 1. The decision tree estimate
 
 Assume Frankl's conclusion holds for all union-closed families. At each node of a binary decision tree, the possible rows are a subfamily determined by the answers given so far. They remain union-closed. As long as two or more remain, remove all constant points from consideration. The rows are still distinct, so the remaining union is nonempty. There is a **varying** point belonging to at least half these rows. Split on this point and continue in each child.

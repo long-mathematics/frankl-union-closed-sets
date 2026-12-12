@@ -1,0 +1,2 @@
+Arbitrary families: 65519 eligible splits: 155788
+Union- and intersection-closed families of size at least two: 715

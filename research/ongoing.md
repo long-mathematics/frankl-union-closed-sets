@@ -10,7 +10,9 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 The [sampling theorem](full-conjecture/samples/) gives an equivalent form of Frankl's conjecture. From an odd-sized family of $m\ge3$ rows draw $\lceil\log_2 m\rceil$ without replacement. The largest **whole-family** degree of a point varying in the sample should average at least $m/2$.
 
-The stronger two-row inequality passed a [six-point census](full-conjecture/samples/pairs.txt). All 876 equality cases on six labelled points with full union and at least two rows reduce to full cubes after removing constant and repeated columns. The unrestricted pair inequality remains open. The proof and computation need independent review.
+A [split by one point](full-conjecture/samples/split.md) proves the two-row inequality for every distributive lattice represented by a union-closed family. Equality requires a Boolean cube after deleting constant and repeated columns.
+
+The two-row inequality also passed a [six-point census](full-conjecture/samples/pairs.txt). All 876 equality cases on six labelled points with full union and at least two rows reduce to full cubes after removing constant and repeated columns. The unrestricted pair inequality remains open. The proof and computation need independent review.
 
 ## 12 December 2026 — Completing traces after projection
 
