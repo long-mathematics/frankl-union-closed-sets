@@ -1,0 +1,3 @@
+Splits through t=10: 349454
+Tree obstruction with one fewer sample: h=3 through 100
+Direct pair sums on four points, allowing unused points: 4943

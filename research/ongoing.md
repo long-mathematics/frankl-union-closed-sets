@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Sampling rows to find a frequent point
+
+The [sampling theorem](full-conjecture/samples/) gives an equivalent form of Frankl's conjecture. From an odd-sized family of $m\ge3$ rows draw $\lceil\log_2 m\rceil$ without replacement. The largest **whole-family** degree of a point varying in the sample should average at least $m/2$.
+
+The stronger two-row inequality passed a [six-point census](full-conjecture/samples/pairs.txt). All 876 equality cases on six labelled points with full union and at least two rows reduce to full cubes after removing constant and repeated columns. The unrestricted pair inequality remains open. The proof and computation need independent review.
+
 ## 12 December 2026 — Completing traces after projection
 
 The [three-point completion theorem](full-conjecture/projection/ideals.md) removes the generator restriction at an exterior degree gap of six. In a projection losing at least seven rows from a smallest unrestricted counterexample, if three points are at half and none above, a fourth point must be within five degrees of half, provided an exterior point exists. The [replay](full-conjecture/projection/ideals_checks.txt) covers all 64 labelled patterns. Only two patterns up to relabelling survive the local test at gap four. The draft needs independent review.

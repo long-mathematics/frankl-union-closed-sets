@@ -1,0 +1,7 @@
+n prefixes visits labelled equality noncube_equalities
+1 1 1 1 1 0
+2 3 3 7 4 0
+3 14 14 89 14 0
+4 40 252 4541 51 0
+5 119 53727 2747401 202 0
+6 464 4745158424 151930948471 876 0
