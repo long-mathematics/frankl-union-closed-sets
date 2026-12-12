@@ -1,0 +1,6 @@
+n labelled reduced connected head_gap split all_heads plain_left refined_left
+1 1 1 1 1 0 0 0 0
+2 4 3 3 3 0 0 0 0
+3 45 34 26 34 3 0 0 0
+4 2271 1977 806 1974 397 3 0 0
+5 1373701 1339662 161180 1336879 447889 2783 282 0

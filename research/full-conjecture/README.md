@@ -9,6 +9,10 @@ The unrestricted conjecture remains open in this work. The arguments use differe
 | Deleting a coordinate | In a smallest normalized counterexample of size $2t+1$ with exactly three points of degree $t$, each pair of these columns disagrees on at least $2\lceil(\sqrt{4t+1}-1)/2\rceil$ members. | The abundant points of the projection and the complete-edge bases can be disjoint even when every direction has at least five complete edges. A successful induction needs a way to choose the direction. |
 | Entropy of coupled unions | For a uniform union-closed family of size $m$, when the expected number of disagreements between the two samples is at most $2/m$, the set of attainable union distributions has an exact description by order and mean rank. | Some nonclosed, strictly sub-half input laws allow only exponentially small entropy gains. For a genuine counterexample a lower entropy estimate would have to exceed the cost imposed by closure. |
 
+## Relations among absence indicators
+
+The [normal form argument](normal-forms/) follows the named point indicators through an algebraic change of basis. If the minimal noncanonical sets have connected graphs under the deletion test, some point is abundant. A second criterion limits how many points can use a relation to account for a frequency deficit. At 245 rows on fifteen points in a normalized minimum, at least 945 distinct sets would have to contribute under every letter order.
+
 ## An equivalent inequality for two independent families
 
 The [permutation argument](union-products/equivalence.md) turns a strict violation of an averaged inequality for independent random union-closed families into a single ordinary counterexample. Equivalently, one may seek [weights for one family](union-products/equivalence.md#4-an-equivalent-condition-on-the-projections-of-one-family) whose sum is its log size, whose sum on any projection is at most the log size of that projection, and whose weighted mean point frequency is at least half. The argument also gives a precise two-draw version of the local comparison. Proving these unrestricted inequalities remains open.

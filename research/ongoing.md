@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Tracking the point labels in the algebra
+
+The [normal form criterion](full-conjecture/normal-forms/) gives an abundant point under a connectivity condition on the minimal relations. A second test counts which letters each reduction could remove. It succeeds on all [1,339,662 reduced labelled examples on five points](full-conjecture/normal-forms/checked.txt). For a normalized fifteen-point minimum of size 245, [canonical omission witnesses](full-conjecture/normal-forms/ranks.txt) have total size at most 900, forcing at least 945 distinct sets in the boundary count. The [sign determinant bound](../tensor/marked-omissions/) treats a separate optimization over the largest minimal witnesses.
+
 ## 12 December 2026 — All restrictions with at most two generators per point
 
 [Grouping comparable generators](full-conjecture/union-products/graph-restrictions/pendants/) removes the last neighbor condition in the graph proof. If a restriction keeps at least half the rows and each retained point lies in at most two of its generators, some point occurs in at least half the whole family. The proof uses the entropy remaining after accounting for contained generators. It includes [22 new rational comparisons](full-conjecture/union-products/graph-restrictions/pendants/checked.txt). In a counterexample, omitting **any** point must leave a point in at least three surviving generators.
