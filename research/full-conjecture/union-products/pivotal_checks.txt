@@ -1,0 +1,13 @@
+Points 1 stable pairs 10
+Points 2 stable pairs 110
+Points 3 stable pairs 5438
+Bits 1 marker systems 1
+Bits 2 marker systems 4
+Bits 3 marker systems 64
+Bits 4 marker systems 4096
+Points 1 families 2 splits 2 tight 2
+Points 2 families 7 splits 14 tight 5
+Points 3 families 61 splits 183 tight 14
+Points 4 families 2480 splits 9920 tight 43
+Points 5 families 1385552 splits 6927760 tight 142
+PASS

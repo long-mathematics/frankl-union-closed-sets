@@ -4,6 +4,17 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — How many generators can change the union?
+
+For any list of sets, choose each independently with probability one half. The [pivotal-generator bound](full-conjecture/union-products/pivotal.md) gives
+$$
+ \mathbb E\#\{\text{choices whose reversal changes the union}\}
+ \le\log_2\#\{\text{distinct unions}\}.
+$$
+The proof compares a uniform subset of the ground with a uniform member of a union-closed family enlarged inside its fibre. It gives an equality classification and a [bound for stable families](full-conjecture/union-products/pivotal.md#2-comparing-a-uniform-cube-with-a-uniform-family). The [exact replay](full-conjecture/union-products/pivotal_checks.txt) tests every split of every union-closed family containing the empty row through five points.
+
+The [marker argument](full-conjecture/union-products/markers.md) proves the averaged inequality for mixtures of families with private points for all their generators, allowing arbitrary overlaps and different fixed rows. The distinction between uniform generator selections and uniform distinct unions remains a barrier to a general proof. These drafts need independent review.
+
 ## 11 December 2026 — Products with overlapping generators
 
 The [sunflower argument](full-conjecture/union-products/sunflowers.md) extends the two-family bound to generators with a common core and **at least 16 disjoint petals**. The other family can be any nonempty union-closed family. The proof uses a quantitative consequence of near equality in the block rising bound. It allows arbitrary sizes of the core and petals.
