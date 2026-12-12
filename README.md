@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** The 161-set manuscript gives a computer-assisted proof that a counterexample requires **at least 161 distinct sets**, with no bound on the ground size.
+**The unrestricted conjecture remains open.** The new computer-assisted **draft** raises the lower bound for a counterexample to **179 distinct sets**, with no restriction on the ground size. The current [Hexagon v3](https://hexagonmath.org/2612.01184v3) gives the 161-set bound.
 
-[Read the manuscript](research/finite161/manuscript/frankl161.pdf) · [LaTeX source](research/finite161/manuscript/main.tex) · [Reproduce the proof](research/finite161/manuscript/README.md#checking-the-proof) · [Detailed results](RESULTS.md)
+[Read the 179-set draft](research/finite179/manuscript/frankl179.pdf) · [LaTeX source](research/finite179/manuscript/main.tex) · [Reproduce the proof](research/finite179/manuscript/README.md#checking-the-proof) · [Detailed results](RESULTS.md)
 
 ## Main results
 
@@ -12,7 +12,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 
 | Scope | Result | Details |
 | --- | --- | --- |
-| Any ground size | At least 161 sets in a counterexample | [Proof and inputs](research/finite161/README.md) |
+| Any ground size | At least 179 sets in a counterexample (draft) | [Proof and inputs](research/finite179/README.md) |
 | $n\le15$ | At least 199 sets in a counterexample | [Fixed-ground proof and checks](research/fifteen199/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
@@ -22,7 +22,7 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
-The 161-set manuscript revises the 151-set preprint. [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
+The [161-set paper](research/finite161/manuscript/README.md) is current as [Hexagon v3](https://hexagonmath.org/2612.01184v3). The [179-set revision](research/finite179/manuscript/README.md) is a draft. [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
 
 ## Ongoing research
 

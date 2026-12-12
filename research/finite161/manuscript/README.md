@@ -1,10 +1,10 @@
 # A computer-assisted lower bound of 161 sets for a counterexample to Frankl's conjecture
 
-**Submitted revision of [2612.01184v2](https://hexagonmath.org/2612.01184v2)** · [PDF](frankl161.pdf) · [TeX](main.tex)
+**Current version on [Hexagon v3](https://hexagonmath.org/2612.01184v3)** · [PDF](frankl161.pdf) · [TeX](main.tex)
 
 Christopher D. Long · December 2026 · CC BY 4.0
 
-Submitted as version 3 on 11 December 2026. See the [current public version](https://hexagonmath.org/2612.01184) on Hexagon.
+This paper supersedes [v2](https://hexagonmath.org/2612.01184v2). The [179-set manuscript](../../finite179/manuscript/README.md) is a draft revision.
 
 Every finite union-closed family with nonempty union and at most 160 distinct sets has an element in at least half its members. The count includes the empty set when present. A counterexample must have at least three distinct incidence columns of degree at least 80.
 

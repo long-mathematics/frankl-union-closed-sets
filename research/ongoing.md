@@ -2,9 +2,15 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[Finite proof and replay](finite161/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[Finite proof and replay](finite179/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
+
+## 12 December 2026 — A draft lower bound of 179 sets
+
+The [179-set manuscript](finite179/manuscript/README.md) extends [Hexagon v3](https://hexagonmath.org/2612.01184v3), which remains current at 161 sets. The draft counts ordered pairs in principal ideals and uses 1,201 retained certificates for the nine additional odd sizes. A counterexample with 178 members would yield one with 177 by minimal deletion.
+
+The [replay guide](finite179/README.md) explains the [marked-output correction](finite179/notes/MARKED-OUTPUTS.md) to intermediate calculations and the 42 replacement cases. The correction leaves the v3 proof unchanged.
 
 ## 12 December 2026 — Splitting one family in the two-family formulation
 

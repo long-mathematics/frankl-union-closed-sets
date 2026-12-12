@@ -2,6 +2,8 @@
 
 Research draft for independent review · [Ongoing research](../ongoing.md) · [Integer certificates](replay.txt)
 
+> **Correction of 12 December 2026.** Apply the [marked-output supplement](../finite179/notes/MARKED-OUTPUTS.md) and [replacement certificates](../finite179/README.md) first. For the fifteen-column calculation use the old non-big branches only after excluding every center with two or more leaves. The original replay log includes superseded cases. The 179-set manuscript uses this calculation only through size 177.
+
 **Proposed theorem.** A counterexample on at most fifteen distinct nonzero incidence columns needs at least **199 members**. Equivalently, through size 198, a counterexample requires at least sixteen distinct columns. The [161-set result](../finite161/README.md) applies on an arbitrary ground. The unrestricted fifteen-column case is still open.
 
 The proof starts with the [earlier normalization and mathematical inputs](../finite159/proof.md). Minimize size and then ground subject to at most fifteen columns. The fourteen-point result leaves exactly fifteen columns. Every projection, deletion and compression needed for minimality preserves the upper bound on the ground. Count the empty member, which we may assume present. Only odd sizes $m=161,163,\ldots,197$ remain. Write $D=(m-1)/2$, $L=m-17$, $k=D-15$. The degree cap in the ordinary rows is $k$. The same directional lemma gives five full and two ordinary edges in each direction. The [overlap bounds](../../entropy/finite/fourteen/context/frankl_restrictions.md) give disjoint triples at all these sizes.

@@ -29,6 +29,8 @@
       "submitted_revision": {
         "title": "A computer-assisted lower bound of 161 sets for a counterexample to Frankl's conjecture",
         "version": "2612.01184v3",
+        "status": "published",
+        "url": "https://hexagonmath.org/2612.01184v3",
         "received_at_utc": "2026-12-11 22:31:39",
         "source_tree_sha256": "f508ffedc5272edcd24e6768318f34d08c269dea3901ba6d74d3bee25db41dd6",
         "tex_sha256": "a73fda08ce850467743e9f57bfc096ce40a9d73044f87d3535ca889c048815b4",

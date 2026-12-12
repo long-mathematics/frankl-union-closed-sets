@@ -1,0 +1,1181 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A computer-assisted lower bound of 179 sets for a counterexample to Frankl's conjecture},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\R}{\mathcal R}
+\newcommand{\sets}[1]{\lvert #1\rvert}
+\newcommand{\archive}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/aaba9bd644828acdf3fc2b774d43732d1d921a59/entropy/finite/#1}{#2}}
+\newcommand{\archivefile}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/aaba9bd644828acdf3fc2b774d43732d1d921a59/entropy/finite/#1}{#2}}
+\newcommand{\research}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/aaba9bd644828acdf3fc2b774d43732d1d921a59/research/#1}{#2}}
+\newcommand{\newproof}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/6b2d709ab3887e37fc1828eb62df05be0e6f33dc/research/finite179/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\title{A computer-assisted lower bound of 179 sets for a counterexample to Frankl's conjecture}
+\author{Christopher D. Long}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every union-closed family of at most 178 distinct finite sets with nonempty union has an element in at least half its members. There is no restriction on the ground size. We raise the lower bound for a counterexample from 161 to 179 sets. The main new estimate counts ordered pairs whose union lies below a given member. Summing over large members relates the entropy of the union to the number of ordinary sets above and below each output. We also use restrictions on complementary splits and on columns with small entropy gains. The computer-assisted proof covers nine further odd sizes with 1,201 exact certificates and a search on larger grounds. In every counterexample at least three distinct incidence columns have degree at least 89.
+\end{abstract}
+
+\section{The two sizes of a counterexample}
+
+Let $m$ count the distinct members of a finite family $\F$ of finite sets, including the empty set when present. The family is union-closed if $A\cup B\in\F$ for every $A,B\in\F$. An element is abundant if its degree, the number of members containing it, is at least $m/2$. We assume throughout that the union of $\F$ is nonempty. The incidence column of a point records the members containing it. Identifying points that always occur together preserves the distinct members, their unions, and the degrees of the surviving points. Write $n$ for the number of distinct nonzero columns.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Every counterexample to Frankl's conjecture has $m\ge179$.
+\end{theorem}
+
+The \href{https://hexagonmath.org/2612.01184v3}{previous version} proved $m\ge161$. Sections~2--\ref{evidence} give the computation through 150 members and Sections~\ref{extension}--\ref{final} extend it through 160. Sections~\ref{nine}--\ref{completion} treat the nine additional odd sizes. The last step uses the fact that the union of two rows lies below a member $U$ precisely when both rows lie below $U$. This gives a second way to count the mass assigned to a collection of outputs, even when the individual masses are unknown.
+
+Two separate lines of work precede this computation. Lo Faro \cite{lo} and later Roberts and Simpson \cite{rs} proved $m\ge4q-1$, where $q$ is the least ground size among all counterexamples. Peng \cite{peng} and Correia \cite{correia} give computational verifications through 62 and 66 members, respectively. Astronage's public archive \cite{asaka} gives a verification through 68 members. These are member counts. By contrast, Vučković and Živković \cite{twelve} verified the conjecture through twelve ground elements. Koňařík's thesis, Theorem~2.7.1 \cite{thesis}, states the fourteen-point result as joint work with Chrastinová, Kabela, and Teska. Koňařík and Teska \cite{czech} describe the method. Our ground-size input is supported by a replay of Astronage's independently developed thirteen- and fourteen-point proof packages \cite{asaka}. Our \archive{fourteen/audit}{audit of the written reductions} identifies the local Frankl-completeness inputs and two corrections to the original thesis formulation.
+
+In particular $n\ge15$ in every counterexample. We use no upper bound on $n$ in the statement of Theorem~\ref{main}.
+
+\section{Reducing to a finite list}
+
+Choose a counterexample minimizing $m$, and then minimize $n$ at that $m$. Removing an inclusion-minimal member preserves closure, since no two retained proper subsets can generate it. The nonempty top survives. If $m$ were even, all degrees would still be strictly below half the new size. This is the parity reduction of Sarvate and Renaud \cite{sr}. Hence $m=2t+1$, and some degree is $t$ by the same argument. Replacing an inclusion-minimal row by the empty set when necessary preserves the size and failure. Thus only odd sizes need separate treatment. For example, a 150-member failure would give 149 members with maximum degree at most 74.
+
+Order the columns by inclusion of their supports. If $y<x$, add $y$ to each row containing $x$ but omitting $y$ whenever the enlarged row does not already belong to the family. Distinct rows stay distinct. In any union involving a moved row its enlargement is available. If a union of unchanged rows were moved, a constituent containing $x$ would already have its enlarged partner, forcing the same for the union. Only the degree of $y$ can increase, and it is bounded by that of $x$. The incidence sum increases at each effective compression. At a stable family a point $y$ has at most one strict successor. Indeed, if $y<x,z$, every $x$-row contains $z$ by considering its partner with $y$, and conversely. Thus the order consists of disjoint stars, where isolated vertices are allowed. See Bruhn and Schaudt's discussion of Lo Faro's compression \cite{survey}. Equal or vanishing columns would reduce $n$ without changing $m$.
+
+Let $U=\bigcup\F$ and $M_i=\bigcup_{A\in\F,\,i\notin A} A$. The top and the $n$ maximal omissions are distinct. We call these $n+1$ rows marks and write $\R$ for the $L=m-n-2$ nonempty unmarked rows, called ordinary or residual rows. A singleton or a pair in a counterexample is impossible by the map that takes a row omitting that member to its union with the member. For a pair, the number of rows containing both is at least the number containing neither. Every row of size $n-1$ is marked. Hence the residual sizes lie between 3 and $n-2$.
+
+The \archivefile{rank-entropy/rank.tex}{directional-edge argument} uses the smaller-projection property of the chosen minimum. If $r_i$ pairs of rows differ only in coordinate $i$, deleting $i$ gives $m-r_i$ distinct rows. Each surviving point $z$ loses $j_z$ occurrences, one for each lower endpoint containing $z$. The projection and its union-closed subfamilies with nonempty union satisfy Frankl by minimality. Applying this also after deleting successive minimal projected rows gives $r_i\ge5$ and at least two edges in each direction wholly inside $\R$. A maximal column occurs in $n$ marked rows, so $n\le t$ bounds the ground range of the prefix search. A leaf loses at least five occurrences relative to its center. Consequently the residual degree $d_i$ is at most $k=t-n$ and at least two. These minimum-family estimates are used only where minimization justifies them.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Candidate $m$ & 137 & 139 & 141 & 143 & 145 & 147 & 149 \\
+Largest $n$ left by the prefix test &18&19&20&20&20&20&21\\
+\bottomrule
+\end{tabular}
+\caption{Upper bounds on the normalized ground size, before fixed-ground exclusions.}
+\label{prefix}
+\end{table}
+
+The \archive{rank-extension}{rank and entropy calculation through 136} supplies the starting size. Table~\ref{prefix} gives the upper bounds from the \archive{universal-frontier/prefix}{prefix enumeration}, which partitions the input rows by the bits on a few distinguished coordinates and compares the entropy of their union with the possible output multiplicities. The test at $(m,n)=(149,21)$ timed out, so the 21-point ground is retained. The \archive{universal-frontier}{fixed-size computations at 137 through 147} cover the lower grounds at each intervening odd size using exact rank inequalities and grouped linear or conic relaxations. For example, the 137-member calculation on 17 and 18 points includes 1,348 Gurobi LP infeasibility verdicts over the zero- and one-triple orders. The verifier now checks an integer certificate for each of those 1,348 orders, using its marked counts and orbit capacities. The \archive{universal-frontier/sixteen151}{sixteen-point exclusions} and the \archive{universal-frontier/sixteen149}{sixteen-point case at 149} leave $17\le n\le21$ at 149.
+
+\section{The case of 149 members}
+
+Write $F_a$ for the number of residual members of rank $a$ and $Y_{abu}$ for the number of ordered residual pairs of ranks $a,b$ having union of rank $u$. These are counts in the original family. In particular $\sum_aF_a=L$, $Y_{abu}=Y_{bau}$, and $\sum_uY_{abu}=F_aF_b$. The relaxations use implications of these identities, Gram matrices from rank projections of Boolean layers, linear union-count inequalities, and entropy bounds. A feasible assignment of real variables need not encode a family. In the other direction, every candidate family must give a feasible assignment to a relaxation for at least one branch. The \archivefile{fifteen/solver/conic.md}{model description} gives the Gram kernels, scaling and entropy cones.
+
+At these sizes distinct three-element members are disjoint. The \archivefile{fourteen/context/frankl_restrictions.md}{overlap inequalities} give $m\ge231$ for an odd failure with two triples meeting in one point, and $m\ge269$ for intersection in two, on a ground of at least fifteen points. The local two-triple weights are from Project Zeta \cite{zeta}, which credits Blok for the two-point overlap. The full-cube step used here is due to Pacheco \cite{pacheco}, Theorem~4. For example, for a triple $S$ each class with the same exterior has a member with full trace $S$. For two of its points $a,b$, more members omit both than contain both. Some exterior therefore has both an empty trace and the trace consisting of the third point. Union with the largest row disjoint from $S$ gives the corresponding upper singleton. Repeating the argument and taking unions yields a full cube above that largest row. These constraints bound the possible sizes of maximal disjoint members and force additional rows in the intersecting-triple calculation. For the 149-member computation, 45 exact linear certificates exclude one triple and 25 exclude two or more. The \archive{universal-frontier/sixteen151/structure/disjoint-stars}{one-triple} and \archive{universal-frontier/universal143/interval-multiple}{multiple-triple} checkers verify the integer contradictions.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$n$ & Eligible orders & Ruled out by packing & Remaining comparable & New comparable & New antichain\\
+\midrule
+17 &252&130&121&0&6\\
+18 &340&167&172&1&54\\
+19 &445&210&234&1&35\\
+20 &582&321&260&0&6\\
+21 &747&393&353&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Triple-free cases. The third numerical column counts orders with a strict comparison after packing. One antichain also remains per ground. The last two columns count final certificate cases. Zero denotes coverage by an earlier grouped computation.}
+\label{order}
+\end{table}
+
+The orders with no strict comparison form one antichain order for each $n$. The other orders have a center and a leaf. Table~\ref{order} gives the census from the \archive{universal-frontier/universal147/higher}{grouped order models}. Grouping uses conditional variables that select the order for an actual family. An infeasible relaxation excludes every order in the group. At 21 points the earlier models exclude both groups. At 17 and 20 they already exclude every comparable order.
+
+\subsection{Antichains and unions of four-sets}
+
+In an antichain the marked rows are the top and all $n$ coatoms. Write $Q=F_4$. On 18 and 19 points one conic input per ground excludes $Q\le9$. To treat $Q\ge10$, the following elementary fact gives a small exhaustive division.
+
+\begin{lemma}
+If distinct four-sets of a collection meet pairwise in at most one point, the union distinguishes all its subcollections of size at most three.
+\end{lemma}
+\begin{proof}
+A four-set outside such a subcollection meets its union in at most three points. Hence the selected sets are exactly the four-sets of the collection contained in the union.
+\end{proof}
+
+Ten four-sets satisfying the lemma would force $1+10+45+120=176$ members, counting the empty member. Thus choose $A,B$ with maximum intersection $t'\in\{2,3\}$. Choose $C$ maximizing $|C\cap(A\cup B)|$ among the other four-sets. Its counts on the four regions of the Venn diagram of $A,B$ determine its placement up to relabeling within regions and exchange of $A,B$. If needed, choose a fourth set by maximizing its intersection with $A\cup B\cup C$. The earlier maximum still constrains all the remaining sets. The checker enumerates actual four-subsets to verify all the placement classes.
+
+Each distinct union of designated four-sets is a known row. Partition the ground by incidences with the designated sets. For block sizes $v_i$, a residual shape $s$ has capacity $\prod_i\binom{v_i}{s_i}$. A known union fills whole blocks, so its shape has capacity one. Joining any row of shape $s$ to a known row $H$ fills all the blocks of $H$. Its image has at most $\prod_{i:\,i\text{ a block of }H}\binom{v_i}{s_i}$ preimages of that shape. This supplies linear inequalities on populations, constraints on $Y_{abu}$, and exact inner products against the designated rows. A pair with two known endpoints must be counted only once for its prescribed orientation. The exporter corrects the duplicate from the actual masks. The \archive{universal-frontier/universal151/inner}{model and proof} also give two residual-edge inequalities for the four-anchor branches. On 18 points the cases use one small-count input, 18 three-anchor inputs and 35 four-anchor inputs. On 19 points the corresponding counts are $1,19,15$.
+
+On 17 and 20 points it suffices to split by $Q$, the minimum residual degree and a two-column statistic. For columns of degrees $a,b$ and intersection $c$, the four cell counts are $(L-a-b+c,a-c,b-c,c)$. These determine exactly the entropy of the union on the reserved bits. If some pair gives a large entropy improvement, use that pair. In the complementary case, average the improvement over admissible pair types subject to seven linear moment identities. The \archive{universal-frontier/universal151/outer}{two-ground case table and checker} cover all integer $Q$, all minimum degrees from $2$ to $k$, and both sides of the score threshold, with six inputs on each ground.
+
+\subsection{Comparable columns and a second mass on the empty set}
+
+There are 172 and 234 comparable orders left on the two inner grounds. Put mass one on each ordinary residual row and mass $c=2$ on the empty member, and write $N=L+c$, $q=L-k$. The actual family continues to have 149 members. Let $X,X'$ be independent draws from the normalized weights and let $Z=X\cup X'$. In natural logarithms,
+\[
+ NH(X)=N\log N-c\log c.
+\]
+For conditional absence probabilities $u,v$, the entropy of the union bit conditional on both input histories is $h(uv)$, with $h$ the binary entropy in nats. Gilmer introduced this chain-rule method \cite{gilmer}. Chase and Lovett's Corollary~3.2 \cite{cl} gives $h(uv)\ge\tfrac{\varphi}{2}(u h(v)+v h(u))$ for $\varphi=(1+\sqrt5)/2$. Independence of the histories gives a scalar contribution at least
+\[
+ \varphi (q+c) NH(X) + 4.48\sum_i(k-d_i)
+ \qquad\text{to }N^2 H(Z).
+\]
+Indeed, the absence mass at $i$ is $q+c+(k-d_i)$. For the degree correction, conditional entropy given all other bits sees at least two residual edges of unit weight in that direction. Each contributes $2\log2$ in unnormalized entropy, and $4\varphi\log2>4.48$. The exporter rounds the scalar coefficient down. The earlier correction for deterministic absence along successive projections is retained because adding empty mass preserves an original all-absent class and increases the unnormalized entropy of an original split. The greedy order is chosen on the ordinary rows. The \archive{universal-frontier/universal151/weighted}{weighted derivation and recurrence} spell out the comparison before normalization.
+
+Reserve a center and a leaf. If their ordinary degrees are $a,b$, respectively, then $6\le a\le k$ and $2\le b\le a-4$. The three prefix masses and their ordered union masses are
+\begin{align*}
+ x&=(N-a,\ a-b,\ b),\\
+ y_0&=x_0^2,\qquad y_1=(N-b)^2-y_0,\qquad y_2=N^2-y_0-y_1.
+\end{align*}
+Use the exact entropy of $y/N^2$ for these bits, removing their earlier scalar and degree charges. For the remaining bits bound the number of free cube edges in each of the three original cells separately. A $t$-point subset of a cube has at most $V(t)$ edges, where $V(0)=V(1)=0$ and one may take
+\[
+ V(t)=\max_{1\le s\le t/2}\{V(s)+V(t-s)+s\}.
+\]
+Split on a nonconstant coordinate to obtain the recurrence. The number of cross-edges is at most the smaller part. Summing the three bounds and dividing by the number of free coordinates bounds the least directional edge count. Optimizing this recurrence over integral cell sizes, with directed logarithm bounds, gives gains of at least 594 and 562 on 18 and 19 points respectively, in units of $N^2H(Z)$ above the baseline specified in the weighted model.
+
+The upper entropy calculation must use the same law. Each ordinary output gains $2c$ ordered weight from pairs with the empty set, the empty output has weight $c^2$, and the marked nonempty outputs keep their old weights. A known output of multiplicity $w$ contributes via $w+2c$. On each pooled ordinary rank $u$ the numerator gains $2cF_u$. Comparing this upper bound with the lower bound yields one infeasible conic relaxation on each ground. An independent \archive{universal-frontier/universal151/stars}{unweighted two-input check} also covers the 18-point comparable orders.
+
+\section{Exact verification through 150 members}\label{evidence}
+
+The 101 antichain cases and the two comparable-pair cases at 149 members each have an exact certificate. Two illustrative cases are the 20-point high-pair-score branches $11\le Q\le14$ and $15\le Q\le17$. The original MOSEK runs stalled after reporting primal infeasibility, and COPT was inconclusive. For each branch the verifier now constructs a strictly positive integer contradiction from inequalities satisfied by an actual family.
+
+For a harmonic Gram matrix $G$, each stored integer vector $v$ specifies a valid inequality $v^{T}Gv\ge0$. The verifier expands it using the unscaled integer kernel. For a pooled output rank with pair mass $Y$ and population $C$, a stored rational $t>0$ gives the tangent bound
+\[
+  Y\log\!\frac{Y}{LC} \;\ge\; Y(1+\log t)-LCt.
+\]
+This follows by convexity of $x\log x$ at $t$ after multiplication by $LC$. An empty rank has $Y=C=0$ and contributes zero. The weighted branches use their corresponding pair masses. The checker bounds the logarithms by rational intervals and rounds each coefficient outward to preserve the inequality on nonnegative variables.
+
+After clearing denominators, the checked multipliers give a sum $a\cdot x\le b$ with integer coefficients. Multipliers of inequalities have the required sign. In the final cases every actual variable is between zero and $149^2$, including pair counts and order indicators. Hence
+\[
+  a\cdot x \;\ge\;149^2\sum_i\min(a_i,0).
+\]
+The verifier accepts only if this lower bound exceeds $b$. This test permits a residual coefficient of either sign and proves the contradiction with integer arithmetic.
+
+The 1,555 certificates added in version 2 comprise 1,348 compressed-order exclusions at 137 members, 36 earlier one-triple cases, 51 groups of triple-free orders, 17 additional antichain cases at 147, and the 103 cases at 149. Earlier certificates for ranks and positive triple counts and the prefix enumerations complete the computation. The verifier checks the integer case ranges and enumerates the required four-set placements. The original solver records remain available for comparison.
+
+Together these checks exclude every permissible column order, triple count and ground size at 149. The preceding checks cover the smaller odd sizes, and deletion covers the even sizes. This establishes the starting bound $m\ge151$.
+
+\section{Five further odd sizes}\label{extension}
+
+We now exclude a minimum counterexample at each of
+\[
+                 m=151,\ 153,\ 155,\ 157,\ 159.
+\]
+We count how many ordered pairs must produce a
+\emph{particular} union before summing over unions of equal rank. This
+allows us to use the entropy of two or three columns without enumerating
+the whole column order. We give the reductions and the inequalities
+specific to the extension below. The
+\research{finite159/proof.md}{model derivation} and
+\research{finite161/README.md}{last cases} specify the full systems checked.
+
+\subsection{Restrictions on the ground and on triples}
+
+Recall $t=(m-1)/2$, $k=t-n$, $L=m-n-2$ and $q=L-k$. The
+\research{finite159/prefix.cpp}{prefix search} excludes $23\le n\le79$
+for all five sizes. Here it uses the $L$ ordinary rows and the empty row
+with unit weights. Starting with a most frequent point, take a most
+frequent point among the rows avoiding all previously chosen points,
+extending its column to a maximal one. Minimality gives frequency at
+least half in that subfamily whenever it contains a nonempty row.
+The search tests up to five such columns. For each prefix it compares
+the conditional entropy required on the remaining bits with the capacities
+of the output cells. It uses two surviving edges in each free direction.
+The \archivefile{extended/finite_plus.md}{prefix proof} gives the pruning
+inequalities. Since $n\le t\le79$, it remains to treat $15\le n\le22$.
+
+Each component of the stable order has at most three points in this
+range. Indeed, if a center has $\ell$ leaves, each of its $r\ge5$ lower
+edge endpoints can be extended by the center and any subset of the
+leaves. Hence $2^\ell r\le t$, leaving $\ell=3$ as the only case to
+exclude. The \research{feedback/orders/star_note.md}{star calculation}
+partitions the family into the rows missing the center and the eight
+possible leaf traces with the center present. The eight counts are
+monotone under inclusion and at least five each. The calculation bounds
+the conditional entropy in these cells, refining by a column of maximum
+projected degree when needed. At $m=159$ it tests 285,909 count arrays
+and refines 133 array--dimension pairs. The
+\research{finite159/star_test.py}{integer check} excludes all of them.
+Thus at these five sizes every mark has rank at least $n-3$.
+
+Let $T=F_3$. The overlap result gives $0\le T\le\lfloor n/3\rfloor$.
+Each nonempty row meets at least three components. Otherwise union with
+that row injects the rows missing the one or two centers into rows
+containing them all, forcing an abundant center. Here a row missing a
+center also misses all its leaves. A triple therefore consists of three
+centers.
+
+\begin{lemma}\label{isolated}
+For a triple $A$, let $j$ count nonempty members disjoint from $A$.
+They are all ordinary, and
+\[
+ j\ge 2K+1,\qquad K=\max\left(14,\left\lceil
+                     \frac{22(n-3)+30}{23}\right\rceil\right).
+\]
+Each of the three points of $A$ is an isolated component.
+\end{lemma}
+\begin{proof}
+A mark omits points of at most one component. By the
+\archivefile{fifteen/avoidance/README.md}{four-point avoidance bound}
+each exterior point is missing from at least $K$ of the $j$ members.
+With the empty row these members form a smaller union-closed family
+with nonempty union. Thus $(j+1)/2\le j-K$.
+If one center of $A$ had a leaf, adjoining $A$ to each of these $j+1$
+rows, and then optionally adding that leaf, would give at least
+$2(j+1)$ distinct supersets of $A$. Counting incidences on $A$ gives
+$3t\ge m-(j+1)+4(j+1)=m+3(j+1)$. This is impossible since
+$3t-m=t-1\le78$ and $j\ge29$.
+\end{proof}
+
+\subsection{Counting pairs above one output}
+
+Let $S_u$ count marks of rank $u$, and let $W_{abu}$ count ordered
+pairs with first row ordinary, second row marked, and respective
+ranks $a,b$ and union rank $u$. Write $C_u=F_u+S_u$, using zero for
+absent ranks. A candidate selects its actual numbers of stars of each
+size. This determines the marked rows up to permutation, so their
+rank vectors can be included in the same Gram matrices as the ordinary
+rows. The mixed entries are linear in $W$.
+
+For clarity, at level $\ell$ assign a row $A$ the vector with entries
+$\prod_{i=1}^{\ell}(\mathbf{1}_A(x_i)-\mathbf{1}_A(y_i))$ over lists of
+$2\ell$ distinct points. For inputs of ranks $a,b$ and union rank $u$,
+put $j=a+b-u$. The inner product divided by $2^\ell$ is
+\[
+ \sum_{i=0}^{\ell}(-1)^i\binom{\ell}{i}
+ (j)_{\ell-i}(n-u)_{\ell-i}(a-j)_i(b-j)_i ,
+\]
+where $(v)_i$ denotes a falling factorial. A positive factor uses
+one point in the intersection and one outside the union. A negative
+factor uses one point on each side of the symmetric difference.
+Counting both orientations gives the formula. Summing the vectors
+within each rank gives a positive semidefinite matrix whose entries
+are linear in the pair counts and the indicators of the selected
+order.
+
+Fix a member $U$ of rank $u$. A split of type $(a,b)$ is an unordered
+partition of $U$ into two ordinary members of sizes $a,b$, where
+$a+b=u$. Let $p$ be their number.
+\begin{lemma}\label{split}
+If $p>0$, partition $U$ into blocks by declaring two points equivalent
+when they lie on the same side of every split. For each block $H$,
+$U\setminus H$ is a member. If $H$ lies on side $A$ of a split, the
+ordered pair $(A,U\setminus H)$ determines both the split and $H$.
+\end{lemma}
+\begin{proof}
+The union of the sides opposite $H$ contains just the points separated
+from $H$ by some split. The first input recovers the other side by
+complementation in $U$, and the second recovers $H$.
+\end{proof}
+
+For example, let $\pi$ be the multiset of block sizes, $M_h$ the number
+at most $h$, and $f=1+\mathbf{1}_{a=b}$. There are at most
+$P_a(\pi)=\lfloor [z^a]\prod_{i\in\pi}(1+z^i)/f\rfloor$ splits.
+For $h<\min(a,b)$ and $u\le n-3$, all proper nonempty submembers are
+ordinary. Each split yields at least $M_h$ distinct pairs from
+Lemma~\ref{split}. Summing over outputs, for any positive integer $v$,
+\[
+ vY_{abu}-f\sum_{i=1}^h\ \sum_{s\in\{a,b\}}Y_{s,u-i,u}
+ \ \le\ f C_u\max_{\pi\vdash u}(v-M_h)_+P_a(\pi).
+\]
+Indeed the left side at one output is at most $f(v-M_h)p$ when
+$p>0$, and nonpositive otherwise. The inner sum uses each rank once.
+Designating one side also permits marked partners, counted by $W$.
+
+On eight points at most eleven fours occur by Pulaj and Wood
+\cite{pw}, so there are at most five balanced splits. Fix one split
+by symmetry when $p>0$ and select the others from the remaining 34.
+Close their sides under unions and count ordered pairs producing $U$
+by input ranks. For fixed $p$ it suffices to keep the coordinatewise
+minimal vectors, since every extra pair can only increase a count.
+There are $1,1,2,3,7,11$ vectors for $p=0,\ldots,5$.
+The numbers of outputs assigned to these vectors sum to $F_8$ and
+their weighted sum with weights $2p$ is $Y_{448}$.
+
+For ranks 9 through 13 we also use samples of $d=3$ or 4 splits,
+with $a\le b$. If $p<d$ take all splits. Otherwise take a uniform
+$d$-subset. An ordered pair generated by the sample with first rank
+$a$ can appear only if the split bearing that side was sampled, since
+no smaller generator is present. Its probability is at most $d/p$.
+Hence the expected count in each such bin, multiplied by $p/d$ for
+$p\ge d$, is still a lower bound. The calculation records the expected
+number of outputs assigned to each profile and the same number
+weighted by $(p-d)_+$. This makes the bound linear. The
+\research{finite159/bundle.py}{enumeration} labels each point by its
+side in each selected split and sorts these labels to remove point
+permutations.
+
+\subsection{The seven-point table at 159 members}
+
+For a seven-element output take \emph{all} its triples and fours,
+close under unions, and include the output itself. Write $v_{ab}$ for
+the count of ordered pairs in this closure producing the output.
+The coordinates are
+\[
+ 37,\ 34,\ 47,\ 44,\ 57,\ 67,\ 45,\ 46,\ 55,\ 56,\ 66,\ 35,\ 36,
+\]
+where $ab$ denotes the ranks of the two inputs. The first four are
+exact because all possible inputs of ranks three and four have been
+included. The others are lower bounds.
+
+By \cite[Theorems 2.2 and 2.4]{pw} there are at most nine fours and
+thirteen fives. The \research{finite161/seven.cpp}{enumerator} chooses
+up to nine of the 35 fours. At each depth it evaluates systems with
+sorted point degrees, but continues through unsorted systems as well.
+Every system has a relabeling with sorted degrees. It tries every
+placement of zero, one or two disjoint triples and discards closures
+forcing more than thirteen fives. Keeping the minimal vectors for
+each fixed first four entries leaves 1,522 profiles.
+
+For each output choose a retained profile dominated by its true
+counts, with the same four exact entries. Let $z_v$ count the outputs
+choosing $v$, discarding profiles with $v_{37}>T$. Then
+\[
+ \sum_v z_v=F_7,\qquad \sum_v v_{ab}z_v\le Y_{ab7},
+\]
+with equality in the first four bins. This step couples the split
+counts to the other ways of making the same union.
+
+\section{Entropy after revealing a pair or a triple}\label{entropy-new}
+
+Give each ordinary row weight one, the empty member weight $c$ and
+each mark weight zero. Put $N=L+c$. As before, $Z$ is the union of
+two independent draws. For a prefix $P$ of $p$ columns let $x_A$ be
+the input weight with trace $A\subseteq P$ and put
+$y_A=\sum_{B\cup C=A}x_Bx_C$. With zero terms omitted, set
+\begin{align*}
+ G(P)={}&\sum_A y_A\log(N^2/y_A)
+     -1.618034(N-k)\sum_A x_A\log(N/x_A)\\
+       &-4.48\sum_{i\in P}(k-d_i).
+\end{align*}
+We use a lower integer estimate of $G(P)$, denoted by $\gamma(P)$.
+All threshold tests use this same directed rounding, including the
+tests that enumerate scores below a threshold. The first term is the entropy of the projected union scaled by $N^2$.
+The other terms remove the scalar and degree charges of the reserved
+columns. The coefficient in the subtraction exceeds $\varphi$.
+With $E=\sum_a W_{a,a+1,a+1}$ the bound is
+\begin{align}
+ N^2H(Z)\ \ge{}&
+ 1.6180339(N-k)(N\log N-c\log c)
+       +4.48\sum_i(k-d_i) \notag\\
+ &\quad+D_p-\lambda E+\gamma(P). \label{entropy-bound}
+\end{align}
+Here $D_p$ is a lower bound for the deterministic-absence contribution
+plus a price $\lambda$ times the sum of the shortfalls $(4-e_i)_+$
+over free directions, where $e_i$ counts edges inside $\R$. Indeed
+each direction has at least five full edges, at most one with a
+marked lower endpoint, and none incident with the empty row. Thus
+$E$ covers these shortfalls. For the empty prefix take $\gamma=0$.
+
+\subsection{Multiplicity and the empty member}
+
+We give details of the refinement needed in the 19-column antichain
+with no triples. The
+\research{feedback/notes/general_entropy_proof.md}{multiplicity argument}
+gives the full transition bounds for \eqref{entropy-bound}.
+Delete free coordinates greedily by minimum edge count on the distinct
+projected ordinary rows, and reveal in reverse order. At a deletion let
+$j$ be the number of identifications already made, $x$ the preceding
+edge count (initially zero), and $d$ the number of splitting histories.
+Write $(u_l,v_l)$ for the ordinary absent and present weights at a split
+and $b=\sum_l u_l$. Put
+\[
+ C(u,v)=(u+v)\log(u+v)-u\log u-v\log v,\qquad
+ g(z)=C(1+z,1)-C(1,1).
+\]
+When one history is deterministically absent the scalar inequality has
+slack. Summing both orientations gives at least
+$(2-\varphi)(q-b)_+\sum_l C(u_l,v_l)$, since the ordinary absent
+weight is at least $q$.
+
+For the current direction $i$ put $r=\max(d,x,\min(4,e_i))$.
+The sum of smaller endpoint weights cannot decrease under projection,
+so it is at least $r$. In particular $r\le b\le j+2d-r$. Trim the
+present weights to positive integers $a_l\le\min(u_l,v_l)$ with
+sum $r$. For $d\ge2$ the split entropy is at least
+\begin{equation}\label{split-entropy}
+ rC(1,1)+w g(1)+g(b-r-w),\qquad w=(x-j+b-r-1)_+ .
+\end{equation}
+Indeed $C(a+z,a)-aC(1,1)$ increases with $a$ for $z\ge0$.
+There are at least $x$ nonsingleton endpoints in the projected
+support from the previous deletion. At most $j-(b-d)$ can lie
+outside the absent split endpoints, and at most $r-d$ indices have
+$a_l>1$. Thus at least $x-j+b-r$ differences $u_l-a_l$ are positive.
+Concavity of $g$ gives \eqref{split-entropy} by concentrating all but
+the required unit differences on one index. For $d=1$ use $C(b,r)$.
+
+Minimize the product of the entropy bound with $(2-\varphi)(q-b)_+$
+and add $\lambda(4-r)_+$. Up to clipping at $q$ the product is
+concave on either side of $b=j+r+1-x$, so endpoints and this break
+point suffice. Minimize over the admissible $r$ and add the cost of
+the next state with $j+d$ identifications and previous edge count
+$d$. The recursion stops at $j\ge q$ or when only reserved columns
+remain. To bound the next $d$, let $s$ be the number of retained
+coordinates before deletion. The support after deletion fits on
+$s-1$ bits, each current edge has at most two preimages under the
+preceding deletion, and averaging over free directions gives
+\[
+ L-j-d\le2^{s-1},\qquad 2d\ge x,\qquad
+ (s-p)d\le V(L-j).
+\]
+For the middle inequality, the direction now chosen had at least
+$x$ edges before the preceding deletion. The multiplicity argument
+also gives $j+d\ge 3(n-s+1)/2$ and
+$(s-p)(2d-1)\le(L-j-1)\log_2(2d)$ by downward compression. During the first $s_0-1$ deletions, where $s_0$ is a lower
+bound on the ordinary rank, the empty member cannot share its
+history with an ordinary row after deletion. We may then use $q+c$
+in the step cost.
+
+\begin{lemma}\label{carry}
+At any step with $d\ge2$ we may also evaluate the cost with
+$(j,q)$ replaced by $(j+c,q+c)$ and take the larger lower bound.
+The state transition is unchanged.
+\end{lemma}
+\begin{proof}
+If the empty member has a deterministically absent history, it adds
+$c$ to the deterministic absence mass and the relaxed excess bound
+is valid. If it joins an existing split, increase its absent weight by
+$c$ and retain the trimmed weights. The excess allowance increases
+by $c$ as well.
+
+Otherwise it creates a split with present weight $v\ge1$. Use $b+c$
+as absent split mass, retaining the old $d$ and $r$. The deterministic
+factor is unchanged since $(q+c)-(b+c)=q-b$. Increasing $j$ and $b$
+together preserves $w$ in \eqref{split-entropy}. By concavity and
+$g(0)=0$ the increase in the required entropy is at most
+$g(c)\le C(c,1)\le C(c,v)$. The first inequality follows from
+concavity of $C(u,1)$ and $C(0,1)=0$. The newly created split supplies
+this much. In all three cases the price still applies to the original
+ordinary edges.
+\end{proof}
+
+At $n=19$, $m=159$, $T=0$, $c=2$, $p=2$, $\lambda=31$, this raises
+$D_2$ from 1459 to 1474. The gain of 15 matters here. The certificate
+has margin between 7 and 8 with the refinement.
+
+\subsection{The pair test and the triple test}
+
+For comparable columns, reserve a leaf and its center. If their
+ordinary degrees are $a\le b$, the intersection is $a$ and
+$2\le a\le b-4$, $b\le k$. Minimize the two-column score over this
+range. For an antichain, either some pair has score at least a
+threshold $\tau$ (strong case), or all pairs have smaller score
+(weak case). In the latter case use no reserved columns. Enumerate
+the degrees $2\le a\le b\le k$ and intersections $i$ with
+$0\le i\le a$, $a+b-2i\ge3$ and score below $\tau$. The distance
+condition holds because five full edges in one direction give five
+distinct rows on which the columns differ, at most two of them marks.
+
+Write $l,h$ for the least and greatest intersections in this list.
+For the actual ordinary intersection $I$ of each pair of columns we
+have $(I-l)(I-h)\le0$. Sum these inequalities, using
+\[
+ \sum I=\sum_a\binom a2F_a,\qquad
+ \sum I^2=\sum_{a,b,u}\binom{a+b-u}{2}Y_{abu}.
+\]
+The second identity counts ordered row pairs including the diagonal.
+The least degree in the list also bounds each degree from below.
+
+Now suppose $m=159$, $T>0$ and the case is comparable or strong.
+Use $c=3$ and $\lambda=32$. Set $P_0$ to the threshold in
+Table~\ref{thresholds} and $H=P_0+D_2-D_3$. If any triple has a
+constituent pair of score at least $P_0$, reserve that pair. If a
+triple itself has score at least $H$, reserve the triple. In either
+event $D_p+\gamma(P)\ge D_2+P_0$ and the same certificate applies.
+Otherwise keep the original pair estimate and impose the following
+restrictions on every triple.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Comparable} & \multicolumn{2}{c}{Strong antichain}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+$n$ & $D_2-D_3$ & $P_0$ & Summaries & $P_0$ & Summaries\\
+\midrule
+18&132&845&248&520&70\\
+19&109&810&167&520&38\\
+20& 74&775& 91&520&16\\
+\bottomrule
+\end{tabular}
+\caption{Triple tests at 159 members. A summary gives the disjoint
+count, triple intersection and sum of the three ordinary degrees.}
+\label{thresholds}
+\end{table}
+
+For a triple, sort its ordinary degrees $a,b,d$ and let $u,v,w$ be
+the pair intersections in order $12,13,23$. Each pair has score below
+$P_0$ and distance at least three, even in a comparable order, by
+Lemma~\ref{isolated}. Let $z$ count ordinary rows containing the triple.
+The input weights, in order of increasing trace size, are
+\[
+ (j+c,\ a-u-v+z,\ b-u-w+z,\ d-v-w+z,\ u-z,\ v-z,\ w-z,\ z),
+\]
+where $j+c=N-a-b-d+u+v+w-z$. They must be nonnegative and
+$j\ge2K+1$. Adjoining the triple to disjoint rows and the empty set
+gives $j+1$ distinct supersets. Exactly $n-2$ marks contain the triple,
+so $z+n-2\ge j+1$. Enumerate the integers meeting these tests and
+retain $(j,z,a+b+d)$ if the three-column score is below $H$.
+The \research{finite161/audit.py}{direct union calculation} reproduces
+the six tables obtained by squaring cumulative input weights and
+inverting on the subset lattice.
+
+For integers $-5\le r\le2$ and $1\le s\le5$ let $B_{rs}$ be the
+maximum of $rj+sz$ over the corresponding table. Counting disjoint
+rows and supersets for each triple now gives
+\[
+ r\sum_{b=3}^{n-3}Y_{3,b,b+3}
+       +s\sum_{b=3}^{n-2}Y_{3,b,b}\le T B_{rs}.
+\]
+All ranks on the left refer to ordinary inputs. This is why the
+marked supersets were separated in the test on $z$.
+
+\section{Exact coverage through 160 members}\label{final}
+
+The output comparison in the extension uses the same tangent
+inequality as in Section~\ref{evidence}. If $w_U$ counts weighted
+ordered preimages of $U$, then
+\[
+ N^2H(Z)=N^2\log(N^2/L)-c^2\log(c^2/L)
+          -\sum_{U\ne\varnothing}w_U\log(w_U/L).
+\]
+At ranks four to six the checker enumerates the contained rows and
+uses their exact masses. At other ranks it uses the tangents with
+total mass $\sum_{a,b}Y_{abu}+2cF_u$ and population $C_u$.
+The \research{finite159/exact.py}{integer verifier} combines these
+bounds with the linear inequalities and integer Gram directions.
+For a group $J$ of nonnegative variables of total mass at most $M_J$,
+its contribution to $a\cdot x$ is at least
+$M_J\min(0,\min_{i\in J}a_i)$. For example the total masses of the
+ordinary rank counts, ordinary ordered pairs, mixed pairs and
+seven-point selectors are bounded respectively by $L,L^2,(n+1)L,L$.
+The verifier groups the diagonal variables separately from the other
+pairs. It accepts only strictly positive contradictions after these
+allowances, with common denominator $10^{48}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & First stage & Second stage & Total & Least margin exceeds\\
+\midrule
+151 & 13 & 0 & 13 & 58.35\\
+153 & 24 & 0 & 24 & 27.16\\
+155 & 38 & 0 & 38 & 2.51\\
+157 & 57 & 0 & 57 & 1.39\\
+159 & 54 & 36 & 90 & 6.96\\
+\midrule
+Total & 186 & 36 & 222 & 1.39\\
+\bottomrule
+\end{tabular}
+\caption{Additional size certificates on 15--22 columns. Margins
+depend on the scaling of each inequality. Only positivity matters.}
+\label{counts}
+\end{table}
+
+The \research{finite159/verify.py}{first checker} tests each
+$0\le T\le\lfloor n/3\rfloor$ on each ground. A comparison is
+impossible if $n-3T<2$ by Lemma~\ref{isolated}. At $m=159$ the
+remaining cases are precisely those of Table~\ref{last}. Each row
+requiring an antichain uses a common pair threshold and empty weight
+for the strong and weak alternatives.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rllrr@{}}
+\toprule
+$n$ & $T$ & Orders & $\tau$ & Certificates\\
+\midrule
+18 & 0, 1, 2 & Both & 410 & 13\\
+18 & 3 & Comparable only & --- & 2\\
+19 & 0 & Both & 410 & 3\\
+19 & 1, 2 & Both & 405 & 10\\
+20 & 0, 1 & Both & 399 & 8\\
+\bottomrule
+\end{tabular}
+\caption{The 17 remaining choices of ground, triple count and order
+type. The pair and triple tests give 36 certificates.}
+\label{last}
+\end{table}
+
+Use $(c,\lambda)=(3,32)$ except for the 19-column antichain with
+$T=0$, where $(c,\lambda)=(2,31)$ and the strong case uses
+Lemma~\ref{carry}. When both orders are required, $T=0$ gives three
+certificates. For $T>0$ there are five, since the comparable and
+strong cases each split in two. The
+\research{finite161/verify.py}{second checker} verifies these
+obligations. The smallest new margin at 159 lies between 6.966 and
+6.967, for the 19-column comparable case without triples.
+
+\begin{proof}[Exclusion through 160 members]
+The earlier calculation excludes $m\le150$. If a counterexample existed with at most
+160 members, its minimum size would therefore be one of the odd sizes in
+Table~\ref{counts}. The fourteen-point result and the prefix test
+restrict its ground to $15\le n\le22$. The two stages together cover
+every possible triple count and column order there. Each case gives
+a contradiction. In particular a 160-member counterexample would
+leave 159 members of maximum degree at most 79 after deletion of a
+minimal member, which has just been excluded.
+\end{proof}
+
+\section{From 161 to 179 sets}\label{nine}
+
+There remain nine possible odd sizes $161,163,\ldots,177$ for a
+minimum counterexample below the claimed bound. We keep the notation
+$m=2t+1$, $L=m-n-2$ and $k=t-n$. Thus $15\le n\le t-2$.
+The overlap inequalities used in Section~3 apply throughout this range.
+Lemma~\ref{isolated} still holds, since $t-1\le87<3(29+1)$.
+We will use the lemma at the size being excluded, so the appeal to
+minimality in its proof is always to a smaller family.
+
+The new difficulty is that many rank distributions survive the
+earlier entropy comparison. We first bound the number of ways to split a single output. We then use the cases of small entropy gain to constrain
+the column order and the large rows. At 177 we also count pairs
+simultaneously in the families below many different outputs.
+
+\subsection{Stars and the contribution of marks}\label{correction}
+
+Consider a center with $h$ leaves. On each of five edges in the
+center direction the upper endpoint initially lacks every leaf.
+Stability gives all $2^h$ choices of leaves above this endpoint.
+Different edges have different rows outside the star. The nonfull
+choices and the $n-h$ marks containing the whole star give
+\[
+                 5(2^h-1)+n-h\le t .
+\]
+Thus $h\le4$. Four leaves require $75+n-4\le t$.
+For $h\ge1$ the full degree of a leaf is at least $5\cdot2^{h-1}$
+below that of its center. A leaf belongs to one fewer mark, so its
+ordinary degree is at most $k-5\cdot2^{h-1}+1$. Two leaves of
+the same center differ on at least $5\cdot2^{h-1}-2$ ordinary rows,
+since just two marks distinguish them. In each orientation at least
+$5\cdot2^{h-2}-1$ ordinary rows distinguish them when $h\ge2$.
+
+For $h\ge3$ we may therefore reserve two leaves with degrees at
+most $k-19$ and distance at least 18, or a leaf and center with
+degree gap at least 19. With largest $h=2$ we may reserve two leaves
+of degrees at most $k-9$ and distance at least eight. In each case
+we minimize the two-column score over the indicated integer ranges
+and apply \eqref{entropy-bound} with two reserved coordinates.
+Some certificates already cover all orders without a pair test.
+
+\paragraph{Correction to the intermediate calculations.}
+In the split argument the output $U$ can be marked even when its
+proper submembers are ordinary. This matters at the lowest possible
+marked rank. In Lemma~\ref{split} the number of available outputs is
+$F_u+S_u$, including $S_{n-5}$ for a center with four leaves. In the
+sampled calculation we also sum profile populations to $F_u+S_u$.
+When a partner has rank $u$ it is $U$ itself, so the available count
+is $Y_{b,u,u}+W_{b,u,u}$. All proper partners in that calculation
+are below the least permitted marked rank. The sampling probability
+argument is unchanged.
+
+Some intermediate files omitted some of these contributions.
+We replace whole cases, since changing coefficients need not preserve
+a dual certificate. Apply the following 42 replacement certificates
+first. The intervals in this table run over odd sizes. The last
+column gives the least possible marked rank in the cases left over.
+\begin{center}
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$n$ & $m$ & Maximum leaf count & Certificates & Least rank left\\
+\midrule
+15 & 161--177 & $\ge2$ & 18 & 13\\
+16 & 161--175 & $\ge2$ & 16 & 14\\
+17 & 161--175 & $\ge3$ & 8 & 14\\
+\bottomrule
+\end{tabular}
+\end{center}
+The original sampled ranks reach at most 12 in the first row and 13
+in the next two. On $n\ge18$ columns through 175 members, four
+leaves are impossible and $n-4\ge14$. Thus the omitted contributions
+vanish in every retained older branch. At 177 on $n\ge16$ columns
+the new calculation includes the terms directly. The sampled tests
+in the proof through 160 members were used only for $n\ge17$ with marked
+rank at least $n-3>13$.
+
+\subsection{Crossed splits}
+
+Here allow either side of a split of $U$ to be marked. A side is
+\emph{crossed} if another split meets it in two nonempty parts.
+Distinct uncrossed sides are disjoint. Indeed if they intersect,
+each lies in the other by considering the other split.
+
+For any member $A\subset U$ of size $a$, consider
+\[
+ \mathcal G(A,U)=\{X\subseteq A:(U\setminus A)\cup X\in\F\}.
+\]
+This family is union-closed with top $A$. Let $g_i$ count its
+$i$-sets and let $\sigma$ indicate a pair of complementary nonempty
+traces. A crossed side has $\sigma=1$ by adjoining its opposite
+side to both parts of a crossing split. For example, on four points
+the enumeration gives $3g_1+g_2-5g_3+5\sigma\le7$.
+
+Let $P_{abu}$ count all ordered pairs of nonempty members of ranks
+$a,b$ with union rank $u$, and let $E_{a,u}$ count uncrossed
+$a$-sides over all $u$-outputs. For $4\le a\le\min(6,u-4)$, each
+valid inequality $\sum_{i=1}^{a-1}w_i g_i+r\sigma\le v$ with $r\ge0$
+gives
+\[
+ \sum_{i=1}^{a-1}w_iP_{a,u-a+i,u}
+    +r(P_{a,u-a,u}-E_{a,u})\le vP_{a,u,u},
+ \qquad \sum_a aE_{a,u}\le uC_u .
+\]
+The first inequality sums over anchors $A$ and outputs $U$. The
+second uses disjointness. For an uncrossed anchor count traces
+missing $j$ points by $I_{a,j}$ at this $u$, putting $I_{a,a}=E_{a,u}$.
+Each resulting member $V$ determines the nonempty set $U\setminus V$
+and hence its unique uncrossed anchor. Therefore
+$\sum_{a\ge j}I_{a,j}\le P_{u-j,u,u}$, where the right side
+counts the pairs $(V,U)$. We can subtract these anchors before
+applying the trace bounds to the remaining ones. All crossed
+sides remain.
+
+The checker chooses masks by decreasing rank, requiring every union
+of distinct chosen masks of the current rank, or with a larger mask,
+to be present at a higher rank. At each completed rank the point
+degree lists across the ranks so far can be put in lexicographic
+order by a permutation. The selected singletons must form a clique
+in the graph of chosen pairs on the permissible singletons. Enumerating all such cliques gives
+71, 681 and 11,981 nonempty rank profiles in dimensions four, five
+and six. For each profile the largest $\sigma$ suffices. The checker
+tests respectively 5, 37 and 213 inequalities against these lists.
+
+\subsection{Counting relative to disjoint triples}
+
+For $T$ disjoint triples classify a row by its size outside them and
+the sorted list of its $T$ intersection sizes. The number of available
+rows is the binomial choice outside times the multinomial assignment
+of sizes to triples times the product of the individual binomial
+choices. Every union of whole triples occurs, including the empty
+union. Summing the multiplicities of an intersection size $i$ over
+rows of size $a$ gives $P_{3,a,a+3-i}$ for $a>0$.
+
+Fix one triple and hold every exterior bit constant. Each occupied
+fiber is a union-closed collection of traces containing the top,
+since the triple can be adjoined. Enumerate the subcollections of
+the eight traces with this property and exclude rows of ranks one
+and two or triples other than the specified ones. Count fibers by
+the type on the other triples and the exterior size. Their row totals
+must reproduce the preceding intersection counts. A pair of distinct
+rows in one fiber determines the varied triple, since their nonempty
+symmetric difference lies inside it. Thus the counts of these ordered
+pairs are bounded by the corresponding $P$ entries without a factor
+of $T$. These constraints use at most five triples, including the case
+of five on eighteen points.
+
+For a triple $A$ also form $\mathcal H_A$ of nonempty members
+disjoint from $A$. Every ordered pair $(X,Y)$ there has four lifts,
+according as we adjoin $A$ to neither, either or both inputs.
+Deleting $A$ recovers the pair, and the choices are visible in the
+result. Hence after summing over $A$, the charges in each bin are at
+most $T$ times the corresponding full count. At ranks $a,b$ with
+union rank $u$, the lifted ranks are
+$(a+i,b+j,u+\max(i,j))$ for $i,j\in\{0,3\}$.
+There are between $2K+1$ and $t-1$ rows in $\mathcal H_A$ by
+Lemma~\ref{isolated} and adjoining $A$ also to the empty row.
+For fixed $X$, the other row $Y$ omits $u-b$ points inside $X$ and
+$n-3-u$ outside $X$ on the exterior ground. Their sums are at least
+$Ka$ and $K(n-3-a)$ by avoidance. The usual trace and shadow
+inequalities hold inside this family. For an integer count $z$ in
+one or several ranks, we also use $z^2\ge(2j+1)z-j(j+1)$ for
+integral $j$, counting ordered pairs before summing over triples.
+
+\section{What small entropy gains force}\label{close}
+
+At selected cases of $m=173,175,177$ on 18 through 22 columns
+we take $c=3$. We test every pair and every three columns, whether
+or not the three points form a member. If some pair has score at
+least $P$ or some three columns have score at least $H$, use the
+smaller of $P+D_2$ and $H+D_3$ in place of the prefix and correction
+in \eqref{entropy-bound}, using the empty-weight refinement.
+Otherwise the following table gives a distance cutoff $d$.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Order and ground & $P$ & $H$ & $d$\\
+\midrule
+Comparable & 1175 & 1320 & 12\\
+Antichain, $n=18,22$ & 760 & 905 & 8\\
+Antichain, $n=19,20,21$ & 820 & 965 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{lemma}\label{tablelemma}
+In the low-score case every ordinary degree is at least $k-6$.
+The Hamming distance on ordinary rows between two columns is at
+most $d$ or greater than 24. In the first case either directed
+difference has size at most six. On any three pairwise distant
+columns every singleton trace occurs. In a comparable order there
+is exactly one leaf.
+\end{lemma}
+\begin{proof}
+Here are details of the finite test. List pairs of ordinary degrees
+$a\le b$ and intersection $i$ as in Section~\ref{entropy-new},
+retaining scores below $P$. The minimum distance is three in an
+antichain and two otherwise, by the two ordinary edges in one
+direction. For a comparable order no listed pair has $b\le k-9$,
+or both $b\le k-4$ and distance at least three. The first exclusion
+rules out two leaves in one star. The second rules out leaves of
+two different stars, as follows.
+
+For leaves $i,j$ of two two-point stars write $A,B$ for the
+respective directed differences in ordinary rows. At least four
+edges in the direction of the center of $i$ are ordinary. The only
+possible marked endpoints belong to the edge from the omission of
+that center to the omission of $i$. At most $\lfloor B/2\rfloor$
+ordinary edges contain $j$, as both endpoints lack $i$. On the
+others add $i$ to the upper endpoint. The images count toward $A$
+except for at most two marks omitting $j$. Thus
+$A+\lfloor B/2\rfloor\ge2$. Interchanging the roles gives
+$A+B\ge3$, as needed.
+
+The single leaf and its center have $i=a$ in the pair list and
+$a+4\le b\le2a+n+1$. The upper bound follows by injecting center
+rows missing the leaf into rows containing it. Retain possible
+leaf degrees from these entries. Every other degree must occur
+with a possible leaf degree. Also every pair type must occur in
+some low-score three-column table containing a possible leaf degree.
+
+For degrees $a\le b\le e$ and pair intersections $u,v,w$ in order
+$12,13,23$, enumerate the common intersection $z$ in
+\[
+ \max(0,u+v-a,u+w-b,v+w-e)\le z\le
+ \min(u,v,w,N-a-b-e+u+v+w).
+\]
+These bounds are exactly nonnegativity of the eight cells.
+The singleton counts are $a-u-v+z,b-u-w+z,e-v-w+z$. Compute the
+union counts by squaring each cumulative submask count and subtracting
+the counts at proper submasks. Use downward rounding in millionths
+for the three-column score and whole units for pairs. The retained
+pair types give the degree and distance bounds stated. For three
+distant pairs a zero singleton is possible only at the lower
+endpoint for $z$. No such endpoint has score below $H$. The
+\newproof{logs/179.log}{last run} records the extrema.
+\end{proof}
+
+Call columns close when their distance is at most $d$. This is
+an equivalence relation, since $2d\le24$. Write the class sizes as
+$h_1,\ldots,h_g$. The leaf and its center, when present, are close
+by containment and the degree bound.
+
+\subsection{Forcing large members}
+
+Let $M_{xy}$ be the union of all members missing both $x$ and $y$.
+It contains every point $z$ outside their classes. For distant $x,y$
+use the singleton trace of $z$. For close $x,y$, failure would imply
+that at most six ordinary occurrences of $z$ miss $x$, since they
+must contain $y$. The degree difference is at most six. Hence
+the distance from $x$ to $z$ is at most 18, a contradiction.
+
+Choose one pair from each pair of different classes and one internal
+pair from each nonsingleton class. The complements of the resulting
+members meet exactly the prescribed classes, so the members are
+distinct. They have ranks at least $n-h_i-h_j$ and $n-h_i$,
+respectively. Count the bounds at least $s$ for each $s\ge3$.
+The only possible mark is the omission of the two-point star. If
+its class has more than two points we can avoid choosing this pair.
+In the comparable case discard one internal bound $n-2$ if a
+two-point class occurs. The remaining count is a lower bound for
+$\sum_{a\ge s}F_a$.
+
+Each ordinary row splitting a class of size $h\ge2$ distinguishes
+at least $h-1$ pairs there. Thus at most $\lfloor hd/2\rfloor$
+rows split it. Rows splitting no class are counted by coefficients
+of $B(z)=\prod_i(1+z^{h_i})$. We use a selector for the actual
+partition. For $g\ge8$ the large-member bounds suffice. For
+$g\le7$ we also retain the split counts and the following restrictions.
+
+\subsection{Four- and five-element members}
+
+Suppose a member $A$ of size $a$ contains $x$ but omits a close $y$.
+Let $q$ be the number of all members containing $x$ but omitting $y$.
+Union with $A$ maps the members missing both points into these $q$
+members. Each image has at most $2^{a-1}$ preimages, since the
+exterior is fixed and $x$ is absent. When $a=4$, at most two marks
+omit $y$ and $q\le8$. This allows at most $9q\le72$ members missing
+$y$, whereas at least 87 are required. Thus every four-set is a
+union of classes.
+
+Classify four-sets by the partition $p$ of their four points into
+classes. The count $Z_p$ is bounded by the product of the binomial
+choices of classes of each size. Let $J_i$ count ordinary pairs
+with first row of type $p$ and intersection size $i$. Their mass
+is $LZ_p$ and $\sum iJ_i\le4kZ_p$. Let $V_p$ sum the class splitting
+bounds over $p$. Intersections of sizes outside the subset sums of
+$p$ account for at most $V_pZ_p$ pairs. If $p$ has $s$ singleton
+parts, then $J_1+sJ_4\le(sk+V_p)Z_p$ by counting occurrences of
+the singleton points and allowing for split classes. Apply each
+trace inequality $\sum_{i=1}^4 w_i g_i\le0$ to all nonempty partners
+in each exterior fiber. For each anchor the marks contribute at least
+\[
+ (n-3)w_4+\min(4w_3,3w_3+w_2).
+\]
+The second possibility accounts for the anchor containing both
+vertices of the two-point star. This gives the bound for $J_i$
+after restoring the marked contribution.
+
+For $m=175,177$ in an antichain, the table check gives at most
+five ordinary rows in either directed difference of a close pair.
+In a class of at least three points the bound is four and the
+distance is at most eight. For the latter check enumerate the full
+interval for $z$ on triples with all three distances at most twelve.
+This also reduces the splitting bound for such a class to $4h$.
+
+Now take $a=5$. Just one mark omits $y$. If $q\le5$, at most
+$5+5\cdot16=85$ members miss $y$, short of the required 88.
+Thus the class has size two and $q=6$. If even one image were
+absent the bound would be $6+5\cdot16=86$. Every one of the six
+members therefore contains $A$, which makes $A$ the unique
+five-set for this orientation. Consequently
+\[
+                 F_5\le [z^5]B(z)+2\#\{i:h_i=2\}.
+\]
+
+\section{Pair counts in principal ideals}\label{ideals}
+
+At $m=177$ we have $t=88$. For an ordinary member $U$ put
+$T_U=\sets{\{A\in\R:A\subseteq U\}}$ and $Q=L-k$.
+The principal ideal of $U$ consists of all members contained
+in $U$, including $U$ itself. The mass $w_B$ of an output counts its ordered preimages
+with the input weights of Section~\ref{entropy-new}. Hence
+\begin{equation}\label{identity}
+       \sum_{\varnothing\ne B\subseteq U} w_B=T_U^2+2cT_U .
+\end{equation}
+Indeed both inputs must lie below $U$, and the empty pair has
+been removed. The sum includes marked outputs.
+
+\begin{lemma}\label{quad}
+Write $T=T_U$, $s=n-|U|$, $g_j=\sets{\{A\in\R:|A\setminus U|=j\}}$
+and $\delta=sk-\sum_j jg_j$. For $1\le K\le Q$ and
+$1\le d\le s$ put $q=dL-sk$ and $E=\sum_{j>d}(j-d)g_j$.
+Then
+\begin{align}
+ dT^2 &\le (q+dK)T-qK+(L-K)\delta+(Q-K)E
+              +(q-d)_+(K-T)_+, \label{gaps}\\
+ T^2 &\le (Q+K)T-QK+\lceil L/s\rceil\delta
+              +(Q-1)(K-T)_+ . \label{simple}
+\end{align}
+Here $x_+=\max(x,0)$.
+\end{lemma}
+\begin{proof}
+We have $\delta=\sum_{i\notin U}(k-d_i)\ge0$, $g_0=T$ and
+$s(T-Q)\le\delta$, since each exterior degree is at most $L-T$.
+Also $dT-q\le\delta+E$ by bounding the positive gaps by $d$
+plus their excess. If $1\le T<K$, the product $(dT-q)(T-K)$
+is at most $(q-d)_+(K-T)$. For $K\le T\le Q$ it is at most
+$(Q-K)(\delta+E)$. For $T>Q$ split $T-K=(Q-K)+(T-Q)$.
+The last part contributes at most $sk(T-Q)\le k\delta$.
+Since $Q+k=L$, expansion proves \eqref{gaps}. Set $d=s$ and
+round the nonnegative coefficient of $\delta$ upwards to obtain
+\eqref{simple}.
+\end{proof}
+
+Call the ordinary rows of rank at least $b=n-6$ upper rows.
+Let $H\ge1$ bound their number and set $K=15$. Summing over
+ordinary $U$ of rank $u$ replaces $g_j$ by $\sum_aY_{a,u,u+j}$.
+Thus both right sides in Lemma~\ref{quad} use rank counts except
+for the deficit $(K-T_U)_+$.
+
+For an ordinary output $B$ of rank $a$ let $h_B$ count upper rows
+containing it. We have
+\[
+ h_B\le h_a=\min\left(H,k+a-1,
+                   \sum_{u=\max(a,b)}^{n-2}\binom{n-a}{u-a}\right).
+\]
+Indeed even $k$ bounds the number through a fixed point of $B$.
+For $a\ge7$ place fraction $h_B/h_a$ of its mass and population
+in a first group and the remainder in a second. Marks go wholly
+to the second group. The first group has population and mass
+\[
+ p_a=h_a^{-1}\sum_{u\ge\max(a,b)}Y_{a,u,u},\qquad
+ y_a=h_a^{-1}\sum_{\substack{B\in\R\\ |B|=a}} h_Bw_B .
+\]
+For smaller ranks the diagonal and empty partners give
+$w_B\ge1+2c$. Summing \eqref{identity} and dropping the marked terms
+on the left gives
+\[
+ (1+2c)\sum_{a<7,\ u\ge b}Y_{a,u,u}
+        +\sum_{a=7}^{n-2} h_a y_a
+ \le\sum_{U\ \mathrm{upper}}(T_U^2+2cT_U).
+\]
+
+At upper ranks subdivide each group again, separating the ordinary
+outputs $B$ with $T_B<K$. For this part let $f,v,z$ be respectively
+the population, mass and sum of $K-T_B$, with the same fractions.
+The two deficit sums at a rank add to the required total. The chord
+of $T^2+2cT$ between 1 and $K$ gives
+\[
+      (1+2c)f\le v\le K(K+2c)f-(K+1+2c)z .
+\]
+For \eqref{gaps} subtract at least $1+2c$ for each of the $T_B-1$
+proper ordinary submembers in \eqref{identity}. The sharper bound
+$w_B\le T_B^2-T_B+1+2c$ gives
+$v\le(K(K-1)+1+2c)f-Kz$.
+
+A group of mass $y$ and population $p$ contributes at least
+$y\log(y/(Lp))$ to the sum in Section~\ref{final}, by convexity,
+with zero contribution for an empty group. The fractions of every
+output sum to one. These bounds therefore preserve the entropy
+comparison while retaining information about the number of large
+members above an output.
+
+\section{Covering the nine odd sizes}\label{completion}
+
+For an integer linear combination $J=\sum_a v_aF_a$ we may split
+into $J<l$, $l\le J\le h$ and $J>h$. In the middle interval use
+\[
+ \sum_{a,b,u}v_av_bY_{abu}-(l+h)\sum_a v_aF_a+lh\le0 .
+\]
+Indeed $\sum_uY_{abu}=F_aF_b$ for ordinary pairs, so the left
+side is $(J-l)(J-h)$. The same argument works on any bounded
+interval in a longer partition.
+
+At 177 on 16 through 25 columns there are 88 initial cases.
+Eighteen use Section~\ref{close}, each giving a high-score branch
+and two low-score branches according as $g\le7$ or $g\ge8$.
+Of the resulting 124 cases, 81 require no subdivision. For the
+other 43, take $J$ to be the number of upper rows of
+Section~\ref{ideals}. The intervals cover every integer from
+zero to $L$ and supply the upper bound $H$, raised to one if zero.
+There are 195 intervals in total. Twelve further three-way
+subdivisions give $81+195+2\cdot12=300$ leaves. Twelve leaves
+use \eqref{gaps} for $d=\max(1,s-3),\ldots,s$ with a common sum
+of squares at each upper rank. The other interval leaves use
+\eqref{simple}.
+
+The residual correction of Section~\ref{final} applies throughout.
+Uncrossed sides number at most $10m$ and the associated proper
+trace counts total at most $m^2$ by the injection above. The
+occupancy and fiber populations are bounded by $m$ and $5m$,
+and pairs in disjoint families by $5m^2$. Partition selectors
+sum to one. Nonuniform rows and four-set types each total at most
+$m$, and their four-set intersection counts at most $m^2$.
+First groups, small parts and copies of the residual groups each
+account for at most $N^2$ mass and $m$ population. Thus the added
+group variables have respective bounds $3m^2$ and $3m$. The deficits
+total at most $KL\le m^2$ and the sums of squares at most $L^3$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+$m$ &161&163&165&167&169&171&173&175&177\\
+\midrule
+Prefix starts at $n$ &25&25&25&25&25&26&26&26&26\\
+Retained leaves &24&37&50&64&66&123&172&361&304\\
+\bottomrule
+\end{tabular}
+\caption{The 1,201 certificates used after the correction. Counts
+include the fifteen-column cases and omit superseded certificates.}
+\label{ninecounts}
+\end{table}
+
+\begin{proof}[Completion of the proof of Theorem~\ref{main}]
+A minimum counterexample of size below 179 must now occur in
+Table~\ref{ninecounts}. The prefix calculation of
+Section~\ref{extension}, with enlarged arrays, covers the indicated
+range through $t$, which exceeds the upper bound $t-2$ on $n$.
+At 177 the largest input cell is 88, the largest product 7,744
+and the largest full cell 177. The checker runs over the full range in one pass.
+
+For every remaining $n\ge15$ take each $0\le T\le\lfloor n/3\rfloor$
+and distribute at most $n-3T$ points into nontrivial stars subject to
+Section~\ref{correction}. All other points are isolated. Apply
+the replacement cases first. For remaining orders use either a
+common bound or the applicable large-star, comparable or antichain
+test. Where the antichain splits, the weak and strong cases use
+the same threshold and input weight. The
+\newproof{logs/census.log}{coverage calculation} checks this
+partition against the retained certificates. In the last column of
+the table, two fifteen-column replacements and two fifteen-column
+cases with at most one leaf per center supplement the 300 leaves
+above. The smallest margin among the 300 is between 0.02314 and
+0.02315, at $n=22$ and $T=2$. All margins are strictly positive
+with common denominator $10^{48}$.
+
+This excludes every possible odd minimum. In particular, from
+178 members a minimal deletion would leave 177 members with maximum
+degree at most 88, still a counterexample. Thus $m\ge179$.
+\end{proof}
+
+\section{Consequences and reproduction}
+
+\begin{corollary}
+In every counterexample the third-largest degree among distinct nonzero incidence columns is at least 89. If the third-largest degree is strictly below $45\%$ of the family size, then the family has at least 198 sets.
+\end{corollary}
+\begin{proof}
+Identify equal columns and write the remaining degrees as $d_1\ge d_2\ge d_3\ge\cdots$. There are at least fifteen columns by the fourteen-point theorem. Set $c=d_3$. While some point has degree greater than $c$, delete a member minimal among those containing that point. If two retained members had the deleted member as their union, one would be a proper subset containing the chosen point, contrary to minimality. Thus the retained family is union-closed.
+
+Each deletion decreases the total excess above $c$ by at least one, and no degree increases. The initial excess is $(d_1-c)+(d_2-c)$, including when degrees tie. Since $d_1+d_2<m$ in a counterexample, at least
+\[
+    m-(d_1-c)-(d_2-c)\ \ge\ 2c+1
+\]
+members remain when every degree is at most $c$. Delete inclusion-minimal members until exactly $2c+1$ remain. This family is union-closed and has nonempty union since $c\ge1$. Each degree is at most $c$, so it is a counterexample. Theorem~\ref{main} gives $2c+1\ge179$, hence $d_3\ge89$. If $d_3/m<0.45$, then $m>89/0.45=1780/9$, giving $m\ge198$.
+\end{proof}
+Norton and Sarvate \cite{ns} proved a three-maximum-degree result for a minimum-size counterexample under their convention of nonempty members. The trimming argument here applies to every counterexample, including those larger than the minimum.
+
+\paragraph{Reproduction.}
+The \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/aaba9bd644828acdf3fc2b774d43732d1d921a59/entropy/finite/universal-frontier/universal151/certificates}{versioned replay guide} supplies both archives, their SHA-256 digests, the full commands and the observed logs. With the archives extracted, run \texttt{python3 -IB verify.py -{}-archives ./archives} in \texttt{ground14}, and \texttt{python3 -B verify\_all.py} in \texttt{frankl151-exact}. Use Python 3.10 or later with assertions enabled, NumPy for the ground-size checks, GNU patch and a C++20 compiler supporting signed 128-bit integers. Both replays run without an optimization solver. The ground-size replay uses the published twelve-point theorem, the cited local Frankl-completeness results and the written case reductions. It directly checks the small-family frequency bounds used at fourteen points. It also checks the saved census logs and catalogues of an older, broader result, for which the guide gives an optional exhaustive rerun.
+
+For the calculation through 160, use the same repository snapshot as the
+\research{finite161/README.md}{replay guide}. Keep the two directories
+adjacent. From the repository root run
+\begin{verbatim}
+python3 -IB entropy/finite/fourteen/context/overlap.py
+for stage in finite159 finite161; do
+  (cd research/$stage && sha256sum -c SHA256SUMS &&
+   python3 -IB verify.py && python3 -IB audit.py) || exit 1
+done
+\end{verbatim}
+The extension uses GNU C++17 with signed 128-bit integers and the
+undefined-behavior sanitizer. The
+\research{finite159/logs/extension.txt}{first log} includes a separate
+degree-cap induction which is unnecessary for Theorem~\ref{main}.
+The \research{finite161/replay.txt}{second log} lists all 36 final
+contradictions. These replays check the enumerations, arithmetic and
+case coverage under the stated mathematical inputs. The reductions
+from families to the checked systems are mathematical arguments.
+
+For Table~\ref{ninecounts} use the
+\newproof{README.md}{fixed verification package}. It contains the
+six source archives, a \newproof{sources.sha256}{digest list},
+the \newproof{notes/MARKED-OUTPUTS.md}{marked-output correction}
+and the \newproof{notes/README.md}{principal-ideal calculation}.
+Keep the archive roots separate. First run the
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/855edc6123cb7e6ece6f678cb31e49380284e1de/research/fifteen199/verify15.py}{fifteen-column verifier}
+with its adjacent dependencies. In each of the six extracted
+directories run
+\begin{verbatim}
+sha256sum -c SHA256SUMS &&
+  (cd research/crossed && python3 -IB check.py -j 5)
+\end{verbatim}
+The full logs include other ground-restricted calculations and
+superseded cases. The \newproof{alternative.py}{second margin check}
+reuses the linear models and independently evaluates the harmonic
+kernels, marked pairs, logarithmic tangents and residual bounds.
+The \newproof{census.py}{case census} selects the branches in
+Table~\ref{ninecounts}. The
+\newproof{ideal_audit.py}{coefficient check} reconstructs the
+summed inequalities in Section~\ref{ideals}. No discovery optimizer
+is needed for the replays.
+
+\paragraph{AI disclosure.}
+The text was primarily AI-generated. Christopher D. Long directed the research and declares full human understanding of this revision. OpenAI Codex assisted with the arguments, computations, verification and writing.
+
+\begin{thebibliography}{99}
+\bibitem{asaka} A. Astronage, \emph{Frankl union-closed sets, public proof packages}, 2026. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Fixed archive}, including the 68-set and fourteen-element packages.
+\bibitem{survey} H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, \emph{Graphs Combin.} \textbf{31} (2015), 2043--2074. \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{cl} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture}, 2022. \href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}, Corollary 3.2.
+\bibitem{correia} T. Correia, \emph{Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)}, 2026. \href{https://doi.org/10.5281/zenodo.24870551}{Zenodo 24870551}.
+\bibitem{gilmer} J. Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, 2022. \href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}.
+\bibitem{thesis} J. Koňařík, \emph{Union-closed sets conjecture and the strength of constraints in linear programming}, bachelor's thesis, University of West Bohemia, 2024, Theorem 2.7.1. \href{https://hdl.handle.net/11025/57294}{University repository}.
+\bibitem{czech} J. Koňařík and J. Teska, Franklova hypotéza, \emph{Pokroky matematiky, fyziky a astronomie} \textbf{70} (2025), no. 1, 1--10. \href{https://dml.cz/dmlcz/152929}{DML-CZ 152929}.
+\bibitem{lo} G. Lo Faro, Union-closed sets conjecture: improved bounds, \emph{J. Combin. Math. Combin. Comput.} \textbf{16} (1994), 97--102. \href{https://combinatorialpress.com/jcmcc-articles/volume-016/union-closed-sets-conjecture-improved-bounds/}{Publisher's version}.
+\bibitem{ns} R. M. Norton and D. G. Sarvate, A note of the union-closed sets conjecture, \emph{J. Austral. Math. Soc. Ser. A} \textbf{55} (1993), 411--413. \href{https://doi.org/10.1017/S1446788700034133}{doi:10.1017/S1446788700034133}.
+\bibitem{pacheco} J. Pacheco, \emph{Frankl's conjecture: mathematical investigation, proofs and verification in Lean}, complete project record, 5 September 2026, Theorem 4, p.~11. \href{https://mathdb.com/api/solution-artifacts/def79bfe-8155-411c-9fd5-b4d49ea3f540/media}{MathDB manuscript}.
+\bibitem{peng} Y. J. Peng, \emph{Frankl's union-closed sets conjecture for families of at most 62 sets}, 2026. \href{https://doi.org/10.5281/zenodo.24386036}{Zenodo 24386036}.
+\bibitem{pw} J. Pulaj and K. Wood, \emph{Local configurations in union-closed families}, 2024. \href{https://arxiv.org/abs/2301.01331}{arXiv:2301.01331}, Theorems 2.2--2.5.
+\bibitem{rs} I. Roberts and J. Simpson, A note on the union-closed sets conjecture, \emph{Australas. J. Combin.} \textbf{47} (2010), 265--267. \href{https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf}{Publisher's version}.
+\bibitem{sr} D. G. Sarvate and J.-C. Renaud, On the union-closed sets conjecture, \emph{Ars Combin.} \textbf{27} (1989), 149--154. See also the discussion in \cite[\S7]{survey}.
+\bibitem{twelve} B. Vučković and M. Živković, The 12-element case of Frankl's conjecture, \emph{IPSI BgD Transactions on Internet Research} \textbf{13} (2017), 65--71. \href{https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf}{Publisher's version}.
+\bibitem{zeta} Project Zeta, \emph{Two overlapping three-element members}, in the Frankl strict-abundance archive, 2026. \href{https://github.com/ZetaAstra/frankl-strict-abundance/blob/65ada481c3351872d7a559f8f915c4f0e7156082/sections/overlap.tex}{Fixed source and local weights}.
+\end{thebibliography}
+\end{document}

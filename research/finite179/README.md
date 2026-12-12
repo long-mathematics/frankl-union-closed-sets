@@ -1,6 +1,6 @@
 # Verification of the 179-set lower bound
 
-12 December 2026 · Research draft · [Current Hexagon version, v3](https://hexagonmath.org/2612.01184v3) · [Earlier proof](../finite161/manuscript/README.md)
+12 December 2026 · [Draft manuscript](manuscript/README.md) · [PDF](manuscript/frankl179.pdf) · [Current Hexagon version, v3](https://hexagonmath.org/2612.01184v3) · [Earlier proof](../finite161/manuscript/README.md)
 
 **Verdict.** The corrected computer-assisted argument establishes Frankl's conjecture for families of at most 178 distinct finite sets with nonempty union, counting the empty set when present, subject to the inputs of the previous proof. A counterexample must have **at least 179 sets**. This leaves size 179 open.
 
