@@ -4,6 +4,8 @@ Research draft for independent review · 11 December 2026 · [Ongoing research](
 
 **Update.** The [averaged two-family inequality](equivalence.md) is equivalent to Frankl. It also yields an equivalent linear program using projection sizes of a single family, and an equivalent local condition using two independent stable families. The unrestricted statements remain open.
 
+The [block rising map](rising.md) proves the weighted product inequality on any ground when one family consists of all unions of disjoint blocks. For $n\ge1000$ it also establishes the local comparison for restrictions containing all unions of at least $k$ blocks when $k\le0.47n$.
+
 We give an inequality for two possibly different union-closed families on up to five points. It extends to products on arbitrarily many points. Applied to the fibres of a larger family it compares **the actual sizes of the fibres** and their point frequencies. A proof of this inequality in all dimensions would imply Frankl. We give a ten-point obstruction to this particular choice of weights.
 
 A [different argument](components.md) allows arbitrary structure on one side of a coordinate split. For **each** point of a counterexample, the generators avoiding it must have a component with [at least six generators on at least seven points](overlap.md). In that component at least a quarter of generator selections repeat unions. A [distributive restriction](ideals.md) retaining at least half the family suffices to prove Frankl for the whole family. The [layer comparison](shadows.md) covers restrictions containing all unions of at least $k$ blocks out of $n\ge\lceil16k/7\rceil+6$. The [earlier argument](dense.md) gives examples that escape both the packing and ordering tests.

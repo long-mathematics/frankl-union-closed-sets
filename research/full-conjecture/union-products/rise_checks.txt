@@ -1,0 +1,6 @@
+Threshold constants passed
+Points 1 ordered partitions 1 pairs checked 3
+Points 2 ordered partitions 3 pairs checked 39
+Points 3 ordered partitions 13 pairs checked 1573
+Points 4 ordered partitions 75 pairs checked 371925
+PASS

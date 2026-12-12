@@ -2,6 +2,8 @@
 
 Research draft for independent review · 11 December 2026 · [Previous exponential threshold](dense.md) · [Local question](transfer.md) · [Integer replay](shadow_checks.txt)
 
+**Update.** When $W$ itself is union-closed, the [block rising map](rising.md) proves the incomplete-block bound for $k\le0.47n$ and $n\ge1000$, beyond the obstruction for arbitrary stable families below.
+
 **Theorem.** Partition a finite ground into $n$ nonempty blocks. Let $W$ be any nonempty family of subsets. Suppose that filling any $k$ or more blocks of a member of $W$ gives another member of $W$. For $Y$ uniform in $W$, let $R(Y)$ count the blocks **not fully present**, including blocks completely absent. Then
 $$
  \boxed{\qquad 2\,\mathbb E R(Y)\le\log_2 |W|

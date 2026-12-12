@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — A block version of the rising argument
+
+For **$n\ge1000$ blocks and $k\le0.47n$**, the [block rising map](full-conjecture/union-products/rising.md) proves Frankl when a restriction retaining at least half the family consists of unions of these blocks and contains every union of at least $k$ blocks. The proof uses union closure to go beyond a [counterexample at $k/n=0.446$](full-conjecture/union-products/shadows.md#5-why-union-closure-matters-beyond-the-threshold) to a relaxation that requires only stability.
+
+The same proof gives a [two-family inequality](full-conjecture/union-products/rising.md#2-a-union-product-with-one-family-generated-by-disjoint-sets) in arbitrary dimension when one family consists of all unions of disjoint blocks. The other can be any union-closed family. The [integer replay](full-conjecture/union-products/rise_checks.txt) tests the map on all ordered partitions and union-closed families through four points. This draft needs independent review.
+
 ## 11 December 2026 — Three equivalent forms of the full conjecture
 
 The [new reduction](full-conjecture/union-products/equivalence.md) gives an equivalent inequality for two independent draws $A,B$ from the same law on nonempty union-closed families. If $p$ is the largest **mean** point frequency, then the proposed inequality is
