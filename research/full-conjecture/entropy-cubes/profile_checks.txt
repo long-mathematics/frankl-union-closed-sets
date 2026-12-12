@@ -1,0 +1,4 @@
+Five-column test at 2^29: lower bound > 0.566, upper bound < 0.548
+Stopping recursions at all spans 3 through 100 passed
+All 65,535 nonempty pools on four points, span <= 2: 4013
+Overlap inequality passed, including one row shared three ways

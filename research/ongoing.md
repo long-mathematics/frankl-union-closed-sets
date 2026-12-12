@@ -12,6 +12,8 @@ A [weighted count of short generating lists](full-conjecture/entropy-cubes/trimm
 
 The [rational checks](full-conjecture/entropy-cubes/trimming_checks.txt) cover 541 pieces of the two probability simplices and three tables of stopping thresholds. Height seven remains open. The argument needs independent review.
 
+The [bound for overlapping subfamilies](full-conjecture/entropy-cubes/profiles.md) applies at all heights. At height seven with at least $2^{29}$ nonempty members, every five distinct columns in a counterexample must include a pair omitted together at least a fifth of the time. Every such pair has complementary closure of rank at most three. [Checks](full-conjecture/entropy-cubes/profile_checks.txt)
+
 ## 12 December 2026 — Height seven with a three-element member
 
 A [count using lines and local column classes](feedback/triple-lines.md) bounds a strict counterexample containing a triple at height seven by **20,737 members and 303 distinct nonzero columns**. Some exterior point would be omitted by at most 289 nonempty members disjoint from the triple. The [previous rank argument](feedback/triple-rank.md) gave limits of 129,457 members, 1,882 columns and 1,799 omissions.

@@ -6,6 +6,8 @@ Research draft · 11 December 2026 · [Height and sparsity](asymptotic.md) · [C
 
 The [low-rank counting argument](trimming.md) reduces the cutoff at height seven from [the previous $2^{80}$](collision.md) to fewer than $2^{32}$ nonempty members. The [adaptive thresholds](adaptive.md) also give a bound using the mean chain length.
 
+The [overlap bound](profiles.md) limits the sizes of several subfamilies at once. It also gives a five-column test near the top of the remaining height-seven range.
+
 The [tournament examples](tournaments.md) test how strongly the height estimate depends on uniform counting.
 
 Let $\mathcal F$ be union-closed, with $m$ distinct members and nonempty union. A join-embedded Boolean cube of dimension $d$ is an injection from subsets of a $d$-set to members of $\mathcal F$ preserving unions. It gives a chain of at least $d$ nonempty members. All logarithms here are natural.
