@@ -1,0 +1,2 @@
+Nonempty union-closed families on four labelled points, including unused points: 4959
+245 rows: coarse upper bound 972, integer trace bound 971
