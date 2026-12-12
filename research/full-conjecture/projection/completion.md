@@ -4,6 +4,8 @@ Research draft for independent review · 12 December 2026 · [Coordinate deletio
 
 **Update.** The [three-point argument](three.md) handles a missing singleton trace without restricting the generators and gives a local version of the completion test when all three singleton traces occur.
 
+The [pair-product refinement](pair-products.md) bounds the counts of pair rows not obtainable from singleton traces. It also gives a completion allowance based on the marks available at just one maximal defective base.
+
 **Main consequence.** In a counterexample minimized first by size and then by ground size, after normalization, a direction with just five complete edges forces a complementary pair closure of rank **at least five**. The [earlier argument](five-edges.md) forced rank four. The improvement concerns a minimum among **all** counterexamples. For a minimum restricted to height seven we instead obtain a chain condition in Section 5.
 
 The proof uses the following statement about arbitrary families. Write $d_i$ for a point's degree. A generator means a nonempty member that is not a union of two proper members.

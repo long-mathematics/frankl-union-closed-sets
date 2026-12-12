@@ -1,0 +1,5 @@
+All four-point systems, all prefixes: [('joint', 1884), ('prefixes', 42796)]
+1000 seeded systems, prefixes through two: [('joint', 26), ('prefixes', 9461)]
+Explicit upper-cube examples: [('prefixes', 6), ('reduced', 2)]
+Local completion budget arithmetic through nine marks passed
+Balanced deletion tests on four points: [(1, 8760), (2, 720)]

@@ -8,6 +8,8 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 ## 12 December 2026 — Completing traces after projection
 
+The [pair-product refinement](full-conjecture/projection/pair-products.md) limits projections with three distinct half-frequency columns, exterior degree gap at least four and at least seven rows lost from a smallest unrestricted counterexample. If two pair traces have rows that cannot be obtained from their singleton traces, one must have exactly one such row and the other at least two. The [checks](full-conjecture/projection/products_checks.txt) include 42,796 choices of deletion prefixes and 9,480 balanced deletions.
+
 For a family containing the empty member with at least four points, the [three-point descent](full-conjecture/projection/three.md) gives a **smaller** strict counterexample when three distinct columns are at half, all other degrees are at least four below half, and one of the three never occurs without at least one of the others. It uses no condition on the generators. [Local replay](full-conjecture/projection/three_checks.txt)
 
 The [trace completion theorem](full-conjecture/projection/completion.md) turns a weak half-frequency bound on $k$ marked points into a strict counterexample with at most $2^k-1$ extra members, given the stated exterior degree gap and generator condition. For two marks no generator assumption is needed.

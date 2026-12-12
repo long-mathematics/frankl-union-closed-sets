@@ -2,6 +2,8 @@
 
 Research draft for independent review · 12 December 2026 · [Trace completion](completion.md) · [Exact checks](three_checks.txt)
 
+The [pair-product refinement](pair-products.md) bounds the counts of pair rows not obtainable from singleton traces. It also gives a completion allowance based on the marks available at just one maximal defective base.
+
 Let $G$ be a finite union-closed family containing the empty member. Suppose that three points $a,b,c$ have distinct incidence columns of degree $h=|G|/2$, and every exterior point has degree at most $h-4$. Assume the union includes an exterior point. We write $abc$ for the set of the three marks, and likewise for its subsets. Descriptions of traces refer to these three points alone.
 
 **Theorem.** If some singleton trace is missing, there exists a strict counterexample on the same or a smaller ground with **fewer** members than $G$. No hypothesis on the generators is needed.
