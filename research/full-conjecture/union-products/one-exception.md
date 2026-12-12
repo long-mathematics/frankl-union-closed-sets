@@ -1,6 +1,6 @@
 # Conditional entropy with one exceptional point
 
-Research draft for independent review · 11 December 2026 · [The general question](conditional.md#3-the-open-upper-bound) · [Integer checks](exception_checks.txt)
+Research draft for independent review · 11 December 2026 · [The general question](conditional.md#3-the-proposed-upper-bound) · [Integer checks](exception_checks.txt)
 
 All logarithms here are in bits unless written $\ln$. Let $F$ be a nonempty family, $X,Y$ independent uniform members, $p_i=\Pr(i\in X)$ and $q_i=1-p_i$. Order the points by nonincreasing $p_i$. Write $M_j$ for the number of distinct projections on the first $j$ points, $M_0=1$, and assign point $i$ in position $j$ weight $w_i=\log(M_j/M_{j-1})$. Thus $0\le w_i\le1$ and the weights sum to $L=\log |F|$. Put $G=\sum_i p_iw_i$ and $K=H(X\cup Y\mid Y)$.
 
@@ -10,7 +10,7 @@ $$
 $$
 Then $K\le G$. Equality holds precisely when deleting constant coordinates leaves a full cube.
 
-Equivalently, the two families obtained by fixing the bit at $z$ may be arbitrary upward-closed families on the remaining points. Neither has to be included in the other. Their union with the bit restored is automatically union-closed, since the output bit is that of at least one input, and the other bits can only increase. The ordinary Frankl conclusion in this class already follows by pairing along a freely addable point. The theorem establishes the stronger [nested projection inequality](conditional.md#3-the-open-upper-bound) in arbitrarily large dimension.
+Equivalently, the two families obtained by fixing the bit at $z$ may be arbitrary upward-closed families on the remaining points. Neither has to be included in the other. Their union with the bit restored is automatically union-closed, since the output bit is that of at least one input, and the other bits can only increase. The ordinary Frankl conclusion in this class already follows by pairing along a freely addable point. The theorem establishes the stronger [nested projection inequality](conditional.md#3-the-proposed-upper-bound) in arbitrarily large dimension.
 
 ## 1. Two general estimates
 
@@ -105,4 +105,4 @@ Every choice of $z$ in a strict counterexample must make this right side **negat
 
 The [integer replay](check_exception.py) enumerates both upward-closed fibres independently on up to four base points. It checks the conclusion and equality characterization, and also (3) and (4) whenever both fibres are nonempty. The scalar estimate is separately checked for integer sizes $1\le |B|<|A|\le60$ by clearing denominators and comparing integer powers.
 
-Run `python3 -IB check_exception.py | diff -u exception_checks.txt -` using Python 3.10 or later. These checks are examples of the argument, which does not depend on enumeration. All proofs and software were prepared with AI assistance for independent review. The general nested projection question and unrestricted conjecture remain open.
+Run `python3 -IB check_exception.py | diff -u exception_checks.txt -` using Python 3.10 or later. These checks are examples of the argument, which does not depend on enumeration. All proofs and software were prepared with AI assistance for independent review. The [general nested projection bound](conditional-obstruction.md) is false. The unrestricted conjecture remains open.

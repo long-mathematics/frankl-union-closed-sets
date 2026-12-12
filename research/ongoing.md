@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — An obstruction to the proposed upper bound
+
+The [permutation construction](full-conjecture/union-products/conditional-obstruction.md) disproves the general nested projection inequality. For independent uniform members $X,Y$, the ratio $H(X\cup Y\mid Y)/\ln |F|$ can exceed the largest point frequency $p$. Even its excess over half divided by $p-1/2$ is unbounded as $p$ approaches half from above.
+
+The construction limits how many empty coordinates are allowed in each product. This keeps the family union-closed and reduces projection sizes. The [replay](full-conjecture/union-products/obstruction_checks.txt) checks the margins with rational arithmetic and verifies the product identities on a 1,249-row illustration. The examples have abundant points, so Frankl remains open. The proof draft needs independent review.
+
 ## 11 December 2026 — Nested projections with one exceptional point
 
 The [conditional entropy inequality](full-conjecture/union-products/one-exception.md) holds in arbitrary dimension if all but one point can be added freely to every row. Equality requires a full cube after deleting constant points. Ordinary abundance already follows in this class by pairing. The argument gives an explicit correction for missing additions in any family. The [integer replay](full-conjecture/union-products/exception_checks.txt) includes all 28,223 nonempty families obtained from two upward-closed layers on four base points. The proof draft needs independent review.
@@ -12,7 +18,7 @@ The [conditional entropy inequality](full-conjecture/union-products/one-exceptio
 
 The [conditional union entropy bound](full-conjecture/union-products/conditional.md) strengthens the earlier superset count using joint frequencies. It gives necessary inequalities for individual upper and lower interval sizes, and a minimum-cut method to compute the correction for dependence.
 
-A proposed upper bound using nested projections would imply Frankl. The [integer replay](full-conjecture/union-products/conditional_checks.txt) verifies it on all 2,771,103 nonempty union-closed families on five labelled points. All 674 equality cases reduce to Boolean cubes after removing constants and repetitions. A stronger test using all projection constraints fails from six points onward. The nested question remains open beyond the proved cases, and the draft needs independent review.
+A proposed upper bound using nested projections would imply Frankl. The [integer replay](full-conjecture/union-products/conditional_checks.txt) verifies it on all 2,771,103 nonempty union-closed families on five labelled points. All 674 equality cases reduce to Boolean cubes after removing constants and repetitions. A stronger test using all projection constraints fails from six points onward. The [subsequent construction](full-conjecture/union-products/conditional-obstruction.md) also disproves the nested bound in general.
 
 ## 11 December 2026 — How much does a repeated support cost?
 

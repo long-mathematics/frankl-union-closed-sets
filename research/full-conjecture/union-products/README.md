@@ -8,7 +8,7 @@ The [eight-block argument](eight-blocks.md) proves Frankl for at most eight dist
 
 For any fixed number of designated blocks, the [local exponent theorem](local-exponents.md) determines the sharp order of growth forced by repetitions of one exact support, assuming only frequency caps on the designated blocks. The [values through five blocks](local-values.md) include a fractional exponent of $5/4$. At cap $1/2$, four designated blocks allow linear growth if the exterior is unrestricted.
 
-The [conditional entropy bound](conditional.md) strengthens the count of upper intervals using joint frequencies, with a minimum-cut method for computing the correction. A proposed upper bound using nested projections passes all families on five points. Its strengthening to all projection constraints fails on six points.
+The [conditional entropy bound](conditional.md) strengthens the count of upper intervals using joint frequencies, with a minimum-cut method for computing the correction. A proposed upper bound using nested projections passes all families on five points. Its strengthening to all projection constraints fails on six points. The [permuted product example](conditional-obstruction.md) now disproves even the nested upper bound in general, with maximum frequencies approaching half from above.
 
 The [one-exception theorem](one-exception.md) proves the nested projection bound for any two upward-closed families distinguished by one extra bit. Equality requires a cube after deleting constants.
 

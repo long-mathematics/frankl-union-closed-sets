@@ -79,7 +79,9 @@ $$
 $$
 Indeed the complementary sum of coefficients is at most $H(X\cup A)$. This retains the individual interval data. When a complete family is known one can replace $B_A/m$ by that exact entropy. The simultaneous constraints, the total, and the singleton equations form a linear feasibility test. A contradiction excludes the proposed data. To implement this test on partially specified rows, every constraint used must hold for all completions under consideration.
 
-## 3. The open upper bound
+## 3. The proposed upper bound
+
+**Update.** The [permuted product construction](conditional-obstruction.md) disproves (3) in general. It even violates the weaker upper bound $(D/m)L$. The implication below explains why the question was of interest.
 
 Order the points so $p_1\ge\cdots\ge p_n$. Set $M_0=1$ and $M_j=|\{A\cap[j]:A\in F\}|$. Consider the question
 $$
@@ -92,7 +94,7 @@ $$
 $$
 Consequently (3) would imply Frankl. If no point exceeds half, then $C=0$, so the coordinates are independent by equality in entropy subadditivity. Every nonconstant coordinate takes both values, whence the reduced family is a full cube. Constant ones already exceed half. The case of a single point follows directly.
 
-The inequality passes an [exact check](check_conditional.py) on five labelled points. It is also preserved by Cartesian products on disjoint grounds, since the two conditional entropies add and the two ordered lists can be merged without changing any projection ratio. Thus it holds on products of arbitrarily many factors of up to five points. Inserting fixed or duplicate coordinates leaves (3) unchanged. We do not have a proof in general.
+The inequality passes an [exact check](check_conditional.py) on five labelled points. It is also preserved by Cartesian products on disjoint grounds, since the two conditional entropies add and the two ordered lists can be merged without changing any projection ratio. Thus it holds on products of arbitrarily many factors of up to five points. Inserting fixed or duplicate coordinates leaves (3) unchanged. The general counterexamples use a further union of such products.
 
 The [one-exception proof](one-exception.md) establishes (3) in arbitrary dimension when all points except possibly one can be added freely to every row. It gives an explicit error estimate for general families.
 
@@ -148,4 +150,4 @@ Each problem is a minimum cut. Use arcs of capacity $s$ from the source to point
 
 Run `python3 -IB check_conditional.py | diff -u conditional_checks.txt -` with Python 3.10 or later. Enumeration decides rows in decreasing mask order. When inserting a row, all unions with rows already inserted have been decided. A representative marks all its permutations. The traversal counts 2,771,103 nonempty labelled families, represented by 29,327 orbits. All 674 labelled equality cases in (3) become cubes after deleting constant and repeated columns. The replay checks the upper interval bound of (2) throughout. For (1) the replay uses families with at least two distinct varying columns and no constant one, giving 2,747,370 labelled cases. It computes $r$ directly from subsets on this small ground.
 
-The checks compare products of integer powers after clearing denominators. These are checks of finite cases. They do not establish (3) on larger grounds or decide Frankl. The proof and code were prepared with AI assistance for independent review.
+The checks compare products of integer powers after clearing denominators. These are checks of finite cases. The general form of (3) is false. The unrestricted conjecture remains open. The proof and code were prepared with AI assistance for independent review.

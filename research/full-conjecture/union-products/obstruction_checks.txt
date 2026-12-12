@@ -1,0 +1,10 @@
+a=16 t=16777250 certified
+a=17 t=37879844 certified
+a=20 t=419430442 certified
+a=26 t=45365592118 certified
+a=32 t=4398046511170 certified
+a=48 t=648518346341351522 certified
+a=64 t=75557863725914323419266 certified
+a=96 t=730166745731460135262101046296770 certified
+a=128 t=5575186299632655785383929568162090376495362 certified
+small construction: rows=1249 closure, sizes, frequencies, entropies passed
