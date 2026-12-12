@@ -16,6 +16,8 @@ The [comparable-generator proof](../comparable/README.md) handles every restrict
 
 [Knill's graph-generated theorem](https://arxiv.org/abs/math/9409215) gives Frankl's conclusion for a whole family generated with maximum point degree two. Here the ambient family can have arbitrary generator degrees. An abundant point inside the restriction alone would give no half-frequency guarantee in the ambient family. The argument below uses the entropy contributed by the remaining rows. It does not require the 179-set bound.
 
+A [later argument](../../full-conjecture/union-products/graph-restrictions/README.md) removes the assumption on the number of distinct unions if each generator without a private point meets at least three other generators.
+
 ## 1. Passing to one component
 
 All logs are base two unless denoted by $\ln$. Each row of the restriction is a union of generators, by induction on size. Join generators that intersect. The components have disjoint supports, so the ratio $a/2^g$ is the product of their individual ratios, all at most one.

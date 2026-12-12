@@ -1,0 +1,8 @@
+x range (percent)    lower gaps (millionths)
+  50 ..  66            16029  15626
+  66 ..  79            15596  19485
+  79 ..  89            21204  30122
+  89 ..  95            41741  38706
+  95 ..  98            79242  56271
+  98 .. 100           110285  55898
+PASS  12 endpoints, including both sides of each join

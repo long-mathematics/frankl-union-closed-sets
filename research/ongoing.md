@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Restrictions with at least three neighbors
+
+The [graph restriction theorem](full-conjecture/union-products/graph-restrictions/README.md) excludes a restriction retaining at least half the family if each point belongs to at most two generators and every generator without a private point meets at least three others. This works for arbitrarily many generators even if the fraction of distinct unions tends to zero. Counting deletions that leave a single vertex unsupported gives the extra saving. A [rational calculation](full-conjecture/union-products/graph-restrictions/check.py) verifies twelve entropy comparisons. Unmarked vertices of degree one or two remain to be handled.
+
 ## 12 December 2026 — Two first-pair laws give frequency above 0.4016611
 
 The [two-experiment proof](frequency/resampling/mixture/proof.md) combines independent rows with a pair whose joint law stays positive semidefinite. This lets one transfer a lower bound between the experiments at every coordinate. The draft gives **$p>0.4016611$** for every family with nonempty union. It passes the 0.40162 obstruction for the independent first-pair method by changing the first-pair law. The [replay](frequency/resampling/mixture/README.md) checks 104,963,546 pairs of rectangles across the experiments. The mathematics still awaits independent review.
