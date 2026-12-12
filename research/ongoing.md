@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Nine blocks with minimum support four
+
+The [nine-block argument](full-conjecture/union-products/nine-blocks.md) proves Frankl with nine distinct maximal incidence columns if every nonempty row meets at least four of them. A deficit at a four-block support forces enough larger rows to cover it, even after accounting for different supports using the same partial blocks. The [checks](full-conjecture/union-products/nine_checks.txt) include 16,734 downsets, 8,733 collections of four-coordinate rows and three union-closed examples with exact multiplicities. The proof is independent of the checks and needs independent review.
+
+The remaining nine-column case has a row meeting exactly three maximal columns. This condition concerns the maximal columns only. Such a row can contain many other points.
+
 ## 11 December 2026 — Repeated supports on triples of blocks
 
 For any number of blocks, the [square count](full-conjecture/union-products/triple-multiplicity.md) applies to **every repeated triple support**, even when some rows avoid the triple. Include the empty member and suppose every nonempty member meets at least three blocks. If a triple of blocks is the exact support of $t$ rows and each of those blocks meets strictly fewer than half the rows, then

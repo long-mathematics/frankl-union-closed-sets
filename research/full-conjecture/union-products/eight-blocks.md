@@ -123,4 +123,6 @@ This completes the count. The class with no partial blocks contributes strictly 
 
 The [exact tests](check_eight.py) independently enumerate the graph cases and check the other local bounds. They also exercise the support-preserving compression, class partition and transversal count on finite inputs. Run `python3 -IB check_eight.py | diff -u eight_checks.txt -` with Python 3.10 or later. [Recorded output](eight_checks.txt). The graph checks run over 32,768 and 2,097,152 labelled graphs. Exactly 35 cases in the latter run have negative minimum score, one for each choice of the four vertices of the complete graph. In the transversal examples the three designated blocks are deficient, and other blocks can be abundant. The mathematical proof uses no enumeration.
 
+The [nine-block extension](nine-blocks.md) now proves that a strict counterexample with nine maximal columns would have to contain a row meeting exactly three of them.
+
 The argument does not establish the unrestricted conjecture. At nine blocks four-element supports can also contribute negatively. For instance, in a class with four partial blocks the term $T=\varnothing$ now has negative score, and (1) alone need not isolate a single remaining block in a four-element transversal. This draft and the software were prepared with AI assistance and require independent review.

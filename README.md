@@ -24,7 +24,7 @@ Christopher D. Long submitted these four preprints under CC BY 4.0. Each submiss
 
 ## Attempts at the full conjecture
 
-The [eight-block proof](research/full-conjecture/union-products/eight-blocks.md) shows that a counterexample must have **at least nine distinct maximal incidence columns**. A column is maximal if the rows containing its point form no proper subset of another column. The proof allows arbitrarily many other columns.
+The [eight-block proof](research/full-conjecture/union-products/eight-blocks.md) shows that a counterexample must have **at least nine distinct maximal incidence columns**. A column is maximal if the rows containing its point form no proper subset of another column. The proof allows arbitrarily many other columns. With [exactly nine maximal columns](research/full-conjecture/union-products/nine-blocks.md), a counterexample would need a row meeting precisely three of them.
 
 The [two-family reduction](research/full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](research/full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [two-chain proof](research/full-conjecture/union-products/two-chains.md) covers arbitrary mixtures of chains and families whose generators have private points. The unrestricted inequalities remain open.
 

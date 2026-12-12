@@ -1,0 +1,9 @@
+partial 2 r 4 possible charges 12 score 1
+partial 2 r 7 possible charges 21 score 3
+partial 3 r 6 possible charges 6 score 2
+partial 4 r 5 possible charges 1 score 2
+three-alphabet downsets 16734
+four-coordinate collections 8733
+case 1 symbolic rows 155 rows 49502693 removed 4 weighted classes 338158
+case 1 symbolic rows 135 rows 48902679 removed 1 weighted classes 338151
+case 2 symbolic rows 121 rows 763422044 removed 3 weighted classes 3218483
