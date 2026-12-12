@@ -2,7 +2,7 @@
 
 Research note for review · 10 December 2026
 
-**Status.** The general lower bound (4) below is a proposed inequality. It would imply Frankl's conjecture. The upper bound, the coupling construction, the special cases and the finite-root implication are proved here. The calculations do not establish the general conjecture. No claim of priority is intended.
+**Update, 12 December 2026.** The general lower bound (4) below is [false even for a separating point-transitive family](determinant-obstruction/README.md). The upper bound, coupling construction, special cases and finite-root implication remain valid. Frankl’s conjecture is open.
 
 Let $\mathcal F$ be a finite union-closed family on its union $U$, with $U\ne\varnothing$. We include $\varnothing$. Adding it never increases any frequency and preserves closure. Write $N=|\mathcal F|$, $n=|U|$, $`d_i=|\{A\in\mathcal F:i\in A\}|`$, $d=\max_i d_i$ and $p=d/N$. All logarithms are natural unless a base is indicated.
 
@@ -228,4 +228,4 @@ Run `python3 frankl_determinant_check.py --cyclic` with Python 3.10 or later. Th
 
 The first five counts agree with [OEIS A108798](https://oeis.org/A108798). The separate tests of (7) and (8) for dimensions five through seven range over integer pairs and require no family enumeration. None of these computations proves (4) in arbitrary dimension.
 
-The first follow-up would be to attack (4) on separating regular families containing the empty set. Adding the empty set to a regular family, if necessary, preserves regularity. To falsify the stronger claim one can look for a family with $2d>N$ and an unusually small determinant. A counterexample to (4) need not be a counterexample to Frankl. The one-deleted-singleton calculation explains why even a proof in a near-Boolean regime must retain the leading coefficient in the exponent.
+A [subsequent construction](determinant-obstruction/README.md#6-an-explicit-finite-violation) violates (4) with $2d>N$ on 14,400 points. The finite checks above still describe the listed ranges. The one-deleted-singleton calculation explains why even a proof in a near-Boolean regime must retain the leading coefficient in the exponent.

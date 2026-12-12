@@ -21,10 +21,11 @@ Asaka-Astronage’s working note gives the same half-frequency conclusion at den
 Write $N=|\mathcal F|$ and let $d$ be the largest number of members containing a single element. The following notes assume $\varnothing\in\mathcal F$.
 
 * [Determinants, union entropy and finite convolution roots](frankl_determinants_and_union_roots.md) defines a Gram determinant $\Delta$ using the Möbius function and the sizes of the fibers of union. The upper bound $\Delta\le1$ holds at all densities. The proposed lower bound $\Delta\ge N^{N-2d}$ would imply Frankl’s conjecture. The note establishes it for up-sets with the empty set added. A five-cycle defeats the simpler unweighted estimate.
-* [The half-density argument](frankl_determinant_half_cube.md) proves the determinant lower bound for $N\ge2^{n-1}$. The general lower bound remains open.
+* [The half-density argument](frankl_determinant_half_cube.md) proves the determinant lower bound for $N\ge2^{n-1}$. The unrestricted inequality is false.
+* The [binary affine construction](determinant-obstruction/README.md) disproves the general determinant bound on a separating, point-transitive family. The normalized determinant loss can stay bounded away from zero even as all point frequencies tend to half from above. [Exact checks](determinant-obstruction/checked.txt)
 * [Uniform union roots](frankl_uniform_union_roots.md) studies when the union of $k$ independent samples from a common law is uniform on the family. For $k\ge3$ this forces each atomistic principal ideal to be Boolean. Sections 9–12 develop the consequences for pairs of ideals. The separate construction in Part I concerns the frequency of an entire minimal member and requires independent review.
 
-The [determinant continuation](../entropy/face-compression/other-routes.md) proves a Möbius matching bound and gives a regular separating obstruction to the intermediate conditional-entropy comparison. The proposed main determinant lower bound is not disproved by that example.
+The [determinant continuation](../entropy/face-compression/other-routes.md) proves a Möbius matching bound and gives a regular separating obstruction to the intermediate conditional-entropy comparison. The separate affine construction above addresses the main determinant bound directly.
 
 ## Reproduce the checks
 

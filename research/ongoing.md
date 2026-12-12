@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — A limit on the determinant approach
+
+The [binary affine construction](../density/determinant-obstruction/README.md) disproves the proposed inequality $\Delta\ge N^{N-2d}$ even on a separating, point-transitive family. A sequence has every frequency tending to half from above and normalized determinant loss tending to a constant greater than 0.14. The [arithmetic replay](../density/determinant-obstruction/checked.txt) checks the explicit 14,400-point example by bounds and a smaller 646-row family by enumeration. The example has abundant points. Frankl’s conjecture remains open.
+
 ## 12 December 2026 — Reading generators in random order
 
 The [forced-bit proof](full-conjecture/union-products/graph-restrictions/forced/) lowers the three-neighbor condition below to **two**. This excludes every large restriction with pairwise incomparable generators in which each point belongs to at most two generators. The information that a previously read vertex still needs support saves entropy at the supporting vertex. All [46 rational comparisons](full-conjecture/union-products/graph-restrictions/forced/checked.txt) pass. A generator contained in one neighbor still needs separate treatment.

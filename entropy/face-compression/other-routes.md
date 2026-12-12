@@ -1,6 +1,6 @@
 # Two additional routes: determinant and conditional coupling
 
-Research draft for independent review, 10 December 2026. The main determinant conjecture and the universal entropy-expansion question remain open.
+Research draft for independent review, 10 December 2026. A [later construction](../../density/determinant-obstruction/README.md) disproves the main determinant inequality. The universal entropy-expansion question remains open.
 
 ## 1. A regular obstruction to an auxiliary determinant inequality
 

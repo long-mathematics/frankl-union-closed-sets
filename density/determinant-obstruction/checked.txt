@@ -1,0 +1,5 @@
+base determinant 33733866070526612491001135104/191751059232884086668491363525390625
+free blocks and number of affine subspaces [(0, 1), (16, 30), (24, 140), (28, 120), (30, 16)]
+finite comparison passed on 14400 points, M = 2^154
+toy family 646 rows, 448 good singleton rows, 197 upper rows
+PASS
