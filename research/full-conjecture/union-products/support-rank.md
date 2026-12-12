@@ -18,6 +18,8 @@ $$
 $$
 The blocks may be split in arbitrary ways within members. The empty set need not be present.
 
+The [eight-block theorem](eight-blocks.md) excludes strict counterexamples altogether for $b\le8$.
+
 A block with a union of incidence columns of size at most $m/2$ is eligible for (2). Every strict counterexample admits a partition of this kind into singletons. Even after grouping columns subject to the same cap, the number of remaining blocks must be at least
 $$
  \left\lceil(\sqrt{1+4\log_2 m}-1)/2\right\rceil .
@@ -86,7 +88,7 @@ For the exact-support partition, the parenthesis on the right is $K$. If a few b
 
 The incidence column of a point is the set of rows containing it. Call such a column maximal if it is contained in no strictly larger column. Count distinct nonzero columns, ignoring repetitions. Let $b_*$ count just the maximal ones. In every strict counterexample,
 $$
- log_2 mle b_*(b_*+1).
+ \log_2 m\le b_*(b_*+1).
 $$
 Assign each point to a maximal column containing its column, keeping a representative of each maximal column in its own block. The rows meeting a block are precisely the rows of its representative. Apply (2). There is no initial bound on how many other columns lie below a maximal one.
 

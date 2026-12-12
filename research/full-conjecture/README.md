@@ -16,6 +16,8 @@ For any list of sets, a [count of pivotal generators](union-products/pivotal.md)
 
 ## Maximal columns and restrictions
 
+The [eight-block theorem](union-products/eight-blocks.md) proves Frankl for at most eight distinct maximal incidence columns. It counts rows according to the blocks that are partially occupied. A triple of blocks that meets every nonempty support and occurs as a support $t$ times forces at least $t^2$ rows with those three blocks partial and at least two others full, under the counterexample hypotheses after compression.
+
 The [rank estimate](union-products/support-rank.md) bounds the log size in bits of a strict counterexample by $b(b+1)$ when there are $b$ distinct inclusion-maximal incidence columns. This makes the problem finite at each such count while allowing any number of subordinate points initially. A separate [restriction theorem](union-products/restriction-profiles.md) characterizes the possible limits of normalized log counts on unions of fixed blocks, and the [fractional packing bound](union-products/restriction-packing.md) gives the best possible universal factor $\mathrm e$.
 
 ## Generators

@@ -4,6 +4,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../README.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 11 December 2026 — Eight maximal incidence columns
+
+The [eight-block proof](full-conjecture/union-products/eight-blocks.md) shows that every partition of the ground into at most eight blocks has a block meeting at least half the rows. Consequently Frankl holds when there are at most **eight distinct maximal incidence columns**, with any number of subordinate columns. This counts columns maximal under inclusion, a different parameter from the total of 15 in the fixed-ground calculation. [Earlier work on seven minimal parents](https://github.com/Asaka-Astronage/frankl-union-closed/blob/main/MINIMAL-PARENTS-7.md) uses the equivalent parent parameter.
+
+In the normalized family, a triple of blocks meeting every nonempty support forces at least the square of its multiplicity in larger rows with exactly those three partial blocks. Counting by partial blocks separates these contributions. The [exact replay](full-conjecture/union-products/eight_checks.txt) includes all 2,129,920 graphs in the one-partial-block calculation and 34,299 compression tests. The counting proof is independent of the software. Nine blocks introduce negative contributions from four-element supports. The draft needs independent review.
+
 ## 11 December 2026 — A bound using only maximal incidence columns
 
 If $b$ counts distinct columns maximal under inclusion of their row supports, the [rank argument](full-conjecture/union-products/support-rank.md) bounds the number of members of a counterexample by $2^{b(b+1)}$. It applies to any partition into $b$ blocks each meeting at most half the rows. The [exact replay](full-conjecture/union-products/support_checks.txt) checks 74,729 family and partition cases. This gives a finite reduction at each fixed count of maximal columns. It does not give a practical enumeration at all such counts.

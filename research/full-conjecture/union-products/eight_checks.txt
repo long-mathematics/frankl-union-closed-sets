@@ -1,0 +1,10 @@
+one partial block, b 7 graphs 32768 negative 0
+one partial block, b 8 graphs 2097152 negative 35
+no partial block, triple systems allowing absent five-set 76
+two partial blocks, b 7 patterns 237 negative 15
+two partial blocks, b 8 patterns 722 negative 131
+compression cases 34299 changing steps 23323
+transversal test, b 7 rows 11559 on triple 1 distinct outputs 343
+transversal test, b 8 rows 11560 on triple 1 distinct outputs 343
+transversal test, b 8 rows 24171 on triple 2 distinct outputs 729
+transversal test, b 8 rows 71356 on triple 4 distinct outputs 2744
