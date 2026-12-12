@@ -6,9 +6,9 @@
 
 ```math
 (1-q)\frac{1+\kappa+\epsilon}{1+\kappa}
-=\frac{2007}{5000}\,\frac{29501}{29500}
->0.4014136,\qquad
-q=\frac{2993}{5000},\quad \kappa=\frac{77}{100},\quad \epsilon=6\cdot10^{-5}.
+=\frac{803}{2000}\,\frac{176501}{176500}
+>0.4015022,\qquad
+q=\frac{1197}{2000},\quad \kappa=\frac{153}{200},\quad \epsilon=10^{-5}.
 ```
 
 This calculation builds on Mira's [*A frequency bound above 0.401 for union-closed families*](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) (hereafter M). M gives $>0.4010002$. We use M's conditional resampling, signal, entropy comparison, small-entropy lemmas and common-mask argument. We change the price of the first union **inside** the entropy comparison and refit the dual inequalities, including the ones at small entropy. The generalized constants and finite certificate are given below. The argument relies on the analytic lemmas identified in §3. It awaits independent review.
@@ -60,7 +60,7 @@ All tables below use closed intervals. Choose a fixed side at boundaries, making
 
 ## 3. Small conditional entropy
 
-Use a constant signal for $e\le 7/20$. Let $u=\mathbb E h(g)$, $\tau=(\pi_1,\pi_2,\pi_3)/(1-g)$ and take a strictly positive trial vector $\tilde\tau=(ts,t(1-s),1-t)$ depending only on the two forecasts, with $0<t,s<1$. Terms with factor $1-g=0$ vanish. Put
+Use a constant signal for $e\le 9/25$. Let $u=\mathbb E h(g)$, $\tau=(\pi_1,\pi_2,\pi_3)/(1-g)$ and take a strictly positive trial vector $\tilde\tau=(ts,t(1-s),1-t)$ depending only on the two forecasts, with $0<t,s<1$. Terms with factor $1-g=0$ vanish. Put
 
 ```math
  C=\tfrac13\big[(1-s^2)^{3/2}+2(1-s(1-s))^{3/2}
@@ -76,14 +76,14 @@ We use M's [four disjoint increments lemma and entropy product estimate](https:/
 
 The product estimate, with $Q=\tilde\tau\otimes\tilde\tau'$, gives
 $h(c)+cH^c(r)+3D(P\Vert Q)\ge f f'$.
-Although M states its lemma with $4\kappa=16/5$, the proof first establishes the stronger coefficient 3 by grouping the four outcomes and applying the normalized $3/2$ power inequality. Its log-concavity argument for the product lower bound has no price parameter. Thus we may use $4\kappa=77/25\ge3$. Expanding divergences gives
+Although M states its lemma with $4\kappa=16/5$, the proof first establishes the stronger coefficient 3 by grouping the four outcomes and applying the normalized $3/2$ power inequality. Its log-concavity argument for the product lower bound has no price parameter. Thus we may use $4\kappa=153/50\ge3$. Expanding divergences gives
 
 ```math
  R=2u-H(T\mid F)+\mathbb E wD(P\Vert Q)
        -2\mathbb E(1-g)D(\tau\Vert\tilde\tau).
 ```
 
-Use $H(T\mid F)\le u$. Given $Z$ the two copies are independent and $T$ is determined. Hence $\mathbb E[wff']=\mathbb E[(1-T)(\mathbb E[f\mid Z])^2]$, at least $(\mathbb E[(1-g)f])^2/(1-q^2)$. With $\alpha=\kappa+3/4=1.52$ we obtain
+Use $H(T\mid F)\le u$. Given $Z$ the two copies are independent and $T$ is determined. Hence $\mathbb E[wff']=\mathbb E[(1-T)(\mathbb E[f\mid Z])^2]$, at least $(\mathbb E[(1-g)f])^2/(1-q^2)$. With $\alpha=\kappa+3/4=1.515$ we obtain
 
 ```math
  L+\kappa R\ge \alpha u -2\kappa\mathbb E(1-g)D(\tau\Vert\tilde\tau)
@@ -111,9 +111,9 @@ The unique $r_0$ satisfying $qh(r_0)/(1-r_0)=e$ is less than $1/5400$ by $h(r)\g
 Using $0.693<\log2<0.694$ and $8.59<\log5400<8.60$, we have
 $0.963<\eta<0.97$,
 $B^2/e\le 2q\log2/[(1-r_0)(\log(1/r_0)+1-r_0)]<0.087$
-and $(\alpha-\eta)c_0>\alpha$. The expression in braces increases with $S$, then decreases with $z$ upon substituting $B-c_0z$. It is at most $(\alpha-\eta)B^2<0.04846e$. Since $2\alpha q=1.819744$, (2) follows.
+and $(\alpha-\eta)c_0>\alpha$. The expression in braces increases with $S$, then decreases with $z$ upon substituting $B-c_0z$. It is at most $(\alpha-\eta)B^2<0.04803e$. Since $2\alpha q=1.813455$, (2) follows.
 
-### From 0.001 to 0.35
+### From 0.001 to 0.36
 
 Linearize the last term of (3) using $a^2/(4b)\ge \lambda a-\lambda^2b$. Since $(1-g)H(\tau)=h(x)+h(y)-h(g)$, it suffices to lower-bound the expectation of
 
@@ -150,7 +150,7 @@ In each entropy block and forecast rectangle use the supplied positive vector $z
  \ell_3=1-\rho+\rho\,1_{s\ge b}/(1-b).
 ```
 
-Use a singleton space in a block with all amplitudes zero. In any other block use the same uniform reference space throughout, with all densities one for a zero amplitude. Write $\langle\ell_j,\ell'_k\rangle$ for the uniform average of the product. Put $\beta=1/(4\kappa)=25/77$. For four variables $p_i$ indexed by ordered pairs in $\{1,2\}^2$, let $K_*$ be the product of $p_i^\beta$. Define $K_{jk}$ using $p_i^\beta$ at $i=(j,k)$ and $(1-p_i)^\beta$ elsewhere. There is no matching index if $j$ or $k$ equals 3. Use
+Use a singleton space in a block with all amplitudes zero. In any other block use the same uniform reference space throughout, with all densities one for a zero amplitude. Write $\langle\ell_j,\ell'_k\rangle$ for the uniform average of the product. Put $\beta=1/(4\kappa)=50/153$. For four variables $p_i$ indexed by ordered pairs in $\{1,2\}^2$, let $K_*$ be the product of $p_i^\beta$. Define $K_{jk}$ using $p_i^\beta$ at $i=(j,k)$ and $(1-p_i)^\beta$ elsewhere. There is no matching index if $j$ or $k$ equals 3. Use
 
 ```math
  N(z,z')=\max_{p\in[0,1]^4}\left[
@@ -184,7 +184,7 @@ The $W$ terms have zero mean. The other correction terms have nonnegative total 
 extends by convexity between nodes. Therefore $J_z-B$ is separately concave for the constant trial vector on each rectangle $I$. Let $d_I$ be a rounded lower bound for the minimum of $J_z-B$ at its four corners. Replacing the trial vector by $z\exp[-d_I/(2\kappa)]$ secures $J\ge B$. By homogeneity it suffices to check, with the original vectors,
 
 ```math
- 77\log N(z_I,z_{I'})\le 50(d_I+d_{I'}). \tag{5}
+ 153\log N(z_I,z_{I'})\le 100(d_I+d_{I'}). \tag{5}
 ```
 
 The right side uses the smallest sum over the block's planes, with the **same plane** in both terms. Each plane is allowed its own rescaling. This works because $e$ is fixed before drawing either pair.
@@ -212,12 +212,12 @@ Substitute $-h(u_i)=u_i\log u_i^*+(1-u_i)\log(1-u_i^*)+d(u_i\Vert u_i^*)$ and us
 
 ```math
 \begin{aligned}
- 77\Phi&\le tL_A+(1-t)L_B-23h(t),\\
- L_A&=77\log A+25\sum_{i=1}^4\log\frac{a+m_i^*}{a},\\
- L_B&=25\sum_{i=1}^4\log(1-m_i^*)+
- \max\left\{77\log\frac{b_0}{m_0^*},
- \max_{1\le i\le4}\left(77\log\frac{b_i}{m_i^*}
-       +25\log\frac{a+m_i^*}{1-m_i^*}\right)\right\}.
+ 153\Phi&\le tL_A+(1-t)L_B-47h(t),\\
+ L_A&=153\log A+50\sum_{i=1}^4\log\frac{a+m_i^*}{a},\\
+ L_B&=50\sum_{i=1}^4\log(1-m_i^*)+
+ \max\left\{153\log\frac{b_0}{m_0^*},
+ \max_{1\le i\le4}\left(153\log\frac{b_i}{m_i^*}
+       +50\log\frac{a+m_i^*}{1-m_i^*}\right)\right\}.
 \end{aligned}
 ```
 

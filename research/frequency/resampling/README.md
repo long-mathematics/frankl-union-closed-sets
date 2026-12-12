@@ -2,9 +2,9 @@
 
 [Proof](proof.md) · [Integer checker](check.cpp) · [Rational data](weights.txt) · [Replay output](verified.txt) · [Research log](../../ongoing.md)
 
-**Draft of 12 December 2026.** Every finite union-closed family with nonempty union has a point in strictly more than **0.4014136** of its members. No size, height or generator hypothesis is used. This is a computer-assisted argument awaiting independent review. It does not reach 0.425 or settle Frankl's conjecture.
+**Draft of 12 December 2026.** Every finite union-closed family with nonempty union has a point in strictly more than **0.4015022** of its members. No size, height or generator hypothesis is used. This is a computer-assisted argument awaiting independent review. It does not reach 0.425 or settle Frankl's conjecture.
 
-Mira's [12 December paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) obtains $>0.4010002$ by combining the entropy of an independent union with the entropy of a union across two resampled pairs. We keep the four orientations and the signal. The price of the independent union changes from $4/5$ to $77/100$. This changes both the low-entropy curvature constraint and the exponent in the large-entropy norm. The table proves a common gain of $6\cdot10^{-5}$ times input entropy at omission probability $2993/5000$. The [proof](proof.md) states the analytic inputs explicitly. The only external mathematical dependencies specific to this method are in [§3](proof.md#3-small-conditional-entropy).
+Mira's [12 December paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) obtains $>0.4010002$ by combining the entropy of an independent union with the entropy of a union across two resampled pairs. We keep the four orientations and the signal. The price of the independent union changes from $4/5$ to $153/200$. This changes both the low-entropy curvature constraint and the exponent in the large-entropy norm. The table proves a common gain of $10^{-5}$ times input entropy at omission probability $1197/2000$. The [proof](proof.md) states the analytic inputs explicitly. The only external mathematical dependencies specific to this method are in [§3](proof.md#3-small-conditional-entropy).
 
 ## Replay
 
@@ -21,16 +21,16 @@ Omit `-fopenmp` for a serial build. We replayed with GCC 15.2.0 and Clang 21.1.8
 
 | Entropy interval | Planes | Rectangles per plane | Comparison count |
 | --- | ---: | ---: | ---: |
-| $[0.001,0.35]$ | 17 | 6,786 | 461,448 corners |
-| $[0.35,0.445]$ | 5 | 3,741 | 6,999,411 pairs |
-| $[0.445,0.57]$ | 8 | 3,655 | 6,681,340 pairs |
-| $[0.57,0.674]$ | 15 | 3,003 | 4,510,506 pairs |
+| $[0.001,0.36]$ | 17 | 6,786 | 461,448 corners |
+| $[0.36,0.46]$ | 5 | 3,741 | 6,999,411 pairs |
+| $[0.46,0.54]$ | 4 | 3,655 | 6,681,340 pairs |
+| $[0.54,0.674]$ | 18 | 3,003 | 4,510,506 pairs |
 
-The first 0.001 of the entropy range is covered analytically. For entropy from 0.001 to 0.35, the 17 planes partition the mean of $\sigma$. The other planes partition entropy itself. Each pair comparison simultaneously covers all planes of the block by taking the minimum of their price sums. Self-pairs are included.
+The first 0.001 of the entropy range is covered analytically. For entropy from 0.001 to 0.36, the 17 planes partition the mean of $\sigma$. The other planes partition entropy itself. Each pair comparison simultaneously covers all planes of the block by taking the minimum of their price sums. Self-pairs are included.
 
 ## What is checked
 
-* `weights.txt` is whitespace-delimited integer data, SHA-256 `ea034e2fffdfb8d7957690fbe0d6e07a8513ac70abc526bc83fee16db1f26203`. All grids and index lists begin with their lengths. Grid coordinates, $\sigma$ values and the first three entries of each small-entropy plane use denominator $10^8$. Polynomial coefficients and knot values use denominator $10^{10}$.
+* `weights.txt` is whitespace-delimited integer data, SHA-256 `d94964fab758d0c502c2164ed9c4d0bfd49f5302ecba94dead22aee1708a89ff`. All grids and index lists begin with their lengths. Grid coordinates, $\sigma$ values and the first three entries of each small-entropy plane use denominator $10^8$. Polynomial coefficients and knot values use denominator $10^{10}$.
 * First come the small-entropy grid, $\sigma$ values, interior knot indices (zero-based), and number of planes. Each plane stores the two endpoints, $\lambda$, six polynomial coefficients, four $\sigma$ coefficients and the interior values of $V$.
 * The remaining data start with the number of blocks. Each block gives a grid and a count of planes. Each plane gives its endpoints in thousandths, an interior knot index list, six polynomial coefficients and the interior values of $W,V_+,V_-$ in that order. All functions specified on interior knots extend linearly with endpoint values zero.
 * Each block ends with rows in order $0\le j\le i$, increasing $i$ first as the outer loop. These give four positive trial weights, the signal cut, amplitude and feature. The denominators are $2^{40}$ for the first five entries, 8 for amplitude and 100 for the feature.
@@ -51,7 +51,7 @@ are linear. Start with self-pairs. For a candidate solution, find the smallest r
 
 ### Fitting the trial vectors
 
-The [previous version](https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3f5752cf994460b58c3821649dc0049f3f/research/frequency/resampling) gave $>0.4012502$. This revision fits trial vectors to the label probabilities at the centers of the rectangles. Let $t$ be a proposed mass on common omission and let $r_j$ be the three label probabilities conditional on its complement. Write $D_{jk}$ for the signal overlaps of a rectangle with itself. Starting with the predicted orientation probabilities $p_{jk}$, form a symmetric matrix $V$ from $D$ by multiplying each entry with $j,k\le2$ by $(p_{jk}/(1-p_{jk}))^\beta$. Iterate a symmetric diagonal scaling so that the rows of $\operatorname{diag}(d)V\operatorname{diag}(d)$ have sums close to $(1-t)r_j$. Update the four probabilities to $t+d_jV_{jk}d_k$ and repeat. The resulting trial is
+The [first certificate](https://github.com/long-mathematics/frankl-union-closed-sets/tree/53a0db3f5752cf994460b58c3821649dc0049f3f/research/frequency/resampling) gave $>0.4012502$. Fitting trial vectors to the label probabilities at the centers of the rectangles gave [$>0.4014136$](https://github.com/long-mathematics/frankl-union-closed-sets/tree/396d812715d9d909c5ea9067d4b254472b7f84e1/research/frequency/resampling). The current proof lowers $\kappa$ from $0.77$ to $0.765$, extends the small-entropy argument to $0.36$, and changes the signal amplitudes and the partition of the remaining entropy range. Let $t$ be a proposed mass on common omission and let $r_j$ be the three label probabilities conditional on its complement. Write $D_{jk}$ for the signal overlaps of a rectangle with itself. Starting with the predicted orientation probabilities $p_{jk}$, form a symmetric matrix $V$ from $D$ by multiplying each entry with $j,k\le2$ by $(p_{jk}/(1-p_{jk}))^\beta$. Iterate a symmetric diagonal scaling so that the rows of $\operatorname{diag}(d)V\operatorname{diag}(d)$ have sums close to $(1-t)r_j$. Update the four probabilities to $t+d_jV_{jk}d_k$ and repeat. The resulting trial is
 
 ```math
  z_0=\sqrt{t/\prod_i p_i^\beta},\qquad

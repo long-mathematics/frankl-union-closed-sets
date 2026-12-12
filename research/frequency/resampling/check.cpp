@@ -20,8 +20,8 @@ using std::vector;
 using std::min;
 using std::max;
 constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
-constexpr int A = 77, B = 25;  // beta = B/A, 2 kappa = A/(2B)
-constexpr Z qnum = 59860000, eps = 6000;  // divided by G
+constexpr int A = 153, B = 50;  // beta = B/A, 2 kappa = A/(2B)
+constexpr Z qnum = 59850000, eps = 1000;  // divided by G
 
 void insist(bool ok, const char* message) {
     if (!ok) {
@@ -218,7 +218,7 @@ void low_entropy() {
         s.push_back(rat(input(0,G),G));
         insist(10*s.back().u<=(9*m.H[i]+m.x[i]).l,"sigma envelope");
     }
-    const I start=rat(1,1000),stop=rat(35,100),cap=k+rat(3,4);
+    const I start=rat(1,1000),stop=rat(36,100),cap=k+rat(3,4);
     insist((9*stop+q).u<=10*rat(39,100).l,"mean sigma range");
     auto idx=knots(m.g);
     vector<double> mid;
@@ -446,7 +446,7 @@ int main() {
     static_assert(2*B<=A && A<=4*B && A>=3*B);
     make_logs();
     low_entropy();
-    Z last=350;
+    Z last=360;
     for (Z n=input(1,1000);n>0;n--) last=block(last);
     insist(h(q).u<=rat(last,1000).l,"entropy coverage");
     std::cin>>std::ws;
