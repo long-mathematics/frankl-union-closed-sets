@@ -1,0 +1,6 @@
+forest rank: 65536 vertex subsets of the 4 cube
+m=245 n=15 r>=1: n alpha(r)=15, total <= 969, gap >= 876
+m=245 n=15 r>=5: n alpha(r)=85/2, total <= 964, gap >= 881
+m=245 n=15 r>=6: n alpha(r)=95/2, total <= 963, gap >= 882
+m=245 n=15 r>=7: n alpha(r)=105/2, total <= 962, gap >= 883
+m=245 n=15 r>=8: n alpha(r)=225/4, total <= 961, gap >= 884

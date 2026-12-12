@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — A forest bound for the sign determinant
+
+The [column correlation argument](../tensor/marked-omissions/forest/) lowers the sum of the largest minimal omission witness sizes at 245 rows on fifteen points from 971 to **964** in a normalized minimum. Each witness may be chosen separately. The proof gives a general weighted forest inequality for cube edges and a determinant bound for square submatrices of a Walsh matrix. [Integer replay](../tensor/marked-omissions/forest/checked.txt)
+
 ## 12 December 2026 — Tracking the point labels in the algebra
 
 The [normal form criterion](full-conjecture/normal-forms/) gives an abundant point under a connectivity condition on the minimal relations. A second test counts which letters each reduction could remove. It succeeds on all [1,339,662 reduced labelled examples on five points](full-conjecture/normal-forms/checked.txt). [Two six-point families](full-conjecture/normal-forms/README.md#dependence-on-the-order) show why the order can matter. For a normalized fifteen-point minimum of size 245, [canonical omission witnesses](full-conjecture/normal-forms/ranks.txt) have total size at most 900, forcing at least 945 distinct sets in the boundary count. The [sign determinant bound](../tensor/marked-omissions/) treats a separate optimization over the largest minimal witnesses.

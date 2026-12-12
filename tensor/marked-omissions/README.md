@@ -4,6 +4,8 @@ Research note for independent review · 12 December 2026
 
 The [December 12 announcement](https://github.com/openai/math/blob/main/history.md#december-12-2026) leads to a natural question. Can the arithmetic of a tensor distinguish union-closed families that become indistinguishable under a change of basis over a field? For the ordinary union algebra the obstruction is integral. Keeping the individual points leads to a different calculation. We derive an exact bound on a structural statistic at 245 sets. The existence of a counterexample of that size remains open.
 
+**Update.** Charging [a forest of complete edges](forest/) lowers the 245-row upper bound from 971 to **964**. The [canonical witness bound](../../research/full-conjecture/normal-forms/) treats a common letter order.
+
 ## What survives a change of basis
 
 The [arithmetic tensor geometry paper](https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/build/main.tex) studies the cost of sharing indices under simultaneous Euclidean and divisibility error conditions in a specified approximation model. The [scope note](https://github.com/openai/math/blob/main/lean/docs/382.md#scope) excludes the general tensor bounds from the listed Comparator statements. We use no assertion about transcendence or approximate tensor networks.
