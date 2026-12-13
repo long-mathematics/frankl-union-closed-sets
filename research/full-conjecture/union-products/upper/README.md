@@ -2,6 +2,8 @@
 
 Research draft · 12 December 2026 · [Two-family equivalence](../equivalence.md) · [Integer checks](checked.txt)
 
+**Update.** The [common weighting theorem](../../../../tensor/amplification/descent/weights/) now applies at any positive universal frequency bound and to increasing probability laws. It also gives an [estimate on balanced separators](../../../../tensor/amplification/descent/weights/separators.md).
+
 Let $F$ be a union-closed family of at least two rows on its union $V$. Call $A\subseteq F$ **upper** if $X\in A$, $Y\in F$ and $X\subseteq Y$ imply $Y\in A$. Take only nonempty upper subfamilies. They contain the same top row $V$ and are themselves union-closed. Put $a_A=\ln|A|$, $L=\ln|F|$ and let $q_i(A)$ be the uniform proportion of rows of $A$ omitting $i$.
 
 **Theorem.** Frankl's conjecture is equivalent to each of the following statements over all $F$.

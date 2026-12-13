@@ -1,0 +1,11 @@
+Families, admissible laws, changes of sorted list 113 3791 2608
+Distinct probability lists 171
+Pairs, joins strictly above both lists in majorization 120217 13994
+Equal-entropy example, exponential of twice the joint cap 12
+Threshold comparisons 3999
+Rows, degree cap, separator lower bound, tests 401 200 13 30
+Rows, degree cap, separator lower bound, tests 401 170 37 306
+Rows, degree cap, separator lower bound, tests 501 250 15 42
+Rows, degree cap, separator lower bound, tests 501 212 43 420
+Rows, degree cap, separator lower bound, tests 1001 500 21 90
+Rows, degree cap, separator lower bound, tests 1001 425 77 1406

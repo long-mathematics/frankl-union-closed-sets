@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — A common weighting and a separator bound
+
+A [weighting theorem](../tensor/amplification/descent/weights/) transfers any universal frequency bound to a single set of point weights valid on every upward subfamily. Its entropy form gives an additional term for differences between sorted probability lists. For a sequence approaching the true infimum with $m$ rows, any [balanced separator](../tensor/amplification/descent/weights/separators.md) of the comparability graph must have $m^{1-o(1)}$ rows. At 401 rows with the empty row and degree cap 200 the [finite test](../tensor/amplification/descent/weights/checked.txt) requires at least 13 removed rows. These structural restrictions leave the universal constant unchanged.
+
 ## 13 December 2026 — Strict frequency descent and exact regular sizes
 
 [Frequency descent](../tensor/amplification/descent/) gives a larger family with a strictly smaller maximum whenever any used point has frequency below half. The decrease depends on the row count. Thus a sub-half infimum cannot be attained. Frankl is equivalent to the assertion that every separating family with all frequencies exactly half is a power set.

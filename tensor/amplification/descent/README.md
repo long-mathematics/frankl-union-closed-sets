@@ -1,6 +1,6 @@
 # A strict decrease of maximum frequency and the exact half case
 
-[Amplification](../) · [Exact sizes for regular families](sizes.md) · [Arithmetic checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
+[Amplification](../) · [A common weighting for row laws](weights/) · [Balanced separators](weights/separators.md) · [Exact sizes for regular families](sizes.md) · [Arithmetic checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Families here are finite union-closed families of distinct finite sets with nonempty union. Frequencies count rows uniformly. Write $b(F)$ for the maximum frequency and $c=\inf_F b(F)$. We use natural logarithms.
 
@@ -8,7 +8,7 @@
 * **Equality.** Frankl's conjecture is equivalent to Poonen's strict version for separating families. It is also equivalent to the assertion just for separating families in which **every** point occurs exactly half the time, that all such families are power sets.
 * **Exact frequencies.** For every rational $r$ with $c<r<1$, [the construction for prescribed sizes](sizes.md) gives a separating regular family at exactly $r$ for every sufficiently large row count $N$ with $rN$ integral. This uses [Peng, Theorem 1.2](https://hexagonmath.org/pdf/2612.00255v1#page=2) to start from a regular family below $r$.
 
-A separating family has different incidence columns at different points of its union. Regular means all these columns have the same number of ones. For Poonen's statement see [Bruhn and Schaudt, Conjecture 14](https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.081/Henning/UCSurvey.pdf#page=14).
+A separating family has different incidence columns at different points of its union. Regular means all these columns have the same number of ones. For Poonen's statement see [Bruhn and Schaudt, Conjecture 14](https://www.uni-ulm.de/fileadmin/website_uni_ulm/mawi.inst.081/Henning/UCSurvey.pdf#page=14). [Carvalho and Machiavelo, Theorem 5.3](https://www.cmup.pt/sites/default/files/2024-09/2408.11213v1.pdf#page=21), relate Poonen's version to classification at maximum frequency exactly half. Our assertion 3 in §4 imposes equality at every point.
 
 None of these conclusions determines whether $c=1/2$. The one-point decrease can tend to zero as the size grows, and the constructions can increase size very rapidly.
 
