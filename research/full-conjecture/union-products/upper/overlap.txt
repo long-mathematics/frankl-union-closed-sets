@@ -1,0 +1,2 @@
+Positive hit weights and norms up to 16 rows
+Upper pairs 1141712 incomparable 449599 of equal size among those 118173

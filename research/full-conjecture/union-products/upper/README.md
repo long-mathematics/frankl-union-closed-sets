@@ -22,6 +22,8 @@ $$
 $$
 Endpoints of intervals can be ignored. Both formulations involve only sizes and point counts in one poset. The second forces all upper families tight at half for this choice of weights to have **the same size**. If all frequencies of $F$ are at most half then (2) forces $h=1/L$ almost everywhere.
 
+The [overlap refinement](overlap.md) distinguishes upper families of equal size. It gives a strictly convex problem and common weights for which at most one nontrivial upper subfamily can be tight at half.
+
 The **constant profile** $h=1/L$ gives the particularly simple requirement
 $$
                   \sum_i w_i q_i(A)\le\frac{\ln |A|}{2\ln |F|}.          \tag{3}
