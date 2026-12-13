@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Sharp counts for monotone maps that delete points
+
+For an increasing map $f(X)\subseteq X$ on a fair cube, the [monotone map theorem](full-conjecture/union-products/monotone/) determines the largest possible mean number of retained points at every image size $m$. With $k=\lfloor\log_2m\rfloor$, twice this mean is at most $k-1+m/2^k$. Every upward restriction of density $d$ still reaches at least $d\,2^{2\mathbb E|f|}$ outputs. This strengthens the pivotal-generator bound and allows restrictions on the selected generators. The [integer checks](full-conjecture/union-products/monotone/checked.txt) cover every map through four points. Applying the result to arbitrary uniform rows remains open.
+
 ## 13 December 2026 — A frequency bound from ordered forecasts
 
 The [ordered resampling proof](frequency/resampling/mixture/ordered/) gives a universal frequency strictly above **0.40168055558**, an increase of about 0.00000420 over the Gram comparison. A new [projection inequality](frequency/resampling/mixture/ordered/projection.md) shows that certain runs of conditional probabilities require entropy to remain in later coordinates. Applying it in two entropy ranges permits the [integer certificate](frequency/resampling/mixture/ordered/verified.txt) to use a smaller omission probability. This computer-assisted draft awaits independent review. The target 0.425 remains open.

@@ -1,0 +1,6 @@
+bits maps nonidempotent restrictions nonempty_ties linear_ties exponential_ties
+0 1 0 2 1 1 1
+1 2 0 6 3 2 2
+2 9 2 54 13 7 5
+3 216 155 4320 87 45 14
+4 160000 157520 26880000 890 440 43
