@@ -1,8 +1,10 @@
 # Ordering the coordinates in the resampling proof
 
+[Hexagon 2612.01607v1](https://hexagonmath.org/2612.01607v1) · [Paper](manuscript/frankl-frequency.pdf) · [LaTeX](manuscript/main.tex)
+
 [Projection inequality](projection.md) · [Gram comparison](../gram/) · [Underlying experiments](../proof.md) · [Certificate](weights.txt) · [Verifier](../check.cpp) · [Output](verified.txt) · [Research log](../../../../ongoing.md)
 
-**Computer-assisted research draft, 13 December 2026.** Some point in every finite union-closed family of distinct finite sets with nonempty union belongs to a fraction of the members strictly greater than
+**Computer-assisted proof, 13 December 2026.** Some point in every finite union-closed family of distinct finite sets with nonempty union belongs to a fraction of the members strictly greater than
 $$
  \boxed{\displaystyle \frac{1935227827741}{4817828000000}>0.40168055558.}
 $$

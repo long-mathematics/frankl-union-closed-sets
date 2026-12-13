@@ -3,7 +3,6 @@
   "orcid": "0009-0002-7614-381X",
   "license": "CC BY 4.0",
   "text_origin": "Primarily AI-generated",
-  "human_understanding": "All parts",
   "works": [
     {
       "title": "A computer-assisted lower bound of 151 sets for a counterexample to Frankl's conjecture",
@@ -50,32 +49,34 @@
           "manuscript": "research/finite179/manuscript/frankl179.pdf",
           "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/82b2e79995a9d424a83012a6d2f83d138ba99032/research/finite179/manuscript",
           "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/6b2d709ab3887e37fc1828eb62df05be0e6f33dc/research/finite179"
+        },
+        {
+          "title": "A computer-assisted lower bound of 203 sets for a counterexample to Frankl's conjecture",
+          "status": "published",
+          "received_at_utc": "2026-12-12 18:34:53",
+          "source_tree_sha256": "cdc3465d7f5871be61a6c1d29d241b71fae2514882e153d30c35af6a9ab678a7",
+          "tex_sha256": "8fa5ae6146479777d8e87572ea9a4d011247c11e21e3d29b96b5f6d31f889c04",
+          "source": "research/finite203/manuscript/main.tex",
+          "manuscript": "research/finite203/manuscript/frankl203.pdf",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/affadf233204c4b9b85d805ecddcc56b1b880535/research/finite203/manuscript",
+          "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203",
+          "version": "2612.01184v5",
+          "url": "https://hexagonmath.org/2612.01184v5"
         }
       ],
+      "human_understanding": "All parts",
       "submitted_revision": {
-        "title": "A computer-assisted lower bound of 203 sets for a counterexample to Frankl's conjecture",
-        "status": "published",
-        "received_at_utc": "2026-12-12 18:34:53",
-        "source_tree_sha256": "cdc3465d7f5871be61a6c1d29d241b71fae2514882e153d30c35af6a9ab678a7",
-        "tex_sha256": "8fa5ae6146479777d8e87572ea9a4d011247c11e21e3d29b96b5f6d31f889c04",
-        "source": "research/finite203/manuscript/main.tex",
-        "manuscript": "research/finite203/manuscript/frankl203.pdf",
-        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/affadf233204c4b9b85d805ecddcc56b1b880535/research/finite203/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203",
-        "version": "2612.01184v5",
-        "url": "https://hexagonmath.org/2612.01184v5"
-      },
-      "pending_revision": {
         "title": "A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture",
         "version": "2612.01184v6",
-        "status": "under_review",
+        "status": "published",
         "received_at_utc": "2026-12-13 06:31:50",
         "source_tree_sha256": "d21c9ca9b8c5e48ccf828a3bbfe3d79743988e1657b871e0257a0b066bc404d4",
         "tex_sha256": "db730db2a3379da776c62af429982160b63c715b035a0d708d2465ccda2b1f68",
         "source": "research/finite401/manuscript/main.tex",
         "manuscript": "research/finite401/manuscript/frankl401.pdf",
         "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401"
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401",
+        "url": "https://hexagonmath.org/2612.01184v6"
       }
     },
     {
@@ -87,7 +88,8 @@
       "tex_sha256": "40b99e1899a64f17f0f6a7609a654139a626f1ec7b4ae0d044f2dd98f8329c41",
       "source": "density/frankl_density.tex",
       "manuscript": "density/frankl_density.pdf",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0b80fd2b77d8a4df669aca06ed11bcce3b73b143/density"
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0b80fd2b77d8a4df669aca06ed11bcce3b73b143/density",
+      "human_understanding": "All parts"
     },
     {
       "title": "Frankl-completeness of linear set systems",
@@ -98,7 +100,8 @@
       "tex_sha256": "f84944602358336321abc87db2c86630b558c2d08ccac48bfb8f398928deb3da",
       "source": "generators/completeness/linear-frankl-completeness.tex",
       "manuscript": "generators/completeness/linear-frankl-completeness.pdf",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0bcfd33357573e7d56dfe05401c66ebd911d420b/generators/completeness"
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0bcfd33357573e7d56dfe05401c66ebd911d420b/generators/completeness",
+      "human_understanding": "All parts"
     },
     {
       "title": "Small members of union-closed families on fifteen points",
@@ -109,7 +112,23 @@
       "tex_sha256": "e11f09c73da17a4db83b6a29a4d1e0d91db4f2e795605b4ce59d5b4230613419",
       "source": "entropy/finite/rank-entropy/small-members.tex",
       "manuscript": "entropy/finite/rank-entropy/small-members.pdf",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/5ff487c5da29edb1cf8cc03e3668557f679e5d03/entropy/finite/rank-entropy"
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/5ff487c5da29edb1cf8cc03e3668557f679e5d03/entropy/finite/rank-entropy",
+      "human_understanding": "All parts"
+    },
+    {
+      "title": "Beyond two fifths in Frankl's union-closed sets conjecture via coupled resampling and ordered entropy projections",
+      "version": "2612.01607v1",
+      "url": "https://hexagonmath.org/2612.01607v1",
+      "received_at_utc": "2026-12-13 07:05:53",
+      "source_tree_sha256": "6fd2219493ab56861468e17229c320250271d4c363eca858282d707f22249a65",
+      "tex_sha256": "6cdcb4e90cbc35e423ac232ceef6dbfd863730e95a27cceeefafb8d8621fb37a",
+      "source": "research/frequency/resampling/mixture/ordered/manuscript/main.tex",
+      "manuscript": "research/frequency/resampling/mixture/ordered/manuscript/frankl-frequency.pdf",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered/manuscript",
+      "human_understanding": "Some parts",
+      "provenance": "Christopher D. Long directed the research and has checked and understood the main ideas, statements and results. This is a partial human review. OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.",
+      "status": "published",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered"
     }
   ]
 }

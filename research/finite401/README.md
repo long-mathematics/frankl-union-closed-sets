@@ -1,6 +1,6 @@
 # A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture
 
-Submitted to Hexagon as 2612.01184v6 on 13 December 2026. The proof and software await independent review.
+[Hexagon 2612.01184v6](https://hexagonmath.org/2612.01184v6) · 13 December 2026. The proof and software await independent review.
 
 [Manuscript](manuscript/frankl401.pdf) · [LaTeX](manuscript/main.tex) · [Changes since the 203-set paper](manuscript/README.md)
 
