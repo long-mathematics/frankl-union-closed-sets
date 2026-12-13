@@ -28,4 +28,6 @@ The [203-set revision](research/finite203/manuscript/README.md) has been submitt
 
 ## Ongoing research
 
+A [draft on weighted subset kernels](research/subset-kernels/) raises the proposed lower bound to **231 sets** using the corrected fifteen-column results. A [separate design argument](research/restrictions/design/) lowers the proposed height-seven caps with a triple to **9,289 sets and 137 columns**. Both drafts await independent review.
+
 The [research log](research/ongoing.md) tracks new arguments, computational checks and open cases. The [topic index](research/ongoing.md#research-by-topic) covers height seven, maximal columns, entropy and other approaches to the full conjecture.

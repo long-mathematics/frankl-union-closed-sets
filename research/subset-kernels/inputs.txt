@@ -1,0 +1,18 @@
+Log records only. Counts include redundant smaller-star cases.
+m   large star   two leaves   remaining records
+203 1 1 6
+205 1 1 6
+207 1 1 6
+209 1 1 6
+211 1 1 6
+213 1 1 6
+215 1 1 6
+217 1 1 6
+219 1 1 7
+221 1 1 8
+223 1 6 9
+225 1 6 11
+227 1 6 12
+229 1 6 19
+Positive records 162
+Minimum numerator 90938106559816408029183271972130000000000000000 at 15-227-1-cmp-1-56-1111.gz

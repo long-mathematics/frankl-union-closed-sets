@@ -1,0 +1,5 @@
+n 15 ordered orbit entries 583 PSD block ranks 11 11 11 10 8 6 4 2
+n 16 ordered orbit entries 718 PSD block ranks 12 12 12 11 9 7 5 3 1
+n 17 ordered orbit entries 871 PSD block ranks 13 13 13 12 10 8 6 4 2
+n 18 ordered orbit entries 1043 PSD block ranks 14 14 14 13 11 9 7 5 3 1
+formal marked split, unmarked 115/3 marked at 0 0 marked at 1 -1/3

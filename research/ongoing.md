@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Weighted subset kernels and design matrices
+
+The [active-column projection](subset-kernels/) and a stronger triangle test extend the large-ground calculation through 229 rows. With the corrected fifteen-column results this gives a **draft lower bound of 231 sets**. On a fixed grid 37 of 209 parameter boxes use the projected estimate after the two weaker triangle tests fail. The projection also follows from a variance identity. The original submitted paper stands separately.
+
+For height seven with a triple, a [design built from a longest line](restrictions/design/) and sharper trace estimates lower the draft caps to **9,289 sets and 137 columns**. Rank excludes 206 of the 2,321 profiles reaching the matrix comparisons. Block capacity excludes those same profiles and more. Counting pairs in both directions excludes all 2,321.
+
 ## 12 December 2026 — Predicting bits of a union-closed family
 
 A [decision-tree entropy inequality](../tensor/decision-trees/) has two proofs, one matching rows and one using a tensor Gram determinant. It rules out the earlier 53,315-row example with no marked coordinates and a gap of over 0.4 bit per row. A different nonclosed family passes the whole-family entropy bound for every adaptive tree. The [integer checks](../tensor/decision-trees/checked.txt) include 29,754 constructions of omission witnesses.
