@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Entropy on rows and omission witnesses
+
+An [entropy allocation theorem](../tensor/decision-trees/moments/) assigns a common set of point weights that respects every projection entropy of both a random row and its omission witness. For increasing row laws each weight is at least twice the probability of marking the point and at most twice the point frequency. A consequence for every $m$-row family is $\sum_A z^{|A|}\le m^{\log_2(1+z)}$ for $0<z<1$, with equality only for a cube. The [checks](../tensor/decision-trees/moments/checked.txt) include 158,688 comparisons of projection costs. Obtaining a weighted mean point frequency of at least half remains open.
+
 ## 13 December 2026 — Sharp bounds on the whole list of member sizes
 
 The [rank theorem](../tensor/decision-trees/ranks/) compares sorted sizes entry by entry with the extremal families of Balla, Bollobás and Eccles. One example for each row count simultaneously maximizes the number of members of size at most $t$ for every $t$. Sharp versions also hold for prescribed union size and for separating families. A joint inequality limits how many small rows can have short omission witnesses. The [integer checks](../tensor/decision-trees/ranks/checked.txt) cover all families on five points and those with at most eight rows on six points. The proof uses Frankl's skew two families theorem and Kruskal–Katona.

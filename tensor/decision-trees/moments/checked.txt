@@ -1,0 +1,3 @@
+Golden-ratio polynomial checks = 2771103 equalities = 32
+Laws = 9918 mixed inequalities = 803358
+Projection comparisons = 158688 strict between capacities = 82358
