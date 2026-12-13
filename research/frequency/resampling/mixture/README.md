@@ -4,6 +4,8 @@
 
 **Research draft for independent review, 12 December 2026.** Every finite union-closed family with nonempty union has an element in strictly more than **0.4016611** of its members. The exact threshold in the proof is $20083\cdot360941/(50000\cdot360940)$. The argument has no size or generator hypothesis. The target of 0.425 and Frankl's conjecture remain open.
 
+A [later certificate with two Gram matrices](gram/) increases the bound to **0.4016763556**. The commands below still replay the original certificate.
+
 ## Why a second experiment helps
 
 In Mira's [conditional resampling argument](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex), each coordinate starts with the two omission probabilities predicted from the past of two independent rows. Mira gives a [local obstruction at 0.40162](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md) for that first-pair law. The [previous certificate](../README.md) reached 0.4015606 with it.

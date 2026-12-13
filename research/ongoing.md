@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Gram matrices raise the universal frequency bound
+
+The [resampling draft](frequency/resampling/mixture/gram/) gives **$p>0.4016763556$** with no size or generator restriction. It uses two Gram matrices, one to compare the experiments and one whose average under independent forecasts is a squared norm. The [integer replay](frequency/resampling/mixture/gram/verified.txt) covers 104,963,546 pairs of rectangles. The proof awaits independent review.
+
 ## 12 December 2026 — A common weighting for all upper subfamilies
 
 A [convex quadratic formulation](full-conjecture/union-products/upper/) makes Frankl equivalent to finding one point weighting and one function of subfamily size. A constant function works for distributive lattices with an arbitrary final increasing condition on a new point. Products and upper restrictions preserve the property. The [integer check](full-conjecture/union-products/upper/checked.txt) covers 4,455 upper subfamilies on four points.
@@ -433,7 +437,7 @@ The [nine-block proof](full-conjecture/union-products/nine-general.md) shows tha
 
 ### Union products and entropy
 
-The [two-experiment draft](frequency/resampling/mixture/README.md) gives a universal lower bound above 0.4016611. [Proof](frequency/resampling/mixture/proof.md) · [Certificate](frequency/resampling/mixture/weights.txt) · [Verifier](frequency/resampling/mixture/check.cpp)
+The [Gram matrix extension](frequency/resampling/mixture/gram/) gives a universal lower bound above 0.4016763556. [Base proof](frequency/resampling/mixture/proof.md) · [Certificate](frequency/resampling/mixture/gram/weights.txt) · [Verifier](frequency/resampling/mixture/check.cpp)
 
 The [product rate theorem](full-conjecture/union-products/product-rates.md) yields [two equivalent entropy tests](full-conjecture/union-products/rate-equivalence.md). The [two-family reduction](full-conjecture/union-products/equivalence.md) gives three equivalent formulations of Frankl's conjecture, including a linear program using the projection sizes and point frequencies of one family. The [pivotal-generator bound](full-conjecture/union-products/pivotal.md) counts choices that can change the union, and the [two-chain proof](full-conjecture/union-products/two-chains.md) covers arbitrary mixtures of chains and families whose generators have private points. The unrestricted inequalities remain open.
 

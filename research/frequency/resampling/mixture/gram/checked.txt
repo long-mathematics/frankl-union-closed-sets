@@ -1,0 +1,4 @@
+Checked 117 intervals and the tail from 14.
+PASS  excess per unit of entropy at least 30231/39062500
+Frequency threshold 28996212761163/72188000000000
+Increase 1100349163/72188000000000

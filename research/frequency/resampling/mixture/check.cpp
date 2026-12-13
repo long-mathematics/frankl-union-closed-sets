@@ -24,7 +24,11 @@ constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
 // For either experiment kappa = A/(4 B), beta = B/A.
 struct Stage { Z A,B; };
 constexpr Stage first{382,125}, second{17,5};
+#ifdef GRAM_CERTIFICATE
+constexpr Z qnum = 59832370, eps = 25;  // denominator G
+#else
 constexpr Z qnum = 59834000, eps = 500;  // denominator G
+#endif
 void insist(bool ok, const char* message) {
     if (!ok) {
         std::cerr << "FAIL " << message << '\n';
@@ -395,10 +399,36 @@ struct Test {
     bool pass() { return box(0,U,0,0,{.15,.15,.15,.15}); }
 };
 
+#ifdef GRAM_CERTIFICATE
+// For higher entropies only, see gram/README.md. The entries on the grid
+// extend linearly. Each list therefore gives a separately affine kernel.
+struct Gram {
+    Table c;
+    vector<Table> correction,transfer;
+    explicit Gram(int n) : c(n) {
+        for (I& x:c) x=coefficient();
+        for (auto* group:{&correction,&transfer}) {
+            Z count=input(0,128);
+            group->resize(count,Table(n));
+            for (auto& f:*group) for (I& x:f) x=coefficient();
+        }
+    }
+    static I dot(const vector<Table>& group,int i,int j) {
+        I z{};
+        for (const auto& f:group) z=z+f[i]*f[j];
+        return z;
+    }
+    I at(int i,int j) const { return c[i]+c[j]+dot(transfer,i,j); }
+    I bonus(int i,int j) const { return dot(correction,i,j); }
+};
+#else
+using Gram = Comparison;
+#endif
+
 struct Plane {
     array<I,6> c;
     Table w,v,cost;
-    Comparison aux;
+    Gram aux;
     Plane(const Mesh& m,I l,I r) : aux(m.n()) {
         auto idx=knots(m.g);
         c=base_weights();
@@ -457,6 +487,9 @@ void verify(const Mesh& m,const vector<Plane>& planes,Z start,Z end,Z rho,bool c
             for (size_t b=0;b<planes.size();b++) {
                 I c=planes[b].aux.at(u,v);
                 I gap=correlated ? val-c : val+mix*c-planes[b].value(z,u,v);
+#ifdef GRAM_CERTIFICATE
+                if (!correlated) gap=gap-planes[b].aux.bonus(u,v);
+#endif
                 a.price[b]=min(a.price[b],gap.l);
             }
         }

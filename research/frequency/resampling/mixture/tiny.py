@@ -12,10 +12,10 @@ def require(test):
         raise ArithmeticError("failed comparison")
 
 
-def main():
-    q, k, w = F(59834, 100000), F(191, 250), F(11, 500)
+def main(q=F(59834, 100000), epsilon=F(1, 200000)):
+    k, w = F(191, 250), F(11, 500)
     a, b = k + F(3, 4), F(8, 5)
-    target = 1 + k + w * F(37, 20) + F(1, 200000)
+    target = 1 + k + w * F(37, 20) + epsilon
     u, v = F(27, 10), F(21, 10)
     # log(2) = 2 atanh(1/3), with a geometric upper bound on the tail.
     t = F(1, 3)
