@@ -2,7 +2,7 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[401-set draft and replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[401-set paper](finite401/manuscript/frankl401.pdf) · [Replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
@@ -14,7 +14,7 @@ The [prescribed-size construction](../tensor/amplification/descent/sizes.md) use
 
 ## 13 December 2026 — A proposed 401-set lower bound
 
-The [401-set draft](finite401/README.md) treats arbitrary finite ground sets. In a smallest failure, every point has at least five pairs of members differing only at that point. Revealing a suitable point last lets the entropy comparison charge both endpoints of those pairs. This closes 271 parameter boxes in the upper interval. The [full replay](finite401/replay.txt) passed for the two intervals covering odd sizes 31–359 and 361–399. Deleting a minimal member handles even size 400. Independent review is needed. The 203-set Hexagon revision is unchanged.
+The [401-set paper](finite401/manuscript/README.md) treats arbitrary finite ground sets. In a smallest failure, every point has at least five pairs of members differing only at that point. Revealing a suitable point last lets the entropy comparison charge both endpoints of those pairs. This closes 271 parameter boxes in the upper interval. The [full replay](finite401/replay.txt) passed for the two intervals covering odd sizes 31–359 and 361–399. Deleting a minimal member handles even size 400. Independent review is needed. Hexagon received the revised manuscript as 2612.01184v6 on 13 December 2026. The [corrected verifier](finite401/weighted.py) rounds both chord endpoints up and reproduces the original counts.
 
 ## 13 December 2026 — Sharp counts for monotone maps that delete points
 

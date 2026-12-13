@@ -37,31 +37,45 @@
           "manuscript": "research/finite161/manuscript/frankl161.pdf",
           "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/2a43a7e84e3d2b4f36d4d10f09c1ea5cfee744d9/research/finite161/manuscript",
           "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/aaba9bd644828acdf3fc2b774d43732d1d921a59/research/finite161"
+        },
+        {
+          "title": "A computer-assisted lower bound of 179 sets for a counterexample to Frankl's conjecture",
+          "version": "2612.01184v4",
+          "status": "published",
+          "url": "https://hexagonmath.org/2612.01184v4",
+          "received_at_utc": "2026-12-12 08:24:20",
+          "source_tree_sha256": "0fca2a83c54302f063e10d8a0dac2626a9df7e4a1bdea840a2b90663fb7b7446",
+          "tex_sha256": "92826519fae4e2130f1488436347aedce7d6d2cbf462829589f6b66aeb55bf63",
+          "source": "research/finite179/manuscript/main.tex",
+          "manuscript": "research/finite179/manuscript/frankl179.pdf",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/82b2e79995a9d424a83012a6d2f83d138ba99032/research/finite179/manuscript",
+          "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/6b2d709ab3887e37fc1828eb62df05be0e6f33dc/research/finite179"
         }
       ],
       "submitted_revision": {
-        "title": "A computer-assisted lower bound of 179 sets for a counterexample to Frankl's conjecture",
-        "version": "2612.01184v4",
-        "status": "published",
-        "url": "https://hexagonmath.org/2612.01184v4",
-        "received_at_utc": "2026-12-12 08:24:20",
-        "source_tree_sha256": "0fca2a83c54302f063e10d8a0dac2626a9df7e4a1bdea840a2b90663fb7b7446",
-        "tex_sha256": "92826519fae4e2130f1488436347aedce7d6d2cbf462829589f6b66aeb55bf63",
-        "source": "research/finite179/manuscript/main.tex",
-        "manuscript": "research/finite179/manuscript/frankl179.pdf",
-        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/82b2e79995a9d424a83012a6d2f83d138ba99032/research/finite179/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/6b2d709ab3887e37fc1828eb62df05be0e6f33dc/research/finite179"
-      },
-      "pending_revision": {
         "title": "A computer-assisted lower bound of 203 sets for a counterexample to Frankl's conjecture",
-        "status": "under_review",
+        "status": "published",
         "received_at_utc": "2026-12-12 18:34:53",
         "source_tree_sha256": "cdc3465d7f5871be61a6c1d29d241b71fae2514882e153d30c35af6a9ab678a7",
         "tex_sha256": "8fa5ae6146479777d8e87572ea9a4d011247c11e21e3d29b96b5f6d31f889c04",
         "source": "research/finite203/manuscript/main.tex",
         "manuscript": "research/finite203/manuscript/frankl203.pdf",
         "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/affadf233204c4b9b85d805ecddcc56b1b880535/research/finite203/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203"
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/b2b5080c326e7cc3aa8b2f9c0b3698e090f7db90/research/finite203",
+        "version": "2612.01184v5",
+        "url": "https://hexagonmath.org/2612.01184v5"
+      },
+      "pending_revision": {
+        "title": "A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture",
+        "version": "2612.01184v6",
+        "status": "under_review",
+        "received_at_utc": "2026-12-13 06:31:50",
+        "source_tree_sha256": "d21c9ca9b8c5e48ccf828a3bbfe3d79743988e1657b871e0257a0b066bc404d4",
+        "tex_sha256": "db730db2a3379da776c62af429982160b63c715b035a0d708d2465ccda2b1f68",
+        "source": "research/finite401/manuscript/main.tex",
+        "manuscript": "research/finite401/manuscript/frankl401.pdf",
+        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401/manuscript",
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401"
       }
     },
     {

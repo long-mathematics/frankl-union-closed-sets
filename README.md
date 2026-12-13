@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** A new [computer-assisted draft](research/finite401/README.md) gives a lower bound of **401 distinct sets** for a counterexample on any finite ground. It covers families through 400 sets. The [full replay](research/finite401/replay.txt) passed. The proof and its computational checks need independent review.
+**The unrestricted conjecture remains open.** Our [computer-assisted proof](research/finite401/README.md) covers all families through **400 distinct sets** on any finite ground. A counterexample must have at least **401 sets** and at least three distinct incidence columns of degree 200 or more. The [full replay](research/finite401/replay.txt) passed. The proof and computation await independent review.
 
-[401-set proof and replay instructions](research/finite401/README.md) · [Submitted 203-set paper](research/finite203/manuscript/frankl203.pdf) · [LaTeX source](research/finite203/manuscript/main.tex) · [Detailed results](RESULTS.md)
+[401-set paper (PDF)](research/finite401/manuscript/frankl401.pdf) · [LaTeX](research/finite401/manuscript/main.tex) · [Proof and replay instructions](research/finite401/README.md) · [Detailed results](RESULTS.md)
 
 ## Main results
 
@@ -12,7 +12,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 
 | Scope | Result | Details |
 | --- | --- | --- |
-| Any ground size | At least **401 sets** in a counterexample (draft) | [Proof and inputs](research/finite401/README.md) · [Replay log](research/finite401/replay.txt) |
+| Any ground size | At least **401 sets** in a counterexample | [Proof and inputs](research/finite401/README.md) · [Replay log](research/finite401/replay.txt) |
 | $n\le14$ | No counterexample at any size | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
@@ -24,7 +24,9 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
-The [203-set revision](research/finite203/manuscript/README.md) has been submitted to Hexagon and is under review. [Version 4](https://hexagonmath.org/2612.01184v4) is the latest public version. [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
+Hexagon received the [401-set revision](research/finite401/manuscript/README.md) as **2612.01184v6** on 13 December 2026. It is under review. [Version 5](https://hexagonmath.org/2612.01184v5) is the latest public version.
+
+[Fixed source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401) · [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
 
 ## Ongoing research
 
