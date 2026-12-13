@@ -80,8 +80,9 @@ def verify(item):
             x=gf[i];d=ds[i]
             if x>=0:
                 if hh[i]>ll[i]:
-                    k=(fh[i]-fl[i])*S//(hh[i]-ll[i])
+                    k=(fh[i]-up(g(ll[i]),S))*S//(hh[i]-ll[i])
                     m=fh[i]-k*(hh[i]-d)//S
+                    assert m*S+k*(ll[i]-d)>=g(ll[i]) and m*S+k*(hh[i]-d)>=g(hh[i])
                 else:k=0;m=fh[i]
             else:k=max(0,2*d-C) if d>C else 0;m=g(d)//S
             a+=x*(m-F[i])+up(abs(gd[i]*S+x*k+gt*A[i+1])*rs[i],S)

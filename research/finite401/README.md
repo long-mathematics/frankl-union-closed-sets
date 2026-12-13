@@ -1,6 +1,10 @@
-# A proposed 401-set lower bound for Frankl counterexamples
+# A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture
 
-Computer-assisted research draft for independent review, 13 December 2026
+Submitted to Hexagon as 2612.01184v6 on 13 December 2026. The proof and software await independent review.
+
+[Manuscript](manuscript/frankl401.pdf) · [LaTeX](manuscript/main.tex) · [Changes since the 203-set paper](manuscript/README.md)
+
+**Verification note.** This revision corrects the definition of $D_J$ in Section 4.1 and the upper chord in Section 5. The archived calculation at commit 1516739 used a lower enclosure for the left endpoint of that chord. The revised verifier rounds both endpoint values up and checks the line against both exact values. The input certificates are unchanged.
 
 **Theorem.** Let $\mathcal F$ be a finite union-closed family of distinct finite sets, with nonempty union. If every point is in strictly fewer than half the members, then $|\mathcal F|\ge401$. The empty set counts when present.
 
@@ -193,7 +197,7 @@ Here we strengthen (4). Write $Y(s)=\exp P(s)$, let $\pi_A=\Pr(Z=A)$ and put
 $$
  R=\sum_{A\in\mathcal F}\left[\pi_A\log\frac{\pi_A}{Y(S(A))/m}-\pi_A+Y(S(A))/m\right],
  \qquad
- D_J=\frac{nt+(m-l-2)c_0+lc_2+J(0)+J(1)+r}{m}-E_U J(S).
+ D_J=\frac{nt+(m-l-2)c_0+lc_2+J(0)+J(1)+r}{m}-E_U J(S)-tE_U S.
 $$
 Each is nonnegative. In this section $l=15$ and the bounds $c_0,c_2$ may be rounded upwards. Expanding both quantities shows that (4) holds with $G$ replaced by
 $$
@@ -294,7 +298,7 @@ $$
 $$
 Apply $u\mapsto\min(u,0)+D^+\max(u,0)$ to this affine upper bound. The function is increasing. For $D^+\le1$ either branch bounds it above, and for $D^+>1$ take a chord on a crossing interval. On an interval $[u-\rho,u+\rho]$ crossing zero the chord has slope $1+(D^+-1)(u+\rho)/(2\rho)$. Rounding this slope down while anchoring at the left endpoint costs at most $2\rho$ times one slope unit.
 
-The resulting bound is affine in $g_d,d,x$ and the other edge variables. Substitute the affine lower estimate already chosen for $x$, and upper chords or lower tangents of the convex $g_d$ according to the sign of its coefficient. For a positive coefficient the rounded chord is anchored at the upper endpoint. Finally take the center value plus the sum of absolute slopes times radii. All these steps use integers. With $S_0=10^{16}$, the affine expression has units $S_0^3$ and its slopes have units $S_0^2$. For a rounded slope add the corresponding integer radius to the constant, paying for an error of one unit in that slope. The division in $b_*$ is exact at this scale. Each test must give an upper bound at most zero or the box must be split. Any unresolved small box stops verification.
+The resulting bound is affine in $g_d,d,x$ and the other edge variables. Substitute the affine lower estimate already chosen for $x$, and upper chords or lower tangents of the convex $g_d$ according to the sign of its coefficient. For a positive coefficient round both endpoint values up. Round the chord slope down and anchor it at the right endpoint. The line then dominates both endpoint values and, by convexity, the entire graph. Check the two inequalities by integer multiplication. Finally take the center value plus the sum of absolute slopes times radii. All these steps use integers. With $S_0=10^{16}$, the affine expression has units $S_0^3$ and its slopes have units $S_0^2$. For a rounded slope add the corresponding integer radius to the constant, paying for an error of one unit in that slope. The division in $b_*$ is exact at this scale. Each test must give an upper bound at most zero or the box must be split. Any unresolved small box stops verification.
 
 **Pair.** On $D\le.230$ use gain zero. For $.230\le D\le.480$, use the exact two-bit formula above on the mesh of step $.001$ in both variables. Replace $\eta(p-D)$ below $.020$ by its upper tangent there. This extends the estimate to artificial corners. The pure second derivatives of the gain are bounded above by 200 as in Section 6 of the earlier tilt proof. In brief, $q-D\ge.04$, each output cell is at least $.0016$, and the second derivatives of those cells have magnitude at most two. The output contribution after dropping negative curvature is at most $4\cdot2\cdot6$. The input reciprocal terms cost at most $1.1(25+2/.23+50)$ and differentiating the multiplier costs at most $2\phi\cdot4$. Subtract $.00005$ from each computed mesh gain to pay for both interpolations. The pair test for (3) subtracts a convex quadratic in $D$, so the same allowance suffices. Zero at both ends of the first interval is also checked. These estimates are valid on the pair grid $.330\le p\le.480$.
 
@@ -333,4 +337,4 @@ For a shorter check of the size calculations using the supplied triangle paramet
 
 The fifteen projected comparisons cover 549,316 evaluated boxes. The twenty-five weighted comparisons cover 28,512,085. The four additional weighted comparisons beyond the earlier calculation are the last four entries of `lines.json`. The diagnostics include 7,018 direct convolutions of three-bit laws, 43,248 decimal comparisons for the modified prices, 8,002 decimal checks of the two edge functions and 1,200 direct union tests of the conditional entropy and output penalty. A floating point calculation samples the correction independently on the new tree. These diagnostics supplement the integer certificates.
 
-A smallest counterexample with at most 400 members would have odd size between 31 and 399. The two verified intervals contradict its existence. Thus a counterexample must have at least **401 sets**. The argument does not settle size 401 or the exclusion of a fifteen-point ground. The proof is an AI-assisted research draft and needs independent review, including the reductions, their translation and the external inputs.
+A smallest counterexample with at most 400 members would have odd size between 31 and 399. The two verified intervals contradict its existence. Thus a counterexample must have at least **401 sets**. The argument does not settle size 401 or the exclusion of a fifteen-point ground. Independent review should cover the written reductions, their implementation and the external inputs.

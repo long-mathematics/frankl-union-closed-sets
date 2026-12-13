@@ -1,0 +1,889 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={A computer-assisted lower bound of 401 sets for a counterexample to Frankl's conjecture},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\repo}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/1516739eeee66125e0a62e62608edcd57df6221e/#1}{#2}}
+\newcommand{\code}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/1516739eeee66125e0a62e62608edcd57df6221e/research/finite401/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\setlength{\parskip}{1pt}
+\raggedbottom
+\title{A computer-assisted lower bound of 401 sets\\for a counterexample to Frankl's conjecture}
+\author{Christopher D. Long}
+\date{December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every union-closed family of at most 400 distinct finite sets with nonempty union has an element in at least half its members. This raises the lower bound for a counterexample from 203 to 401 sets. We compare the entropy of a random member with that of the union of two independent copies. We choose the input law by a quadratic exponential tilt. Revealing up to three coordinates first controls a second moment of the output. Revealing one more coordinate last gives an additional entropy bound because a smallest counterexample has at least five pairs of members differing only in that coordinate. Two finite subdivisions certify the inequalities for all ground sizes beyond the fourteen-point theorem. It follows that every counterexample has at least three distinct incidence columns of degree at least 200.
+\end{abstract}
+
+\section{The size of a counterexample}
+Let $\F$ be a finite family of distinct finite sets with nonempty union.
+It is \emph{union-closed} if $A\cup B\in\F$ for all $A,B\in\F$.
+Write $m=|\F|$, counting the empty set when present. The degree of a
+point is the number of members containing it. Frankl's conjecture asks
+whether some point has degree at least $m/2$ in every such union-closed
+family. We call a family violating this assertion a counterexample.
+
+\begin{theorem}[Computer-assisted]\label{main}
+Every counterexample to Frankl's conjecture has at least $401$ members.
+\end{theorem}
+
+The \href{https://hexagonmath.org/2612.01184v5}{previous version} proved
+$m\ge203$ by treating fifteen incidence columns separately from larger
+grounds. Here a single argument covers both cases. It uses
+fifteen distinguished members and does not require any of the earlier
+numerical lower bounds on $m$.
+
+The key issue is how much information the union of two random members
+can carry. Union closure limits the possible outputs. On the other hand,
+revealing a few coordinates of the two inputs can already force substantial
+entropy in the output. We use two ends of the entropy chain rule.
+The first coordinates measure how often columns disagree. For the last
+coordinate, even after all other coordinates are known, at least five
+pairs of members still allow both values. We use this fact for the
+input and the output together. The last coordinate may depend on the
+first ones, but the resulting bound is uniform in their choice.
+
+\paragraph{Earlier bounds and inputs.}
+Write $n$ for the number of distinct nonzero incidence columns, identifying
+points that occur in exactly the same members. This identification
+preserves $m$, union closure and the degrees of the representatives.
+Lo Faro \cite{lo} and Roberts and Simpson \cite{rs} proved $m\ge4q_0-1$,
+where $q_0$ denotes the smallest ground size of any counterexample.
+Peng \cite{peng}, Correia \cite{correia} and Astronage \cite{asaka}
+give computations through 62, 66 and 68 members, respectively.
+
+We use the fourteen-point theorem, which gives $n\ge15$. Koňařík
+\cite[Theorem 2.7.1]{thesis} states it as joint work with Chrastinová,
+Kabela and Teska. See also Koňařík and Teska \cite{czech}. Our
+\repo{entropy/finite/fourteen/audit}{audit of the reductions} and
+\repo{entropy/finite/fourteen}{verification guide} use Astronage's
+separate proof packages \cite{asaka}, the twelve-point theorem
+\cite{twelve} and local Frankl-completeness results \cite{pw}.
+The entropy argument builds on Gilmer \cite{gilmer} and uses
+Chase and Lovett \cite[Corollary 3.2]{cl}.
+
+\begin{corollary}\label{degree}
+In any counterexample the third-largest degree $d_3$ among distinct
+nonzero columns is at least $200$. If $d_3<0.45m$, then $m\ge445$.
+\end{corollary}
+\begin{proof}
+Order the degrees $d_1\ge d_2\ge d_3\ge\cdots$ and put $c=d_3$.
+While a degree exceeds $c$, choose such a point and delete a member
+minimal among those containing it. A union representation by two
+retained members would require a proper subset containing that point,
+so closure survives. The total excess above $c$ decreases by at least
+one per deletion. Since $d_1+d_2<m$, at least
+\[
+ m-(d_1-c)-(d_2-c)\ge2c+1
+\]
+members remain when all degrees are at most $c$. Delete inclusion-minimal
+members until exactly $2c+1$ remain. Their union is nonempty since
+$c\ge1$, and they still form a counterexample. Theorem~\ref{main}
+gives $2c+1\ge401$. The second assertion follows from $m>200/0.45$.
+\end{proof}
+In particular a counterexample of size $401$ would have at least three columns
+of degree exactly $200$. Norton and Sarvate \cite{ns} proved a result
+on three maximum degrees for a smallest counterexample under their
+convention of nonempty members.
+
+\section{Omissions and pairs in a smallest counterexample}\label{red}
+Suppose there is a counterexample with $m\le400$. Minimize $m$, then
+the size of the union. All columns are distinct. Deleting an
+inclusion-minimal member preserves closure and retains the top, since
+a failure requires more than two members. If $m$ were even, integrality
+would preserve strict failure after this deletion \cite{sr}. Thus
+$m=2n_0+1\le399$, and every degree is at most $n_0$. Replacing a
+minimal member by the empty set if necessary preserves size, failure
+and the top. The resulting family is still minimal in both senses.
+
+Write $\Omega=\bigcup\F$ and let $M_i$ be the union of all members
+missing $i$. It belongs to $\F$, is proper and is nonempty since
+at least $n_0+1$ distinct members miss $i$. It misses precisely the
+points whose columns are contained in column $i$. Thus the $M_i$ are
+distinct. A maximal column under inclusion occurs in all these members
+except its own, and also in $\Omega$. Consequently
+\[
+ 15\le n\le n_0,\qquad 31\le m\le399.
+\]
+For nonnegative weights $w_i$ of sum one supported on maximal columns,
+write $S(A)=\sum_{i\in A}w_i$. Then $S(M_i)=1-w_i$ even if $w_i=0$.
+For any choice of $\ell=15$ distinct indices,
+\begin{equation}\label{marks}
+ \sum_{i\ {\rm chosen}}(1-S(M_i))\le1.
+\end{equation}
+
+An edge in direction $i$ is a pair $A,A\cup\{i\}$ of members with
+$i\notin A$. We include the \repo{entropy/finite/rank-entropy}{directional
+argument} to specify the minimality needed here.
+\begin{lemma}\label{five}
+In every direction $i$ there are at least five edges, one of them
+with lower endpoint $M_i$.
+\end{lemma}
+\begin{proof}
+Let $P_i$ be the set of lower endpoints, $r_i=|P_i|$,
+$j_z=|\{A\in P_i:z\in A\}|$, $\delta_z=n_0-\deg(z)$ and
+$d=\min_{z\ne i}(\delta_z+j_z)$. Forgetting $i$ gives a union-closed
+family of size $m-r_i$ and maximum degree $n_0-d$. Every union-closed
+subfamily of this projection with nonempty union satisfies Frankl by
+minimality, even if the projection lost no members. Thus $r_i\ge2d+1$.
+Joining both endpoints of an edge to $M_i$ gives $M_i\in P_i$.
+If $j_z=0$, then $z$ is absent from $M_i$ and from all $r_i$ upper
+endpoints. Hence $\delta_z\ge\delta_i+r_i>d$.
+
+Suppose a minimizer $z$ has $j_z=1$. Then $d=\delta_z+1$, and the
+only lower endpoint containing $z$ is $M_i$. Let $\mathcal D$ consist
+of members containing $z$ strictly inside $M_i$. At least $r_i-1$
+members through $i$ miss $z$. Subtracting the possible occurrences
+through $i$ and the one in $M_i$ gives
+\[
+ |\mathcal D|\ge r_i-2+\delta_i-\delta_z\ge r_i-2d.
+\]
+For $A\in\mathcal D$ and $B\in P_i$, joining $A$ to both endpoints
+over $B$ shows that $A\cup B=M_i$. Thus every $y\ne i$ with
+$\delta_y+j_y<r_i$ belongs to every such $A$. Indeed $y\in M_i$ by
+the zero case and some $B\in P_i$ misses $y$.
+
+Delete the first $r_i-2d$ members of $\mathcal D$ in increasing size
+from the projection. No projected subset of a deleted $A$ can lift to
+a member containing $i$, since taking its union with $A$ would give an
+edge over $A$. A representation of $A$ by two proper projected subsets
+would therefore use a smaller member of $\mathcal D$ already deleted.
+Closure and the projected top survive. The remaining size is
+$2(n_0-r_i+d)+1$. Points with $\delta_y+j_y<r_i$ lost $r_i-2d$
+occurrences and the others already had degree at most $n_0-r_i$.
+This contradicts minimality. Hence every minimizer has $j_z\ge2$,
+so $d\ge2$ and $r_i\ge5$.
+\end{proof}
+
+\section{A distribution on members and the entropy of a union}\label{law}
+Use natural logarithms, with $0\log0=0$. Let $U$ be uniform on $\F$.
+For $L=1.45$, $K=3.50$ and $F(s)=\exp(-Ls-Ks^2)$, minimize
+\[
+ \E_U\int_{S(A)}^1 F(t)\,dt
+\]
+over the compact simplex of weights on maximal columns. At a minimum set
+\[
+ h=\E_U F(S),\qquad \nu(A)=\frac{F(S(A))}{mh},\qquad
+ p=\E_\nu S,\quad W=\E_\nu S^2,\quad q=1-p.
+\]
+The directional derivative towards the vertex at $i$ is
+$h(p-\Pr_\nu(i\in A))\ge0$. Every column is contained in a maximal
+one, so all marginals are at most $p$. Their weighted average is $p$,
+hence every \emph{active} column (one with $w_i>0$) has marginal $p$.
+Since $F$ is decreasing, $\Cov_U(S,F(S))\le0$. Thus
+$p\le\E_U S\le n_0/m<1/2$. Also $p^2\le W\le p$ and
+$h\ge\E_U e^{-(L+K)S}\ge e^{-(L+K)/2}>0.07$ by Jensen's inequality.
+The input entropy is
+\begin{equation}\label{input}
+ H(\nu)=\log(mh)+Lp+KW.
+\end{equation}
+
+Choose $X,Y$ independently with law $\nu$ and write $Z=X\cup Y$.
+Set $\phi=(1+\sqrt5)/2$, $\lambda=\phi q$ and define the gains
+\[
+ G=H(Z)-\lambda H(\nu),\qquad
+ G_I=H(Z_I)-\lambda H(X_I)
+\]
+for a list $I$ of coordinates. Repetition has no effect. In any order
+of the coordinates every increment of this gain is nonnegative.
+Indeed, given both input histories, the conditional absence probability
+of the next output bit is the product of the two conditional input
+absence probabilities $a,b$. These are independent, identically
+distributed and of mean at least $q$. For binary entropy $H_2$,
+Chase and Lovett \cite[Corollary 3.2]{cl} give
+\begin{equation}\label{cl}
+ H_2(ab)\ge\tfrac{\phi}{2}\bigl(aH_2(b)+bH_2(a)\bigr).
+\end{equation}
+Averaging the right side gives at least $\lambda$ times the corresponding
+conditional input entropy. Conditioning on the output history alone
+can only raise the conditional output entropy. Reading $I$ first gives
+$0\le G_I\le G$.
+
+\subsection{Disagreement and the second moment}
+For active indices put $A_i=\{i\in X\}$ and
+$d_{ij}=\Pr(A_i\triangle A_j)/2=p-\Pr(A_i\cap A_j)$.
+Let $D=\max d_{ij}$ and $T=d_{ij}$ for independent indices with law
+$w$, allowing repeats. Write $\mu=p-W$. Then
+\begin{equation}\label{mom}
+ \E T=\mu,\qquad \E S(Z)=2p-p^2,\qquad
+ \E S(Z)^2=p^2+2qW+\E T^2 .
+\end{equation}
+Indeed the joint output presence probability is $1-2q^2+(q-d_{ij})^2$.
+Averaging over the two indices gives the last identity. Always
+$\E T^2\le D\mu$. A pair at distance $d$ gives gain
+\begin{equation}\label{pair}
+ g(p,d)=H(a,q^2-a,q^2-a,1-2q^2+a)
+             -\lambda H(q-d,d,d,p-d),\qquad a=(q-d)^2 ,
+\end{equation}
+where $H$ applied to a vector denotes its entropy. In particular
+$G\ge g(p,D)$. The next step explains why it is useful to estimate
+$G-B\E T^2$ as a whole.
+
+\section{An upper bound from union closure}\label{price}
+A comparison of $H(Z)$ with $\log m$ alone ignores the scores of
+the available outputs. We assign a real value $P(s)$ to a member of
+score $s$. A quadratic term uses \eqref{mom}. Exponential terms let
+us account for how often low scores occur.
+
+\begin{lemma}\label{markslemma}
+For $b>0$, $d\ge0$ and real $\theta$,
+\begin{equation}\label{poisson}
+ \E e^{-bS(Z)}\ge
+ 2\theta\,\E e^{-dS(X)}-\theta^2\exp((b-d)^2/b).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Independently of the inputs, draw $N\sim\operatorname{Poisson}(b)$ and sample $N$ indices independently with law $w$. Let $Q$ be the conditional probability
+that $X$ avoids all sampled indices given the sample. The probability
+that both inputs avoid them is $Q^2$. Put $R_d=e^{b-d}(d/b)^N$,
+taking $0^0=1$. A fixed member of score $s$ avoids the sample with
+probability $(1-s)^N$ conditional on $N$. The Poisson generating
+function therefore gives
+\[
+ \E Q^2=\E e^{-bS(Z)},\qquad \E QR_d=\E e^{-dS(X)},\qquad
+ \E R_d^2=e^{(b-d)^2/b}.
+\]
+Expand $\E(Q-\theta R_d)^2\ge0$.
+\end{proof}
+
+\pagebreak[2]
+Use the nineteen triples $(b_j,100a_j,d_j)$ listed in
+\code{check.py}{\texttt{check.py}}, with $b_j>0$ and $a_j,d_j\ge0$.
+The first twelve have $d_j=b_j$. The others let the input and output
+scales differ. For $B,t,r,\beta_j\ge0$ and real $c,A,z,u,v$, set
+\begin{align*}
+ P(s)&=c+As-Bs^2+\sum_j\beta_j e^{-b_js},\qquad Y_0(s)=e^{P(s)},\\
+ J(s)&=Y_0(s)-ts-F(s)\left(z+us+vs^2+2\sum_j a_j\beta_j e^{-d_js}\right),\\
+ \rho_j&=\exp((b_j-d_j)^2/b_j),\qquad \Xi=\sum_j a_j^2\beta_j\rho_j.
+\end{align*}
+Let $c_0,c_2$ be upper bounds on $J(s)$ and $J(s)-r(1-s)$,
+respectively, on $[0,1]$. Using the empty set, the top and the
+$\ell=15$ members in \eqref{marks} separately gives
+\begin{equation}\label{cap}
+ \E_U J(S)+t\E_U S\le
+ Q_m:=\frac{n_0t+(m-\ell-2)c_0+\ell c_2+J(0)+J(1)+r}{m}.
+\end{equation}
+Here $t\E_U S\le n_0t/m$. Denote the slack in \eqref{cap} by $D_J$.
+We can include any particular $M_i$ among the fifteen without
+changing either side. Its individual slack gives
+\begin{equation}\label{credit}
+ mD_J\ge c_2+rw_i-J(1-w_i).
+\end{equation}
+
+By closure $Z\in\F$. Write $\pi_A=\Pr(Z=A)$ and $u_A=Y_0(S(A))/m$.
+For $a\ge0$, $u>0$ put $D(a,u)=a\log(a/u)-a+u\ge0$. Then
+\[
+ R:=\sum_{A\in\F}D(\pi_A,u_A)
+   =\E_U Y_0(S)-1-H(Z)+\log m-\E P(S(Z)).
+\]
+We keep both nonnegative remainders in $G^\#=G+R+D_J$.
+
+\begin{lemma}\label{masterlemma}
+Every choice of the preceding parameters satisfies
+\begin{equation}\label{master}
+\begin{aligned}
+ &1+\lambda H(\nu)-\log m+c+A(2p-p^2)-B(p^2+2qW)-h^2\Xi\\
+ &\hspace{26mm}{}+G^\#-B\E T^2
+       \ \le\ h(z+up+vW)+Q_m .
+\end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $T_j=\E_U F(S)e^{-d_j S}$. By \eqref{poisson} with
+$\theta=a_jh$, the exponential terms in $\E P(S(Z))$ contribute at
+least $2\sum_j a_j\beta_j T_j-h^2\Xi$. On the other hand,
+\[
+ \E_U Y_0(S)=Q_m-D_J+h(z+up+vW)+2\sum_j a_j\beta_j T_j .
+\]
+Substitute these expressions and \eqref{mom} into the identity for $R$.
+The terms involving $T_j$ cancel.
+\end{proof}
+
+A certificate will give a strictly positive lower bound for the left
+side of \eqref{master} minus the right side. The only part still
+depending on the individual columns is $G^\#-B\E T^2$.
+We first bound the moment using short lists of active columns.
+Then we recover a further contribution from $G^\#$.
+
+\section{Two comparisons on triples of columns}\label{tri}
+Let $\Gamma$ be any common upper bound on $G_I$ for lists of one,
+two or three active indices. In particular $\Gamma\ge0$. Initially
+one may take $\Gamma=G^\#$. In Section~\ref{last} we will use
+$\Gamma=G^\#-\gamma$ for a positive $\gamma$. Either way,
+$\Gamma-B\E T^2\ge -BD\mu$ and the pair attaining $D$ improves this
+to $g(p,D)-BD\mu$.
+
+For the other tests fix an interval $[p_-,p_+]$ with $p_+<1/2$ and
+put $V=p_+(1-p_+)$. We seek a bound of the form
+\begin{equation}\label{goal}
+ B\E T^2-\Gamma\le BC\mu+a(p),
+\end{equation}
+where $B,C>0$ and $a(p)$ is nonnegative and affine. The same $B$
+occurs in \eqref{master}. We give two sufficient conditions. Both
+involve only the joint laws of up to three bits, however many columns
+are active.
+
+\subsection{A comparison on a smaller support}
+Put $f(d)=d(d-C)$, choose $k\ge0$ and set
+$\alpha=BV/(2V+C+2k)$. Suppose
+\begin{align}
+ g(p,d)+a(p)&\ge Bf(d)/2 \quad\text{for pairs},\label{projpair}\\
+ G_I+a(p)&\ge\alpha\bigl(k^2+\textstyle\sum_{j=1}^3 f(d_j)\bigr)
+ \quad\text{for triples with all }d_j>C,\label{projthree}
+\end{align}
+where $d_j$ are the three pair distances. These tests imply \eqref{goal}.
+
+To see this, maximize $M=\sum_{i,j}z_i z_j f(d_{ij})$ over probability
+vectors on the active indices. Choose a maximizer with smallest support.
+All distinct support distances exceed $C$. Otherwise redistributing
+the mass on two indices at fixed total gives a convex quadratic with
+an endpoint at least as good. Stationarity on the support and averaging
+give $\sum_j z_j f(d_{ij})=M$ at each support index. Also
+\[
+ 0\le\Var_\nu\Bigl(\sum_i z_i1_{A_i}\Bigr)
+     =pq-\sum_{i,j}z_i z_j d_{ij}.
+\]
+The auxiliary weights change neither $\nu$ nor the $d_{ij}$.
+
+For singleton support $M=0$. Otherwise let $d_*$ be a largest support
+distance. We have $0<M\le(d_*-C)V$. If $2M\le f(d_*)$, then
+\eqref{projpair} gives $\Gamma+a(p)\ge BM$. In the other case the sum
+of the two endpoint rows of the matrix $(f(d_{ij}))$ has mean $2M$
+but value $f(d_*)<2M$ at each endpoint. A third support index therefore
+gives a triangle with
+\[
+ \sum_j f(d_j)>2M+f(d_*)\ge(2+C/V)M+(M/V)^2 .
+\]
+Using $k^2+(M/V)^2\ge2kM/V$ in \eqref{projthree} again yields
+$\Gamma+a(p)\ge BM$. The original weights $w$ were admissible, so
+$\E T^2-C\mu\le M$, as required.
+
+\subsection{A comparison using the original weights}\label{weighted}
+Here assume $\mu_0\le\mu\le\mu_1$, $p_+<2\mu_0$ and $V>\mu_0$.
+Choose $i,j,k$ independently with law $w$, with replacement.
+Write $d=d_{ij}$, $e=d_{ik}$ and $f=d_{jk}$. Conditional on $i,j$,
+\begin{equation}\label{conditional}
+ \E_k(e+f)\ge L_*(d):=2V-\sqrt{(4V-2d)(V-\mu_0)}>d.
+\end{equation}
+Indeed, writing $v_0=pq$, we have
+\begin{align*}
+ \Var_\nu S&=v_0-\mu,\qquad
+ \Var_\nu(1_{A_i}+1_{A_j})=4v_0-2d,\\
+ \Cov_\nu(1_{A_i}+1_{A_j},S)&=2v_0-\E_k(e+f).
+\end{align*}
+Cauchy--Schwarz gives the lower bound with $v_0,\mu$ in place of
+$V,\mu_0$. Decreasing $\mu$ to $\mu_0$ weakens it. To see the effect
+of increasing $v_0$ to $V$, put $a=2v_0-d$ and $b=2(v_0-\mu_0)$.
+The gap above $d$ is
+$a-\sqrt{ab}=(2\mu_0-d)/(1+\sqrt{b/a})$, positive and decreasing
+as $v_0$ increases.
+
+Fix $\tau>0$, $\epsilon\ge0$, $b_*=2-\tau\mu_1>0$. Write
+$x_+=\max(x,0)$ and define
+\begin{align*}
+ g_d&=d(d-C)_+,& R_d(x)&=b_*xg_d+\tau d x^2,\\
+ U_d(x)&=g_d(g_d+\epsilon)-R_d(x),&
+ w_d(x)&=\frac{(U_d(x))_+}{L_*(d)-d}.
+\end{align*}
+The subscript on $w_d(x)$ denotes a function of a distance, distinct
+from the ground weights. For each triple $I=(i,j,k)$ take
+$x=(G_I+a(p))/B$. The second sufficient condition for \eqref{goal} is
+\begin{equation}\label{cyclic}
+ \sum_{\rm cyc}\bigl[g_d(g_e+g_f)-R_d(x)+w_d(x)(e+f-L_*(d))\bigr]\le0.
+\end{equation}
+The sum runs over the three cyclic orders of $d,e,f$. The check
+includes repetitions. For instance, if the distances are $d,d,0$,
+the correction at either long edge subtracts $(U_d(x))_+$.
+
+To prove sufficiency, put $D_d=(e+f-d)/(L_*(d)-d)\ge0$ by the triangle
+inequality for symmetric difference. The summand equals
+\begin{equation}\label{split}
+ g_d(g_e+g_f-g_d-\epsilon)+\min(U_d(x),0)+D_d\max(U_d(x),0).
+\end{equation}
+It is nonincreasing for $x\ge0$. Thus \eqref{cyclic} holds with
+the \emph{same} $x_*=(\Gamma+a(p))/B$ for every triple. Now $w_d(x_*)$
+is fixed given $i,j$, so the correction has nonnegative conditional
+mean by \eqref{conditional}. For $M=\E g_d$, independence gives
+$\E(g_dg_e)=\E_i(\E_j g_{d_{ij}})^2\ge M^2$. Averaging
+\eqref{cyclic} and dividing by three gives
+\[
+ 2M^2\le b_*x_*M+\tau\mu x_*^2\le b_*x_*M+\tau\mu_1 x_*^2.
+\]
+Hence $(M-x_*)(2M+\tau\mu_1x_*)\le0$, so $M\le x_*$.
+Since $\E T^2-C\mu\le M$, this proves \eqref{goal}.
+
+\section{The last coordinate}\label{last}
+For some parameter boxes in the interval $361\le m\le399$, the
+preceding estimates leave a small deficit. On each such box we
+certify a single $\gamma\in(0,0.0044)$ such that
+\begin{equation}\label{uniform}
+ G^\#-G_I\ge\gamma
+ \quad\text{for every list of one to three active indices.}
+\end{equation}
+Thus $G^\#=\Gamma+\gamma$ with $\Gamma$ admissible throughout
+Section~\ref{tri}. In particular the averaging in \eqref{cyclic}
+still uses a common $x_*$. The point revealed last need not be common.
+
+\subsection{Selecting a point after the first bits}
+Let $0.370\le p_-\le p\le p_+\le0.410$ and fix $I$.
+Write $b_i=H(X_i\mid X_{-i})$, conditioning on all other coordinates.
+By the chain rule and conditioning,
+\[
+ \sum_{i\notin I} b_i\le H(X)-H(X_I)
+       \le\log399-H_2(p)<5.35 .
+\]
+There are at least twelve remaining points. Since their weights sum
+to at most one, some $i\notin I$ with $w=w_i$ satisfies
+\[
+ b_i+4.75w\le(5.35+4.75)/12<0.842,\qquad 0\le w<0.178 .
+\]
+Also $b_i\le H_2(p)<0.678$. Read $I$ first and $i$ last. Put
+$b=b_i$, $b'=H(Z_i\mid Z_{-i})$ and $\Delta=b'-\lambda b$.
+The intervening increments are nonnegative, so $G\ge G_I+\Delta$.
+
+Let $a$ be the conditional absence probability given $X_{-i}$ and
+$d_0=\Pr(a=1)$. When the first of two independent copies of $a$
+equals one, the surplus in \eqref{cl} is $(1-\phi/2)$ times the
+binary entropy of the second. The symmetric statement also holds
+and both contributions vanish when both copies equal one. Averaging
+and using $\E a\ge q$ gives
+\begin{equation}\label{surplus}
+ \Delta\ge(2-\phi)d_0 b .
+\end{equation}
+
+For nonnegative $u,v$ write
+$\HH(u,v)=(u+v)\log(u+v)-u\log u-v\log v$.
+A history allowing both bits corresponds to an edge with scores
+$s,s+w$. Its upper to lower input mass ratio is
+$F(s+w)/F(s)\ge e^{-(L+2K)w}=e^{-8.45w}$. Its contribution to $b$
+is therefore at least the lower input mass times
+$f(w)=\HH(1,e^{-8.45w})$. Subtracting all ambiguous lower masses from
+the absence probability gives $d_0\ge q-b/f(w)$.
+
+If $b\ge0.022$, the interval check in Section~\ref{edgecheck} gives
+$\Delta>0.0044$. Otherwise $f(w)>0.55$ gives $d_0\ge q-0.04$.
+Put $\delta=0.381(0.96-p_+)$ and
+$\alpha_*=(7\delta-\phi(1-p_-))/8>0$. Since $2-\phi>0.381$,
+\begin{equation}\label{divide}
+ \Delta=\tfrac78\Delta+\tfrac18(b'-\lambda b)
+          \ge\alpha_* b+\tfrac18 b'.
+\end{equation}
+The fraction $1/8$ lets us use the output entropy even when $b$ is small.
+
+\subsection{Using both endpoints}
+For $u_1,u_2>0$ and $a_1,a_2\ge0$,
+\begin{equation}\label{norm}
+ \sum_{j=1}^2 D(a_j,u_j)+\tfrac18\HH(a_1,a_2)
+ \ge\BB(u_1,u_2):=u_1+u_2-(u_1^{8/7}+u_2^{8/7})^{7/8}.
+\end{equation}
+Indeed at fixed sum $a>0$ relative entropy gives the minimum at
+proportions $u_j^{8/7}$. Putting $U_*=(u_1^{8/7}+u_2^{8/7})^{7/8}$,
+the minimum is $D(a,U_*)+u_1+u_2-U_*$. The zero case follows directly.
+
+In a fixed direction the edges are disjoint. For each use the two
+output masses as $a_j$ and the corresponding values $Y_0(s_j)/m$
+as $u_j$. The sum of the $\HH(a_1,a_2)$ is exactly $b'$, and unpaired
+members contribute nonnegatively to $R$. For $h_+$ the upper endpoint
+of the current interval for $h$, put
+\[
+ C_*(s,w)=\BB(Y_0(s),Y_0(s+w))
+   +\alpha_*\HH(F(s)/h_+,F(s+w)/h_+).
+\]
+Both functions are homogeneous of degree one and nondecreasing in
+each entry. Combining \eqref{credit}, \eqref{divide} and \eqref{norm}
+on the edge at $M_i$ and four others from Lemma~\ref{five} gives,
+when $b<0.022$,
+\begin{equation}\label{edge}
+ m(G^\#-G_I)\ge c_2+rw-J(1-w)+C_*(1-w,w)
+                    +4\min_{0\le s\le1-w} C_*(s,w).
+\end{equation}
+The check requires the right side to be at least $399\gamma$ for
+every $w\in[0,0.178]$. This proves \eqref{uniform} in the small-$b$
+case. For larger $b$ the bound on $\Delta$ alone suffices.
+
+\section{Certifying the continuous inequalities}\label{verify}
+The certificates are two trees of boxes in $(p,h,W)$, together with
+tables of comparisons used at the leaves. We describe how to verify
+them. All endpoints and bounds in the proof checks are integers with
+explicit scales. The separate sampling tests are diagnostics.
+
+\subsection{The leaves and the size variable}
+Each tree starts at $[0,500]\times[70,1000]\times[0,500]$ in
+thousandths. An internal node splits one interval at its integer
+midpoint, including the dividing point on both sides. A discarded
+box must contradict $p^2\le W\le p$. Each other leaf gives a mode and
+\[
+ 10^8(c,A,B,t,z,u,v,r,\beta_1,\ldots,\beta_{19}),
+\]
+with seven implicit zeros when the list ends at $\beta_{12}$.
+In \eqref{master} take the left side minus the right side, substituting
+\eqref{input}. Use the following lower bounds for
+$\Gamma-B\E T^2$ and add $\gamma$, initially zero.
+\begin{center}
+\begin{tabular}{@{}cll@{}}
+\toprule
+Mode & Lower bound & Justification\\
+\midrule
+$0$ & $-BD\mu$ & $T^2\le DT$\\
+$1$ & $g(p,D)-BD\mu$ & Pair attaining $D$\\
+$j+2$ & $-BC\mu-a(p)$ & Row $j$ of the comparison tables\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last mode indexes \code{rates.json}{\texttt{rates.json}} followed
+by \code{lines.json}{\texttt{lines.json}}, starting at zero. The checker
+verifies agreement of $B$, inclusion of the $p$ interval, and for
+the weighted comparison, inclusion of the whole range of $p-W$.
+
+The resulting difference is affine in $W$ and concave in $h$.
+Its base quadratic coefficient in $p$ is $-A-B-\phi L$. To use
+endpoint chords subtract the positive part of this coefficient times
+the squared interval width divided by four. The term $-BD(p-W)$ is
+separately affine in $D,p,W$. Mode zero uses $0\le D\le p_+$ even at
+artificial corners. Mode one uses the interpolation below. The last
+mode adds only an affine function. Thus successive endpoint estimates
+suffice, using a mesh in $p$ of step $0.001$ for nonzero modes.
+
+For fixed parameter values, substituting $n_0=(m-1)/2$ shows that
+the only size dependence is
+\begin{equation}\label{size}
+ A_0\log m-D_0/m,\qquad
+ \begin{aligned}
+ A_0&=\lambda-1,\\
+ D_0&=\ell(c_2-c_0)+J(0)+J(1)+r-2c_0-t/2 .
+ \end{aligned}
+\end{equation}
+The term $c_0+t/2$ is subtracted separately. The derivative in
+\eqref{size} multiplied by $m^2$ is $A_0m+D_0$. Check the two endpoints
+and, only when $A_0>0$ and it lies in the interval, $-D_0/A_0$.
+At an interior minimum $D_0<0$, so round the argument down for the
+logarithm and up for the reciprocal. At endpoints use the sign of $A_0$
+for logarithm rounding. The multiplier $\lambda$ is rounded down on
+the entire nonnegative input entropy. Taking the minimum at each
+corner before interpolation is valid because the resulting corner
+bounds hold for every fixed $m$ in the interval.
+
+\subsection{Bounds on the score functions}
+For $N\in\{1000,4000,10000,20000\}$ evaluate $J$ on a mesh of step
+$1/N$ with upper estimates $f_j$ at $j/N$. If $E$ bounds $e^P$
+on the mesh, $P''\ge-2B$ gives the global upper bound
+$E'=E\exp(B/(4N^2))$ for $e^P$. Using $F\le1$, $|F'|\le9$ and
+$|F''|\le80$, both $J''$ and $(J-r(1-s))''$ are bounded below by
+the negative of
+\[
+ \begin{aligned}
+ M_J={}&2BE'+2|v|+18(|u|+2|v|)+80(|z|+|u|+|v|)\\
+       &{}+2\sum_j a_j\beta_j(80+18d_j+d_j^2).
+ \end{aligned}
+\]
+Indeed the square of $P'$ contributes nonnegatively to $(e^P)''$.
+Adding $e_J=M_J/(8N^2)$ to the respective mesh maxima therefore
+suffices for $c_0,c_2$. In particular we use
+$c_2=e_J+\max_j(f_j-r(1-j/N))$, with outward rounding throughout.
+
+\subsection{Pairs and triples}\label{certtri}
+For pairs use zero gain on $0\le d\le0.230$. For
+$0.230\le d\le0.480$, $0.330\le p\le0.480$, evaluate \eqref{pair}
+on the mesh of step $0.001$ in both variables. For
+$\eta(t)=-t\log t$, replace $\eta(p-d)$ below $0.020$ by its upper
+tangent there, extending the lower gain estimate to artificial corners.
+The pure second derivatives of the modified gain are bounded above
+by $200$ on each smooth piece. Indeed $q-d\ge0.04$, each output
+cell is at least $0.0016$, and its pure second derivatives have magnitude
+at most two. Dropping negative curvature costs at most $4\cdot2\cdot6$
+in the output. The input reciprocal terms cost at most
+$1.1(25+2/0.23+50)$ and differentiation of the multiplier costs at
+most $2\phi\cdot4$. The tangent joins with matching first derivative.
+Subtract $2\cdot200(0.001)^2/8=0.00005$ at the grid points.
+Subtracting a convex quadratic in \eqref{projpair} needs no further
+allowance. On the first interval both endpoints are tested with zero gain.
+
+The fifteen rows $(l,h',b,c',t',u',v')$ of the first table specify
+$[p_-,p_+]=[l,h']/1000$, $B=b/1000$, $(C,k)=(c',t')/10^5$
+and the two endpoint values $(u',v')/10^8$ of $a(p)$.
+The twenty-five rows $(l,h',b,c',t',u',v',j,k',z')$ of the second
+use the same $p,B,C,a$ conventions with $\tau=t'/100$,
+$[\mu_0,\mu_1]=[j,k']/1000$ and $\epsilon=z'/10^6$.
+
+For three bits let $d_i$ be the distance of the pair opposite $i$,
+$y$ the probability all three are present and $x=1-\sum_i d_i-y$.
+The input and output probabilities follow by inclusion-exclusion,
+squaring absence probabilities for the output. Put $b_i=q-d_i$
+and take $\{i,j,k\}=\{1,2,3\}$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Pattern & Input & Output\\
+\midrule
+Empty & $x$ & $x^2$\\
+Only $i$ & $d_j+d_k-p+y$ & $b_i^2-x^2$\\
+All except $i$ & $p-d_i-y$ & $q^2-b_j^2-b_k^2+x^2$\\
+Full & $y$ & $1-3q^2+\sum_i b_i^2-x^2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The routine \code{tangent.py}{\texttt{tangent.affine}} bounds $G_I$
+below on boxes in $(p,d_1,d_2,d_3,y)$. It uses upper tangents to
+$\eta$ on the input cells and lower chords on enclosing intervals
+for output cells clipped to $[0,1]$. When multiplying the input
+bound by $-\phi q$, bound the product of deviations by the product
+of their radii. Replace a square with combined coefficient $w$
+by its linearization plus $\min(w,0)$ times the squared radius.
+Empty cell intervals exclude infeasible boxes.
+
+For \eqref{projthree} order the distances and start with
+$C\le d_i\le p_+$, $0\le y\le p_+-C$. Round $\alpha$ up, include
+$-\alpha k^2$ and bound $f(d)$ above at center $d_0$ and radius $s$
+by $f(d_0)+(2d_0-C)(d-d_0)+s^2$. Add $a(p)$ with slope rounded down
+from the left endpoint. The center value minus the sum of absolute
+slopes times radii bounds the resulting affine function below.
+If the test fails, split the box. An unresolved box stops verification.
+
+\subsection{The weighted comparison}
+For \eqref{cyclic} order $d\ge e\ge f$. If $d\le C$ all $g_d,g_e,g_f$
+vanish and the inequality follows directly. Otherwise begin with
+$d\in[C,p_+]$, $e,f\in[0,p_+]$, $0\le y\le p_+-C$ and the full
+interval of $p$. Tighten by ordering, $d\le e+f$ and nonnegativity of
+input cells. Both children include the dividing point.
+
+In \eqref{split}, bound $D_d$ above by $D^+$ using the largest possible
+numerator and a lower bound on $L_*(d)-d$ at the largest $d$. The gap
+decreases in $d$ since $a-\sqrt{2a(V-\mu_0)}$ increases in
+$a=2V-d>2(V-\mu_0)$. Round the square root up.
+Use the affine lower estimate for $(G_I+a(p))/B$, subtracting five
+units from its constant for rounding its five slopes since each
+deviation has magnitude at most one. The constant $\min a(p)/B$
+is also a lower bound.
+
+The first test uses intervals, grouping the first terms of \eqref{split}
+as $2(g_d+g_e)g_f-g_f^2-(g_d-g_e)^2-\epsilon\sum g_d$.
+The second uses a nonnegative affine lower estimate for $x$ throughout
+the box. Linearize $(\sum g_d)^2-2\sum g_d^2-\epsilon\sum g_d$
+at the centers of the three $g$ intervals and add the square of the
+sum of their radii. For $U_d$, let $\Delta g,\Delta d,\Delta x$ be
+deviations with radii $s_g,s_d,s_x$ and let $x_0$ be the central value.
+The remainder after linearization is bounded by
+\[
+ (\Delta g)^2-b_*\Delta x\Delta g-2\tau x_0\Delta x\Delta d
+ -\tau d(\Delta x)^2
+ \le s_g^2+b_*s_xs_g+2\tau x_0s_xs_d .
+\]
+Apply the increasing function $u\mapsto\min(u,0)+D^+\max(u,0)$
+to the affine upper bound. For $D^+\le1$ either branch bounds it
+above. For $D^+>1$ use a chord on any interval $[u-\rho,u+\rho]$
+crossing zero. Its slope is $1+(D^+-1)(u+\rho)/(2\rho)$.
+Rounding the slope down at the left endpoint costs at most $2\rho$
+times one slope unit.
+
+Substitute the chosen affine expression for $x$. For each remaining
+$g_d=d(d-C)_+$ use a lower tangent if its coefficient is negative.
+For a positive coefficient use an upper chord of this convex function.
+\emph{Round both endpoint values up}, round the chord slope down
+and anchor it at the right endpoint. This can only increase the
+line to the left. Check the two endpoint inequalities by integer
+multiplication. The final upper bound is the center value plus the
+sum of absolute slopes times radii. The expression is scaled by
+$S_0^3$ and its slopes by $S_0^2$, with $S_0=10^{16}$. An error of
+one unit in a slope is covered by adding the corresponding integer
+radius to the constant. Either test must prove a nonpositive upper
+bound or the verifier subdivides.
+
+\subsection{Checking the last coordinate}\label{edgecheck}
+The routine \code{edge.py}{\texttt{edge.test}} divides $[0,0.178]$
+into 1,780 intervals of width $0.0001$. On each, the right endpoint
+gives a lower bound for the decreasing $f(w)$ of Section~\ref{last},
+and the left gives an upper bound on $b\le\min(0.678,0.842-4.75w)$.
+The routine checks $f(w)>0.55$. For $b\ge0.022$, test the endpoints
+of the remaining interval for $b$ in the concave quadratic
+$0.381 b(0.590-b/f(w))$. Each lower bound exceeds $0.0044$.
+The endpoint values of $H_2$ at $0.370$ and $0.410$ lie between
+$0.65$ and $0.678$, and $\log399<6$, giving the selection estimates.
+
+If the lower bound for the difference in \eqref{master} with
+$\gamma=0$ is $s_0\le0$, try $\gamma=10^{-16}-s_0$ on an eligible
+box. Require $\gamma<0.0044$. To verify \eqref{edge} on a weight
+interval $[l,u]$, subtract from $c_2$ the same padded mesh maximum
+restricted to indices from $\lfloor(1-u)N\rfloor$ to
+$\lceil(1-l)N\rceil$. This bounds $c_2+rw-J(1-w)$ below.
+
+On a score interval bound $P$ below by the smaller endpoint value
+of its quadratic part plus its exponential terms at the right endpoint.
+Bound $F$ below at the right endpoint. For the edge at $M_i$ use score
+intervals $[1-u,1-l]$ and $\{1\}$. For the other edges, on a rectangle
+$s\in[a,b]$, $w\in[l,u]$ with $s+w\le1$, enclose the scores by
+$[a,\min(b,1-l)]$ and $[a+l,\min(1,b+u)]$. Discard empty rectangles.
+Subdivide until the required lower bound holds throughout. An unresolved
+rectangle cannot certify a leaf.
+
+The functions $\HH,\BB$ are concave by the entropy perspective and
+convexity of the norm, respectively. By symmetry and homogeneity it
+suffices to tabulate lower bounds at $(1,t)$ for $t$ a multiple of
+$0.001$ in $[0,1]$, using chords between them. For $\BB$ take upper
+seventh and eighth roots in succession for $t^{8/7}$ and
+$(1+t^{8/7})^{7/8}$, using integer powers and comparisons.
+
+\subsection{Arithmetic}
+The routines in \code{bounds.py}{\texttt{bounds.py}} use scale
+$S_0=10^{16}$. The square of a score on each of the four meshes and
+its tilt exponent are exact at this scale. The products $2a_j\beta_j$
+and $a_j^2\beta_j$ are also exact. Bound $\rho_j$ above by rounding
+its exponent up and then evaluating the exponential upwards. In $J$,
+round $e^P$ up and the subtracted product down, selecting the endpoint
+for $F$ according to the sign of its multiplier.
+
+For a nonnegative exponential argument at most $1024$, divide by
+$1024$, use the degree-18 Taylor sum with directed rounding and add
+one upper unit since $3/19!<10^{-16}$. Square ten times. For negative
+arguments take reciprocals in reverse order. For logarithms reduce to
+$1\le x\le2$ and use the series for $2\operatorname{atanh} t$,
+$t=(x-1)/(x+1)$, through degree $35$. The omitted tail is at most
+$2(1/3)^{37}/(37(1-1/9))<10^{-16}$. The rounding error on this
+interval is less than $100$ units. Indeed $t$ is rounded down by at
+most one unit, $t^2$ by less than two, and the Horner partial sums
+are bounded by $2/(1-1/9)$. Errors at each stage are discounted by
+at least a factor of nine in the next. Fewer than $60$ powers of two
+are needed on the fixed-point range used here. The log and entropy
+enclosures allow $10\,000$ units, including range reduction.
+The final scalar comparison reserves a further $10^{-8}$.
+
+\section{Verification and conclusion}\label{conclusion}
+The fifteen projected comparisons cover $549\,316$ boxes and the
+twenty-five weighted comparisons cover $28\,512\,085$. Table~\ref{tree}
+gives the leaf counts. The last-coordinate column counts every leaf
+that used \eqref{edge}, regardless of its initial moment comparison.
+Discarded boxes are excluded from the accepted totals.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sizes & Direct or pair & Triangle & Last coordinate & Accepted & Discarded\\
+\midrule
+$31$--$359$ &82&446&0&528&42\\
+$361$--$399$ &88&277&271&636&50\\
+\bottomrule
+\end{tabular}
+\caption{Verification with fifteen omission witnesses in both intervals.}
+\label{tree}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A smallest failure with at most $400$ members would, by
+Section~\ref{red}, have odd size in one of the two intervals of
+Table~\ref{tree}. Its parameters from Section~\ref{law} belong to a
+leaf that cannot be discarded. On every such leaf the verified lower
+bound for the left side of \eqref{master} minus the right side is
+strictly positive. This contradicts Lemma~\ref{masterlemma}.
+\end{proof}
+The argument leaves open size $401$ and the general case of fifteen
+ground elements.
+
+\paragraph{A leaf requiring the last coordinate.}
+For example, in the second tree take
+\[
+ 0.389\le p\le0.390,\qquad 0.244\le h\le0.245,\qquad
+ 0.171\le W\le0.179.
+\]
+Mode $24$ selects the eighth weighted comparison, with
+$B=4.45$, $C=0.249$ and $0.201\le\mu\le0.227$ allowed.
+Indeed $0.210\le p-W\le0.219$. At $N=20\,000$ the checker requests
+$\gamma=0.0034812229619567$, including the extra unit of rounding.
+This is the largest correction used to certify a leaf.
+It lies below $0.0044$, and the check of \eqref{edge} succeeds.
+Of the $271$ leaves requiring the last coordinate, $63$ use the first
+comparison table and $208$ the second.
+
+\clearpage
+\subsection{Reproducing the computation}\label{replay}
+The \repo{research/finite401}{archived inputs and programs} are in
+\texttt{research/finite401} at commit
+\begin{center}
+\texttt{1516739eeee66125e0a62e62608edcd57df6221e}.
+\end{center}
+The revision corrects the upper chord in \texttt{weighted.py}.
+The archived line uses the lower enclosure of the left endpoint,
+which can put the line below the function there. To reproduce the
+revision from this snapshot, first verify the original hashes
+and then apply the following change in a working copy. The assertions
+check each upper chord at both endpoints when the interval has positive width.
+\begin{verbatim}
+set -e
+sha256sum -c SHA256SUMS
+python3 - <<'PY'
+from pathlib import Path
+p = Path('weighted.py')
+s = p.read_text()
+old = 'k=(fh[i]-fl[i])*S//(hh[i]-ll[i])'
+new = 'k=(fh[i]-up(g(ll[i]),S))*S//(hh[i]-ll[i])'
+line = 'm=fh[i]-k*(hh[i]-d)//S'
+test = 'assert m*S+k*(ll[i]-d)>=g(ll[i]) and ' \
+       'm*S+k*(hh[i]-d)>=g(hh[i])'
+assert s.count(old) == s.count(line) == 1
+p.write_text(s.replace(old,new).replace(line,line+'\n'+' '*20+test))
+PY
+\end{verbatim}
+The companion package already includes this change.
+The certificates and expected output are unchanged. From the directory
+containing the corrected verifier run in Bash with Python 3.10 or later
+and assertions enabled.
+\begin{verbatim}
+set -eo pipefail
+python3 -IB replay.py 8 | diff -u replay.txt -
+\end{verbatim}
+The argument specifies the worker count. No solver or third-party Python
+package is required for this calculation. The command verifies both
+tables and both trees, then runs separate diagnostics, including
+$7\,018$ direct convolutions of three-bit laws and $1\,200$ direct
+union and entropy tests. The shorter \texttt{python3 -IB parallel.py 8}
+checks the trees assuming the comparison tables.
+
+For the fourteen-point input use the
+\repo{entropy/finite/universal-frontier/universal151/certificates}{separate
+certificate archive and digests}. Extract
+\texttt{frankl14-certificate-replay.tar.gz} and run
+\begin{verbatim}
+cd ground14
+python3 -IB verify.py --archives ./archives --jobs 4
+\end{verbatim}
+This step uses NumPy and a C++20 compiler. The default replay checks
+saved census logs and catalogues for an older, broader result. The
+specific avoidance and frequency checks needed at fourteen points
+are run directly. The verifiers check arithmetic and coverage under
+the stated mathematical reductions and cited results.
+
+\paragraph{AI disclosure.}
+Christopher D. Long directed the research. OpenAI Codex assisted with
+the mathematical arguments, computations, verification and writing.
+The text was primarily AI-generated.
+
+\clearpage
+\begin{thebibliography}{99}
+\bibitem{asaka} A. Astronage, \emph{Frankl union-closed sets, public proof packages}, 2026. \href{https://github.com/Asaka-Astronage/frankl-union-closed/tree/f6c5304624a72fa9197aeb635c99405a8d496ed9}{Fixed archive}, including the 68-set and fourteen-element packages.
+\bibitem{survey} H. Bruhn and O. Schaudt, The journey of the union-closed sets conjecture, \emph{Graphs Combin.} \textbf{31} (2015), 2043--2074. \href{https://arxiv.org/abs/1309.3297}{arXiv:1309.3297}.
+\bibitem{cl} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture}, 2022. \href{https://arxiv.org/abs/2211.11689}{arXiv:2211.11689}, Corollary 3.2.
+\bibitem{correia} T. Correia, \emph{Every union-closed family of at most 66 distinct finite sets with nonempty union has an element in at least half its members (computer-assisted)}, 2026. \href{https://doi.org/10.5281/zenodo.24870551}{Zenodo 24870551}.
+\bibitem{gilmer} J. Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, 2022. \href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}.
+\bibitem{thesis} J. Koňařík, \emph{Union-closed sets conjecture and the strength of constraints in linear programming}, bachelor's thesis, University of West Bohemia, 2024, Theorem 2.7.1. \href{https://hdl.handle.net/11025/57294}{University repository}.
+\bibitem{czech} J. Koňařík and J. Teska, Franklova hypotéza, \emph{Pokroky matematiky, fyziky a astronomie} \textbf{70} (2025), no. 1, 1--10. \href{https://dml.cz/dmlcz/152929}{DML-CZ 152929}.
+\bibitem{lo} G. Lo Faro, Union-closed sets conjecture: improved bounds, \emph{J. Combin. Math. Combin. Comput.} \textbf{16} (1994), 97--102. \href{https://combinatorialpress.com/jcmcc-articles/volume-016/union-closed-sets-conjecture-improved-bounds/}{Publisher's version}.
+\bibitem{ns} R. M. Norton and D. G. Sarvate, A note of the union-closed sets conjecture, \emph{J. Austral. Math. Soc. Ser. A} \textbf{55} (1993), 411--413. \href{https://doi.org/10.1017/S1446788700034133}{doi:10.1017/S1446788700034133}.
+\bibitem{peng} Y. J. Peng, \emph{Frankl's union-closed sets conjecture for families of at most 62 sets}, 2026. \href{https://doi.org/10.5281/zenodo.24386036}{Zenodo 24386036}.
+\bibitem{pw} J. Pulaj and K. Wood, \emph{Local configurations in union-closed families}, 2024. \href{https://arxiv.org/abs/2301.01331}{arXiv:2301.01331}, Theorems 2.2--2.5.
+\bibitem{rs} I. Roberts and J. Simpson, A note on the union-closed sets conjecture, \emph{Australas. J. Combin.} \textbf{47} (2010), 265--267. \href{https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf}{Publisher's version}.
+\bibitem{sr} D. G. Sarvate and J.-C. Renaud, On the union-closed sets conjecture, \emph{Ars Combin.} \textbf{27} (1989), 149--154. See also the discussion in \cite[\S7]{survey}.
+\bibitem{twelve} B. Vučković and M. Živković, The 12-element case of Frankl's conjecture, \emph{IPSI BgD Transactions on Internet Research} \textbf{13} (2017), 65--71. \href{https://ipsitransactions.org/journals/papers/tir/2017jan/p9.pdf}{Publisher's version}.
+\end{thebibliography}
+\end{document}
