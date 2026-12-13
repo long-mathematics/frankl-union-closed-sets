@@ -1,0 +1,8 @@
+Two-coordinate scalings checked 1138
+Points 640 omissions 368 forced blocks at least 13
+Input entropy (bits) > 593.819973
+Gain before divergence (bits) > 10.426711
+Credit for multiple descriptions (bits) > 0.199643
+Union entropy gain (bits) > 4.848632
+Union entropy (bits) > 598.668606
+Gain per coordinate at zero cost (bits) > 0.016291

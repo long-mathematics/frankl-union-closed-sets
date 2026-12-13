@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Charging for feedback across a whole row
+
+The [whole-row comparison](frequency/resampling/whole-row/) couples exact copies of the input by scaling a Gram matrix of random masks. At frequency 0.425 it gives entropy growth if the cost of approximating the row law by a thinned mask is below 0.016291 bits per point. On a uniform 640-point test law the [verified gain](frequency/resampling/whole-row/checked.txt) exceeds 4.848632 bits. The example fails union closure. For an actual union-closed family a correction in (4) charges for missing smaller rows. The needed approximation bound is open.
+
 ## 12 December 2026 — Gram matrices raise the universal frequency bound
 
 The [resampling draft](frequency/resampling/mixture/gram/) gives **$p>0.4016763556$** with no size or generator restriction. It uses two Gram matrices, one to compare the experiments and one whose average under independent forecasts is a squared norm. The [integer replay](frequency/resampling/mixture/gram/verified.txt) covers 104,963,546 pairs of rectangles. The proof awaits independent review.

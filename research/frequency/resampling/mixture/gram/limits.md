@@ -6,6 +6,8 @@
 
 [Mira's local obstruction](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/manuscripts/local-resampling-limit.md) gives a sharper test for the independent first pair. Here we let the first pair use any coupling of its two current bits with the prescribed forecasts. We also allow several experiments, arbitrary finite signals and any number of posterior repetitions. The limitation comes from allowing the two **forecasts** of the first pair to be independent at the coordinate being tested. Every positive semidefinite lower comparison with independence allows this case, with equality, regardless of rank.
 
+The [whole-row comparison](../../whole-row/) uses a different first-pair law that charges for the dependence of an entire mask on earlier bits. It obtains growth at $0.425$ under a bound on this information.
+
 ## 1. Statements
 
 Use bits for entropy throughout this note. In an experiment the coefficient of the first union is $\kappa$ and the total weight of the other unions is one. The test is specified in §2. Its common record can reveal the unordered forecast pair. For any nonnegative mixture of the indicated experiments the following are strict upper bounds on the resulting frequency threshold.
