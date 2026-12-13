@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Sharp bounds on the whole list of member sizes
+
+The [rank theorem](../tensor/decision-trees/ranks/) compares sorted sizes entry by entry with the extremal families of Balla, Bollobás and Eccles. One example for each row count simultaneously maximizes the number of members of size at most $t$ for every $t$. Sharp versions also hold for prescribed union size and for separating families. A joint inequality limits how many small rows can have short omission witnesses. The [integer checks](../tensor/decision-trees/ranks/checked.txt) cover all families on five points and those with at most eight rows on six points. The proof uses Frankl's skew two families theorem and Kruskal–Katona.
+
 ## 13 December 2026 — Matching by a single union
 
 A [determinant identity](../tensor/union-matching/) matches complements of an upward family back to the family by adding one generator each, with prescribed usage counts. It gives an inequality on every Boolean interval and a [sharp average frequency](../tensor/union-matching/cores.md) for any prescribed common core, allowing arbitrary overlaps of the remaining sets. The [checks](../tensor/union-matching/checked.txt) cover 278 polynomial determinants and 867,825 interval inequalities.

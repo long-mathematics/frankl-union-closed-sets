@@ -1,0 +1,4 @@
+ground 5, up to 32 rows, 2771103 families, 2725940 separating on nonempty union
+rank thresholds 16601823, joint rectangles 99489383
+ground 6, up to 8 rows, 3105299 families, 1645538 separating on nonempty union
+rank thresholds 21032483, joint rectangles 0
