@@ -8,7 +8,7 @@ proved identities and benchmarks from the missing global structural theorem.
 
 ## Contents
 
-- [Amplification and projection](amplification/README.md): rare-coordinate constructions, conditional maximum-frequency descent, and quantitative rational reweighting; uniform realization remains open.
+- [Amplification and projection](amplification/README.md) includes rare-coordinate constructions and rational reweighting. [Strict descent](amplification/descent/) rules out attainment of a sub-half infimum. [Exact regular sizes](amplification/descent/sizes.md) gives a criterion for Frankl at frequency half.
 
 - frankl_tensor_methods.md: integrated assessment, mathematical results,
   limitations, proposed sufficient target, and primary references.

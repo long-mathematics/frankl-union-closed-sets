@@ -1,5 +1,7 @@
 # An infinitesimal gluing criterion
 
+**Update of 13 December 2026.** [Strict frequency descent](../../tensor/amplification/descent/) now rules out attainment below half.
+
 This is a necessary condition for attainment of a strictly sub-half extremal
 frequency. It does not exclude a nonattained infimum or prove Frankl's
 conjecture.

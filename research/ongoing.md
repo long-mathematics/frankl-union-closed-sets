@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Strict frequency descent and exact regular sizes
+
+[Frequency descent](../tensor/amplification/descent/) gives a larger family with a strictly smaller maximum whenever any used point has frequency below half. The decrease depends on the row count. Thus a sub-half infimum cannot be attained. Frankl is equivalent to the assertion that every separating family with all frequencies exactly half is a power set.
+
+The [prescribed-size construction](../tensor/amplification/descent/sizes.md) uses Peng's regularization theorem. If Frankl fails then **every sufficiently large even size** occurs with all frequencies exactly half. Consequently, excluding infinitely many even sizes in this special case would prove the full conjecture. The [checks](../tensor/amplification/descent/checked.txt) cover the finite building blocks and 27 large arithmetic examples. These proofs await independent review.
+
 ## 13 December 2026 — A proposed 401-set lower bound
 
 The [401-set draft](finite401/README.md) treats arbitrary finite ground sets. In a smallest failure, every point has at least five pairs of members differing only at that point. Revealing a suitable point last lets the entropy comparison charge both endpoints of those pairs. This closes 271 parameter boxes in the upper interval. The [full replay](finite401/replay.txt) passed for the two intervals covering odd sizes 31–359 and 361–399. Deleting a minimal member handles even size 400. Independent review is needed. The 203-set Hexagon revision is unchanged.

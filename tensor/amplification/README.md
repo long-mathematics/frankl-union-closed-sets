@@ -2,6 +2,8 @@
 
 Let $X$ be a uniformly chosen member of a finite union-closed family $\mathcal F$ with nonempty union, $m=|\mathcal F|$, $p_i=\Pr(i\in X)$ and $b=\max_i p_i$. Count distinct sets. All assertions concerning counterexamples assume $b<1/2$. They do not establish the existence of a counterexample.
 
+**Update of 13 December 2026.** [Descent by union products](descent/) proves strict decrease of the maximum whenever a used point has frequency below half, regardless of the covariance signs. The [prescribed sizes theorem](descent/sizes.md) treats exact common frequencies and row counts. The earlier constructions below provide different controls on particular points.
+
 ## Making an element rare
 
 In a Cartesian power on $k$ disjoint blocks all old frequencies are preserved. Write $L=m^k$ and $T$ for the top of this power. Adjoin the single member $T\cup\{z\}$ with a fresh point $z$. Union closure is immediate. The new frequencies are $1/(L+1)$ at $z$ and $(Lp_i+1)/(L+1)$ at each copy of $i$. Since $m(1-2b)$ is a positive integer, $k\ge2$ gives strict failure again. The minimum tends to zero and the maximum tends to $b$ from above.
@@ -27,7 +29,7 @@ Alternatively take $k\ge2$ copies constrained to agree on membership of $x$, sha
 $$
 p'_y=p_y-\frac{p_x-q}{p_x(1-p_x)}\operatorname{Cov}(1_{x\in X},1_{y\in X}).
 $$
-In a regular counterexample (all frequencies equal), a point strictly positively correlated with every other point therefore yields strict maximum-frequency descent by the fiber product. A point strictly negatively correlated with all others gives descent by substitution. Both constructions enlarge the family. Mixed covariance signs leave the general descent question open.
+In a regular counterexample (all frequencies equal), a point strictly positively correlated with every other point therefore yields strict maximum-frequency descent by the fiber product. A point strictly negatively correlated with all others gives descent by substitution. Both constructions enlarge the family. The [union product argument](descent/) also handles mixed signs.
 
 For simultaneous substitution on $S$, use a gadget on each replaced point with $w$ nonempty members, the empty set, and maximum frequency $b_g$. The outside member $A$ gives $w^{|A\cap S|}$ rows. Write $q_i$ for the marginals under these normalized weights. Untouched points have frequencies $q_i$, and the largest gadget frequency within block $i$ is $q_i b_g(w+1)/w$. A Cartesian power gives $b_g=b$, $w=m^k-1$. Replacing all points fails to lower the maximum for all sufficiently large $w$ when $\mathcal F$ is a proper subfamily of the cube. Indeed, with $t=1/w$ put $P(t)=\sum_{A\in\mathcal F} t^{|U\setminus A|}$. The first missing complementary set size $h\ge1$ gives $P(t)/(1+t)^n=1-a t^h+O(t^{h+1})$ for some $a>0$. Logarithmic differentiation yields $tP'(t)/P(t)<nt/(1+t)$ for small $t>0$. Some coordinate therefore has $q_i>w/(w+1)$.
 
@@ -61,7 +63,7 @@ Thus every finite union-closed family containing the empty set and with nonempty
 
 One sufficient realization target is a larger union-closed family whose retained-coordinate marginals approximate these weighted marginals within $1/(8m)$ and whose auxiliary marginals are at most $b-1/(8m)$. This would yield strict uniform frequency descent. Even that size-dependent decrement alone would not imply Frankl, since a sequence of family sizes can grow too quickly for the decrements to have divergent sum.
 
-A larger family with strictly smaller maximum for *each* counterexample would be equivalent to nonattainment of the infimum of $b$ below $1/2$: any strictly smaller example can be enlarged by taking Cartesian powers. A strict decrease alone gives no uniform decrement. For regularization and the closure of attainable regular frequencies see [Peng](https://hexagonmath.org/2612.00255v1).
+The [strict decrease](descent/) for each counterexample is equivalent to nonattainment of the infimum of $b$ below half, since any strictly smaller example can be enlarged by taking Cartesian powers. A strict decrease alone gives no uniform decrement. For regularization and the closure of attainable regular frequencies see [Peng](https://hexagonmath.org/2612.00255v1).
 
 ## Reproduction
 
