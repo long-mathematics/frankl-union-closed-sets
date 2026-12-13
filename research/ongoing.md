@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — What repeated resampling can prove locally
+
+[Iterated resampling](frequency/resampling/iteration/) accounts for the entropy of a tree of posterior copies with any fixed selections of at least two rows. Two forecast laws put opposite demands on the same selections. In this local relaxation the frequency threshold is below **0.411078** even at arbitrary finite depth, or below **0.403991** if the initial bits are conditionally independent. The [rational checks](frequency/resampling/iteration/checked.txt) include the growth comparison at 0.425. These restrictions leave open methods using information across coordinates.
+
 ## 12 December 2026 — Charging for feedback across a whole row
 
 The [whole-row comparison](frequency/resampling/whole-row/) couples exact copies of the input by scaling a Gram matrix of random masks. At frequency 0.425 it gives entropy growth if the cost of approximating the row law by a thinned mask is below 0.016291 bits per point. On a uniform 640-point test law the [verified gain](frequency/resampling/whole-row/checked.txt) exceeds 4.848632 bits. The example fails union closure. For an actual union-closed family a correction in (4) charges for missing smaller rows. The needed approximation bound is open.

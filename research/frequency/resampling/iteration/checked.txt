@@ -1,0 +1,4 @@
+independent = False a = 32929/50000 q* = 294461/500000 growth at q* below 999999640 / 10^9, frequency below 205539/500000
+independent = True a = 77/125 q* = 596009/1000000 growth at q* below 999999671 / 10^9, frequency below 403991/1000000
+q = 0.575 and a = 0.6595 give growth below 0.982582
+Binary cross-union marking probabilities checked through round 8
