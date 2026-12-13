@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Matching by a single union
+
+A [determinant identity](../tensor/union-matching/) matches complements of an upward family back to the family by adding one generator each, with prescribed usage counts. It gives an inequality on every Boolean interval and a [sharp average frequency](../tensor/union-matching/cores.md) for any prescribed common core, allowing arbitrary overlaps of the remaining sets. The [checks](../tensor/union-matching/checked.txt) cover 278 polynomial determinants and 867,825 interval inequalities.
+
+This also bounds the number of small sets through **each** designated point at frequency at most 0.425. For fixed $k\ge4$ the sharp order is $n^{\lfloor k/4\rfloor-1}$ on $n$ such points. In particular the degree is bounded independently of $n$ for $4\le k\le7$. As in the counting theorem below, the examples use unrestricted exterior points.
+
 ## 12 December 2026 — Sharp counts on points of frequency at most 0.425
 
 For fixed $k\ge4$, the [local counting theorem](frequency/local-counts/) gives order **$n^{\lfloor k/4\rfloor}$** for the largest possible number of $k$-sets contained in $n$ designated points of frequency at most $0.425$. The exponent is the same throughout $2/5<p<4/9$. Weighted block filling also gives a finite inequality on disjoint sets after deleting an arbitrary common set of coordinates. The [integer checks](frequency/local-counts/checked.txt) include 288,422 finite comparisons and four matching constructions. The examples have abundant points outside the designated set.

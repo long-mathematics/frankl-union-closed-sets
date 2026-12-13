@@ -1,0 +1,6 @@
+Formal determinants = 278 nonzero monomials = 13469
+d = 1 linear score checks = 6 at full coverage 1/2
+d = 2 linear score checks = 39 at full coverage 1/2
+d = 3 linear score checks = 484 at full coverage 4/9
+d = 4 linear score checks = 24795 at full coverage 2/5
+Four points, core tests = 74385 tight = 1675 intervals = 867825
