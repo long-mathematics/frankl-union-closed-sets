@@ -1,0 +1,567 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1.04in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Beyond two fifths in Frankl's union-closed sets conjecture via coupled resampling and ordered entropy projections},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\repo}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/0627682bf65b690c6fbf98aa0209867e76c157a8/#1}{#2}}
+\newcommand{\src}[2]{\repo{research/frequency/resampling/#1}{#2}}
+\newcommand{\filelink}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/0627682bf65b690c6fbf98aa0209867e76c157a8/#1}{#2}}
+\newcommand{\mira}[2]{\href{https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/#1}{#2}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\hx}[1]{\href{https://hexagonmath.org/#1}{Hexagon #1}}
+\newcommand{\zen}[1]{\href{https://doi.org/10.5281/zenodo.#1}{doi:10.5281/zenodo.#1}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Beyond two fifths in Frankl's union-closed sets conjecture via coupled resampling and ordered entropy projections}
+\author{Christopher D. Long}
+\date{13 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Every finite union-closed family of distinct finite sets with nonempty union has an element in strictly more than $0.40168055558$ of its members. We give a computer-assisted proof. We compare two resampling experiments on the same input law. One starts with independent rows. The other couples their bits so that the joint law of their histories remains positive semidefinite. This lets us transfer lower bounds between the experiments. A second ingredient concerns consecutive coordinates in decreasing order of conditional entropy. A projection inequality bounds the cost of certain conditional probabilities of omission in terms of the entropy remaining after the interval and the entropy deficit of the input law. We give the analytic reduction, finite inequalities and instructions for replaying the certificate.
+\end{abstract}
+
+\section{The frequency bound}
+Let $\F$ be a finite family of distinct finite sets, closed under taking pairwise unions. Write $V=\bigcup\F$ and suppose $V\ne\varnothing$. Put
+\[
+ p(\F)=\max_{i\in V}\frac{|\{A\in\F:i\in A\}|}{|\F|}.
+\]
+Frankl's conjecture is that $p(\F)\ge 1/2$ \cite{survey}.
+\begin{theorem}\label{main}
+For every such family,
+\[
+ p(\F)>\frac{1935227827741}{4817828000000}>0.40168055558.
+\]
+\end{theorem}
+The strict inequality applies separately to each family. Taking an infimum gives a weak inequality at the fraction. There is no restriction on the number of members or on the size of the ground set.
+
+\subsection{Related work}
+Gilmer \cite{gilmer} obtained a universal constant by comparing the entropy of a random member with that of an independent union. The constant $(3-\sqrt5)/2$ emerged in work of Alweiss, Huang and Sellke, Chase and Lovett, Pebody, and Sawin \cite{ahs,cl,pebody,sawin}. Couplings and refinements of the entropy estimates were developed by Liu, Jiang, and Costa and Sadhu \cite{liu,jiang,costa}. For a finite-size gain above the golden-ratio constant see Jahangiri \cite[Corollary 10]{jah}. That correction tends to zero with increasing family size.
+
+Recent announcements include bounds above $0.384521$ by Peng \cite{peng}, $0.3850905$ by Astronage \cite{astr}, and $0.38513$ by Wrona \cite{wrona}. Chen and Zhang \cite{cz} combine a greedy choice of coordinates with inequalities on conditional families. Yang and Zhang use resampled pairs in their $0.3888$ bound \cite[Sections 4--5]{yz} and condition on a labelled union to exceed two fifths \cite{yz2}. Ivers \cite{ivers} reports a Lean formalization at $0.4002$ that also treats inclusion-monotone laws. Correia \cite{cor1,cor2} reports $0.3905$ and then $0.40111$, the latter via a distribution-free estimate for labelled unions. Our threshold exceeds $0.40111$ by about $0.00057056$. Our entropy estimate includes the size of a union-closed support. These comparisons refer to the stated results in the cited versions.
+
+Our direct starting point is Mira's $0.4010002$ bound \cite{mira}. We use the common record, the four choices of arms, the low-entropy estimates and the common mask from that paper. We make explicit where its estimates apply with different coefficients. Mira's accompanying obstruction \cite{limit} rules out a particular coordinatewise comparison at $0.40162$ with an independent first pair. In our second experiment the first pair can be dependent. Both experiments still use independent repetitions conditional on their respective records.
+
+\subsection{What changes in the proof}
+The following are successive lower bounds, rounded down, from the linked certificates in \cite{code}. We give one proof for the last row.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Comparison & Guaranteed fraction\\\midrule
+\src{}{Independent first pair, adjusted weight on its union} & $0.4015606$\\
+\src{mixture}{Two first-pair laws with a common input} & $0.4016611$\\
+\src{mixture/gram}{Two matrix comparisons on forecast values} & $0.4016763556$\\
+\src{mixture/ordered}{Ordered projections and revised mixture weight} & $0.40168055558$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last gain is small, about $4.20\cdot10^{-6}$. Its significance for the argument is that a coordinate may now fail its individual entropy target. Section~\ref{projection} shows how a sequence of such failures forces entropy elsewhere. Section~\ref{limits} illustrates why an isolated-coordinate test can be restrictive.
+
+\section{Reduction to a common marginal}\label{reduction}
+We use natural logarithms unless we specify bits. Write $H$ for entropy, $h$ for binary entropy, $0\ln0=0$, and $\KL$ for relative entropy. All terminating decimals in the proof specify rationals. Fix
+\[
+\begin{gathered}
+q=0.59831950,\qquad \kappa_0=0.764,\qquad \kappa_1=0.85,\qquad
+ s=0.023,\qquad \epsilon=25\cdot10^{-8},\\
+ D=1+\kappa_0+s(1+\kappa_1)=1.80655,\qquad B=271/2000000.
+\end{gathered}
+\]
+\begin{theorem}\label{entropy}
+If $X$ takes values in a nonempty finite union-closed family $\F$ on a finite ground set and $\Pr(i\notin X)=q$ for every point, then
+\begin{equation}\label{target}
+ (D+B)\ln|\F|\ \ge\ (D+B+\epsilon)H(X).
+\end{equation}
+\end{theorem}
+\begin{proof}[Proof of Theorem~\ref{main} given Theorem~\ref{entropy}]
+Set $\alpha=(D+B)/(D+B+\epsilon)$. Suppose $p(\F)\le(1-q)/\alpha$, the fraction in Theorem~\ref{main}. Adjoin the empty set if necessary, obtaining a union-closed family of size $N\ge2$. No frequency increases. With probability $\alpha$ draw a uniform member, otherwise take the empty set. This law $Y$ has omission probabilities $q_i\ge q$. Strict concavity gives $H(Y)>\alpha\ln N$.
+
+Adapt the mask of \cite[Section 5]{mira}. Take $a$ independent copies $Y_j$ and independent bits $Z_{it}$, independent also of the copies, with $\Pr(Z_{it}=0)=q/q_i$ for $1\le t\le b$. Use membership bits to form the array
+\[
+ W_{jit}=Y_{ji}\vee Z_{it}.
+\]
+Its omission probabilities equal $q$. The image of the product family and the full mask cube is union-closed since the map commutes with unions. Its size is at most $N^a2^{b|V|}$. Given the mask we recover every input if each point has a zero somewhere in its mask. This event has probability at least $1-|V|(1-q)^b$. Hence
+\[
+ (1-|V|(1-q)^b)aH(Y)\le H(W\mid Z)\le H(W)
+ \le\alpha(a\ln N+b|V|\ln2).
+\]
+Divide by $a$, then let $a$ and subsequently $b$ tend to infinity, a contradiction.
+\end{proof}
+
+\section{A constraint on consecutive coordinates}\label{projection}
+Choose the next coordinate to maximize its conditional entropy given those already chosen. Compare the entropies averaged over the past, with fixed tie breaking. The entire order is determined before sampling. Renumber in this order and put
+\[
+ x_i=\Pr(i\notin X\mid X_{<i}),\qquad e_i=\E h(x_i),\qquad
+ \Delta=\ln|\F|-H(X).
+\]
+The $e_i$ decrease weakly since conditioning cannot increase the entropy of a remaining bit. The following result does not require common marginals.
+
+\begin{proposition}\label{interval}
+For $0<\rho<1$ let $a=2^{-\rho}$ and put
+\[
+ g_\rho(x)=\begin{cases}
+ 0&x\le1/2,\\
+ \rho(\ln2-h(x))&1/2\le x\le a,\\
+ (1-\rho)h(x)-(1-x)\ln(a/(1-a))&a\le x\le1.
+ \end{cases}
+\]
+For every interval $[t,u]$ of coordinate indices,
+\begin{equation}\label{ordered}
+ \sum_{i=t}^u\big(\E g_\rho(x_i)+e_i-e_t\big)
+ \le \rho\left(\Delta+\sum_{i>u}e_i\right).
+\end{equation}
+\end{proposition}
+For example, for a uniform input and a final interval of equal entropies, no forecast on that interval can lie strictly between $1/2$ and $1$ with positive probability. Indeed $g_\rho$ is continuous and positive there, by strict concavity on the last piece and its endpoint values.
+
+\subsection{Allocating entropy to points}
+We include the allocation argument from \cite{allocation}. It gives a refinement of the average-size inequality of Reimer \cite{reimer} for this purpose.
+\begin{lemma}\label{alloc}
+For any law $Y$ on a nonempty union-closed family $G$ on $V$, put $p_i=\Pr(i\in Y)$. There are $s_i\ge0$ and $0\le r_i\le1$ with
+\[
+ \sum_i s_i=H(Y),\qquad \sum_i r_i\le\log_2|G|,\qquad
+ s_i\le\min\{h(p_i),\, r_i h(\min\{p_i/r_i,1/2\})\}.
+\]
+A term multiplied by $r_i=0$ is zero.
+\end{lemma}
+\begin{proof}
+Work in bits for this proof, writing $H_2,h_2$ and temporarily measuring $s_i$ in bits. For each $A\in G$ choose the shortest set $R_A$ disjoint from $A$ for which $A$ is the largest row disjoint from $R_A$. Break ties lexicographically. Such a set exists by taking $V\setminus A$. Whenever some row avoids a set, the union of all avoiding rows is its largest avoiding row.
+
+The marks $K=\{R_A:A\in G\}$ form a downset. Indeed, for $S\subseteq R_A$ let $C$ be the largest row avoiding $S$. If $S$ were not canonical for $C$, replace $S$ by $R_C$ in $R_A$. The new set still avoids $A\subseteq C$. Every row avoiding it lies in $C$, hence avoids $S$ and thus lies in $A$. This contradicts minimality, since adjoining the unchanged marks preserves the lexicographic improvement unless an overlap reduces size. The intervals $[A,V\setminus R_A]$ are disjoint since a common member for two intervals would force each row to be contained in the other.
+
+Let $R=R_Y$, $b_i=\Pr(i\in R)$, and $f(p,b)=(p+b)h_2(p/(p+b))$, extended by zero. For a partition $U,T,J$ of the ground set,
+\begin{equation}\label{partition}
+ H_2(Y)\le H_2(Y_U,R_T)+\sum_{i\in J} f(p_i,b_i).
+\end{equation}
+Given the observed patterns the intervals on $J$ are disjoint, since they admit common choices on $U,T$ using the row and complemented marks respectively. Their probabilities under independent bits of parameters $z_i$ sum to at most one. Bound conditional entropy by the expected negative log of these probabilities and minimize at $z_i=p_i/(p_i+b_i)$, taking limits as needed.
+
+Write $f_i=f(p_i,b_i)$ and set
+\[
+ P(S)=\min_{U\subseteq S}\left(H_2(Y_U)+\sum_{i\in S\setminus U}f_i\right),
+ \qquad Q(S)=H_2(R_S).
+\]
+Both are normalized, increasing and submodular. For $P$ intersect a minimizer with a smaller set for monotonicity, and use intersections and unions of minimizers for submodularity. By \eqref{partition} and injectivity of the marks, $P(V)=Q(V)=H_2(Y)$ and $P(S)+Q(V\setminus S)\ge H_2(Y)$.
+
+For either function take the vectors of successive increments in all orders. Their coordinate sums on subsets are bounded by the function there by submodularity. The two convex hulls meet. Indeed sort any linear prices increasingly. At every initial segment $S$, the forward $P$ vector has sum $P(S)$, at least the reverse $Q$ vector's sum $H_2(Y)-Q(V\setminus S)$. Both totals agree. Summation by parts puts the forward cost at most the reverse cost, ruling out strict separation. Take $s$ in the intersection. In particular $s_i\le\min(h_2(p_i),f_i)$.
+
+Represent $s$ as an average of $Q$ vectors. For a random such order let $v_i$ be the conditional probability of a mark at $i$ given earlier marks. Then $s_i=\E h_2(v_i)$. Put $d(v)=h_2(\min(v,1/2))$ and $r_i'=\E d(v_i)$. Under the uniform reference on $K$ every conditional one-probability is at most half, by deletion. The cross entropy against this reference therefore costs at least $d(v_i)$ per bit in conditional expectation. Summing gives $\sum r_i'\le\log_2|G|$.
+
+Since $d(v)\ge v$ and $h_2(v)\le d(v)h_2(\max\{v/d(v),1/2\})$ (use $h_2(v)\ge2v$ below half), concavity of the perspective gives
+\[
+ r_i'\ge b_i,\qquad s_i\le r_i'h_2(\max\{b_i/r_i',1/2\}).
+\]
+Shrink $r_i'$ to the least $r_i\ge b_i$ preserving this inequality. If $s_i\ge2b_i$ then $r_i=s_i$ and $p_i\ge s_i-b_i\ge r_i/2$. Otherwise $r_i<2b_i$ and $s_i=f(r_i-b_i,b_i)\le f(p_i,b_i)$, so $p_i\ge r_i-b_i$. Both cases yield the asserted one-sided bound after converting $s_i$ to nats.
+\end{proof}
+
+\subsection{Projecting a conditional family}
+\begin{proof}[Proof of Proposition~\ref{interval}]
+Put $\lambda=\rho/(1-\rho)$ and $J(p)=h(p)-(1+\lambda)g_\rho(1-p)$. The lemma gives
+\begin{equation}\label{project}
+ H(Y)\le\sum_i J(p_i)+\lambda(\ln|G|-H(Y)).
+\end{equation}
+Indeed $(1+\lambda)s_i-\lambda r_i\ln2\le J(p_i)$. For $p_i\ge1/2$ use $s_i\le r_i\ln2$ and $s_i\le h(p_i)$. For $p=p_i<1/2$ maximize
+\[
+ (1+\lambda)r h(\min(p/r,1/2))-\lambda r\ln2,\qquad 0\le r\le1.
+\]
+The slope is $\ln2$ through $2p$, then $-(1+\lambda)\ln(1-p/r)-\lambda\ln2$. Thus the maximum is attained at $\min(1,p/(1-a))$ and equals $J(p)$, with $p=0$ immediate. Also $J-(1+\lambda)h$ is convex. Up to $1-a$ it is $(1+\lambda)(p\ln(a/(1-a))-h(p))$, then constant through $1/2$, then $-\lambda h(p)$, with matching derivatives.
+
+Fix a prefix $X_{<t}=y$. Project all its completions in $\F$ onto $[t,u]$ to get a union-closed family $G_y$. Since $\sum_y |G_y|\le|\F|$, comparison with probabilities proportional to $|G_y|$ gives
+\[
+ H(X_{<t})+\E\ln |G_{X_{<t}}|\le\ln|\F|.
+\]
+Apply \eqref{project} conditionally and average. With $P_i=\Pr(i\in X\mid X_{<t})$ this yields
+\[
+ \sum_{i=t}^u e_i\le\sum_{i=t}^u\E J(P_i)+\lambda\left(\Delta+\sum_{i>u} e_i\right).
+\]
+Now $P_i=\E[1-x_i\mid X_{<t}]$. Convexity as above and the greedy choice at time $t$ give
+\[
+ \E J(P_i)\le\E J(1-x_i)+(1+\lambda)(\E h(P_i)-e_i)
+ \le\E J(1-x_i)+(1+\lambda)(e_t-e_i).
+\]
+Substitute and multiply by $1-\rho$.
+\end{proof}
+
+\subsection{Two intervals used in the certificate}\label{bands}
+Use the following parameters for entropy intervals $I=[l,r)$.
+\[
+\begin{array}{ccccc}
+\toprule l&r&\rho&c&w\\\midrule
+0.580&0.605&0.60&0.65&0.000038\\
+0.470&0.490&0.46&0.72&0.000245\\\bottomrule
+\end{array}
+\]
+For each forecast mesh in use let $d$ be the first node at or above $(c+1/2)/2$. The checker verifies $d<c\le 2^{-\rho}$. Use zero through $d$, then join
+\[
+ (d,0),\qquad(c,2\rho(c-1/2)^2),\qquad(1,0)
+\]
+by straight segments. Let $\phi_I$ interpolate the resulting values at the mesh nodes. Then $\phi_I\le g_\rho$. Indeed $\ln2-h(x)\ge2(x-1/2)^2$ by differentiation. The rising line lies below the tangent to the corresponding quadratic at $c$. The falling line stays below the quadratic through $a=2^{-\rho}$ and then below $g_\rho$ by concavity on $[a,1]$. Interpolation can only lower this tent on $[d,1]$.
+
+Define
+\[
+ B_I(i)=\begin{cases}
+ 0&e_i\ge r,\\
+ w(r-e_i-\E\phi_I(x_i))&l\le e_i<r,\\
+ w\rho e_i&e_i<l.
+ \end{cases}
+\]
+The indices in the middle case form one interval if nonempty. Apply \eqref{ordered} there with $r$ in place of $e_t$. The last case pays for the tail, giving
+\begin{equation}\label{charge}
+ \sum_i B_I(i)\ge-w\rho\Delta,\qquad \sum_I w\rho=B.
+\end{equation}
+If the middle case is empty the sum is already nonnegative.
+
+\section{Two experiments and a comparison of their scores}\label{experiments}
+At a fixed step suppress $i$ and let $\mu$ be the law of the omission forecast. Thus $\int x\,d\mu=q$, $e=\int h\,d\mu\le h(q)<0.674$. We construct two pairs of random rows. In either pair, given the histories of its two rows with forecasts $x,y$, label their omission bits by $0,1,2,3$ for both, first alone, second alone and neither, respectively. Use the probability vector
+\begin{equation}\label{pair}
+ \pi=(g,x-g,y-g,1-x-y+g),\quad
+ g=xy+\theta\frac{a(x)a(y)}{d(1-d)},\quad
+ a(x)=\min\{x(1-d),d(1-x)\},\quad d=0.62.
+\end{equation}
+Experiment 0 has $\theta=0$. Experiment 1 uses $0$ below $e=0.53$, $0.115$ from $0.53$ to $0.57$, then $0.22$. Use the upper interval at shared endpoints throughout unless indicated. The increment above $xy$ is bounded by both $x(1-y)$ and $(1-x)y$. Each marginal therefore follows its prescribed transition at every step.
+
+This is a scalar instance of the history coupling in \cite[Lemma 2.1]{astr}. See also \filelink{above-two-fifths/kernel_strengthening/latent_pool_coupling.md}{the controlled-coupling note} in \cite{code}. We need only that the joint history matrix is positive semidefinite. Indeed any function of a history $H$ extended by an omission bit $A$ is $u(H)+(A-x)v(H)$. With $H'$ the second history, the expected product of these functions is
+\[
+ \E[u(H)u(H')]+\frac{\theta}{d(1-d)}\E[a(x)v(H)a(y)v(H')].
+\]
+Both terms are nonnegative by induction from the empty histories. The matrix is symmetric by construction. Applying this to centered functions shows that the joint forecast law $\nu$ in experiment 1 satisfies
+\begin{equation}\label{psd}
+ \E_\nu[f(x)f(y)]\ge\left(\int f\,d\mu\right)^2.
+\end{equation}
+Even when $\theta=0$ at the current step, dependence from earlier steps may persist.
+
+\subsection{A shared union and signal}
+Write $P$ for the ordered pair of rows, $G$ for their union and $S$ for the current label. Given $P$, independently draw the symbols $M_i$ of a signal word $M$, with alphabet size $D_i$, using the label and forecasts at each step. Given $Z=(G,M)$ draw $P'$ independently with the same conditional distribution as $P$. Let $U_{jk}$ be the union of arm $j$ of $P$ with arm $k$ of $P'$, for $j,k\in\{1,2\}$, and write $\overline H(U)=\tfrac14\sum_{j,k}H(U_{jk})$.
+
+Let $F$ denote the four row histories before this step and $T=\ind_{\{S=0\}}=\ind_{\{S'=0\}}$. Define
+\[
+\begin{aligned}
+ p_{jk}&=\Pr(T=1\mid F)+\Pr(S=j,S'=k\mid F),\\
+ L&=\tfrac14\sum_{j,k=1}^2\E h(p_{jk}),\\
+ R&=2\E H(\pi)+2H(M_i\mid P)-\ln D_i-H(S,S',M_i\mid F).
+\end{aligned}
+\]
+Here $p_{jk}$ is the conditional omission probability of the corresponding cross-union. For either experiment, with its own $\kappa$,
+\begin{equation}\label{chain}
+ \overline H(U)+\kappa H(G)\ge\sum_i(L_i+\kappa R_i).
+\end{equation}
+Indeed the cross-union past is determined by $F$. Also
+$H(P,P',M)=2H(P,M)-H(G,M)$ by conditional independence. The left side of this identity is at most $\sum_i H(S,S',M_i\mid F)$ by the chain rule. On the right use $H(P)=\sum_i\E H(\pi_i)$, conditional signal independence and $H(M\mid G)\le\sum_i\ln D_i$. This proves \eqref{chain} as in \cite[Section 2]{mira} with the full four-label entropy for the dependent pair.
+
+\subsection{The pointwise comparisons}
+Put $A_b=L_b+\kappa_b R_b$ in experiment $b$. We will prove at each step
+\begin{equation}\label{goal}
+ A_0+sA_1\ge (D+\epsilon)e+\sum_I B_I(i).
+\end{equation}
+This suffices for Theorem~\ref{entropy}. Indeed all output unions lie in $\F$. Sum \eqref{goal} and apply \eqref{chain} and \eqref{charge} to obtain
+$D\ln|\F|\ge(D+\epsilon)H(X)-B\Delta$, which rearranges to \eqref{target}.
+
+Except at very small $e$, we construct scores $J_b(x,y)$ with $A_b\ge\E_b J_b$. Here $\E_0$ uses $\mu\otimes\mu$ and $\E_1$ uses $\nu$. Let
+\[
+ C(x,y)=c(x)+c(y)+\langle v(x),v(y)\rangle,\qquad
+ K(x,y)=\langle u(x),u(y)\rangle .
+\]
+For a function $P_*$ specified later it suffices to certify
+\begin{equation}\label{compare}
+ J_1\ge C,\qquad J_0+sC\ge P_*+K,\qquad
+ \E_0 P_*\ge (D+\epsilon)e+\sum_I B_I(i).
+\end{equation}
+Indeed \eqref{psd} implies $\E_1 C\ge\E_0 C$ and $\E_0 K=\|\int u\,d\mu\|^2\ge0$. The two matrices thus serve different purposes. The first transfers a bound to independent forecasts. The second exploits that the two independent forecasts have the same law.
+
+\section{Scores below conditional entropy 0.366}\label{low}
+Use a constant signal. Both experiments have $g=xy$ at this step. Work in either experiment and write
+\[
+ u=\E h(g),\quad \alpha_b=\kappa_b+3/4,\quad
+ \tau=(\pi_1,\pi_2,\pi_3)/(1-g).
+\]
+Terms of zero mass are omitted. Let $\widetilde\tau=(tz,t(1-z),1-t)$ be a positive trial distribution depending only on the forecasts. With $(z_1,z_2)=(z,1-z)$ put
+\[
+ C_z=\tfrac13\sum_{j,k=1}^2(1-z_jz_k)^{3/2},\qquad
+ f=\sqrt{-2\ln\big((1-t^2)^{3/2}+t^3 C_z^3\big)}.
+\]
+Primes denote corresponding quantities in the posterior repetition.
+
+\subsection{The coefficient in the low-entropy estimate}
+Let $w=\Pr(T=0\mid F)$, and let $P_F$ be the conditional law of $(S,S')$ given $F,T=0$. Denote by $c$ its mass on $\{1,2\}^2$ and by $r$ its normalized restriction there. Set $H^c(r)=-\sum_j(1-r_j)\ln(1-r_j)$. We use the following inequalities from \cite[Lemmas 3.1 and 3.2]{mira}, with $Q=\widetilde\tau\otimes\widetilde\tau'$.
+\begin{align}
+ 4L&\ge3H(T\mid F)+\E\big[w(h(c)+cH^c(r))\big],\label{incr}\\
+ h(c)+cH^c(r)+3\KL(P_F\Vert Q)&\ge ff'.\label{product}
+\end{align}
+The first applies to the four disjoint increments $wc r_j$ above mass $1-w$. We spell out the coefficient in the second because the stated lemma uses $16/5$. In its proof group the four outcomes against the rest. With $b=tt'$ and $m_{jk}=z_jz'_k$, the divergence dominates the binary divergence at $(c,b)$ plus $c\KL(r\Vert m)$. The complement-distribution bound there gives
+\[
+ H^c(r)+3\KL(r\Vert m)\ge -6\ln C,\qquad
+ C=\tfrac13\sum_{j,k}(1-m_{jk})^{3/2}.
+\]
+Minimizing over $c$ gives $-2\ln((1-b)^{3/2}+b^{3/2}C^3)$ before increasing the coefficient from $3$ to $16/5$. The product lower bound for this expression in the same proof is independent of $\kappa$. Thus \eqref{product} applies since both $4\kappa_b\ge3$. These two estimates use only the displayed conditional distributions. See the \mira{paper/paper.tex\#L182-L378}{original proofs} for the complement and product inequalities.
+
+Expand the relative entropy using the marginals of the two copies to get
+\[
+ R=2u-H(T\mid F)+\E[w\KL(P_F\Vert Q)]
+       -2\E[(1-g)\KL(\tau\Vert\widetilde\tau)].
+\]
+Since $H(T\mid F)\le u$ and $\kappa_b\ge3/4$, the first two terms combined with \eqref{incr} contribute at least $\alpha_b u$ to $A_b$. Moreover
+\[
+ \E[wff']=\E[(1-T)(\E[f\mid Z])^2]
+ \ge\frac{(\E[(1-g)f])^2}{\E(1-g)}
+\]
+by conditional independence and Cauchy--Schwarz, with $\E(1-g)\ge1-q>0$. Consequently
+\begin{equation}\label{square}
+ A_b\ge\alpha_b u-2\kappa_b\E[(1-g)\KL(\tau\Vert\widetilde\tau)]
+     +\frac{(\E[(1-g)f])^2}{4\E(1-g)} .
+\end{equation}
+For any fixed $\lambda$ use $a^2/(4b)\ge\lambda a-\lambda^2 b$. Since $(1-g)H(\tau)=h(x)+h(y)-h(g)$, we may take
+\begin{equation}\label{smallscore}
+\begin{aligned}
+ J_b={}&2\kappa_b\left(h(x)+h(y)+\sum_{j=1}^3\pi_j\ln\widetilde\tau_j\right)\\
+ &+(3/4-\kappa_b)h(xy)+(1-xy)(\lambda f-\lambda^2).
+\end{aligned}
+\end{equation}
+The trial distribution may vary by forecast rectangle. The scalar $\lambda$ is chosen before the forecasts are drawn.
+
+\subsection{\texorpdfstring{The range $0\le e\le1/4000$}{Entropies through 1/4000}}\label{tiny}
+Here we prove \eqref{goal} directly. Put
+\[
+ D_0(x)=2xh(x)-h(x^2),\quad S_*=\int_{x>0.9}\sqrt{D_0(x)}\,d\mu,\quad
+ \eta=\frac{8(1-q)}{3(1+q)\ln2}.
+\]
+Write $u_b=\E_b h(xy)$. For independent forecasts,
+\begin{equation}\label{tiny0}
+ A_0\ge\alpha_0u_0+\eta S_*^2,\qquad
+ u_0\ge2qe-\left(\int\sqrt{D_0}\,d\mu\right)^2 .
+\end{equation}
+For the first inequality we use the single-orientation argument of \cite[Section 3.3]{mira}, specifically \mira{paper/paper.tex\#L385-L474}{the estimates before the numerical tangent bound}. Take $m=\max(\tau_1,\tau_2)$. The binary version of \eqref{product} there requires only $4\kappa_0\ge3$. It gives \eqref{square} with the actual prior, no divergence penalty and $f_0=\sqrt{8/3}\,m\sqrt{1-m^2}$. The same source gives $\E_0[(1-g)f_0]\ge 2(1-q)\sqrt{8/(3\ln2)}\,S_*$. Now $\E_0(1-g)=1-q^2$. The second inequality in \eqref{tiny0} follows by Cauchy--Schwarz on the kernel with diagonal $D_0$,
+\[
+ xh(y)+yh(x)-h(xy)=
+ \sum_{k\ge2}\frac{(x-x^k)(y-y^k)}{k(k-1)} .
+\]
+
+In experiment 1, use \eqref{incr} and the divergence identity with the actual prior to obtain $A_1\ge\alpha_1u_1$. Furthermore
+\[
+ u_1\ge\left(\int\sqrt{h(x^2)}\,d\mu\right)^2.
+\]
+Indeed $e^t h(e^{-t})=t+1-\sum_{j\ge1}e^{-jt}/(j(j+1))$ is positive and concave for $t>0$. Its logarithm minus $t$ is concave. The midpoint inequality gives $h(xy)\ge\sqrt{h(x^2)h(y^2)}$, including endpoints by continuity. Apply \eqref{psd}.
+
+Set $A=\sqrt{\alpha_0}\int\sqrt{D_0}\,d\mu$, $B_*=\sqrt{\eta}\,S_*$ and $C_*=\sqrt{s\alpha_1}\int\sqrt{h(x^2)}\,d\mu$. The loss from $2q\alpha_0e$ is at most $A^2-B_*^2-C_*^2$. If positive, write this last quantity as $z^2$ with $z>0$. Apply Cauchy--Schwarz to $(z,B_*,C_*)$ and $(1,u,v)$ with $u=2.7,v=2.1$ to obtain $z\le\int f_*\,d\mu$, where
+\[
+ f_*(x)=\left(\sqrt{(1+u^2+v^2)\alpha_0}-u\sqrt{\eta}\,\ind_{\{x>0.9\}}\right)
+ \sqrt{D_0(x)}-v\sqrt{s\alpha_1 h(x^2)}.
+\]
+We claim $f_*(x)\le(22/5)h(x)$. For $x\le0.9$ use $D_0(x)\le h(x)^2$ from \cite[Section 3.3]{mira} and $\sqrt{(1+u^2+v^2)\alpha_0}<4.39$. At $x=1$ both sides vanish. Otherwise for $0.9<x<1$ let $r=1-x$ and $t=\ln(1/r)>2.3$. Then
+\[
+\begin{aligned}
+ D_0(x)&=r^2\ln r+(1-x^2)\ln(1+x)\le(1-x^2)\ln2,\\
+ h(x)&\ge r(t+0.9),\\
+ h(x^2)&\ge(1-x^2)(t-\ln(1+x)+x^2)>(1-x^2)(t+0.1).
+\end{aligned}
+\]
+Since $u\sqrt\eta>2.65$ and $v\sqrt{s\alpha_1/\ln2}>0.472$, we get
+\[
+ \frac{f_*(x)}{h(x)}\le
+ \frac{1.18\exp(t/2)}{t+0.9}(1.74-0.472\sqrt{t+0.1})_+\le22/5.
+\]
+The bracket vanishes for $t\ge14$. For $i/10\le t\le(i+1)/10$ use $1.05132^{i+1}$ for the exponential and $i/10$ elsewhere. The rational check in \filelink{research/frequency/resampling/mixture/ordered/check.py}{\texttt{ordered/check.py}} covers $23\le i\le139$ and verifies
+\[
+ 2q\alpha_0-(22/5)^2/4000-(D+B+\epsilon)=5803/31250000>0.
+\]
+Thus the loss is at most $(22/5)^2e^2$, proving \eqref{goal} since $\sum_I B_I(i)=Be$ here.
+
+\section{A six-pattern estimate for larger entropies}\label{high}
+For $0.366\le e\le0.674$ use the signal construction of \cite[Sections 2 and 4]{mira}. At each forecast rectangle we specify a positive vector $z=(z_0,\ldots,z_3)$, a real feature $f$, a cut $b$ and a signal amplitude $\xi\in[0,1]$. With respect to the uniform distribution on $\{j/2^{40}:0\le j<2^{40}\}$ use signal densities
+\[
+ \ell_0=1,\quad \ell_1=\ell_2=1-\xi+\xi\ind_{\{v<b\}}/b,\quad
+ \ell_3=1-\xi+\xi\ind_{\{v\ge b\}}/(1-b).
+\]
+Here $v$ denotes the symbol, and $0<b<1$ with $2^{40}b$ integral when $\xi>0$. When $\xi=0$ use all densities one. Denote the uniform average of a product by $\langle\ell_j,\ell'_k\rangle$.
+
+For each experiment set $\beta=1/(4\kappa)$. Index four variables $p_i$ by $i\in\{1,2\}^2$. Let $K_*=\prod_i p_i^\beta$ and let $K_{jk}$ use the factor $p_i^\beta$ at $i=(j,k)$ and $(1-p_i)^\beta$ elsewhere. If $j$ or $k$ is 3 there is no matching index. For two rectangles with their respective data define
+\begin{equation}\label{norm}
+ N=\max_{p\in[0,1]^4}
+ \left[z_0z'_0K_*+\exp(ff')\sum_{j,k=1}^3 z_jz'_k
+ \langle\ell_j,\ell'_k\rangle K_{jk}\right].
+\end{equation}
+\begin{lemma}\label{large}
+If $N\le1$ for every pair of rectangles within an experiment, then $A_b\ge \E_b J_b$ with
+\begin{equation}\label{largescore}
+ J_b=2\kappa_b\left(H(\pi)+\sum_{j=0}^3\pi_j\ln z_j\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Given $F$, insert the actual probabilities $p_{jk}$ from Section~\ref{experiments}. Before averaging the densities in \eqref{norm}, divide each term by the alphabet size $D_i$. These numbers form a subprobability on $(S,S',M_i)$, including the single pair $(0,0)$ when $T=1$. The expected negative logarithm bounds $H(S,S',M_i\mid F)$ above. The binary factors contribute $4\beta L$, the signal factors including the divisor contribute $2H(M_i\mid P)-\ln D_i$, and the weights contribute $-2\E\pi\cdot\ln z$. The feature contributes
+$-\E[(1-T)ff']=-\E[(1-T)(\E[f\mid Z])^2]\le0$. Substitution in $R$ gives the assertion. This uses the marginal distribution of each pair, with no independence assumption within it.
+\end{proof}
+
+\subsection{Reducing a four-variable maximum to interval tests}
+Group the terms of \eqref{norm} by their binary patterns. Write $A$ for the all-ones coefficient, $b_0$ for the all-zeros coefficient and $b_1,\dots,b_4$ for the four single-one coefficients, including the exponential on the latter five terms. One may replace any coefficient by an upper bound. The signal overlap is $1-\xi\xi'+\xi\xi' u$ with $u$ equal to $1/\max(b,b')$ for two lower intervals, $1/(1-\min(b,b'))$ for two upper intervals and $(b-b')_+/(b(1-b'))$ for lower against upper. Zero amplitude gives overlap one.
+
+The variational formula for the logarithm of a sum of exponentials follows by subtracting relative entropy from the log sum. Assign mass $t$ to the first pattern and conditional masses $m=(m_0,\ldots,m_4)$ to the others. Maximizing separately in the four $p_i$ gives $\ln N$ as the maximum of
+\[
+ \Phi=h(t)+(1-t)H(m)+t\ln A+(1-t)\sum_{j=0}^4 m_j\ln b_j
+ -\beta\sum_{i=1}^4 h(u_i),\qquad u_i=t+(1-t)m_i .
+\]
+For interior references $t^*,m^*$ write $d$ for binary divergence. Then
+\begin{equation}\label{dineq}
+ \sum_{i=1}^4 d(u_i\Vert u_i^*)\le
+ 4d(t\Vert t^*)+2(1-t)\KL(m\Vert m^*).
+\end{equation}
+Indeed merging the first pattern with the $i$th single-one event gives the right side with $\sum_{i=1}^4 d(m_i\Vert m_i^*)$ in place of $2\KL(m\Vert m^*)$. The remaining inequality is the tangent bound for the concave function $2H(m)-\sum_{i=1}^4h(m_i)$. To prove concavity, first subtract $h(m_0)$ too. The Hessian condition becomes
+$\sum_i v_i^2/(1-m_i)\le\sum_i v_i^2/m_i$ for $\sum_i v_i=0$. If some $m_k>1/2$, then $(1-2m_i)/(1-m_i)\ge(2m_k-1)/m_k$ for $i\ne k$. Use $\sum_{i\ne k}v_i^2/m_i\ge v_k^2/(1-m_k)$ to cover the exceptional term. Otherwise the inequality holds termwise. Add back $h(m_0)$.
+
+Write $\beta=b_*/a_*$ with $(a_*,b_*)=(382,125)$ or $(17,5)$ and let $a=t^*/(1-t^*)$. Substitute
+$-h(u_i)=u_i\ln u_i^*+(1-u_i)\ln(1-u_i^*)+d(u_i\Vert u_i^*)$.
+Using \eqref{dineq} and dropping the nonpositive term $(2\beta-1)(1-t)\KL(m\Vert m^*)$ gives
+\begin{equation}\label{box}
+\begin{aligned}
+ a_*\Phi &\le tL_A+(1-t)L_B-(4b_*-a_*)h(t),\\
+ L_A&=a_*\ln A+b_*\sum_{i=1}^4\ln((a+m_i^*)/a),\\
+ L_B&=b_*\sum_{i=1}^4\ln(1-m_i^*)+
+ \max_{0\le i\le4}\left(a_*\ln(b_i/m_i^*)+b_*r_i\right),\\
+ r_0&=0,\qquad r_i=\ln((a+m_i^*)/(1-m_i^*))\quad (i>0).
+\end{aligned}
+\end{equation}
+For fixed references the bound is convex in $t$ since $4b_*>a_*$. The verifier bisects $[0,1]$ as needed and checks the two endpoints on every accepted interval. Each interval may use its own rational references. Limits cover zero masses.
+
+\section{The finite certificate}\label{cert}
+A mesh partitions $[0,1]$ into intervals. The tables use unordered pairs of mesh intervals as rectangles. Exchanging arms swaps labels 1 and 2, permuting the four factors in \eqref{norm}. On the diagonal the verifier tests the whole square. All rectangle tests include their boundaries, and we use one consistent choice at ties. Functions tabulated at nodes extend by linear interpolation. The kernels $C,K$ are therefore separately affine on each rectangle.
+
+Let $a=h(x)$, $b=h(y)$ and set
+\[
+ P(x,y,a,b)=c_0+c_1(x+y)+c_2xy+c_3(a+b)+c_4(xb+ya)+c_5ab .
+\]
+The coefficients depend on a table entry called a plane. Each plane applies on a specified interval of a mean. Its choice depends only on the input law before sampling. In all cases $c_5\le0$.
+
+\subsection{From 1/4000 to 0.366}
+Use \eqref{smallscore}. Here $K=0$ and $v$ is scalar. Write $\sigma_x=\sigma(x)$ and similarly for $y$, with $\sigma,V$ piecewise linear. Use
+\[
+\begin{aligned}
+ P_*={}&P+d_0(\sigma_x+\sigma_y)+d_1(\sigma_x y+\sigma_y x)
+ +d_2(\sigma_x b+\sigma_y a)+d_3\sigma_x\sigma_y\\
+ &+V(x)(y-q)+V(y)(x-q).
+\end{aligned}
+\]
+Node bounds $0\le\sigma(x)\le0.9h(x)+0.1x$ extend by concavity. Thus $\bar\sigma=\int\sigma\,d\mu\in[0,0.39]$. The 25 planes cover this range. To compute $\E_0P_*$ substitute $q,q,e,e,\bar\sigma,\bar\sigma$ for $x,y,a,b,\sigma_x,\sigma_y$ and omit the zero-mean $V$ terms. Since $c_5,d_3\le0$, the result minus $(D+\epsilon+B)e$ is separately concave in $e,\bar\sigma$. The checker tests its four endpoint values for each plane.
+
+The node bound $c_3+c_4y+c_5h(y)+d_2\sigma_y\le\kappa_0+3/4$ extends by convexity. Thus the coefficient of $h(x)$ in $J_0+sC-P_*$ is at least $\kappa_0-3/4$. In $J_1-C$ it is $2\kappa_1$. These absorb the negative coefficients of $h(xy)$ since $h(x)-h(xy)$ is concave in $x$ by differentiation. The remaining terms are affine in $x$ with the prior held fixed. The same reasoning applies to $y$. Four corner tests per rectangle for both inequalities give \eqref{compare}.
+
+\subsection{From 0.366 to 0.674}
+On a plane for $e\in[L,R]$, take piecewise linear $W,V_+,V_-$ with $V_\pm\ge0$. Set $V=V_+-V_-$ and $Q=LV_+-RV_-$. Sum over active intervals $I$ of Section~\ref{bands} for which the plane lies inside the band, using one-sided limits at its endpoints. Use
+\[
+\begin{aligned}
+ P_*={}&P+W(x)(y-q)+W(y)(x-q)+V(x)b+V(y)a-Q(x)-Q(y)\\
+ &-\tfrac12\sum_{I\ {\rm active}}w_I(\phi_I(x)+\phi_I(y)).
+\end{aligned}
+\]
+No plane straddles a band boundary. The $W$ terms have mean zero and $eV-Q=(e-L)V_++(R-e)V_-\ge0$. Hence it suffices to check at $L,R$ that
+\[
+ P(q,q,e,e)\ge (D+\epsilon)e+
+ \sum_{I\ {\rm active}} w_I(r_I-e)+\sum_{I\ {\rm above\ the\ plane}}w_I\rho_I e .
+\]
+Here the last sum uses bands with $l_I\ge R$. Concavity gives the intermediate values. This proves the last comparison of \eqref{compare}.
+
+For fixed trial weights, $J_0+sC-P_*-K$ is separately concave by the node test $c_3+c_4 y+c_5h(y)+V(y)\le2\kappa_0$, again extended by convexity. In $J_1-C$, the label probabilities are separately affine on each rectangle since $0.62$ is a mesh node. Entropy on the simplex is concave. Thus both gaps attain their minima at corners.
+
+For each experiment and rectangle $I$ let $\delta_I$ be a rounded lower bound on its four corner gaps for the chosen plane. Replace its vector $z$ by $z\exp(-\delta_I/(2\kappa))$. This subtracts $\delta_I$ from \eqref{largescore}, ensuring both pointwise comparisons. By homogeneity of \eqref{norm} the remaining check with the original vectors is
+\begin{equation}\label{pairtest}
+ a_*\ln N\le 2b_*(\delta_I+\delta_{I'}).
+\end{equation}
+Take the minimum on the right over the block's planes, using the same plane for both rectangles. This is valid since the plane is fixed for the whole experiment. Equation~\eqref{box} supplies the required upper bounds.
+
+\subsection{Replay and coverage}
+The low range uses 25 planes and 1,193,500 corner checks per experiment. The minimum certified gap there is $168633/2^{45}$. For the higher ranges the counts below are per experiment. For $n$ rectangles the replay covers all $n(n+1)/2$ unordered pairs, including self-pairs.
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Entropy range & $\theta$ in experiment 1 & Planes & Rectangles & Pairs\\\midrule
+$[0.366,0.480]$ & 0 & 8 & 6,216 & 19,322,436\\
+$[0.480,0.530]$ & 0 & 5 & 4,095 & 8,386,560\\
+$[0.530,0.570]$ & 0.115 & 4 & 3,081 & 4,747,821\\
+$[0.570,0.674]$ & 0.22 & 17 & 6,328 & 20,024,956\\
+\bottomrule
+\end{tabular}
+\end{center}
+This gives 104,963,546 pair comparisons across the two experiments. The largest subdivision depth in the recorded run is 18.
+
+The \filelink{research/frequency/resampling/mixture/check.cpp}{C++ verifier} with \filelink{research/frequency/resampling/mixture/ordered/bands.hpp}{the ordered adjustments} reads a rational table. Mesh nodes, coupling rates and low-range mean endpoints use denominator $10^8$. The plane coefficients use $10^{10}$. In each high-range cell the four weights and the cut use $2^{40}$, the amplitude uses $1024$ and the feature uses $100$. The high-range block boundaries are in thousandths of a nat. The file format follows the read order in \texttt{low\_entropy}, \texttt{block} and \texttt{verify}.
+
+Bounds use integer intervals with outward rounding and signed 128-bit intermediate products. Most interval endpoints use units of $2^{-45}$. For logarithms normalize the argument to $[1,2)$ and tabulate $\ln(1+j/4096)$ using $2\operatorname{atanh}v$ with $v=(x-1)/(x+1)$. The omitted tail after degree 39 is at most $2v^{41}/(41(1-v^2))$ for $0\le v\le1/3$. For the residual ratio $v\le1/8192$, so after the linear term the tail is below 44 units. Integer bisection bounds square roots. The feature product enters additively in the log test. Floating-point calculations suggest priors and reference points only. The verifier checks their rational replacements, without relying on optimization tolerances.
+
+From \src{mixture}{the mixture directory in the pinned snapshot} \cite{code}, use Python 3 and GCC with signed 128-bit integers and OpenMP. The commands below write only to a temporary directory.
+\begin{small}
+\begin{verbatim}
+tmp=$(mktemp -d)
+python3 -IB ordered/check.py > "$tmp/constants"
+diff -u ordered/checked.txt "$tmp/constants"
+g++ -std=c++20 -O3 -fopenmp -DORDERED_CERTIFICATE \
+    -fsanitize=undefined,float-cast-overflow \
+    -fno-sanitize-recover=all check.cpp -o "$tmp/check"
+OMP_NUM_THREADS=8 "$tmp/check" < ordered/weights.txt > "$tmp/log"
+diff -u ordered/verified.txt "$tmp/log"
+\end{verbatim}
+\end{small}
+The SHA-256 digest of \filelink{research/frequency/resampling/mixture/ordered/weights.txt}{\texttt{ordered/weights.txt}} is
+\begin{center}\footnotesize\texttt{ccb3bdeb918b4d0979bde941f1d87fd9cb84a1f003b0237589e00a33d0d4fc41}.\end{center}
+The two outputs agree with \filelink{research/frequency/resampling/mixture/ordered/checked.txt}{the rational log} and \filelink{research/frequency/resampling/mixture/ordered/verified.txt}{the interval log}. Thus \eqref{compare} holds throughout the tabulated range. Section~\ref{tiny} covers the rest. This proves \eqref{goal} and hence Theorems~\ref{entropy} and~\ref{main}.
+
+\section{What a local test can miss}\label{limits}
+Mira \cite{limit} gives a law with just two forecasts $0,0.643$ at a distinguished coordinate for which the independent-first-pair test fails at omission probability $0.59838$. Dependence changes the available current-bit law. There is still a limitation if we only impose \eqref{psd} and the local posterior conditions. We give a two-repetition case of \cite{obstruction} to specify its scope.
+
+Work in bits. Consider a test requiring $L+\kappa R\ge(1+\kappa)\gamma e$ with $\gamma\ge1$, or its sum with nonnegative weights of positive total, for every admissible local law. Allow $\kappa\ge k=3/4$, any current-bit coupling, a finite signal and independent posterior repetitions. Use the uniform average of the four orientations. Allow the record to disclose the unordered forecast pair, and the histories to specify the ordered forecasts of each repetition. In this model the resulting threshold $(1-q)\gamma$ is strictly below $0.40606$.
+
+Indeed, take $a=0.672$ and $0<q\le a$. Use independent forecasts in $\{0,a\}$ with active probability $p=q/a$, so $e=p h_2(a)$. These satisfy \eqref{psd} with equality. Let $Z$ be the unordered type, $O$ its order and $M$ the local signal on $D_i$ symbols. Resample $(O,S)$ given $(Z,T,M)$. Conditional on each type, the chain rule as in \eqref{chain} gives
+\[
+ R=H_2(T,M\mid Z)-\log_2 D_i
+       -2H_2(O\mid Z)+H_2(O,O'\mid Z)\le H_2(T\mid Z).
+\]
+Indeed expand the joint entropy of the two ordered label pairs and the signal, subtracting the entropy of the two orders. With both forecasts inactive, $L=0$. In a mixed type at most one orientation can omit the point for given orders, so $L\le1/4$. Both types have $R\le0$.
+
+When both forecasts are active put $g=\Pr(T=1\mid Z)$. On $T=0$ the mean number of omissions in one pair is $2(a-g)/(1-g)$. Conditional independence given the signal and Jensen's inequality show that the mean cross-omission probability over orientations is at least
+\[
+ f(g)=g+(a-g)^2/(1-g).
+\]
+Consequently $L\le h_2(\max(1/2,f(g)))$ and $R\le h_2(g)$. Put $t=19/40$, $u=f'(t)=(1-a)^2/(1-t)^2$, $b=f(t)+u(1/2-t)-1/2>0$. Convexity gives $f(g)-1/2\ge b+u(g-1/2)$. Use $1-h_2(x)\ge2(x-1/2)^2/\ln2$ and minimize $(b+uz)_+^2+kz^2$ over $z$. The both-active score is at most $1+\kappa-\delta$ for $\delta=2b^2 k/(0.694(k+u^2))$.
+
+Weighting the three types and maximizing over $\kappa\ge k$ gives
+\[
+ \gamma h_2(a)\le F(p)=\max\{p,\ c+(1-c-\delta/(1+k))p\},
+ \qquad c=1/(2(1+k)).
+\]
+This persists under mixtures. For $q_0=0.59394$, the rational checks in \filelink{research/frequency/resampling/mixture/gram/limits.py}{\texttt{gram/limits.py}} give $F(q_0/a)<h_2(a)$ and $1-a<(1-q_0)h_2(a)$. They use the first 24 terms of the positive series for $2\operatorname{atanh}((1-x)/(1+x))$ and a geometric tail. For $q\le q_0$ even $\gamma=1$ fails. Above $q_0$ up to $a$, each line in $F(q/a)$ multiplied by $1-q$ is decreasing. For $a<q<1$, use constant forecasts and the one-bit bound on the normalized score. Then $(1-q)\gamma\le(1-q)/h_2(q)$, decreasing in $q$. This proves the claimed restriction.
+
+These local laws need not occur together in a union-closed family. The restriction gives no upper bound on $p(\F)$. In particular \eqref{ordered} uses information absent from this test. The half-frequency conjecture remains open.
+
+\section*{Computation and writing}
+Christopher D. Long directed the research. OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated. The certificate verifies the finite inequalities. The analytic reductions and their correspondence with the verifier require mathematical review.
+
+\begin{thebibliography}{99}\small\raggedright
+\bibitem{ahs} R. Alweiss, B. Huang and M. Sellke, \emph{Improved lower bound for Frankl's union-closed sets conjecture}, 2022. \arx{2211.11731}.
+\bibitem{astr} A. Astronage, \emph{A strict 38.50905\% frequency bound for union-closed families}, 2026. \hx{2612.00374v1}.
+\bibitem{survey} H. Bruhn and O. Schaudt, \emph{The journey of the union-closed sets conjecture}, 2013. \arx{1309.3297}.
+\bibitem{cl} Z. Chase and S. Lovett, \emph{Approximate union closed conjecture}, 2022. \arx{2211.11689}.
+\bibitem{cz} H. Chen and Y. Zhang, \emph{A lower bound beyond the single-coordinate ceiling for the union-closed sets conjecture}, 2026. \hx{2612.00758v1}.
+\bibitem{cor1} T. Correia, \emph{Breaking the 0.39 barrier for Frankl's union-closed sets conjecture via resampled decompositions and exact rational certificates}, 2026. \zen{25110575}.
+\bibitem{cor2} T. Correia, \emph{Breaking the two-fifths barrier for Frankl's union-closed sets conjecture via resampled labelled unions and four-indicator divergence certificates}, 2026. \zen{25113498}.
+\bibitem{costa} S. Costa and A. Sadhu, \emph{Beyond Liu's 0.382709 threshold for the union-closed sets conjecture}, 2026. \arx{2610.02295}.
+\bibitem{gilmer} J. Gilmer, \emph{A constant lower bound for the union-closed sets conjecture}, 2022. \arx{2211.09055}.
+\bibitem{ivers} L. Ivers, \emph{A 2001/5000 lower bound for Frankl's union-closed sets conjecture and inclusion-monotone distributions (Lean 4.36.0)}, 2026. \zen{25145511}. \href{https://github.com/lukeivers/frankl-union-closed-4002-lean4/tree/5a66e6cc573ce790ac6819fd6c2e13584d952714}{Formalization}.
+\bibitem{jah} S. Jahangiri, \emph{A tilted entropy lemma for union-closed families}, 2026. \arx{2612.17059v1}.
+\bibitem{jiang} Y. Jiang, \emph{Entropy bounds and global couplings for union-closed families}, 2026. \arx{2609.08291}.
+\bibitem{liu} J. Liu, \emph{Improving the lower bound for the union-closed sets conjecture via conditionally IID coupling}, 2023. \arx{2306.08824}.
+\bibitem{code} C. D. Long, \emph{Resampling certificates for the union-closed frequency problem}, 2026. \src{}{GitHub repository}, commit \texttt{0627682}. See \src{mixture/ordered}{the ordered certificate} and \filelink{research/frequency/resampling/mixture/ordered/projection.md}{the projection note}.
+\bibitem{allocation} C. D. Long, \emph{Entropy and the distribution of small members}, 2026. \repo{tensor/decision-trees/moments}{Research note}, Section 2, and \repo{tensor/decision-trees/ranks}{the omission-witness construction}, Section 2.
+\bibitem{obstruction} C. D. Long, \emph{What can a comparison at one coordinate prove?}, 2026. \filelink{research/frequency/resampling/mixture/gram/limits.md}{Research note}, Sections 2--5.
+\bibitem{mira} Mira, \emph{A frequency bound above $0.401$ for union-closed families}, 12 December 2026. \mira{paper/paper.tex}{Source at commit \texttt{f2954b0}}, Sections 2--5.
+\bibitem{limit} Mira, \emph{A limit of local entropy comparisons for resampled pairs}, 2026. \mira{manuscripts/local-resampling-limit.md}{Research note at commit \texttt{f2954b0}}.
+\bibitem{pebody} L. Pebody, \emph{Extension of a method of Gilmer}, 2022. \arx{2211.13139}.
+\bibitem{peng} X. Peng, \emph{Frequent elements in union-closed families via random prefixes and coupled unions}, 2026. \hx{2612.00255v1}.
+\bibitem{reimer} D. Reimer, An average set size theorem, \emph{Combinatorics, Probability and Computing} \textbf{12} (2003), 89--93. \href{https://doi.org/10.1017/S0963548302005230}{doi:10.1017/S0963548302005230}.
+\bibitem{sawin} W. Sawin, \emph{An improved lower bound for the union-closed sets conjecture}, 2022. \arx{2211.11504}.
+\bibitem{wrona} R. Wrona, \emph{Breaking the 38.51\% barrier for Frankl's union-closed sets conjecture}, 8 December 2026. \href{https://github.com/rafalwronapl/frankl-38513/blob/c82dacd6b6cf4e44a11a53a2a25386e065c1d30c/PREPRINT_FRANKL_38513.md}{Preprint and certificate}.
+\bibitem{yz} Y. Yang and Y. Zhang, \emph{A frequency bound of 0.3888 for union-closed families}, 2026. \hx{2612.01098v1}.
+\bibitem{yz2} Y. Yang and Y. Zhang, \emph{A two-fifths bound for union-closed families}, 2026. \hx{2612.01413v1}.
+\end{thebibliography}
+\end{document}
