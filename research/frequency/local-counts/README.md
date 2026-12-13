@@ -20,6 +20,8 @@ The construction attaining the order in (1) has $\log_2 |F|=\Theta_k(n)$ at $p=0
 
 For instance, the counts are at most linear for $4\le k\le7$, quadratic for $8\le k\le11$, and cubic for $12\le k\le15$. The implied constants can be large. The finite inequality in §2 is more suitable for testing individual candidates.
 
+The [two-row theorem](two-fours.md) gives the exact maximum $\lfloor n/4\rfloor$ for $k=4$ and $2/5<p\le63/143$. It also gives sharp local frequency bounds for all three possible sizes of a nonempty intersection.
+
 The result concerns a local frequency threshold. Its lower examples have abundant points outside $S$. We obtain **no universal increase** in the [current frequency lower bound](../resampling/mixture/gram/). The question at exactly half is the classical [Frankl-completeness problem](https://arxiv.org/abs/2301.01331). Constants in our estimate need not stay bounded as a threshold approaches half.
 
 ## 1. The one-block parameter

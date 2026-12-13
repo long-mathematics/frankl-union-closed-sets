@@ -10,6 +10,8 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 For fixed $k\ge4$, the [local counting theorem](frequency/local-counts/) gives order **$n^{\lfloor k/4\rfloor}$** for the largest possible number of $k$-sets contained in $n$ designated points of frequency at most $0.425$. The exponent is the same throughout $2/5<p<4/9$. Weighted block filling also gives a finite inequality on disjoint sets after deleting an arbitrary common set of coordinates. The [integer checks](frequency/local-counts/checked.txt) include 288,422 finite comparisons and four matching constructions. The examples have abundant points outside the designated set.
 
+For four-sets the maximum at $0.425$ is exactly $\lfloor n/4\rfloor$. [Two intersecting four-sets](frequency/local-counts/two-fours.md) force a point of their union above $63/143$. The sharp infima for intersections of sizes two and three are $107/235$ and $5/11$. An [integer search](frequency/local-counts/two_fours.txt) classifies all 55 equality families needed to prove strictness.
+
 ## 12 December 2026 — What repeated resampling can prove locally
 
 [Iterated resampling](frequency/resampling/iteration/) accounts for the entropy of a tree of posterior copies with any fixed selections of at least two rows. Two forecast laws put opposite demands on the same selections. In this local relaxation the frequency threshold is below **0.411078** even at arbitrary finite depth, or below **0.403991** if the initial bits are conditionally independent. The [rational checks](frequency/resampling/iteration/checked.txt) include the growth comparison at 0.425. These restrictions leave open methods using information across coordinates.

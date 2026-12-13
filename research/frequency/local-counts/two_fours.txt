@@ -1,0 +1,9 @@
+overlap 3 threshold 5/11 equalities 10 common frequency at least 7/11
+  profiles (13/33,6/11) (17/33,4/11) (7/11,2/11)
+  nodes 229 positive lower bounds 95
+overlap 2 threshold 107/235 equalities 9 common frequency at least 13/23
+  profiles (7/23,13/23) (3/5,7/20)
+  nodes 337 positive lower bounds 152
+overlap 1 threshold 63/143 equalities 36 common frequency at least 3/5
+  profiles (9/25,7/15) (3/5,7/18) (9/13,14/39)
+  nodes 1703 positive lower bounds 798
