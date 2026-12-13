@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Resampling just one parent
+
+The [fixed-parent proof](frequency/resampling/mixture/anchor/) raises the universal frequency guarantee to **$p>4634444101/11535000000>0.40177235379$**, a gain of about 0.0000918 over the ordered comparison. One row stays fixed while the other is redrawn subject to their union and a binary signal. The [new entropy inequality](frequency/resampling/mixture/anchor/fixed.md) exploits agreement on every point the fixed row omits. An [additional square](frequency/resampling/mixture/anchor/small.md) controls forecasts close to one. The [integer certificate](frequency/resampling/mixture/anchor/verified.txt) passed. This computer-assisted research draft awaits independent review. The target 0.425 remains open.
+
 ## 13 December 2026 — A sharp information bound for independent unions
 
 For independent random sets, the [golden-ratio inequality](frequency/golden/) bounds the sum of their mutual informations with the union, retaining a projection term in the entropy bound. A single bit attains the constant. The argument allows the order of queries to depend on the union already seen, with a strict gain for a five-row family. The [rational check](frequency/golden/scalar.md) handles the scalar comparison including the equality point. The universal frequency bound is unchanged.

@@ -24,7 +24,11 @@ constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
 // For either experiment kappa = A/(4 B), beta = B/A.
 struct Stage { Z A,B; };
 constexpr Stage first{382,125}, second{17,5};
-#ifdef ORDERED_CERTIFICATE
+#ifdef ANCHOR_CERTIFICATE
+#define GRAM_CERTIFICATE
+constexpr Z qnum = 59823200, eps = 2000;
+constexpr Z mix_num = 16, mix_den = 1000;
+#elif defined(ORDERED_CERTIFICATE)
 #define GRAM_CERTIFICATE
 constexpr Z qnum = 59831950, eps = 25;
 constexpr Z mix_num = 23, mix_den = 1000;
@@ -185,6 +189,10 @@ Z trial(double p,Z scale) {
     return std::clamp(Z(p*scale),Z(1),scale-1);
 }
 
+#ifdef ANCHOR_CERTIFICATE
+#include "anchor/anchor.hpp"
+#endif
+
 // The following bisections just propose a constant prior in each rectangle.
 // The trial masses and all ensuing comparisons are checked separately.
 template<class D> double search(D derivative) {
@@ -257,7 +265,12 @@ void low_entropy() {
         s.push_back(rat(input(0,G),G));
         insist(10*s.back().u<=(9*m.H[i]+m.x[i]).l,"sigma envelope");
     }
-    const I start=rat(1,4000),stop=rat(366,1000),cap=kappa(first)+rat(3,4);
+#ifdef ANCHOR_CERTIFICATE
+    const I start=rat(1,8000);
+#else
+    const I start=rat(1,4000);
+#endif
+    const I stop=rat(366,1000),cap=kappa(first)+rat(3,4);
     insist((9*stop+q).u<=10*rat(39,100).l,"mean sigma range");
     auto idx=knots(m.g);
     vector<double> mid;
@@ -267,10 +280,20 @@ void low_entropy() {
         mid.push_back(t*t);
     }
     Grid ends{0};
+#ifdef ANCHOR_CERTIFICATE
+    const Anchor anchor(m);
+#endif
     Z n=input(1,1000), checks=0, slack=S;
     for (int p=0;p<n;p++) {
         Z left=input(ends.back(),ends.back()), right=input(left+1,G),lam=input(0,G);
         ends.push_back(right);
+        I limit=cap;
+#ifdef ANCHOR_CERTIFICATE
+        bool active=left>=18000000;
+        low_target=anchor_target;
+        if (active) limit=limit+3*anchor_weight/2;
+        else low_target=low_target-rat(2618,1000)*q*anchor_weight;
+#endif
         auto c=base_weights();
         I a=coefficient(),b=coefficient(),d=coefficient(),f=coefficient();
         auto v=linear(m.g,idx);
@@ -286,7 +309,7 @@ void low_entropy() {
         }
         for (int i=0;i<m.n();i++) {
             I t=c[3]+c[4]*m.x[i]+c[5]*m.H[i]+d*s[i];
-            insist(t.u<=cap.l,"low curvature");
+            insist(t.u<=limit.l,"low curvature");
         }
         for (int i=0;i+1<m.n();i++) for (int j=0;j<=i;j++) {
             Prior a0=suggest(first,mid[i],mid[j],lam);
@@ -295,6 +318,9 @@ void low_entropy() {
                 Basis w=m.at(r,t);
                 I z=aux.at(r,t);
                 I lhs=small_score(first,a0,w)+mix*z;
+#ifdef ANCHOR_CERTIFICATE
+                if (active) lhs=lhs+anchor.at(i,j,r,t);
+#endif
                 I rhs=plane(w,s[r],s[t])+v[r]*(w.y-q)+v[t]*(w.x-q);
                 Z g0=lhs.l-rhs.u, g1=small_score(second,a1,w).l-z.u;
                 report(g0>=0,"low corner 0",left,i,j,g0);
@@ -443,10 +469,16 @@ struct Plane {
     array<I,6> c;
     Table w,v,cost;
     Gram aux;
+#ifdef ANCHOR_CERTIFICATE
+    Anchor anchor;
+#endif
 #ifdef ORDERED_CERTIFICATE
     Adjustment adj;
 #endif
     Plane(const Mesh& m,Z low,Z high) : aux(m.n())
+#ifdef ANCHOR_CERTIFICATE
+        , anchor(m)
+#endif
 #ifdef ORDERED_CERTIFICATE
         , adj(m,low,high)
 #endif
@@ -460,10 +492,17 @@ struct Plane {
             v.push_back(pos[j]-neg[j]);
             cost.push_back(l*pos[j]-r*neg[j]);
             I t=c[3]+c[4]*m.x[j]+c[5]*m.H[j]+v[j];
-            insist(t.u<=twice(first).l,"high curvature");
+            I limit=twice(first);
+#ifdef ANCHOR_CERTIFICATE
+            limit=limit+3*anchor_weight/2;
+#endif
+            insist(t.u<=limit.l,"high curvature");
         }
         for (I e:{l,r}) {
             I delta=Basis{q,q,e,e}.base(c)-target*e;
+#ifdef ANCHOR_CERTIFICATE
+            delta=delta-2*anchor_weight*e;
+#endif
 #ifdef ORDERED_CERTIFICATE
             delta=delta-adj.charge*e-adj.cost;
 #endif
@@ -516,6 +555,9 @@ void verify(const Mesh& m,const vector<Plane>& planes,Z start,Z end,Z rho,bool c
             for (size_t b=0;b<planes.size();b++) {
                 I c=planes[b].aux.at(u,v);
                 I gap=correlated ? val-c : val+mix*c-planes[b].value(z,u,v);
+#ifdef ANCHOR_CERTIFICATE
+                if (!correlated) gap=gap+planes[b].anchor.at(i,j,u,v);
+#endif
 #ifdef GRAM_CERTIFICATE
                 if (!correlated) gap=gap-planes[b].aux.bonus(u,v);
 #endif
@@ -567,6 +609,9 @@ int main() {
     insist(h(q).u<=rat(last,1000).l,"entropy coverage");
     std::cin>>std::ws;
     insist(std::cin.eof(),"trailing input");
+#ifdef ANCHOR_CERTIFICATE
+    std::cout<<"Fixed-parent weight 26/1000, low cutoff 1/8000"<<'\n';
+#endif
     std::cout<<"PASS  q = "<<qnum<<"/"<<G<<", kappa = "<<first.A<<"/"<<4*first.B
              <<" and "<<second.A<<"/"<<4*second.B<<", mixing weight = "<<mix_num<<"/"<<mix_den
              <<", epsilon = "<<eps<<"/"<<G<<'\n';
