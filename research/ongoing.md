@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — What a union can reveal about its parents
+
+The [two-union inequality](frequency/resampling/marks/) charges for disclosing the number of parents that could still omit each point. It compares independent rows with a pair that agrees on the entire word of these indicators. For forecasts $0,a$ with mean at least $0.5983$ and $0.647\le a\le0.745$, the [rational checks](frequency/resampling/marks/checked.txt) give a positive term at every selected coordinate. Two further tests use mean $0.575$. Other coordinates can incur a cost, and the observed union can leave some indicators uncertain. This restricts the [local model](frequency/resampling/iteration/) without proving a new universal frequency.
+
 ## 13 December 2026 — A common weighting and a separator bound
 
 A [weighting theorem](../tensor/amplification/descent/weights/) transfers any universal frequency bound to a single set of point weights valid on every upward subfamily. Its entropy form gives an additional term for differences between sorted probability lists. For a sequence approaching the true infimum with $m$ rows, any [balanced separator](../tensor/amplification/descent/weights/separators.md) of the comparability graph must have $m^{1-o(1)}$ rows. At 401 rows with the empty row and degree cap 200 the [finite test](../tensor/amplification/descent/weights/checked.txt) requires at least 13 removed rows. These structural restrictions leave the universal constant unchanged.
