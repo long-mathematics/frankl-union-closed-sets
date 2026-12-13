@@ -1,0 +1,3 @@
+Four-point weighted families 405 pairs 82215 tight 10161
+Increasing event pairs with up to four arguments each 161232
+Scalar checks 12 arbitrary partner comparisons 19836 tight 2382

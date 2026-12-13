@@ -24,6 +24,8 @@ The [chain extension](chain.md) counts one chain of nested choices together with
 
 For a [sunflower with at least 16 petals](sunflowers.md), the product inequality holds against any union-closed family using an order that reads the exterior and core before the petals. The [two-sunflower theorem](sunflower-pairs.md) permits both families to use fixed weights with a small contribution from each core.
 
+The [optional point theorem](optional/) allows a cube with one extra bit subject to an arbitrary increasing condition. Products can use different blocks on the two sides. A single cube with an extra top row also works against arbitrary union-closed partners.
+
 The [block rising map](rising.md) proves the weighted product inequality on any ground when one family consists of all unions of disjoint blocks. The [weighted interval proof](tilt.md) establishes the local comparison for restrictions containing all unions of at least $k$ blocks for $k\le0.49n$ with $n\ge1000$, and for $k\le0.495n$ with $n\ge50000$.
 
 We give an inequality for two possibly different union-closed families on up to five points. It extends to products on arbitrarily many points. Applied to the fibres of a larger family it compares **the actual sizes of the fibres** and their point frequencies. A proof of this inequality in all dimensions would imply Frankl. We give a ten-point obstruction to this particular choice of weights.

@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Products of cubes with optional points
+
+The [optional point theorem](full-conjecture/union-products/optional/) proves the averaged product inequality for arbitrary mixtures of blocks with free bits and one additional bit allowed by any increasing condition. The two inputs can group their points differently. A single cube with an extra top row also admits a comparison with any union-closed partner. The [integer replay](full-conjecture/union-products/optional/checked.txt) includes 82,215 weighted pairs and 19,836 comparisons with arbitrary partners.
+
 ## 12 December 2026 — Predicting bits of a union-closed family
 
 A [decision-tree entropy inequality](../tensor/decision-trees/) has two proofs, one matching rows and one using a tensor Gram determinant. It rules out the earlier 53,315-row example with no marked coordinates and a gap of over 0.4 bit per row. A different nonclosed family passes the whole-family entropy bound for every adaptive tree. The [integer checks](../tensor/decision-trees/checked.txt) include 29,754 constructions of omission witnesses.
