@@ -1,6 +1,6 @@
 # A sharp lower bound for the information a union gives about its inputs
 
-[Scalar proof and checks](scalar.md) · [Rational checker](check.py) · [Output](checked.txt) · [Projection counts](../../full-conjecture/union-products/conditional.md) · [Research log](../../ongoing.md)
+[Refinement at predictable coordinates](tail.md) · [Scalar proof and checks](scalar.md) · [Rational checker](check.py) · [Output](checked.txt) · [Projection counts](../../full-conjecture/union-products/conditional.md) · [Research log](../../ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** For two independent random sets we bound the sum of the two mutual informations with their union. This strengthens the golden-ratio union entropy bound by retaining the excess conditional entropy of the projections. It applies to different input laws and needs no closure hypothesis. The constant is sharp on a single bit. The proof includes a short computer-assisted scalar comparison.
 

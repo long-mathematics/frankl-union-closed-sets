@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Information from predictable bits
+
+The [quadratic information bound](frequency/golden/tail.md) gives at least $0.846qe-15e^2$ nats of information about a parent from the union at a coordinate with omission probability $q$ and conditional entropy $e$ for iid parents. It strictly improves the golden-ratio term for small positive $e$. The [rational checks](frequency/golden/tail.txt) cover 57 interpolation intervals and the two unbounded ranges. The universal frequency bound is unchanged.
+
 ## 13 December 2026 — Resampling just one parent
 
 The [fixed-parent proof](frequency/resampling/mixture/anchor/) raises the universal frequency guarantee to **$p>4634444101/11535000000>0.40177235379$**, a gain of about 0.0000918 over the ordered comparison. One row stays fixed while the other is redrawn subject to their union and a binary signal. The [new entropy inequality](frequency/resampling/mixture/anchor/fixed.md) exploits agreement on every point the fixed row omits. An [additional square](frequency/resampling/mixture/anchor/small.md) controls forecasts close to one. The [integer certificate](frequency/resampling/mixture/anchor/verified.txt) passed. This computer-assisted research draft awaits independent review. The target 0.425 remains open.
