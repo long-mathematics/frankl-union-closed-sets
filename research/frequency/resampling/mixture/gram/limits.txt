@@ -1,0 +1,7 @@
+Fixed mixture a = 627/1000 price floor = 191/250 frequency below 10061/25000
+Uniform a = 84/125 price floor = 3/4 frequency below 20303/50000
+Uniform a = 16/25 price floor = 1/8 frequency below 8493/20000
+Weighted a = 82/125 price floor = 3/4 frequency below 41277/100000
+Weighted a = 159/250 price floor = 2/5 frequency below 42481/100000
+Uniform a = 16/25 price floor = 3/4 frequency below 2049/5000
+Correlation needed above 76/325

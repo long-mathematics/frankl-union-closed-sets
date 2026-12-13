@@ -10,6 +10,8 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 The [resampling draft](frequency/resampling/mixture/gram/) gives **$p>0.4016763556$** with no size or generator restriction. It uses two Gram matrices, one to compare the experiments and one whose average under independent forecasts is a squared norm. The [integer replay](frequency/resampling/mixture/gram/verified.txt) covers 104,963,546 pairs of rectangles. The proof awaits independent review.
 
+A [two-value forecast test](frequency/resampling/mixture/gram/limits.md) bounds the fixed local method below 0.40244 after dilution. With arbitrary weights on cross-unions and exchangeable posterior draws charged their conditional dependence, the ceiling is 0.41277 for prices at least three quarters. The test allows the common record to reveal the unordered forecasts. These limits concern the proof method. [Rational checks](frequency/resampling/mixture/gram/limits.txt)
+
 ## 12 December 2026 — A common weighting for all upper subfamilies
 
 A [convex quadratic formulation](full-conjecture/union-products/upper/) makes Frankl equivalent to finding one point weighting and one function of subfamily size. A constant function works for distributive lattices with an arbitrary final increasing condition on a new point. Products and upper restrictions preserve the property. The [integer check](full-conjecture/union-products/upper/checked.txt) covers 4,455 upper subfamilies on four points.

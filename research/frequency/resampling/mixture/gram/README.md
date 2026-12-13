@@ -6,7 +6,7 @@
 $$
  \boxed{\frac{28996212761163}{72188000000000}>0.4016763556.}
 $$
-The increase over the [previous certificate](../README.md) is $1100349163/72188000000000$, about $0.00001524$. The argument uses the analytic estimates of [Mira's resampling paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) as detailed in the [single-experiment proof](../../proof.md). It awaits independent review. The target of $0.425$ remains open here.
+The increase over the [previous certificate](../README.md) is $1100349163/72188000000000$, about $0.00001524$. The argument uses the analytic estimates of [Mira's resampling paper](https://github.com/Mira-Cult/math/blob/f2954b0fe94cafe25e3cf38589cd565d60e69d44/notes/combinatorics/union-closed-families/paper/paper.tex) as detailed in the [single-experiment proof](../../proof.md). It awaits independent review. The target of $0.425$ remains open here. A [limit on local resampling comparisons](limits.md) explains why adding further Gram directions alone cannot reach it in this model.
 
 ## A comparison with two Gram matrices
 
@@ -101,4 +101,4 @@ SHA-256 of [weights.txt](weights.txt)
 
 The [previous file format](../README.md#certificate-format) changes only in the higher-entropy planes. After the node values of $c$, read the component count of $u$ followed by one row of node values per component, then the count and rows for $v$, all values with denominator $10^{10}$. Continue at the interior knot indices. Compiling without the flag retains the earlier constants and format.
 
-The [integer replay](verified.txt) covers 1,098,020 low-entropy corners per experiment and 104,963,546 higher-entropy pairs of rectangles in total. Floating point suggests trial values only. The interval tests decide the inequalities with outward rounding. The [small-entropy calculation](checked.txt) uses exact fractions.
+GCC 15.2 with OpenMP and Clang 21.1 without OpenMP gave identical output with the indicated sanitizers. The [integer replay](verified.txt) covers 1,098,020 low-entropy corners per experiment and 104,963,546 higher-entropy pairs of rectangles in total. Floating point suggests trial values only. The interval tests decide the inequalities with outward rounding. The [small-entropy calculation](checked.txt) uses exact fractions.
