@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — A sharp information bound for independent unions
+
+For independent random sets, the [golden-ratio inequality](frequency/golden/) bounds the sum of their mutual informations with the union, retaining a projection term in the entropy bound. A single bit attains the constant. The argument allows the order of queries to depend on the union already seen, with a strict gain for a five-row family. The [rational check](frequency/golden/scalar.md) handles the scalar comparison including the equality point. The universal frequency bound is unchanged.
+
 ## 13 December 2026 — What a union can reveal about its parents
 
 The [two-union inequality](frequency/resampling/marks/) charges for disclosing the number of parents that could still omit each point. It compares independent rows with a pair that agrees on the entire word of these indicators. For forecasts $0,a$ with mean at least $0.5983$ and $0.647\le a\le0.745$, the [rational checks](frequency/resampling/marks/checked.txt) give a positive term at every selected coordinate. Two further tests use mean $0.575$. Other coordinates can incur a cost, and the observed union can leave some indicators uncertain. This restricts the [local model](frequency/resampling/iteration/) without proving a new universal frequency.
