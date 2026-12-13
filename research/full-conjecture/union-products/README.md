@@ -4,6 +4,8 @@ Research draft for independent review · 11 December 2026 · [Ongoing research](
 
 **Update.** The [averaged two-family inequality](equivalence.md) is equivalent to Frankl. It also yields an equivalent linear program using projection sizes of a single family, and an equivalent local condition using two independent stable families. The unrestricted statements remain open.
 
+The [upper subfamily formulation](upper/) asks for one set of weights that works on every upper subset of a union-closed family, with an explicit size-dependent margin. The [three-law perturbation](dispersion/) strengthens the rate formulation for nonuniform row probabilities.
+
 The [one-sided split theorem](splits.md) gives a sharp test using the two layer sizes and the smallest row omitting the split point. It also gives an ordered decomposition of any smallest counterexample into layers that still violate the averaged inequality.
 
 The [balanced maximum argument](partners/) requires every partition of every atom to resist splitting against a common distribution. It gives two related restrictions within a smallest counterexample. A relaxed test using only the signs of one-point splits fails to exclude a five-point example.

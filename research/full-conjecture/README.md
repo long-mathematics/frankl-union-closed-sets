@@ -17,6 +17,8 @@ The [normal form argument](normal-forms/) follows the named point indicators thr
 
 The [permutation argument](union-products/equivalence.md) turns a strict violation of an averaged inequality for independent random union-closed families into a single ordinary counterexample. Equivalently, one may seek [weights for one family](union-products/equivalence.md#4-an-equivalent-condition-on-the-projections-of-one-family) whose sum is its log size, whose sum on any projection is at most the log size of that projection, and whose weighted mean point frequency is at least half. The argument also gives a precise two-draw version of the local comparison. Proving these unrestricted inequalities remains open.
 
+The [upper subfamily formulation](union-products/upper/) gives an equivalent convex problem in which a single weighting of the points must work at all subfamily sizes. A [perturbation of nonuniform probabilities](union-products/dispersion/) gives a strict correction in the rate formulation and restricts the possible minimizers.
+
 The [four-position comparison](union-products/affine/) replaces the factorial block count in that reduction by a cubic existence bound for a suitably prepared list. A separate polynomial construction and an explicit 16-position design are included.
 
 A [sharp split criterion](union-products/splits.md) allows one family to be replaced by its two layers against arbitrary partners. A different rule for stable families shows that every smallest counterexample admits an ordered partition into logarithmically many layers that still violate the averaged inequality.

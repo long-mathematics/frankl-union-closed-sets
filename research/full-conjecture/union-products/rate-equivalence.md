@@ -18,6 +18,8 @@ Here $A\vee B=\{a\cup b:a\in A,\ b\in B\}$. No independence of $X,Y$ is assumed 
 
 The [exact search](rate-search.md) reduces a strict failure to at most $n-1$ priced projections and an integer comparison. It includes an exact solver for small rational laws and a separate verification mode.
 
+The [three-law perturbation](dispersion/) gives a strictly positive correction in the two-law assertion whenever one atom of the mixture has nonuniform row probabilities.
+
 ## 1. Two equivalences
 
 **Theorem.** Each of the following assertions, over all finite grounds, is equivalent to Frankl's union-closed sets conjecture.

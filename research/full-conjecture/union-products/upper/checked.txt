@@ -1,0 +1,3 @@
+Nontrivial families 4943 containing the empty row 2479
+Representatives 183 upper sets of size at least two 4455
+Largest denominator used 4

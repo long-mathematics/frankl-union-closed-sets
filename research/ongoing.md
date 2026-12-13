@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — A common weighting for all upper subfamilies
+
+A [convex quadratic formulation](full-conjecture/union-products/upper/) makes Frankl equivalent to finding one point weighting and one function of subfamily size. A constant function works for distributive lattices with an arbitrary final increasing condition on a new point. Products and upper restrictions preserve the property. The [integer check](full-conjecture/union-products/upper/checked.txt) covers 4,455 upper subfamilies on four points.
+
+A [separate perturbation](full-conjecture/union-products/dispersion/) strictly improves the optimized entropy comparison whenever an atom has nonuniform row probabilities, preserving every mean frequency. It gives a stronger equivalent inequality with an explicit correction and [475 arithmetic checks](full-conjecture/union-products/dispersion/checked.txt). The correction vanishes for uniform atoms.
+
 ## 12 December 2026 — Testing all splits against the same distribution
 
 The [balanced reduction](full-conjecture/union-products/partners/) gives a simultaneous test for every partition of every family in an extremal violation. A related test applies inside any smallest counterexample. The [exact certificate](full-conjecture/union-products/partners/checked.txt) excludes a weaker system on four points. A [five-point example](full-conjecture/union-products/partners/#5-where-weaker-tests-fail) passes that weaker test and fails once balance is used. It has abundant points.
