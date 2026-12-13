@@ -1,0 +1,5 @@
+Cleared polynomial degree bound 79
+Positive coefficients 73 negative 0
+Stronger linear test, left side 4410060069479273433/4294967296000000000
+Rounded coefficients 0 0 0 0 106 -76 -128 -168 -189 -191 -179 -159 -134 -109 0 0
+Rounded left side 10169 upper bound 10000

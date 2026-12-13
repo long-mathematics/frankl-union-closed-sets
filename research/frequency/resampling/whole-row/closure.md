@@ -80,6 +80,8 @@ Nevertheless, couple a uniform interval with itself half the time and otherwise 
 
 This separates the loss in the independent thinning test from the ability of a positive semidefinite coupling to increase entropy. Nothing here rules out an approximation theorem that uses additional structure of a hypothetical union-closed counterexample.
 
+For finite search, the [rank inequalities](ranks.md) use upper bounds on the number of comparable pairs and give linear constraints in the counts at each rank.
+
 ## Checks
 
 Run with Python 3.10 or newer
