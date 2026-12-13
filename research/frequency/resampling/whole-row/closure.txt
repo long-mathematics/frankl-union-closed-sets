@@ -1,0 +1,2 @@
+Four points, 81 mask intervals, 65535 families, 4959 closed
+Interval counts checked on 131071 nonempty subsets and sizes through 1280

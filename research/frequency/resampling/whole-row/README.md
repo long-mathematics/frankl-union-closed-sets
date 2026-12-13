@@ -23,6 +23,8 @@ The coupling agrees on every point outside $S$. A further nonnegative term is gi
 
 For $q_i=23/40$ on $S$ the channel retains omissions with probability $20/23$. The gain before paying for the reference exceeds **0.016291 bits per point**. Section 4 exhibits a uniform law with every point frequency exactly $17/40$ for which the total certified gain exceeds **4.848632 bits**. This law is a test of the coupling and fails union closure.
 
+The [normalized channel test](closure.md) strengthens (4) below, gives a sharp criterion for detecting failure of union closure, and exhibits an obstruction to certifying growth via (1) on all coordinate subsets of a cyclic law.
+
 ## 1. Scaling a reference coupling
 
 Let $P$ be a symmetric positive semidefinite joint probability matrix with marginal $Q$. For any $\mu$ supported on the support of $Q$ there is a symmetric scaling $V$ of $P$ with both marginals $\mu$ such that
