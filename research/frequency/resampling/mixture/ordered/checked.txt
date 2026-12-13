@@ -1,0 +1,5 @@
+Checked 117 intervals and the tail from 14.
+PASS  excess per unit of entropy at least 5803/31250000
+Total projection charge 271/2000000
+Frequency threshold 1935227827741/4817828000000
+Increase over Gram comparison 365173569723509/86947341916000000000

@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — A frequency bound from ordered forecasts
+
+The [ordered resampling proof](frequency/resampling/mixture/ordered/) gives a universal frequency strictly above **0.40168055558**, an increase of about 0.00000420 over the Gram comparison. A new [projection inequality](frequency/resampling/mixture/ordered/projection.md) shows that certain runs of conditional probabilities require entropy to remain in later coordinates. Applying it in two entropy ranges permits the [integer certificate](frequency/resampling/mixture/ordered/verified.txt) to use a smaller omission probability. This computer-assisted draft awaits independent review. The target 0.425 remains open.
+
 ## 13 December 2026 — Entropy on rows and omission witnesses
 
 An [entropy allocation theorem](../tensor/decision-trees/moments/) assigns a common set of point weights that respects every projection entropy of both a random row and its omission witness. For increasing row laws each weight is at least twice the probability of marking the point and at most twice the point frequency. A consequence for every $m$-row family is $\sum_A z^{|A|}\le m^{\log_2(1+z)}$ for $0<z<1$, with equality only for a cube. The [checks](../tensor/decision-trees/moments/checked.txt) include 158,688 comparisons of projection costs. Obtaining a weighted mean point frequency of at least half remains open.

@@ -24,10 +24,17 @@ constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
 // For either experiment kappa = A/(4 B), beta = B/A.
 struct Stage { Z A,B; };
 constexpr Stage first{382,125}, second{17,5};
+#ifdef ORDERED_CERTIFICATE
+#define GRAM_CERTIFICATE
+constexpr Z qnum = 59831950, eps = 25;
+constexpr Z mix_num = 23, mix_den = 1000;
+#else
+constexpr Z mix_num = 11, mix_den = 500;
 #ifdef GRAM_CERTIFICATE
 constexpr Z qnum = 59832370, eps = 25;  // denominator G
 #else
 constexpr Z qnum = 59834000, eps = 500;  // denominator G
+#endif
 #endif
 void insist(bool ok, const char* message) {
     if (!ok) {
@@ -52,7 +59,7 @@ Z up(Big a, Big d) { return -down(-a,d); }
 struct I { Z l=0, u=0; };  // endpoints in units of 1/S
 I pt(Z a) { return {a,a}; }
 I rat(Z a,Z b) { return {down(Big(a)*S,b),up(Big(a)*S,b)}; }
-const I one=pt(S), q=rat(qnum,G), mix=rat(11,500);
+const I one=pt(S), q=rat(qnum,G), mix=rat(mix_num,mix_den);
 I twice(Stage s) { return rat(s.A,2*s.B); }
 I kappa(Stage s) { return rat(s.A,4*s.B); }
 I operator+(I x,I y) { return {narrow(Big(x.l)+y.l),narrow(Big(x.u)+y.u)}; }
@@ -156,6 +163,9 @@ struct Mesh {
     Basis at(int i,int j) const { return {x[i],x[j],H[i],H[j]}; }
     int n() const { return int(g.size()); }
 };
+#ifdef ORDERED_CERTIFICATE
+#include "ordered/bands.hpp"
+#endif
 array<I,6> base_weights() {
     array<I,6> c;
     for (I& a:c) a=coefficient();
@@ -237,6 +247,10 @@ I small_score(Stage stage,const Prior& a,Basis w) {
 }
 void low_entropy() {
     Mesh m;
+    I low_target=target;
+#ifdef ORDERED_CERTIFICATE
+    low_target=low_target+all_charges();
+#endif
     Table s;
     insist(input(0,1000)==m.n(),"sigma length");
     for (int i=0;i<m.n();i++) {
@@ -267,7 +281,7 @@ void low_entropy() {
             return w.base(c)+a*(r+t)+b*(r*y+t*x)+d*(r*hy+t*hx)+f*r*t;
         };
         for (I e:{start,stop}) for (I r:{rat(left,G),rat(right,G)}) {
-            I gap=plane({q,q,e,e},r,r)-target*e;
+            I gap=plane({q,q,e,e},r,r)-low_target*e;
             report(gap.l>=0,"low mean",left,0,0,gap.l);
         }
         for (int i=0;i<m.n();i++) {
@@ -429,7 +443,15 @@ struct Plane {
     array<I,6> c;
     Table w,v,cost;
     Gram aux;
-    Plane(const Mesh& m,I l,I r) : aux(m.n()) {
+#ifdef ORDERED_CERTIFICATE
+    Adjustment adj;
+#endif
+    Plane(const Mesh& m,Z low,Z high) : aux(m.n())
+#ifdef ORDERED_CERTIFICATE
+        , adj(m,low,high)
+#endif
+    {
+        I l=rat(low,1000), r=rat(high,1000);
         auto idx=knots(m.g);
         c=base_weights();
         w=linear(m.g,idx);
@@ -442,12 +464,19 @@ struct Plane {
         }
         for (I e:{l,r}) {
             I delta=Basis{q,q,e,e}.base(c)-target*e;
+#ifdef ORDERED_CERTIFICATE
+            delta=delta-adj.charge*e-adj.cost;
+#endif
             report(delta.l>=0,"high mean",l.l,0,0,delta.l);
         }
     }
     I value(Basis z,int i,int j) const {
         auto [x,y,hx,hy]=z;
-        return z.base(c)+w[i]*(y-q)+w[j]*(x-q)+v[i]*hy+v[j]*hx-cost[i]-cost[j];
+        I plane=z.base(c)+w[i]*(y-q)+w[j]*(x-q)+v[i]*hy+v[j]*hx-cost[i]-cost[j];
+#ifdef ORDERED_CERTIFICATE
+        plane=plane-adj.bonus[i]-adj.bonus[j];
+#endif
+        return plane;
     }
 };
 
@@ -521,7 +550,7 @@ Z block(Z start) {
     for (Z n=input(1,1000);n>0;n--) {
         Z a=input(end,end);
         end=input(a+1,1000);
-        planes.emplace_back(m,rat(a,1000),rat(end,1000));
+        planes.emplace_back(m,a,end);
     }
     verify(m,planes,start,end,rho,false);
     verify(m,planes,start,end,rho,true);
@@ -539,6 +568,6 @@ int main() {
     std::cin>>std::ws;
     insist(std::cin.eof(),"trailing input");
     std::cout<<"PASS  q = "<<qnum<<"/"<<G<<", kappa = "<<first.A<<"/"<<4*first.B
-             <<" and "<<second.A<<"/"<<4*second.B<<", mixing weight = 11/500"
+             <<" and "<<second.A<<"/"<<4*second.B<<", mixing weight = "<<mix_num<<"/"<<mix_den
              <<", epsilon = "<<eps<<"/"<<G<<'\n';
 }
