@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Sharp counts on points of frequency at most 0.425
+
+For fixed $k\ge4$, the [local counting theorem](frequency/local-counts/) gives order **$n^{\lfloor k/4\rfloor}$** for the largest possible number of $k$-sets contained in $n$ designated points of frequency at most $0.425$. The exponent is the same throughout $2/5<p<4/9$. Weighted block filling also gives a finite inequality on disjoint sets after deleting an arbitrary common set of coordinates. The [integer checks](frequency/local-counts/checked.txt) include 288,422 finite comparisons and four matching constructions. The examples have abundant points outside the designated set.
+
 ## 12 December 2026 — What repeated resampling can prove locally
 
 [Iterated resampling](frequency/resampling/iteration/) accounts for the entropy of a tree of posterior copies with any fixed selections of at least two rows. Two forecast laws put opposite demands on the same selections. In this local relaxation the frequency threshold is below **0.411078** even at arbitrary finite depth, or below **0.403991** if the initial bits are conditionally independent. The [rational checks](frequency/resampling/iteration/checked.txt) include the growth comparison at 0.425. These restrictions leave open methods using information across coordinates.

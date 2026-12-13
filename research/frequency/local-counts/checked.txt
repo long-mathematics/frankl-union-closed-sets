@@ -1,0 +1,12 @@
+d = 1 families = 3 with top = 2 minimum = 1/2
+R = 53/54 gain above 1/1890 bits
+d = 2 families = 13 with top = 8 minimum = 1/2
+R = 1405/1458 gain above 1/945 bits
+d = 3 families = 121 with top = 90 minimum = 4/9
+R = 56213/59049 gain above 1/630 bits
+d = 4 families = 4959 with top = 4542 minimum = 2/5
+Four points, finite comparisons = 288422 including 10680 with no common core trace
+block = 4 tags = 12 rows = 78 frequency = 11/26
+block = 5 tags = 10 rows = 84 frequency = 5/12
+block = 6 tags = 12 rows = 126 frequency = 53/126
+block = 7 tags = 21 rows = 235 frequency = 98/235
