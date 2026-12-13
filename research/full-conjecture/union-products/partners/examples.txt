@@ -1,0 +1,4 @@
+Strictly negative averages with separate laws 9 with one law 16
+Five-point comparisons including singleton partners 144
+Four-point top-row comparisons 4959
+Failure with an extra forced point (8, 9, 12, 13, 31)

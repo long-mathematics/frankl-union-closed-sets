@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 12 December 2026 — Testing all splits against the same distribution
+
+The [balanced reduction](full-conjecture/union-products/partners/) gives a simultaneous test for every partition of every family in an extremal violation. A related test applies inside any smallest counterexample. The [exact certificate](full-conjecture/union-products/partners/checked.txt) excludes a weaker system on four points. A [five-point example](full-conjecture/union-products/partners/#5-where-weaker-tests-fail) passes that weaker test and fails once balance is used. It has abundant points.
+
 ## 12 December 2026 — Products of cubes with optional points
 
 The [optional point theorem](full-conjecture/union-products/optional/) proves the averaged product inequality for arbitrary mixtures of blocks with free bits and one additional bit allowed by any increasing condition. The two inputs can group their points differently. A single cube with an extra top row also admits a comparison with any union-closed partner. The [integer replay](full-conjecture/union-products/optional/checked.txt) includes 82,215 weighted pairs and 19,836 comparisons with arbitrary partners.

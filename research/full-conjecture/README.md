@@ -21,6 +21,8 @@ The [four-position comparison](union-products/affine/) replaces the factorial bl
 
 A [sharp split criterion](union-products/splits.md) allows one family to be replaced by its two layers against arbitrary partners. A different rule for stable families shows that every smallest counterexample admits an ordered partition into logarithmically many layers that still violate the averaged inequality.
 
+At a [balanced maximum](union-products/partners/), all mean frequencies are half and every partition of every atom must pass a strict test against the same partners. A weaker test works through four points and fails on five. The [optional point theorem](union-products/optional/) proves the product inequality for arbitrary mixtures of blocks consisting of a cube and one extra bit subject to an increasing condition.
+
 The [product rate theorem](union-products/product-rates.md) gives sharp simultaneous rates for projections and union products after discarding rows at subexponential probability cost. This gives [equivalent inequalities with smaller right sides in the projection constraints](union-products/rate-equivalence.md). They also apply to increasing input masses.
 
 For any list of sets, a [count of pivotal generators](union-products/pivotal.md) bounds the expected number of choices whose reversal changes the union by the log number of distinct outputs, in bits. The [marker argument](union-products/markers.md) and [two-chain extension](union-products/two-chains.md) prove the averaged inequality for arbitrary mixtures of chains and families whose generators have private points. The [sunflower bound](union-products/sunflowers.md) allows an arbitrary union-closed partner when the first family comes from a sunflower with at least 16 petals.

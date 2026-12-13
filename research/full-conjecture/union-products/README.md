@@ -6,6 +6,8 @@ Research draft for independent review · 11 December 2026 · [Ongoing research](
 
 The [one-sided split theorem](splits.md) gives a sharp test using the two layer sizes and the smallest row omitting the split point. It also gives an ordered decomposition of any smallest counterexample into layers that still violate the averaged inequality.
 
+The [balanced maximum argument](partners/) requires every partition of every atom to resist splitting against a common distribution. It gives two related restrictions within a smallest counterexample. A relaxed test using only the signs of one-point splits fails to exclude a five-point example.
+
 The [two-coordinate descent](traces.md) gives an entropy gain for negative correlation. Every positive rational trace profile is realizable at a common scale with all fibre products filling their target fibres. A triple example shows the limitation of using only the pair correlations.
 
 The [product rate theorem](product-rates.md) determines the least possible exponential size of each projected union product when each input is allowed to retain only a fraction of a Cartesian power at subexponential cost. It gives [two sharper equivalent inequalities](rate-equivalence.md) for Frankl using optimized output entropies.

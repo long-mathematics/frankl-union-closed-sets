@@ -1,0 +1,3 @@
+After individual cuts 274 families
+Labelled inputs 4943 individual cuts 333 compatibility cuts 1284
+Partner tests 998306 largest coefficient 57 survivors 0

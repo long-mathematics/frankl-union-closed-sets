@@ -15,6 +15,8 @@ $$
 $$
 This is exactly the amount needed to split one side of the [weighted product inequality](README.md#1-the-weights-and-the-theorem). It also permits splitting one family in a distribution of families without assuming the weighted version. Section 4 gives a different rule using stability that works in every smallest Frankl counterexample.
 
+The [simultaneous test](partners/) uses an extremal distribution in which the reverse of (1) must hold strictly **in expectation** at every varying bit of every atom. It also gives a split using balanced mean frequencies when the zero section is a full cube and the one section consists of the top row.
+
 **Sharp size criterion.** Fix positive integers $a,b$ and a nonnegative integer $k$. Over finite grounds of arbitrary size, (1) holds for every union-closed $A$ with these counts and smallest row of $A_0$ of size $k$, and every nonempty union-closed $B$, **if and only if**
 $$
                   \alpha h\le p,\qquad \alpha r\le h,
