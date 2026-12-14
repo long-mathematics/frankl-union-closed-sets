@@ -2,5 +2,5 @@
 [43/200,9/25] d=33/100, 14 intervals, gap >= 1363368/10^9
 [9/25,13/20] d=21/100, 10 intervals, gap >= 8107387/10^9
 [13/20,5/2] d=9/50, 10 intervals, gap >= 7293625/10^9
-Long tail passed including 6 quadratic intervals
+Long tail passed including 372 quadratic intervals
 Quadratic information bound passed

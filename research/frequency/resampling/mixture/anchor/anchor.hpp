@@ -1,6 +1,6 @@
 // One fixed parent, a second union, and a binary signal. See README.md.
 // Included by the two-experiment verifier after the interval primitives.
-const I anchor_weight=rat(26,1000);
+const I anchor_weight=rat(anchor_num,1000);
 const I anchor_target=target+2*anchor_weight;
 
 struct Anchor {

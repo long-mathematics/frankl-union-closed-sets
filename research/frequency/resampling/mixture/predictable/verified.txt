@@ -1,0 +1,11 @@
+Low entropy: 25 planes, 1193500 corners per experiment, minimum gap 1079015/2^45
+Experiment 0, entropy 366..480 / 1000: 8 planes, 6216 cells, 19322436 pairs, 206828770 interval tests, max depth 12
+Experiment 1, entropy 366..480 / 1000: 8 planes, 6216 cells, 19322436 pairs, 52100420 interval tests, max depth 7
+Experiment 0, entropy 480..530 / 1000: 5 planes, 4095 cells, 8386560 pairs, 108796982 interval tests, max depth 11
+Experiment 1, entropy 480..530 / 1000: 5 planes, 4095 cells, 8386560 pairs, 27123630 interval tests, max depth 6
+Experiment 0, entropy 530..570 / 1000: 4 planes, 3081 cells, 4747821 pairs, 43905441 interval tests, max depth 12
+Experiment 1, entropy 530..570 / 1000: 4 planes, 3081 cells, 4747821 pairs, 16065207 interval tests, max depth 8
+Experiment 0, entropy 570..674 / 1000: 17 planes, 6328 cells, 20024956 pairs, 254874510 interval tests, max depth 20
+Experiment 1, entropy 570..674 / 1000: 17 planes, 6328 cells, 20024956 pairs, 99086558 interval tests, max depth 15
+Fixed-parent weight 35/1000, low cutoff 1/8000
+PASS  q = 59819600/100000000, kappa = 382/500 and 17/20, mixing weight = 16/1000, epsilon = 3300/100000000

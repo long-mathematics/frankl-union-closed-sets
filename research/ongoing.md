@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — A frequency bound above 0.40181420775
+
+The [new certificate](frequency/resampling/mixture/predictable/) combines the refined information estimate at predictable coordinates with the [labelled comparison](frequency/resampling/mixture/predictable/labels.md). The research draft gives $p>43495283/108247250$ for every family with nonempty union. Its trace inequality also retains the entropy loss within each pair of fibres. The proof and numerical checks are available for independent review. The target of $0.425$ remains open.
+
 ## 13 December 2026 — Labelled resampling and the true infimum
 
 The [research handoff](weighted-projections-20261213/README.md) records the revised true-infimum and weighted-projection manuscripts, their internal audit, sharp fixed-entropy product inequality, and numerical draft above 0.401777531457. The signal-selection repair and withdrawal of the earlier asymptotic interpretation are explicit. The general semiring claim and full Frankl conjecture remain open. The original source archive is not yet committed; the handoff contains complete extracted manuscript text.

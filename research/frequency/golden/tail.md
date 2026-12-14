@@ -16,7 +16,23 @@ In the iid case, use this together with the [golden-ratio bound](README.md#2-a-c
 $$
  I(A;G)\ \ge\ \sum_i e_i\max\{(\sqrt5-1)q_i/2,\ 0.846 q_i-15e_i\}.
 $$
-For example at $q_i=0.598$ the second estimate is better for $0<e_i\le0.009$ nats. For uniform counting on a family of $m$ sets, the last coordinate has $e_i=2j(\ln 2)/m$ if exactly $j$ pairs of rows differ only there. This follows by conditioning on the other coordinates. At $m=401$, $q_i\ge201/401$ and $j=1$ or $2$, (1) strictly improves the golden-ratio estimate for that coordinate. These are statements about information. The universal frequency bound is unchanged.
+For example at $q_i=0.598$ the second estimate is better for $0<e_i\le0.009$ nats. For uniform counting on a family of $m$ sets, the last coordinate has $e_i=2j(\ln 2)/m$ if exactly $j$ pairs of rows differ only there. This follows by conditioning on the other coordinates. At $m=401$, $q_i\ge201/401$ and $j=1$ or $2$, (1) strictly improves the golden-ratio estimate for that coordinate. In fact the following refinement improves that estimate for all $1\le j\le54$ at these same parameters.
+
+**A smaller loss.** Put $k=0.846$, $C=15$ and
+$$
+ \psi(x)=
+ \begin{cases}
+ kx & 0\le x<0.99,\\
+ C h(x) & 0.99\le x\le 0.9998,\\
+ 0 & 0.9998<x\le1 .
+ \end{cases}
+$$
+Then $\psi(x)\le C h(x)$ throughout, and
+$$
+ I_i\ge\tfrac12\big[(kq_A-\mathbb E\psi(x))e_B+
+                          (kq_B-\mathbb E\psi(y))e_A\big].           \tag{1a}
+$$
+For the last bit under uniform counting each forecast is $0,1/2$ or $1$. The fair value occurs with probability $2j/m$, giving $I_i\ge k(q_i-j/m)e_i$ in the iid case. The claimed range follows from $0.846(201-54)>0.6181(201)$ and $(\sqrt5-1)/2<0.6181$. These are bounds for information. They do not by themselves establish a new universal frequency.
 
 ## 1. A pointwise bound
 
@@ -26,11 +42,11 @@ $$
  xy\big(l_{\lambda(x)}(s)+l_{\lambda(y)}(s)\big),\qquad
  l_b(s)=\ln\frac{1-e^{-bs}}{1-e^{-s}} .
 $$
-The predictor may depend on $s$. Put $k=0.846$, $C=15$. We prove
+The predictor may depend on $s$. We prove
 $$
-             J\ge k\big(xh(y)+yh(x)\big)-2C h(x)h(y).                  \tag{2}
+             J\ge k\big(xh(y)+yh(x)\big)-\psi(x)h(y)-\psi(y)h(x).                  \tag{2}
 $$
-Average over the union past, then use independence of $x,y$ to obtain (1). In a reading order chosen from the union past, (2) still gives a bound using the joint expectation of the right side, since the conditional argument is unchanged.
+Average over the union past, then use independence of $x,y$ to obtain (1a) and hence (1). In a reading order chosen from the union past, (2) still gives a bound using the joint expectation of the right side, since the conditional argument is unchanged.
 
 Call $x$ high if $x\ge0.99$. Take $\lambda(0)=1$. For $x>0$ take $\lambda(x)=1/x+\delta(x)$ with $\delta(x)=1$ on low forecasts and $\delta(x)=d$ on high ones, where
 
@@ -51,10 +67,10 @@ $$
  \begin{aligned}
  &s\big((1-\delta(y))r+(1-\delta(x))t\big)
         +l_{1+r+\delta(x)}(s)+l_{1+t+\delta(y)}(s)\\
- &\hspace{30mm}\ge k(M(r)+M(t))-2C M(r)M(t).
+ &\hspace{30mm}\ge k(M(r)+M(t))-\frac{\psi(x)}x M(t)-\frac{\psi(y)}y M(r).
  \end{aligned} \tag{3}
 $$
-If both forecasts are low the right side is nonpositive, since $M$ is increasing and $C M(R)>k$. If $x$ is low and $y$ high, the $M(t)$ terms together are nonpositive. Keeping **both** logarithms, it suffices to prove
+Since $M$ is increasing and $C M(R)>k$, $\psi(x)\le C h(x)$ as claimed. If both forecasts are low the right side is zero. If $x$ is low and $y$ high, the $M(t)$ terms cancel. Keeping **both** logarithms, it suffices to prove
 $$
              (1-d)rs+l_{2+r}(s)+l_{1+d}(s)\ge k M(r),\quad r\ge R.   \tag{4}
 $$
@@ -101,11 +117,11 @@ Put $p=r/z$ and $D=1-\ln z$. Since $r(1-\ln r)\le M(r)\le r(1-\ln r)+r^2/2$, we 
 $$
  M(r)+M(t)\le z(D+h(p)+z/2),\qquad M(r)M(t)\ge z^2p(1-p)D^2.
 $$
-Thus it suffices that
+For $z\ge1/2000$, at least one forecast is at most $0.9998$. Otherwise $z<2/4999<1/2000$. Thus the terms subtracted on the right of (3) total at least $C M(r)M(t)$ in this range. It suffices to check
 $$
-         (1-k)D-L-kz/2\ge k h(p)-2CzD^2p(1-p).
+         (1-k)D-L-kz/2\ge k h(p)-CzD^2p(1-p).
 $$
-For $z\le1/2000$ this holds even with $k L$ on the right. Otherwise use $h(p)\le 2L\sqrt{p(1-p)}$ as in the [mark calculation](../resampling/marks/#2-revealing-all-the-marks), and complete the square to bound the right side by $k^2 L^2/(2CzD^2)$. On six successive intervals $[u,v]$, beginning at $1/2000$ and doubling up to $2/99$, use $z=u$ in the denominator, $z=v$ on the left and $D=1-\ln v$ throughout. All comparisons pass. This completes (3).
+For $z\le1/2000$ we directly bound the right side by $kL$, omitting the quadratic term altogether. This passes at $1/2000$ and improves as $z$ decreases. Otherwise use $h(p)\le 2L\sqrt{p(1-p)}$ as in the [mark calculation](../resampling/marks/#2-revealing-all-the-marks), and complete the square to bound the right side by $k^2 L^2/(CzD^2)$. On 372 successive intervals $[u,v]$, beginning at $1/2000$ with $v=\min(1.01u,2/99)$, use $z=u$ in the denominator, $z=v$ on the left and $D=1-\ln v$ throughout. All comparisons pass. This completes (3).
 
 ## 4. Replay
 

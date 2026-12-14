@@ -24,9 +24,16 @@ constexpr Z S = Z(1) << 45, U = Z(1) << 40, G = 100000000;
 // For either experiment kappa = A/(4 B), beta = B/A.
 struct Stage { Z A,B; };
 constexpr Stage first{382,125}, second{17,5};
+#ifdef PREDICTABLE_CERTIFICATE
+#define ANCHOR_CERTIFICATE
+#endif
 #ifdef ANCHOR_CERTIFICATE
 #define GRAM_CERTIFICATE
-constexpr Z qnum = 59823200, eps = 2000;
+#ifdef PREDICTABLE_CERTIFICATE
+constexpr Z qnum = 59819600, eps = 3300, anchor_num = 35;
+#else
+constexpr Z qnum = 59823200, eps = 2000, anchor_num = 26;
+#endif
 constexpr Z mix_num = 16, mix_den = 1000;
 #elif defined(ORDERED_CERTIFICATE)
 #define GRAM_CERTIFICATE
@@ -253,6 +260,25 @@ I small_score(Stage stage,const Prior& a,Basis w) {
     I z=x*(one-y)*a.l1+(one-x)*y*a.l2+(one-x)*(one-y)*a.l3;
     return twice(stage)*(hx+hy+z)+(rat(3,4)-kappa(stage))*hg+(one-g)*a.gain;
 }
+#ifdef PREDICTABLE_CERTIFICATE
+// Bound the correction psi from golden/tail.md by nine times the
+// piecewise-linear auxiliary function. Check both sides at each break.
+void predictable_loss(const Mesh& m,const Table& s) {
+    insist((15*ln(rat(200,199))).u<=rat(76,1000).l,"tangent intercept");
+    insist((15*ln(rat(199,1))).u<=(80*one).l,"tangent slope");
+    for (int i=0;i+1<m.n();++i) {
+        Z l=m.g[i],r=m.g[i+1];
+        for (Z x:{l,r,Z(99000000),Z(99980000)}) {
+            if (x<l || x>r) continue;
+            I value=9*(s[i]+rat(x-l,r-l)*(s[i+1]-s[i]));
+            if (x<=99000000)
+                insist(value.l>=(rat(846,1000)*rat(x,G)).u,"low forecast loss");
+            if (x>=99000000 && x<=99980000)
+                insist(value.l>=(rat(76,1000)+80*rat(G-x,G)).u,"high forecast loss");
+        }
+    }
+}
+#endif
 void low_entropy() {
     Mesh m;
     I low_target=target;
@@ -265,6 +291,9 @@ void low_entropy() {
         s.push_back(rat(input(0,G),G));
         insist(10*s.back().u<=(9*m.H[i]+m.x[i]).l,"sigma envelope");
     }
+#ifdef PREDICTABLE_CERTIFICATE
+    predictable_loss(m,s);
+#endif
 #ifdef ANCHOR_CERTIFICATE
     const I start=rat(1,8000);
 #else
@@ -292,7 +321,13 @@ void low_entropy() {
         bool active=left>=18000000;
         low_target=anchor_target;
         if (active) limit=limit+3*anchor_weight/2;
-        else low_target=low_target-rat(2618,1000)*q*anchor_weight;
+        else {
+#ifdef PREDICTABLE_CERTIFICATE
+            if (right<=1500000) low_target=low_target-rat(2846,1000)*q*anchor_weight;
+            else
+#endif
+                low_target=low_target-rat(2618,1000)*q*anchor_weight;
+        }
 #endif
         auto c=base_weights();
         I a=coefficient(),b=coefficient(),d=coefficient(),f=coefficient();
@@ -305,6 +340,9 @@ void low_entropy() {
         };
         for (I e:{start,stop}) for (I r:{rat(left,G),rat(right,G)}) {
             I gap=plane({q,q,e,e},r,r)-low_target*e;
+#ifdef PREDICTABLE_CERTIFICATE
+            if (right<=1500000) gap=gap-9*anchor_weight*r*e;
+#endif
             report(gap.l>=0,"low mean",left,0,0,gap.l);
         }
         for (int i=0;i<m.n();i++) {
@@ -610,7 +648,7 @@ int main() {
     std::cin>>std::ws;
     insist(std::cin.eof(),"trailing input");
 #ifdef ANCHOR_CERTIFICATE
-    std::cout<<"Fixed-parent weight 26/1000, low cutoff 1/8000"<<'\n';
+    std::cout<<"Fixed-parent weight "<<anchor_num<<"/1000, low cutoff 1/8000"<<'\n';
 #endif
     std::cout<<"PASS  q = "<<qnum<<"/"<<G<<", kappa = "<<first.A<<"/"<<4*first.B
              <<" and "<<second.A<<"/"<<4*second.B<<", mixing weight = "<<mix_num<<"/"<<mix_den

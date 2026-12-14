@@ -1,0 +1,5 @@
+Two independent-pair squares, 127 intervals and the tail from 15 passed.
+Very small entropy surplus per unit of entropy at least 6876041/6250000000
+Without labels 62401266161/155300000000
+Labelled threshold 43495283/108247250
+Increase over fixed-parent comparison 209040772111/4994528115000000

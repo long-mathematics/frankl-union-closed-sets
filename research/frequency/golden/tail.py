@@ -81,9 +81,9 @@ def long_tail():
     require((1-K)*(1-log(z)[1]) > (1+K)*LN2+K*z/2)
     n = 0
     while z < 2*CUT:
-        v = min(2*z, 2*CUT)
+        v = min(Q(101,100)*z, 2*CUT)
         L = 1-log(v)[1]
-        excess = (1-K)*L-LN2-K*v/2 - K*K*LN2**2/(2*C*z*L*L)
+        excess = (1-K)*L-LN2-K*v/2 - K*K*LN2**2/(C*z*L*L)
         require(excess > 0)
         n += 1
         z = v
@@ -93,6 +93,7 @@ def long_tail():
 def main():
     m = (1+CUT)*log(1+CUT)[0]-CUT*log(CUT)[1]
     require(C*m > K)
+    require(2*Q(1,4999) < Q(1,2000))
     require(K*log(1+1/CUT)[0] > TOP)
     require(PIECES[0][0] == 0 and PIECES[-1][1] == TOP)
     require(K*(LARGE+2)/LARGE < 1)
