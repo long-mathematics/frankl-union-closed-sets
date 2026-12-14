@@ -1,0 +1,5 @@
+1600 2200 in hundredths, margin in millionths at least 261323
+2200 2800 in hundredths, margin in millionths at least 114458
+2800 3150 in hundredths, margin in millionths at least 20247
+3150 3224 in hundredths, margin in millionths at least 1400
+812 intervals passed. Frequency > 42521/100000 for m <= 10^14.
