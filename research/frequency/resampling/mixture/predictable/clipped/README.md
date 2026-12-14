@@ -1,6 +1,6 @@
 # Frequency above 0.42521 through 100 trillion members
 
-[Ordered comparison](../ordered.md) · [Earlier moment argument](../../../../../weighted-projections-20261213/) · [Rational checker](check.py) · [Output](checked.txt) · [Research log](../../../../../ongoing.md)
+[All larger sizes](large.md) · [Ordered comparison](../ordered.md) · [Earlier moment argument](../../../../../weighted-projections-20261213/) · [Rational checker](check.py) · [Output](checked.txt) · [Research log](../../../../../ongoing.md)
 
 **Computer-assisted research draft for independent review, 13 December 2026.** Let $F$ be a finite union-closed family of $m$ distinct sets with nonempty union. Write $U$ for the uniform law, $p_i$ for its point frequencies and $p=\max_i p_i$. We obtain
 $$

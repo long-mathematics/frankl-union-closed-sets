@@ -1,0 +1,5 @@
+Cutoff, intersection, exponent and y coefficient passed.
+Constant exceeds 35925 millionths.
+Logarithm loss below 2459640 millionths.
+Tail coefficient below 1836969 millionths.
+Frequency above 0.40739 at 10^100 rows.
