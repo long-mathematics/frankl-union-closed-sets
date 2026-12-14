@@ -67,7 +67,7 @@ class Table:
         raise ValueError("trailing coefficients")
 
 
-def support(grid, vals):
+def support(grid, vals, q=q):
     # The line is checked at EVERY node, independently of the hull search.
     hull = []
     for x, y in zip(grid, vals, strict=True):
@@ -86,7 +86,7 @@ def support(grid, vals):
     raise ArithmeticError("missing supporting line")
 
 
-def polynomial(c, e):
+def polynomial(c, e, q=q):
     require(c[5] <= 0)
     return c[0]+2*c[1]*q+c[2]*q*q+2*e*(c[3]+c[4]*q)+c[5]*e*e
 
@@ -107,7 +107,8 @@ def entropy_lower(x):
     return F(int(h*10**18), 10**18)
 
 
-def low(table, total):
+def low(table, total, q=q, epsilon=epsilon):
+    delta = q0-q
     grid = table.mesh()
     n = len(grid)
     require(table.read() == n)
@@ -127,10 +128,10 @@ def low(table, total):
         require(f <= 0)
         v = table.linear(grid, idx)
         table.skip(2*n)
-        loss = support(grid, [-2*delta*z for z in v])
+        loss = support(grid, [-2*delta*z for z in v], q)
         for e in (F(1, 8000), F(".366")):
             for r in (F(left, unit), F(right, unit)):
-                value = polynomial(c, e) + 2*r*(a+b*q+d*e) + f*r*r + loss
+                value = polynomial(c, e, q) + 2*r*(a+b*q+d*e) + f*r*r + loss
                 if right <= 1500000:
                     value += F(".035")*(F("2.846")*q-9*r)*e
                 elif left < 18000000:
@@ -142,8 +143,7 @@ def low(table, total):
     print("100 low endpoints, surplus per unit > 0.00046")
 
 
-def high(table, total):
-    gaps = []
+def planes(table):
     require(table.read() == 4)
     for start, end, rho in [(366,480,0), (480,530,0), (530,570,11500000), (570,674,22000000)]:
         grid = table.mesh()
@@ -164,16 +164,22 @@ def high(table, total):
             w, pos, neg = [table.linear(grid, idx) for _ in range(3)]
             require(min(pos+neg) >= 0)
             l, r = F(left, 1000), F(right, 1000)
-            slope = F(".0000425") if (left, right) == (620, 625) else F(0)
-            add = [slope*entropy_lower(x) if slope else F(0) for x in grid]
-            for e in (l, r):
-                vals = [2*((e-l)*p+(r-e)*m-delta*z)+h
-                        for p, m, z, h in zip(pos, neg, w, add, strict=True)]
-                gap = (polynomial(c, e)+support(grid, vals))/e-slope-total-epsilon
-                gaps.append((gap, e))
+            yield grid, l, r, c, w, pos, neg
         require(right == end)
         table.skip(7*n*(n-1))  # two triangular tables of seven-entry records
     table.end()
+
+
+def high(table, total):
+    gaps = []
+    for grid, l, r, c, w, pos, neg in planes(table):
+        slope = F(".0000425") if (l, r) == (F(".620"), F(".625")) else F(0)
+        add = [slope*entropy_lower(x) if slope else F(0) for x in grid]
+        for e in (l, r):
+            vals = [2*((e-l)*p+(r-e)*m-delta*z)+h
+                    for p, m, z, h in zip(pos, neg, w, add, strict=True)]
+            gap = (polynomial(c, e)+support(grid, vals))/e-slope-total-epsilon
+            gaps.append((gap, e))
     require(len(gaps) == 68)
     gap, at = min(gaps)
     require(at == F(".625") and gap > F(43, 10**10))

@@ -1,0 +1,6 @@
+Two independent-pair squares, 127 intervals and the tail from 15 passed.
+Very small entropy surplus per unit of entropy at least 67995629/62500000000
+100 low endpoints, surplus per unit > 0.00046
+68 high endpoints, minimum surplus per unit in trillionths 9598 at 5/8 on plane starting at 31/50
+Ordered labelled threshold 2609805312/6494999995
+Increase over shifted threshold 253382710077/2220264437790789500

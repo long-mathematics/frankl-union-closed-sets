@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Frequency above 0.40181760030
+
+A [common coordinate order across labels](frequency/resampling/mixture/predictable/ordered.md) gives $p>2609805312/6494999995$. This gains about $0.000000114$ using a projection estimate near conditional entropy $0.625$. The [rational comparisons](frequency/resampling/mixture/predictable/ordered.txt) use the same integer table. This computer-assisted research draft awaits independent review.
+
 ## 13 December 2026 — A stronger rate from sampled counts
 
 If $c<1/2$, the [sampled count argument](../tensor/amplification/descent/orders/counts/) gives $\liminf (p-c)\ln m/\ln\ln m\ge(4c/5+3/50)(1-2c)$. The number of sampled memberships lets us recover the full binary divergence for pairs. The [interval checks](../tensor/amplification/descent/orders/counts/checked.txt) verify the comparison against higher orders. This improves the earlier rate throughout the range of $c$ and gives no absolute finite cutoff.
