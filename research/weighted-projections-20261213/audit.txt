@@ -1,0 +1,174 @@
+Extracted PDF text (not original LaTeX; mathematical layout may be imperfect). Read README.md for status and source archive information.
+
+<PARSED TEXT FOR PAGE: 1 / 3>
+
+UNION-CLOSED FAMILIES                                                   PROOF AUDIT   /   13 DEC 2026
+
+
+
+Audit of the Frankl frequency bounds
+Proof review and arithmetic replay     /       13 December 2026
+
+The original two theorems at the true infimum pass review. The finite table in the longer paper
+survives one repair. The asymptotic interpretation of its coefficient 0.5667243377 should be
+withdrawn. The revised papers separate these conclusions.
+
+Scope. For m ≥ 2 distinct sets closed under unions, write p for the largest point frequency under
+the uniform row law U , c for the infimum of p over finite union-closed families with nonempty union,
+and L = log m. All logarithms are natural. This audit covers the two December 13 manuscripts on
+random traces and weighted projections. It does not certify all results in the research repository.
+
+
+The infimum argument
+Theorem 1, revised note, pp. 2–5. The delicate step is the order of the average and infimum.
+For a random tuple J, let PJ be its trace law, Qs,J the union law of s independent traces, and
+Λs (J) = y (PJ −Qs,J )(y) log PJ (y) on the trace support. For a universal bound d and |J| log 2 < L,
+        ∑
+
+                                           (                )
+                                  (p − d) L − EJ H(PJ ) ≥ d inf EJ Λs (J).
+                                                                  s≥2
+
+A list of tuples on disjoint ground copies fixes one trace in each copy. This makes the union order
+common to the entire list. The bound |Λs (J)| ≤ L makes rational approximation uniform in s.
+The preceding product argument is uniform too. If each of n labels has list frequency at least
+α > 0, the probability of missing some label is at most n(1 − α)s . Repeated labels leave the union
+product unchanged. This controls all large orders in one step.
+
+Theorem 2, p. 6. The omission-fibre variance estimate, trimming, exponential moment and
+entropy chain rule all survive review. Repeated tuple positions are harmless. The upper-tail
+minimax step gives one increasing probability law on the rows, with all indicated marginals raised
+simultaneously. It may mix different uniform laws on upper subfamilies. Existence of a single
+uniform upper subfamily with these marginals would need a further argument.
+
+Strengthening, pp. 7–9.              For q = 1 − c and ℓ = log(q/c) the revised Corollary 4 gives, if
+c < 1/2,
+                             (p − c)L        c2 qℓ        √
+                        lim inf       ≥             2
+                                                       ≥ ( 5 − 2)(1 − 2c).
+                         m→∞   log L    log(1/c) − q ℓ
+The original 0.04 proof is independent. Page 3 below gives an alternative entropy proof. Both
+rates remain compatible with c < 1/2.
+
+
+
+
+Audit of the Frankl frequency bounds                                                               1
+
+<PARSED TEXT FOR PAGE: 2 / 3>
+
+UNION-CLOSED FAMILIES                                                  PROOF AUDIT         /   13 DEC 2026
+
+
+The labelled comparison and finite bounds
+Repair to the signal choice, revised long paper, pp. 17–20. The original explanation in
+cert.tex allowed an ambiguity about which signals are common to all trial planes. The pair
+tables agree within a block. The fixed-parent signals vary. In the first block, the first two z
+numerators over 240 are 241895717130 and 238137587459. A lower bound for one experiment
+cannot automatically be charged to another.
+    For each coordinate, compute every applicable expected lower bound Fj from its forecast law.
+Choose an index maximizing Fj before any labels or histories are sampled. Use its full signal and
+trial vectors. The forecast law depends on the input, masks and bit order, all fixed in advance.
+Posterior repetition preserves each arm’s original marginal. The inequality maxj Fj ≥ j θj Fj
+                                                                                          ∑
+
+now justifies the table. At entropy 1/8000 use the tiny branch for its extra slack.
+
+Finite estimates, pp. 1–5. With this repair, the conditional entropy identities, labelled dummy
+bounds, Gibbs minimax step and comparison of exponential moments support the stated estimate
+
+                                          log(1 + 0.44L)          20731719
+                             p ≥ b + b2                  ,   b=            .
+                                                L                 51599996
+The eight adjustable evaluations also pass. For 106 rows the table gives p > 0.43223225, hence at
+least 432233 occurrences.
+
+Why the original Theorem 7 needs replacement. An additional local surplus of 10−9 per
+unit of entropy passes the same comparison. With a = 0.4017775, C = 1.29, ϵ = 10−7 ,
+                                 aC         518292975
+                  p ≥ b∗ =             −9
+                                          =            ,          b∗ − b > 3.1 · 10−10 .
+                             C − ϵ − 10     1289999899
+Thus x = p − b + 1/L cannot tend to zero. Any fixed coefficient in (p − b)L ≥ B log(1/x) − O(1)
+works by enlarging the constant. The revised Theorem 7 on p. 9 keeps a finite statement. It uses
+an explicit sum Rk of eleven error bounds to separate ten output laws on a common projection,
+provided Rk < 1/2. The general applicability of that test is unproved.
+
+What was reproduced. The original and stricter replays passed. Each used four hashed inputs,
+127 tiny intervals and a tail, 1,193,500 low corners per experiment, and 104,963,546 higher cell pairs
+in total. A separate rational implementation checked 100 intermediate and 88 higher endpoints. Its
+smallest higher margin above ϵ exceeds 1.14546 · 10−9 per unit at e = 0.62. It does not duplicate
+the cell-pair verifier. These checks establish the arithmetic. The analytic input cited in the long
+paper remains part of the human-readable proof.
+
+
+
+
+Audit of the Frankl frequency bounds                                                                    2
+
+<PARSED TEXT FOR PAGE: 3 / 3>
+
+UNION-CLOSED FAMILIES                                                                 PROOF AUDIT   /   13 DEC 2026
+
+
+Independent check of the entropy step
+This proof uses a change of measure and Jensen’s inequality. For s = 2 it implies Lemma 3 of the revised
+short note. It also treats all higher orders directly and identifies the minimum at fixed mean and input
+entropy.
+Lemma 1 (Sharp entropy difference for products). Let Z1 , . . . , Zs be independent copies of a [0, 1]-valued
+random variable Z of mean q ∈ (0, 1), with integer s ≥ 2. Define r ∈ [q, 1] by Eh(Z) = (q/r)h(r) for binary
+entropy h. Then
+
+                Eh(Z1 · · · Zs ) − Eh(Z) ≥ (q/r)s h(rs ) − (q/r)h(r) ≥ min{h(q s ) − h(q), 0}.
+
+The first bound is attained by a law on {0, r} of mean q. The final bound is attained by a constant or
+Bernoulli law.
+
+Proof. Put g(t) = et h(e−t ) on [0, ∞). It increases continuously from zero to infinity, and for t > 0
+                                                                      ∑ e−nt
+                                      g ′ (t) = −et log(1 − e−t ) =               .
+                                                                            n+1
+                                                                      n≥0
+
+This derivative is log-convex by Cauchy–Schwarz applied to the series and its first two derivatives. Thus for
+a ≥ 0, the map x 7→ g(g −1 (x) + a) is convex. Its derivative at x = g(t) is g ′ (t + a)/g ′ (t), nondecreasing in t,
+and continuity covers zero.
+   Tilt the law by the density Z/q and under that law put T = − log Z. With independent tilted copies Ti
+and tilted expectation E∗ ,
+                                 E∗ g(T ) = Eh(Z)/q ≤ h(q)/q = g(− log q).
+Thus t0 = g −1 (E∗ g(T )) gives the unique r = e−t0 ∈ [q, 1] in the statement. Applying Jensen successively in
+each g(Ti ) gives
+                         q −s Eh(Z1 · · · Zs ) = E∗ g(T1 + · · · + Ts ) ≥ g(st0 ) = r−s h(rs ).
+Zero factors contribute zero, and equality holds for constant tilted T .
+   Write F (q, r) = (q/r)s h(rs ) − (q/r)h(r) and A(x) = − log(1 − x). Then
+
+                         ∂r F (q, r) = qr−s−1 f (r),     f (r) = rs−1 A(r) − sq s−1 A(rs ).
+
+Let τ + τ s = 1, 0 < τ < 1. For 0 < q < τ we have f (q) > 0. Indeed A(x) − sA(xs ) vanishes at 0, τ and its
+                              ∑s−1
+derivative has the sign of j=0 xj − s2 xs−1 , changing just once from positive to negative by division by
+xs−1 . Now
+                                                                         s−1
+                                  1 − rs                         A(r) ∑ j
+                          G(r) = s−1 f ′ (r) = (s − 1)(1 − rs )        +     r − s2 q s−1 .
+                                   r                               r     j=0
+                          j
+                 ∑
+Since A(r)/r = j≥0 r /(j +1), the coefficients of G are positive in degrees 1, . . . , s−1 and negative in higher
+degrees. Thus G′ (r)/rs−2 strictly decreases, so {f ′ > 0} = {G > 0} is an interval. Since f (0) = 0, {f > 0}
+is also an interval. As it contains q, F (q, r) increases and then possibly decreases on [q, 1]. Its minimum
+is F (q, q) = h(q s ) − h(q) ≤ 0 = F (q, 1) since q s ≤ min(q, 1 − q). At q = τ continuity gives F (τ, r) ≥ 0 for
+r ≥ τ . For q > τ and r ≥ q, F (q, r)/q is nondecreasing in q at fixed r, so it too is nonnegative.
+                                       √
+Application. For q = 1 − d ≤ ( 5 − 1)/2 and s ≥ 2, q s ≤ 1 − q. Thus the minimum is h(q s ) − h(q).
+The function u 7→ min{h(us ) − h(u), 0} is 6-Lipschitz on [0.45, 0.65] by the derivative estimate on p. 4 of
+the short note. This suffices for the strengthened entropy comparison with its stated error budget.
+
+Relation to interpolation. For Z of positive mean put T (Z) = g −1 (Eh(Z)/EZ). The same successive
+                                                                       ∏        ∑
+Jensen argument for independent, possibly different factors yields T ( i Zi ) ≥ i T (Zi ), with equality for
+laws on {0, ri }. This proves a product inequality alone. An additive law, a compatible preorder and a rank
+endpoint would still need to be supplied for the proposed semiring interpolation.
+
+
+Audit of the Frankl frequency bounds                                                                               3

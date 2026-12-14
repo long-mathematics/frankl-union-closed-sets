@@ -1,0 +1,1089 @@
+Extracted PDF text (not original LaTeX; mathematical layout may be imperfect). Read README.md for status and source archive information.
+
+<PARSED TEXT FOR PAGE: 1 / 20>
+
+UNION-CLOSED FAMILIES                                                     REVISED NOTE      /    13 DEC 2026
+
+
+Weighted projections for the union-closed sets problem
+Revised after proof audit    /       Natural logarithms throughout
+
+Let F be a union-closed family of m ≥ 2 distinct subsets of a finite ground set. Let U be uniform on
+its rows, p = maxi PrU (i ∈ X) and L = log m. The following deductions use the local resampling
+comparison of [1] with the changes in Sections 8–9. The main finite-size conclusion is
+
+                                 log(1 + 0.44L)             20731719
+               p ≥ b + b2                       ,      b=            = 0.4017775311455 . . . .
+                                       L                    51599996
+
+An adjustable version of the bound gives the following stronger examples. The last column is
+rounded down, with exact rational enclosures in checks/bounds.py. The parameters refer to
+Theorem 2.
+
+                                 m        β    r0       τ    Strict lower bound on p
+                              100      .620   .32   2.425                 .45262859
+                              151      .622   .32   2.565                 .45114638
+                            1,000      .630   .33   3.112                 .44528227
+                              104      .638   .34   3.626                 .43979525
+                              106      .649   .35   4.357                 .43223225
+                             1012      .666   .37   5.585                 .42129665
+                             1030      .681   .38   7.163                 .41179117
+                            10100      .692   .39   9.199                 .40563550
+
+The idea. Put a relative entropy penalty on reweighting the rows. At a minimizing law there is
+a probability distribution on points for which row weights have a controlled negative exponential
+moment. The union increases the expected weight, while its entropy deficit controls a positive
+exponential moment. Comparing the two moments gives a gain growing like log L in (p − b)L. This
+argument uses only the independent pair and its posterior repetitions for the gain. All experiments
+enter the baseline comparison.
+
+What changed in review. The signal for the fixed parent is now selected before sampling.
+The replay verifies a slightly larger baseline b∗ = 0.4017775314570 . . . (Section 9). The finite table
+retains the original b. Section 5 gives a finite projection test. The previously suggested asymptotic
+interpretation at fixed b has been withdrawn.
+
+A separate result at the true infimum. Let c be the infimum of p over families with
+nonempty union. If c < 1/2, Theorem 8 shows that lim inf(p − c)L/ log L > 0.04(1 − 2c) as m → ∞.
+Sections 6–7 are independent
+                    √         of the resampling certificate. The companion note on the infimum
+strengthens 0.04 to 5 − 2 in a weak inequality. The integer replay does not verify the analytic
+comparisons or their use with labels.
+
+
+
+
+Weighted projections and entropy                                                                          1
+
+<PARSED TEXT FOR PAGE: 2 / 20>
+
+UNION-CLOSED FAMILIES                                                  REVISED NOTE        /     13 DEC 2026
+
+
+1    Changing the row law
+Use the parameters
+
+      a = .4017775,     q = 1 − a,     ϵ = 10−7 ,   κ0 = .764,   κ1 = .85,     s = .016,       t = .026,
+                        D = 1 + κ0 + s(1 + κ1 ) + 2t = 1.8456,        K0 = D + ϵ,
+       α = κ0 + t = .790,          C = α + 1/2 = 1.29,     A = α + 1 = 1.79,     b = aC/(C − ϵ).
+
+For any law µ on F let d = DKL (µ∥U ) = L − H(µ), µi = Prµ (i ∈ X) and R = maxi µi . We
+equalize all membership probabilities at a in two steps.
+
+The label. With probability r choose a real row of law µ. Otherwise choose a deterministic
+dummy, keeping its status in the label. The two choices are
+
+                                                 r        dummy
+                                    R≥a         a/R         ∅
+                                    R < a (1 − a)/(1 − R)    F.
+                                                           ⋃
+
+
+The empty dummy may lie outside F. Write fi for the resulting membership probabilities. Their
+maximum is a. Make copies of each bit and force membership on a random selection of copies.
+Each copy individually is forced with probability ui = (a − fi )/(1 − fi ), independently of the row.
+At least one copy always remains unforced. In the simplest construction use two copies with mask
+10, 01, 00 of probabilities ui , ui , 1 − 2ui . The label includes the masks. The conditional entropy
+of the encoded row is r(L − d), and each bit has omission probability q. Given two labels, the
+encoded union is a function of the true union.
+
+The input. Equation (10) gives a lower bound K0 r(L−d) on the sum of the following conditional
+entropies. All condition on the ordered labels.
+
+                 Experiment            Labels          First union     Resampled union
+                 Independent pair      independent        κ0 H(G0 )            H0
+                 Correlated pair       identical         sκ1 H(G1 )           sH 1
+                 Fixed parent          independent         tH(G∗ )           tH(U∗ )
+
+The bar averages the four entropies from choosing one arm of each of two conditionally iid posterior
+pairs. Both pairs separately have the initial pair law given the labels. In the last experiment the
+second arm is resampled with the first held fixed, and U∗ joins the two second arms.
+
+
+
+
+Weighted projections and entropy                                                                           2
+
+<PARSED TEXT FOR PAGE: 3 / 20>
+
+UNION-CLOSED FAMILIES                                             REVISED NOTE     /   13 DEC 2026
+
+
+Keeping the losses. Given two real labels, denote the laws of the true first union and the four
+true cross-unions by Gj and Vj,kl for experiments j = 0, 1. The notation for a variable may also
+denote its law. Let Dj and Ej be their divergences from U , averaged over the real labels and, for
+Ej , over the four orientations. In particular D0 = DKL (µ ∨ µ∥U ) for the independent union. Put
+
+                                   Ψ = αD0 + E0 ,   Ψ1 = κ1 D1 + E1 .
+
+All these divergences are nonnegative by union closure. For a pair of real labels, L minus the
+divergence is the entropy of the true output. This upper bounds its encoded entropy. The
+fixed-parent first union has the same divergence D0 . Define hr = 2r − r2 for the empty dummy
+and hr = r2 for the top dummy. All first unions with independent labels have entropy at most
+hr L − r2 D0 . In experiment 0, two orientations use the same arm position and have the crude
+cap rL each. The other two have cap hr L each. On the real-real part of all four we subtract the
+corresponding deficits. The shared-label terms have cap rL each, and so does the fixed-parent
+resampled union. These bounds use only the size of the output support. The row probabilities
+may be nonmonotone. Thus
+
+                          K0 r(L − d) + r2 Ψ + rsΨ1 ≤ (D − C)r + Chr L.                         (1)
+                                                      (                 )
+
+
+Any nonnegative slack in the local score or entropy upper bounds can be retained on the left.
+
+Lemma 1. For R ≥ a one has
+                                         b    s     RK0 d
+                                              (        )
+                                   b−R+    Ψ + Ψ1 ≤       .
+                                        CL    r     C −ϵL
+For R < a one has
+                                         b      (1 − R)K0 d
+                                      b−R+  Ψ≤              .
+                                        CL          C     L
+In particular p ≥ b, and R ≥ b − K0 d/(CL) whenever R ≤ 1/2.
+
+Proof. Divide (1) by r. For R ≥ a the coefficient on L after rearrangement is ϵ − C(1 − r) =
+(C − ϵ)(b − R)/R. For R < a it is ϵ + C(a − R)/(1 − R). Multiply the latter inequality by (1 − R)/C
+and use 1 − R > b, b − a = bϵ/C and r(1 − R) = 1 − a > b. Apply the result to U for the
+baseline.
+
+
+
+
+Weighted projections and entropy                                                                 3
+
+<PARSED TEXT FOR PAGE: 4 / 20>
+
+UNION-CLOSED FAMILIES                                                       REVISED NOTE    /     13 DEC 2026
+
+
+2    An explicit comparison of exponential moments
+Write v = 1 − b and c = C/(bA) locally in this section. Let h denote binary entropy. For a
+probability vector w on points, set S(X) = i∈X wi .
+                                          ∑
+
+
+Theorem 2. Choose β, τ > 0 and 0 ≤ r0 < a. Set
+
+                        λ = βL,       z = K0 β/C,        ∆ = b2 vτ /L,    p0 = b + ∆.
+
+Assume p0 ≤ 1/2, C/(2(C − ϵ)) ≤ 1 − r0 and, if r0 > 0,
+
+                               b − x > z(1 − x)(p0 − x)             (x = 0, r0 ).
+
+Two further sufficient tests are
+                                                   bτ [
+                                   z(1 − r0 ) +        A + C(v − r0 ) ≤ 1,                                (2)
+                                                                        ]
+                                                  CL
+                                                         eτ v − 1 − τ v
+                                                  τ + λ −λv               ≤ cL.                           (3)
+                                                        e     − 1 + λv
+Then p ≥ p0 .
+
+Proof. Suppose p < p0 . Minimize over row laws the function
+                                              (                            )
+                                   B = min max µi + DKL (µ∥U )/λ .
+                                          µ        i
+
+By finite-dimensional convex minimax, there is a saddle point (µ, w) when the maximum is written
+as maxw Eµ S. In particular w is supported on points with µi = R, and Gibbs’ formula gives
+
+                B = R + d/λ ≤ p,         µ(X) = U (X)e−λ(S(X)−B) ,             EU e−λ(S−B) = 1.
+
+Put y = B − R = d/λ. If R < r0 , Lemma 1 gives b − R ≤ z(1 − R)(p0 − R), contradicting strict
+positivity at the two ends of the interval of the concave quadratic b − x − z(1 − x)(p0 − x). Thus
+R ≥ r0 . Both cases of the lemma give
+                                                                    b
+                                   B − b ≥ [1 − z(1 − r0 )]y +        Ψ ≥ 0.                              (4)
+                                                                   CL
+
+For the independent union, ES(G0 ) = R+R(1−R). For the cross-unions the corresponding average
+is at least R + R(1 − R)/2. Indeed at a point, choose a uniform arm and let u be its conditional
+presence probability given the posterior record and two real labels. The two independently chosen
+arms from the two pairs have union probability u + u(1 − u). By concavity, u(1 − u) is at least one
+quarter of the conditional probability that the initial arms disagree, since their average membership
+is 0, 1/2 or 1. Averaging proves the assertion.
+
+
+
+
+Weighted projections and entropy                                                                           4
+
+<PARSED TEXT FOR PAGE: 5 / 20>
+
+UNION-CLOSED FAMILIES                                               REVISED NOTE   /   13 DEC 2026
+
+
+The saddle point converts this mean shift into an entropy deficit. Define
+                                                eτ v − 1 − τ v
+                                          J=                   .
+                                               e−λv − 1 + λv
+For all x ≤ v,
+                                   eτ x ≤ 1 + τ x + J(e−λx − 1 + λx).
+Indeed, after division by x2 , the two   exponential remainders are respectively increasing and
+decreasing in x, by eu − 1 − u = u2 01 (1 − s)esu ds. Apply this at x = S − B ≤ v. By (3) and the
+                                   ∫
+
+negative moment identity,
+
+                          log EU eτ (S−B) ≤ (τ + λJ)(EU S − B) ≤ cL(p − B).
+
+For any output law Q on F, nonnegativity of relative entropy against the positive exponential tilt
+yields DKL (Q∥U ) ≥ τ EQ (S − B) − cL(p − B). Apply this separately to the real-real labels and
+orientations. The two mean estimates give
+
+                               Ψ ≥ τ CR(1 − R) − Ay − AcL(p − B).
+                                     [                   ]
+
+
+Now R(1 − R) ≥ bv − (v − r0 )y. For R ≥ b this follows by monotonicity up to 1/2. For R < b
+use bv − R(1 − R) = (b − R)(v − R) and b − R ≤ y. Substitution into (4) cancels p − B because
+bAc/C = 1. We obtain
+
+                                                     bτ (
+                                      [                                  ]
+                        p − b ≥ ∆ + 1 − z(1 − r0 ) −      A + C(v − r0 ) y,
+                                                                        )
+                                                     CL
+
+a contradiction by (2).
+
+Corollary 3. For all m ≥ 2, p ≥ b + b2 log(1 + 0.44L)/L.
+
+Proof. Set u = 0.44, β = 0.52, r0 = 0.32 and τ = log(1 + uL)/v. All requirements except
+(3) follow by rational arithmetic using τ /L ≤ u/v (see checks/bounds.py). For x = uL and
+j = βv/u ∈ (0, 1) one has
+                              x − log(1 + x) ≤ j −2 (e−jx − 1 + jx).
+Both sides vanish at zero and 1 − e−jx ≥ jx/(1 + jx) ≥ jx/(1 + x) proves the derivative comparison.
+Thus (τ + λJ)/L ≤ u/v + u2 /(βv 2 ) < c.
+
+   The adjustable test uses the same two moments at the desired L. The first-page table evaluates
+the tests directly by rational bounds for the exponential and logarithm. It does not assume
+monotonicity in m of an optimized bound.
+
+
+
+
+Weighted projections and entropy                                                                 5
+
+<PARSED TEXT FOR PAGE: 6 / 20>
+
+UNION-CLOSED FAMILIES                                                         REVISED NOTE   /   13 DEC 2026
+
+
+3    Weights that retain the informative coordinates
+Set δ = p − b and x = δ + 1/L. We keep track of how much entropy can lie on points with
+frequencies below p. The constants in this section are independent of the ground size and m. One
+extra property of the local score is needed. When the encoded conditional bit entropy is at most
+h0 = 1/8000, the lower bound retains an extra σ = 0.0004 times that entropy (Section 9).
+    Fix an order of the original points and write ei (µ) = Hµ (Xi | X<i ). We always read all copies
+of a point consecutively.
+
+Lemma 4. For R ≥ a,
+
+                            ei (µ)(R − µi ) +               ei (µ) ≤ M (R − b)+ L + d
+                       ∑                          ∑                       [           ]
+
+                        i                       ei (µ)≤h0
+
+with an absolute constant M .
+
+Proof. Use a finer random mask. Start with a forced set of label probabilities of mass ui . Partition
+it into at most 8000 pieces of mass at most h0 . Use one additional copy for each piece. On that
+copy unmask the piece, keep the rest of the initial forced set masked, and mask an equal mass
+outside the initial forced set. This is possible since ui < 1/2. A finite common refinement realizes
+the construction. Every copy has the right marginal. Every row is decodable from its label and its
+encoded bits.
+    The first copy carries entropy r(1 − ui )ei (µ). Each later copy carries rei (µ) times its piece
+mass, hence at most h0 . Indeed all earlier original bits are known given the label and their copies,
+and only the first unmasked occurrence reveals the current bit. Thus the low-entropy total is at
+least each of
+                                        ui ei (µ),            ei (µ).
+                                    ∑                     ∑
+                                  r                   r
+                                      i                       ei (µ)≤h0
+
+For R ≥ a, ui = r(R − µi )/(1 − rµi ) ≥ r(R − µi ). By (1) the extra score available is at most
+r[K0 d + (C − ϵ)(R − b)L/R]. Since r ≥ a the claim follows.
+
+    Define T = {i : ei (U ) > h0 }, so |T | ≤ 8000L. We want point weights which do not discard any
+of T , even those with slightly submaximal marginal frequency. The following construction uses the
+preceding lemma on a mixture of the optimizing law and the uniform law.
+
+
+
+
+Weighted projections and entropy                                                                          6
+
+<PARSED TEXT FOR PAGE: 7 / 20>
+
+UNION-CLOSED FAMILIES                                                REVISED NOTE       /    13 DEC 2026
+
+
+Lemma 5. There are constants c1 , c2 > 0 and point weights summing to one such that
+
+                              wi ≥ c1 /L   (i ∈ T ),    EU |S − b| ≤ c2 x.
+
+Proof. For any law µ write ν = (µ + U )/2, R′ = maxi νi and d′ = DKL (ν∥U ) ≤ d/2. For each
+i ∈ T concavity of conditional entropy gives ei (ν) ≥ h0 /2. If R′ ≥ a, Lemma 4 implies
+                               1∑ ′
+                                     (R − νi ) ≤ M ′ [(R′ − b)+ + d′ /L].
+                               L i∈T
+
+For c1 > 0 sufficiently small, let W be the simplex restricted by wi ≥ c1 /L on T . It is nonempty,
+and
+                                            c1 ∑ ′
+                          max Eν S = R′ −         (R − νi ) ≥ b − C ′ d′ /L
+                          w∈W               L i∈T
+
+by Lemma 1, taking c1 M ′ ≤ 1. If R′ < a the same conclusion follows upon enlarging C ′ , since
+d′ /L ≥ (b − a)C/K0 > 0. Alternatively the finer mask proof works also for R′ < a using the top
+dummy and ui = r(R′ − νi )/(1 − fi ).
+    Since EU S ≤ p, it follows that maxw∈W Eµ S ≥ b − δ − C ′ d/L. Minimax and Gibbs’ formula
+with λ = L/C ′ give a common w ∈ W satisfying EU eλ(b−δ−S) ≤ 1. Thus EU (b − S)+ ≤ δ + 1/(eλ)
+and EU |S − b| ≤ 3δ + 2/(eλ).
+
+Why the lower bounds on weights matter. If two real rows disagree on a positive fraction
+of L coordinates of T , then their weighted distance is bounded below by a constant. The identity
+
+               S(X ∪ Y ) = 12 S(X) + S(Y ) + dw (X, Y ) ,        dw (X, Y ) =
+                               (                          )                      ∑
+                                                                                        wi
+                                                                                i∈X△Y
+
+converts distance into a shift in score. For independent uniform rows one can already obtain
+separation by counting Hamming balls on T and bounding the average conditional fibre entropy by
+Lemma 4. The next argument also covers posterior repetitions, whose two arms may be dependent.
+
+
+
+
+Weighted projections and entropy                                                                      7
+
+<PARSED TEXT FOR PAGE: 8 / 20>
+
+UNION-CLOSED FAMILIES                                                                 REVISED NOTE   /   13 DEC 2026
+
+
+4     Separation of the resampled arms
+In either posterior-pair experiment of Section 8, with price κ, let P be the law of (S, S ′ ) given the four
+labelled histories F , on D = {(0, 0)} ∪ {1, 2, 3}2 . Write
+
+        t = P00 ,     pjk = t + Pjk ,      djk (P ) = P {original arm j and repeated arm k disagree}.
+
+Labels 0, 1, 2, 3 mean both omit, only the first omits, only the second omits, or neither omits. Use the trials
+for the single selected plane from Section 9.
+
+Lemma 6. At encoded coordinates with ei > 1/8000 there is a nonnegative local remainder Ri (P ) whose
+expected value is bounded by the slack in the comparison Lb,i + κb Rb,i ≥ EJb in the two-pair proof. For every
+η > 0 there is cη > 0, uniform over the finite tables and the four orientations, such that
+
+                                   h(pjk ) ≥ η   =⇒        Ri (P ) + djk (P ) ≥ cη .
+
+The same conclusion holds if djk is replaced by the disagreement probability of the two original arms. In
+either case (j, 3) forces disagreement.
+
+Proof. For the low range through 0.366, let Q be the product of the two strictly positive three-label trial
+priors. Set
+                        Ri (P ) = (κ − 3/4)(1 − t) DKL P (· | (S, S ′ ) ̸= (0, 0))∥Q ,
+                                                      (                             )
+
+with value zero at t = 1. In the divergence identity of the single-experiment proof, Section 3, the coefficient
+of this weighted divergence is κ. The product estimate there uses only 3/4, and all subsequent lower bounds
+leave the displayed remainder available. If it vanishes and t < 1, the outcome (j, 3) has positive mass, hence
+djk (P ) > 0. If t = 1, the union bit is fixed.
+     For the higher range, use the rescaled positive trials of [1]. The cross-entropy proof gives a subprobability
+on (S, S ′ , Mi ). Sum out the signal and denote its masses by Q(p). Explicitly, with β = 1/(4κ) ∈ (0, 1),
+                         2                          2
+                                                        {
+                        ∏     β
+                                                   ∏      pβab ,         (a, b) = (r, s),
+        Q00 (p) = c00        pab ,  Qrs (p) = crs                                           (1 ≤ r, s ≤ 3).
+                       a,b=1                      a,b=1
+                                                          (1 − pab ) , otherwise
+                                                                     β
+
+
+
+All coefficients are positive since the signal amplitudes are at most 3/4. The norm test gives               Qrs (p) ≤ 1,
+                                                                                                         ∑
+including (0, 0), for every p ∈ [0, 1]4 . The log-sum inequality retains the expected remainder
+                                                       ∑                   Prs
+                                        Ri (P ) = κ             Prs log           .
+                                                                          Qrs (p)
+                                                      (r,s)∈D
+
+The other discarded term is a nonnegative conditional square. Divergence against a subprobability vanishes
+only for P = Q(p).
+     Suppose that both Ri (P ) and djk (P ) vanish. Then Qj3 (p) = 0, so at least one pab = 1. If two equal one,
+the disjointness of the four increments Pab forces t = 1. If exactly one equals one, decrease that component
+to 1 − δ. The previously nonzero terms of the total mass lose at most O(δ), while the previously zero term
+Q33 gains a positive constant times δ β . This contradicts the norm test as δ ↓ 0.
+     The low-range remainder is continuous, and the high-range remainder is lower semicontinuous on the
+probability simplex with the usual extended divergence convention. Compactness on h(pjk ) ≥ η and
+finiteness of the trial choices prove the uniform assertion.
+
+
+
+
+Weighted projections and entropy                                                                                       8
+
+<PARSED TEXT FOR PAGE: 9 / 20>
+
+UNION-CLOSED FAMILIES                                                REVISED NOTE        /   13 DEC 2026
+
+
+5    A finite test on one common projection
+Use the uniform input and the finer masks from Section 3. Condition on both labels being real
+and then average over their conditional law. Let Q1 , . . . , Q10 denote the laws of the true outputs
+for the two first unions and eight oriented posterior cross-unions. There are four orientations in
+each of the two pair experiments.
+
+Theorem 7 (Finite projection test). Let w be any probability vector on points and S its row score.
+For any threshold a0 , buffer z > 0 and integer k ≥ 1 put
+                                               10
+                                                                               2
+                       Rk = U {S > a0 − z} +         Qj {S < a0 + z} + 11e−2kz .
+                                               ∑
+
+                                               j=1
+
+If Rk < 1/2, there is one projection onto at most k points on which each Qj has relative entropy
+from the projected U at least g(Rk ) = (1 − 2Rk ) log((1 − Rk )/Rk ). In particular,
+
+                                                     b                     731074339
+                  (p − b)L ≥ B∗ g(Rk ),    B∗ =        [A + s(1 + κ1 )] =            .
+                                                     C                    1289999900
+Proof. Sample k points independently from w and test whether their average membership exceeds
+a0 . Given any row, the sampled bits are iid with mean S. Each one-sided deviation by z costs
+               2
+at most e−2kz by Hoeffding’s inequality. Thus the expected sum of the uniform false-positive
+probability and all ten false-negative probabilities is at most Rk . Some fixed list attains that
+bound. Repetitions only assign multiplicities to points. The resulting binary test has probability
+at most Rk under U and at least 1 − Rk under each output. Binary relative entropy on these
+ranges is minimized at those endpoints.
+     Averaging labels and projecting onto a test can only decrease the divergences in Lemma 1.
+Apply it with d = 0, R = p and r = a/p ≤ 1, taking care to average, rather than sum, each group
+of four posterior divergences. This gives the claimed coefficient.
+
+An important limitation. Section 9 certifies p ≥ b∗ > b. Hence x = p − b + 1/L ≥ b∗ − b > 0
+uniformly. A formula of the form (p − b)L ≥ B∗ log(1/x) − O(1) would follow for any fixed
+coefficient by increasing the unspecified constant. We make no claim of a limiting improvement
+from B∗ . The finite test requires control of Rk . Theorem 8 treats the different question of the
+actual infimum.
+
+
+
+
+Weighted projections and entropy                                                                      9
+
+<PARSED TEXT FOR PAGE: 10 / 20>
+
+UNION-CLOSED FAMILIES                                                        REVISED NOTE    /    13 DEC 2026
+
+
+How to bound the errors from the conditional histories
+The finite test can be used with directly observed tails. We also give bounds exposing the constants
+needed to deduce those tails from the local comparisons. Fix one output from experiment j ∈ {0, 1},
+with input rows X, Y to that union. Write B for real-real status, W for the ordered labels and
+r = a/p. Put
+                       Z = r(C − ϵ)(p − b)L/p, σ = 0.0004, h0 = 1/8000.
+Here Z is the total available slack in (1) before retaining any output deficits. In particular all
+low-entropy positions together have encoded entropy at most Z/σ. The remaining positions I are
+first copies of points in T and |I| ≤ 8000L.
+     Choose the encoded cross-union V of the corresponding orientation. For a first-union output
+use any cross-orientation in the same experiment for V . Denote the four current bits by Zi
+and let Fi contain exactly W and all four pasts. By the chain rule, the nonnegative difference
+H(V | W ) − i H(Vi | Fi ) is a sum of nonnegative differences at each label. Its sum with
+                ∑
+
+Pr(B)[L − H(V | W, B = 1)] is at most 4Z/sj , by the coefficient of this orientation. The expected
+remainders of Lemma 6 sum to at most Z/sj .
+     Let E ⊆ B be the event that X, Y disagree on fewer than c3 L points in T , with c3 > 0 chosen
+below. Set u = Pr(E). The case u = 0 is immediate. Revealing its indicator costs at most log 2 in
+the whole entropy. For the local entropies the cost is at most i I(Zi ; 1E | Fi ) ≤ log 2 by the chain
+                                                              ∑
+
+rule. Discarding the low positions costs at most twice their total input entropy, by the individual
+arm marginals. Thus, using a conservative extra log 2,
+
+                         H(Vi | Fi , E = 1) ≥ uL − D0′ ,         D0′ = (4/sj + 2/σ)Z + 2 log 2.
+                   ∑
+               u
+                   i∈I
+
+Indeed the part of B outside E still has conditional entropy at most L and the chain slack remains
+nonnegative on each conditioned part.
+    Write Pi for the original local law of Zi at a history and PiE for the law there given E. Pinsker’s
+inequality and the same chain rule give
+
+                                            E[∥PiE − Pi ∥2TV | E = 1] ≤ (log 2)/2.
+                                      ∑
+                                  u
+                                      i∈I
+
+
+
+
+Weighted projections and entropy                                                                          10
+
+<PARSED TEXT FOR PAGE: 11 / 20>
+
+UNION-CLOSED FAMILIES                                                       REVISED NOTE   /   13 DEC 2026
+
+
+    Set η = 1/32000, and take 0 < ξ < min(1/2, cη /2) so that h(ξ) < η, with cη from Lemma 6. At
+total variation at most ξ, the entropy of a binary event changes by at most h(ξ). Since 2η|I| ≤ L/2,
+the summed mass of histories with conditional bit entropy at least 2η and total variation at most
+ξ, weighted by u, is at least
+
+                                     (uL/2 − D0′ )/ log 2 − (log 2)/(2ξ 2 ).
+
+On those histories the original local remainder plus the conditional disagreement probability is
+at least cη /2. The remainders are nonnegative, so their integral over this part still costs at most
+Z/sj . On E some encoded disagreements can come from forcing first copies. For i ∈ T the forcing
+probabilities satisfy rh0 i∈T ui ≤ Z/σ by the extra copies in Lemma 4. Thus the total cost of
+                         ∑
+
+disagreements is at most uc3 L + 2Z/(rσh0 ). We obtain
+
+                           cη       uL/2 − D0′   log 2           Z              2Z
+                                (                        )
+                                               −             ≤       + uc3 L +      .
+                           2          log 2       2ξ 2           s j           rσh0
+
+For c3 = cη /(8 log 2) this bounds u from above. The probability of failure conditional on real-real
+status is u/ Pr(B), with Pr(B) = r2 in experiment 0 and r in experiment 1.
+
+Conversion to the finite test. Take w from Lemma 5 and let d0 = c1 c3 . Outside E on B, the
+weighted distance is at least d0 . If both row scores are at least b − d0 /8, the union score is at least
+b + 3d0 /8 by the weighted-distance identity. Choosing a0 = b + d0 /4 and z = d0 /8, the uniform
+tail is at most 8c2 x/d0 by Markov’s inequality. Each output tail is at most u/ Pr(B) + 16c2 x/d0
+for its corresponding event, because its two arms are individually uniform given real-real status.
+These inequalities describe what constants would be needed to make the test effective. They do not
+establish Rk < 1/2 for any particular family. The explicit estimates in Section 2 do not use them.
+    The variable λ in Theorem 2 prices the change of row law. All tests above concern linear scores
+on incidence columns. No rank endpoint or semiring interpolation theorem is assumed.
+
+
+
+
+Weighted projections and entropy                                                                       11
+
+<PARSED TEXT FOR PAGE: 12 / 20>
+
+UNION-CLOSED FAMILIES                                                 REVISED NOTE      /   13 DEC 2026
+
+
+6    Random traces at an arbitrary universal bound
+Let c be the infimum
+                 √ of the largest point frequency over finite union-closed families with nonempty
+union. Fix (3 − 5)/2 ≤ d ≤ c ≤ 1/2. Write h for binary entropy, with 0 log 0 = 0, and DKL for
+relative entropy. For a finite union-closed family F of m ≥ 2 rows, set
+
+       U = Unif(F),     L = log m,    pi = Pr(i ∈ X),      p = max pi ,   δ = p − d,    q = 1 − d.
+                                              U                  i
+
+This section uses d directly and is independent of the resampling certificate.
+
+A product principle. We include the descent argument from the frequency descent note and the
+weighting argument of [2]. On a common ground, let A be a finitely supported random nonempty
+union-closed family, with M = E log |A| > 0 and P = maxi Epi (A), counting uniformly within each
+family. Let Ms be the expected log size of the union product of s independent draws. The product
+A ∨ B consists of all a ∪ b with a ∈ A, b ∈ B. Then
+
+                   Ms ≤ M − g      (s ≥ 2),       g>0     =⇒         P ≥ d(1 + g/M ).                (5)
+
+    First prove P ≥ d under these hypotheses. Take lists of length r from the support, with
+proportions converging to the label probabilities. Let bs denote the mean log product size for s
+positions sampled without replacement. Then bs → Ms for fixed s. For large s the probability
+of missing any positive-probability label is uniformly small, by the union bound and the positive
+limiting proportions. Repeated labels have no effect since A ∨ A = A, so the limiting full-list
+product has log size lims→∞ Ms ≤ M − g. Thus for all sufficiently large r, b1 > max2≤s≤r bs .
+    Fix such a list. Over all r! permutations, on disjoint ground copies, let Pj be the Cartesian
+product of the families occurring at position j. A union product of s distinct Pj has log size r! bs .
+Take N disjoint copies of this construction and close the union of the r families Pj×N under unions.
+The r equal-sized families dominate the count as N → ∞. All multiway products are exponentially
+smaller, and each pairwise intersection is contained in the corresponding product. For fixed r the
+total overlap and the added rows are negligible relative to one singleton product. Each copied
+point therefore has limiting frequency equal to its list average, uniformly over the copies. Taking
+r → ∞ proves P ≥ d.
+    Now replace each draw independently by the empty-row family with probability u < g/(M + g).
+The new one-draw mean is (1 − u)M . For s ≥ 2 the new gap is at least (1 − us−1 )[(1 − u)g − uM ],
+by counting the event that the first draw and at least one other survive. The new maximum is
+(1 − u)P . Letting u ↑ g/(M + g) proves (5).
+
+A weighting that controls the variance.             There is a probability vector w on the points such
+that for sw (X) = i∈X wi ,
+                 ∑
+
+                                        log(m/|A|)
+              EX∼Unif(A) sw (X) ≥ d −                     (∅ ̸= A ⊆ F, A union closed).              (6)
+                                            L
+Indeed, take any mixture of such subfamilies with mean log size M . If M = 0 the averaged
+right side is nonpositive. Otherwise, with probability 1 − r replace a draw by the one-row family
+consisting of the entire ground, where 0 < r < M/L. The new mean is rM and every new product
+of length at least two has mean log size at most r2 L < rM . Thus 1 − r + rP ≥ d. Letting r ↑ M/L
+gives P ≥ (M/L)P ≥ d − (1 − M/L). Apply finite minimax to the payoff pi (A) − d + log(m/|A|)/L
+to obtain one w for all A.
+
+Weighted projections and entropy                                                                     12
+
+<PARSED TEXT FOR PAGE: 13 / 20>
+
+UNION-CLOSED FAMILIES                                                        REVISED NOTE        /   13 DEC 2026
+
+
+   In particular 0 ≤ EU sw − d ≤ δ. Each nonempty omission fibre is union closed. Multiply (6)
+by wi (1 − pi ) on that fibre and sum, counting empty fibres as zero. Then
+                  EU [(1 − sw )(sw − d)] ≥ L−1            wi (1 − pi ) log(1 − pi ) ≥ −1/(eL).
+                                                     ∑
+
+                                                      i
+
+Consequently EU (sw − d)2 ≤ qδ + 1/(eL). Suppose δ < 1/40. Discard points with pi < 0.35, of
+total weight at most 40δ since i wi (p − pi ) ≤ δ. Renormalize to obtain v. The weighted mean of
+                                ∑
+
+pi only increases, and |sv − sw | ≤ 40δ. Thus
+                                                                              (√                         )2
+       Ev (d − pi )+ ≤ δ,     Ev |pi − d| ≤ 2δ,       EU (sv − d) ≤ V :=
+                                                                     2
+                                                                                   qδ + 1/(eL) + 40δ          .   (7)
+
+
+Simultaneous use of different traces. Sample a tuple J of k ≥ 1 points independently from
+v, allowing repetitions, with k log 2 < L. Write PJ for the law of the trace XJ under U and Qs,J
+for the law of the union of s independent copies of that trace. Define
+           Λs (J) =        (PJ (y) − Qs,J (y)) log PJ (y) = DKL (Qs,J ∥PJ ) + H(Qs,J ) − H(PJ )
+                      ∑
+
+                       y
+
+on the trace support, which is union closed. Tuple positions count with multiplicity. For any
+sampling law on tuples,
+                              δ L − EJ H(PJ ) ≥ d inf EJ Λs (J).                           (8)
+                               (             )
+                                                               s≥2
+
+    To see why the average over J comes inside the infimum, approximate the law of J by a list of
+tuples with rational proportions. Use one disjoint copy of F per list position. Independently in
+each copy, draw its trace y from PJ and select the corresponding fibre, of size mPJ (y). Use the
+Cartesian product of the selected fibres as one random family. Its maximum averaged frequency is
+p, and its mean log size per copy is the list average of L − H(PJ ). Every s-fold product in a copy
+lies in the fibre of the union trace. Its expected log size is therefore at most L − H(PJ ) − Λs (J).
+Apply (5) with the infimum of the averaged gaps when positive. If nonpositive the bound is
+automatic. Passage to the limit is uniform in s since |Λs (J)| ≤ L.
+
+A divergence estimate uniform in the number of draws. For s ≥ 2 put
+                                              zs q                         zs                 1 − zs
+            zs = 1 − q s ,      ts = log              ,      Ds = zs log      + (1 − zs ) log        .
+                                           (1 − zs )d                      d                    q
+Then
+                       EJ DKL (Qs,J ∥PJ ) ≥ kDs − 5kδ − log 1 + kδ/d + 4d−k V .                                   (9)
+                                                                     (                    )
+
+Test relative entropy with ts times the number of ones in the tuple. Here 0 < ts ≤ s log 2 +
+log(1.62) ≤ s. On the retained points the derivative of x 7→ 1 − (1 − x)s is at most s(0.65)s−1 . The
+product s2 (0.65)s−1 is below five, as is seen at s = 2, 3, 4, 5 and by the successive ratio thereafter.
+Thus by (7) the averaged linear term is at least kts zs − 5kδ.
+    For the log moment use Jensen over the random tuple. Conditional on a row, the sampled
+bits are independent Bernoulli variables with mean sv . Writing Bs = 1 + (exp(ts ) − 1)d and
+us = (exp(ts ) − 1)/Bs ≤ 1/d, we get
+                      EJ log EPJ exp(ts |XJ |) ≤ k log Bs + log EU (1 + us (sv − d))k .
+For |x| ≤ q, the terms of degree at least two in the binomial expansion of (1 + us x)k are bounded in
+absolute sum by x2 (1 + us q)k /q 2 ≤ 4d−k x2 . Apply this with x = sv − d, use (7) and EU sv ≤ d + δ,
+and note ts zs − log Bs = Ds . This proves (9).
+
+Weighted projections and entropy                                                                                  13
+
+<PARSED TEXT FOR PAGE: 14 / 20>
+
+UNION-CLOSED FAMILIES                                                     REVISED NOTE        /   13 DEC 2026
+
+
+The entropy loss under multiple unions. Let Z be an omission forecast in [0, 1] with mean
+u and let Z1 , . . . , Zs be independent copies. For the retained points 0.45 ≤ u ≤ 0.65. Put
+
+                      A0 = EZ log Z − u log u,        Bn = EZ n − un         (n ≥ 2).
+
+These quantities are nonnegative. Using h(x) = x − x log x −                     n /[n(n − 1)] gives
+                                                                      ∑
+                                                                         n≥2 x
+
+                                                               Bn
+                                   h(u) − Eh(Z) = A0 +
+                                                         ∑
+                                                                      ,
+                                                         n≥2
+                                                             n(n − 1)
+                                                                ∑ (EZ n )s − uns
+                       h(us ) − Eh(Z1 · · · Zs ) = sus−1 A0 +                          .
+                                                                n≥2
+                                                                        n(n − 1)
+
+The coefficient sus−1 is at most 2u since u ≤ 0.65. Factoring the difference of powers, the coefficient
+of Bn in the numerator is at most us−1 (1 + u + · · · + us−1 ) ≤ u + u2 . Indeed the ratio at successive
+s ≥ 2 is at most u(1 + u2 /(1 + u)) < 1. Since q + q 2 ≤ 1, A0 ≤ 1/e and Bn /[n(n − 1)] ≤ log 2,
+                                                                              ∑
+
+subtraction gives
+                                                                   2q − 1
+                     Eh(Z1 · · · Zs ) − Eh(Z) ≥ h(q s ) − h(q) −          − 9|u − q|.
+                                                                      e
+For the error bound, u 7→ h(us ) − h(u) has derivative of absolute value at most 6 on this
+interval. Indeed |h′ (us )| ≤ s log(1/0.45) and s2 (0.65)s−1 < 5. The coefficient errors cost at most
+(2/e + 3 log 2)|u − q|.
+    Apply this estimate at each position of J, forecasting omission from the preceding trace bits.
+To lower-bound the union entropy condition on the s separate pasts, which determine the union
+past. The resulting conditional omission probability is the product of s independent forecasts.
+This works also for repeated points. Average over J using (7), and combine with (9). The identity
+Ds + h(q s ) − h(q) = (q − q s ) log(q/d) yields, simultaneously for all s ≥ 2,
+
+      EJ Λs (J) ≥ k(Γd − 23δ) − log(1 + kδ/d + 4d−k V ),              Γd = dq log(q/d) − (2q − 1)/e.
+
+
+
+
+Weighted projections and entropy                                                                          14
+
+<PARSED TEXT FOR PAGE: 15 / 20>
+
+UNION-CLOSED FAMILIES                                             REVISED NOTE     /   13 DEC 2026
+
+
+Theorem 8 (Rate at the true infimum). If c < 1/2, every sequence of finite union-closed families
+with m → ∞ and nonempty union satisfies
+
+                                   (p − c) log m     cΓc
+                         lim inf                 ≥          > 0.04(1 − 2c).
+                          m→∞        log log m     log(1/c)
+
+More generally, at any d in the stated interval the finite estimate for δ < 1/40 and integers k ≥ 1
+with k log 2 < L is              [                                        ]
+                       δL ≥ d k(Γd − 23δ) − log(1 + kδ/d + 4d−k V ) .
+
+Proof.√The finite inequality follows from (8). To see the positivity, log(q/d) ≥ 2(2q − 1) and
+dq ≥ 5 − 2 > 0.236. Thus Γd > (0.472 − 0.368)(1 − 2d) for d < 1/2. Also d/ log(1/d) > 0.39 in
+this interval.
+    Take d = c. The assertion is immediate if the liminf is infinite. Otherwise take a subsequence
+realizing the liminf, with δL/ log L bounded. For fixed 0 < η < 1 put k = ⌊(1 − η) log L/ log(1/c)⌋.
+Then V = O((log L)/L), c−k V = o(1) and kδ = o(1). For large L the tuple length is positive and
+k log 2 < L. Divide the finite inequality by log L, take the limit along the subsequence, and then
+let η ↓ 0.
+
+Why the√interval contains c. √For completeness the usual elementary entropy argument gives
+c ≥ (3 − 5)/2. With ϕ = (1 + 5)/2, Boppana’s inequality [3] is h(x2 ) ≥ ϕxh(x). Applying
+midpoint concavity of t 7→ et h(e−t ) at −2 log x, −2 log y gives 2h(xy) ≥ ϕ[xh(y) + yh(x)]. The
+concavity follows immediately by dividing the entropy series above by x = e−t . Apply this at
+the two independent omission forecasts in the chain rule for a union. The output has entropy at
+least ϕ(1 − p)L and at most L. This proof also explains why the rate theorem needs no numerical
+resampling input.
+
+Interpretation. The strict descent result in [2] excludes a finite minimizer below half. The
+estimate above constrains how rapidly a sequence could approach such an infimum. Its right side
+tends to zero as c approaches one half. It supplies no contradiction to an infimum below half.
+
+
+
+
+Weighted projections and entropy                                                                 15
+
+<PARSED TEXT FOR PAGE: 16 / 20>
+
+UNION-CLOSED FAMILIES                                                   REVISED NOTE     /   13 DEC 2026
+
+
+7    An upper tail forced by near minimality
+The preceding argument can also be used in reverse. A family close to a universal bound must
+have many rows with a high weighted score, for every weighting on its almost most frequent points.
+A second minimax step gives a single law increasing the frequencies of all those points at once.
+
+Theorem 9. Use the notation of Section 6, with d < 1/2. Put
+
+                                                                  4(δL/d + log 2)
+                                                                    ⌈                ⌉
+                   η = Γd /100,        T = {i : pi ≥ d − η},   k=                 .
+                                                                       Γd
+Suppose δ ≤ η and k log 2 < L. For every probability vector v on T one has
+
+                                       U {sv (X) > d + dΓd /4} ≥ dk .
+
+Moreover there exists one law ν on F, increasing under inclusion, with
+
+                     max ν(X) ≤ d−k /m,            Pr(i ∈ X) ≥ d + dΓd /4    (i ∈ T ).
+                        X                           ν
+
+In particular H(ν) ≥ L − k log(1/d).
+
+Proof. The set T is nonempty and all its frequencies lie within η of d. These points satisfy
+pi > 0.35, since Γd ≤ dq log(q/d) < 1/4. Use this arbitrary v in the random trace argument. In
+the exponential moment bound keep the normalized moment, and write P for the probability of
+the stated upper tail. Uniformly in s ≥ 2,
+                                                   )k
+                             EU 1 + us (sv − d)         ≤ exp(kΓd /4) + d−k P,
+                                   (
+
+
+since 0 ≤ us ≤ 1/d. The linear term costs at most 5kη and the entropy term at most 9kη in the
+preceding estimates. Hence (8) implies
+
+                log exp(kΓd /4) + d−k P ≥ k(Γd − 14η) − δL/d ≥ 0.61kΓd + log 2.
+                    (                         )
+
+
+Consequently d−k P ≥ 2e0.61kΓd − ekΓd /4 ≥ 1. The rows above this threshold form an upper
+subfamily. Take the convex hull of uniform laws on upper subfamilies of size at least mdk . Against
+each weighting v one such law has expected score at least d + dΓd /4. Minimax supplies a law in
+the hull working for every v. The mass and monotonicity bounds hold throughout the hull, and
+the upper bound on each mass gives the entropy bound.
+
+   For d = c < 1/2 and p → c along a sequence with m → ∞, both hypotheses eventually hold.
+The law then has entropy L − o(L) and raises every frequency in T by at least cΓc /4 − o(1).
+
+
+
+
+Weighted projections and entropy                                                                     16
+
+<PARSED TEXT FOR PAGE: 17 / 20>
+
+UNION-CLOSED FAMILIES                                                      REVISED NOTE    /   13 DEC 2026
+
+
+8    Why the local score permits labels
+This section specifies the input from [1] and verifies the change of conditioning. All bits here denote
+omission, so a union multiplies bits. The law of the encoded row X has an initial finite label T ,
+and Pr(Xi = 1) = q at every step. For a bit order fixed in advance, use
+
+                        xi = Pr(Xi = 1 | T, X<i ),         µi = L(xi ),   ei = Eh(xi ).
+
+Thus Exi = q and ei = H(X | T ). The range choice in the certificate uses the averaged ei . The
+                    ∑
+
+conditional mean at an individual label need not be q. At ei = 1/8000 use the tiny branch. At
+any other boundary use the entire rule from one adjacent closed interval, including its correlation.
+Choose planes as in Section 9.
+
+The two pairs. Write W for the ordered pair of initial labels. In experiment 0 the labels are
+independent, and in experiment 1 they are identical. Conditional on W , generate the two rows of
+a pair Pb sequentially. For their two current forecasts x, y, the probabilities of both omitting, only
+the first omitting, only the second omitting and neither omitting are
+                                                      u(x)u(y)
+π = (g, x−g, y −g, 1−x−y +g),             g = xy +ρ            ,   u(x) = min{x(1−d), d(1−x)}, d = 0.62.
+                                                      d(1 − d)
+Since u(x) ≤ x(1 − d) and u(y) ≤ d(1 − y), the increment is at most x(1 − y) and, by exchange,
+at most y(1 − x). Thus π is valid. In experiment 0 take ρ = 0. In experiment 1 use 0, 0.115, 0.22
+on the successive ranges with cuts at 0.53, 0.57 from [1]. Each arm has its prescribed law given
+W , since each next-bit marginal depends only on its own labelled history. In experiment 0 the
+histories are independent. In experiment 1 their joint probability matrix is positive semidefinite.
+Initially it is diagonal. Given a history H, write a function of its extension as f (H) + (B − x)l(H).
+The expectation of its product with the corresponding function for the other arm equals
+                                                  ρ
+                         Ef (H)f (H ′ ) +               E[u(x)l(H)u(y)l(H ′ )] ≥ 0
+                                               d(1 − d)
+by induction. In particular every feature product in the certificate has expectation at least its
+independent counterpart, by centering the feature.
+
+Posterior repetitions. Write Gb for the first union and generate the prescribed signal word M ,
+independently across coordinates given W, Pb . Draw Pb′ independently from the same posterior
+given (W, Gb , M ). Let H b be the average of the four entropies H(Pb,j ∪ Pb,k
+                                                                           ′ | W ) for arm indices
+
+j, k ∈ {1, 2}. The four laws can differ. At a coordinate let F contain W and the four pasts, S, S ′
+the present pair outcomes and Di the signal alphabet size. Define
+                                                ′
+                   Lb,i = 14                        )i | F ),
+                               ∑
+                                     H((Pb,j ∪ Pb,k
+                               j,k
+
+                   Rb,i = 2EH(π) + 2H(Mi | Pb , W ) − log Di − H(S, S ′ , Mi | F ).
+
+Then    i Lb,i ≤ H b by conditioning. Also           i Rb,i ≤ H(Gb | W ) by the chain rule and the identity
+       ∑                                          ∑
+
+
+                        H(Pb , Pb′ , M | W ) = 2H(Pb , M | W ) − H(Gb , M | W ).
+
+Here H(M | W, Gb ) ≤ i log Di , and omitting past signals in the last conditional entropy of Rb,i
+                        ∑
+
+can only decrease the score.
+
+Weighted projections and entropy                                                                        17
+
+<PARSED TEXT FOR PAGE: 18 / 20>
+
+UNION-CLOSED FAMILIES                                                     REVISED NOTE   /   13 DEC 2026
+
+
+Fixed parent. Independently draw two labelled rows A, B. Draw the prescribed binary signal
+word and condition on (W, A, G∗ , M ), with G∗ = A ∪ B. Resample B ′ from that posterior and put
+U∗ = B ∪ B ′ . With F now denoting the three pasts and W , and S = (Ai , Bi , Bi′ ), use
+
+                S∗,i = H(U∗,i | F ) + 3ei + 2H(Mi | A, B, W ) − log 2 − H(S, Mi | F )
+                        + H(G∗,i | W, G∗,<i ) − H(G∗,i | A, W, G∗,<i ).
+
+The posterior identity becomes
+
+            H(A, B, B ′ , M | W ) = 3H(X | T ) + 2H(M | A, B, W ) − H(G∗ , M | A, W ).
+
+Thus    i S∗,i ≤ H(U∗ | W ) + H(G∗ | W ). The 3ei accounting is after averaging over labels.
+       ∑
+
+
+Local input and its hypotheses. We use the analytic comparisons and integer inequalities in
+the fixed-parent draft, including its dependencies, for
+
+                                      sb (Lb,i + κb Rb,i ) + tS∗,i ≥ (D + ϵ)ei .
+                              ∑
+
+                             b=0,1
+
+The following points explain why the same numerical input suffices.
+
+   • The two-pair proof uses the original laws of the first-pair outcomes given their own two
+     histories. After adjoining W these are still π. Averaging a posterior repetition gives these
+     same laws. The conditional cross-union probabilities still have the common both-omit event
+     plus the four disjoint increments. The local comparison already uses their four-way entropy
+     average.
+   • In the small-entropy argument, the squared conditional means use iid repetitions given the
+     common record. The record is now (W, Gb , M ), so the same square identity holds. The later
+     expectations for experiment 0 use independent forecasts of mean q. For experiment 1 the
+     positive semidefinite comparison above gives exactly the feature inequalities used in the
+     Gram comparison.
+   • In the fixed-parent estimate take w = Pr(G∗,i = 1 | W, G∗,<i ). Given W , the input rows are
+     independent. Knowing A and the union past restricts B only on earlier positions omitted by
+     A. The predictor replacement, the signal cancellation and the chord test therefore apply with
+     this w. Swapping the two labelled inputs, including the labels, preserves w and the joint law.
+     Symmetrize after averaging over W . The elementary branch uses the symmetric conditional
+     information inequality (5) with the same conditioning, then independence after averaging.
+     No symmetry of two different conditional row laws is assumed. Explicitly, the cost of the
+     current triple given the union of the two second arms and the pasts is at most ei + 2(1 − q)ei .
+     If the first arm omits the point, the second arms must agree there. Otherwise use their
+     individual conditional entropies and independence from the first arm before conditioning on
+     the record. Equation (5),√applied conditional on W and the union past and averaged with
+     its swap, adds at least (( 5 − 1)/2)qei to the resulting 2qei .
+
+Summing now gives the estimate used in Section 1:
+
+           (D + ϵ)H(X | T ) ≤              sb H b + κb H(Gb | W ) + t H(U∗ | W ) + H(G∗ | W ) .     (10)
+                                   ∑        (                   )    (                       )
+
+                                   b=0,1
+
+
+
+Weighted projections and entropy                                                                     18
+
+<PARSED TEXT FOR PAGE: 19 / 20>
+
+UNION-CLOSED FAMILIES                                                  REVISED NOTE       /   13 DEC 2026
+
+
+9    The revised numerical test
+The fixed-parent data use q0 = 0.598232. We use the same pointwise experiments and weights at
+the new forecast mean q = 0.5982225, setting ∆q = q0 − q = 0.0000095. The target local score is
+K0 e for e = Eh(X), EX = q. Here X denotes one random forecast. We give the changes relative
+to [1].
+
+Small entropies. At 0 ≤ e ≤ 1/8000 the two-square comparison of the very small entropy proof
+is re-evaluated in rational arithmetic. Its surplus per unit entropy is at least
+
+                2q(κ0 + 3/4) + 2.618tq − K0 − 49/8000 = 41243913/1011 > 0.0004.
+
+The additional positive margin is used in Section 3. For the intermediate range through 0.366,
+the mean of the auxiliary function remains at most 0.9(0.366) + 0.1q ≤ 0.39. The unchanged
+pointwise test uses f (X)(Y − q0 ) + f (Y )(X − q0 ) for two independent forecasts. Its expectation
+is −2∆q Ef (X). The function f is the piecewise linear table v in low_entropy. We subtract
+2∆q times the largest two-knot chord value of f at q from the mean test. This is valid because
+randomizing to the two endpoints of a grid interval preserves both the mean and the piecewise
+linear value. The distribution on knots has just normalization and a fixed mean, so an extremum
+uses at most two knots. All other mean terms use q, including the elementary fixed-parent term
+2.618tqe where active. The existing separate concavity tests still apply.
+
+Higher entropies. In each common-grid block every trial plane j has a pointwise proof. The
+range for which the plane was designed was used in taking its expectation. Keep the signed
+correction in full, even outside that design range within the block. For plane j the resulting bound
+is
+                        Fj = Bj (q, q, e, e) + 2E[−∆q wj (X) + evj (X) − cj (X)].
+Here Bj is the six-term polynomial in the verifier, wj , vj , cj are its piecewise linear tables w, v, cost.
+The term involving vj follows from independence in the first experiment. The Gram correction
+retains its sign. The two pair experiments share signal tables within a block, but the fixed-parent
+rule can depend on j. For example the first two fixed-parent parameters in the first block have
+different numerators 241895717130 and 238137587459 over 240 .
+
+Selection before sampling. At each coordinate choose a plane maximizing Fj in its block,
+breaking ties by index. The forecast law and e are fixed by the input law, labels and order. This
+choice precedes the realization of any histories. Use the chosen plane’s fixed-parent signal, trial
+vectors, rescalings and comparison functions. Every coordinate proof allows arbitrary prescribed
+signals at other coordinates. Thus all these choices coexist in one experiment. The achieved lower
+bound maxj Fj dominates the convex combination checked below. No averaging over incompatible
+posterior laws is needed.
+
+
+
+
+Weighted projections and entropy                                                                        19
+
+<PARSED TEXT FOR PAGE: 20 / 20>
+
+UNION-CLOSED FAMILIES                                                    REVISED NOTE   /   13 DEC 2026
+
+
+   On each of 44 closed subintervals choose nonnegative weights θj of sum one and a number
+u ≥ 0, all with denominator 1012 , as listed in mix.hpp. Form
+                        fe (x) = 2        θj [−∆q wj (x) + evj (x) − cj (x)] + uh(x).
+                                     ∑
+
+                                      j
+
+Since Eh(X) = e, a sufficient test is
+                            θj Bj (q, q, e, e) − (K0 + u)e + lower chordq (fe ) ≥ 0.
+                       ∑
+
+                        j
+
+The last expression uses the minimum over all pairs of knots bracketing q. On each grid interval
+fe is concave, so randomization to its endpoints only decreases the expectation. For fixed q
+the minimum of the chords is concave in e, being a minimum of affine functions. The diagonal
+polynomials are concave by their checked quadratic coefficients. Thus it suffices to check both ends
+of the subinterval. The intervals cover [0.366, 0.674], and h(q) ≤ 0.674.
+
+Strict margin. The revised test requires an additional 10−9 e at each of the 100 intermediate and
+88 higher endpoints. The margin persists between endpoints by the same concavity arguments. The
+tiny range has more than this margin. Substituting ϵ + 10−9 in the baseline conversion therefore
+gives
+                                 518292975
+                        p ≥ b∗ =              = 0.4017775314570 . . . > b.
+                                 1289999899
+
+Replay. All final comparisons use rational or outward-rounded integer intervals. Trial values may
+be proposed numerically. After hashing the original files, checks/replay.sh applies the patch to
+a temporary copy, checks the tiny range, and replays the low and higher ranges. The replay checks
+the amplitude bound 3/4 used in Lemma 6. There are 1,193,500 low-range corners per experiment.
+The numbers of pairs of grid cells tested in the two experiments are as follows.
+
+                              Entropy range        Independent     Correlated
+                              [0.366, 0.480]         19,322,436     19,322,436
+                              [0.480, 0.530]          8,386,560      8,386,560
+                              [0.530, 0.570]          4,747,821      4,747,821
+                              [0.570, 0.674]         20,024,956     20,024,956
+                              Total                  52,481,773     52,481,773
+
+The tiny script prints the older conversion aK0 /D. The separate rational scripts bounds.py and
+mean_audit.py check the labelled conversion and the strict surplus. The latter reads the original
+tables independently and computes lower convex hulls.
+
+
+References
+[1] C. D. Long, A universal frequency bound by resampling one parent, research draft, 13 December 2026.
+    See the two-pair comparison and four-history argument, building on Mira’s resampling manuscript.
+[2] C. D. Long, A strict decrease of maximum frequency and the exact half case and A common weighting
+    for subfamilies and row laws at any frequency bound, research drafts, 13 December 2026.
+[3] R. B. Boppana, A useful inequality for the binary entropy function, arXiv:2301.09664 (2023).
+
+
+Weighted projections and entropy                                                                    20

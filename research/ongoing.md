@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Labelled resampling and the true infimum
+
+The [research handoff](weighted-projections-20261213/README.md) records the revised true-infimum and weighted-projection manuscripts, their internal audit, sharp fixed-entropy product inequality, and numerical draft above 0.401777531457. The signal-selection repair and withdrawal of the earlier asymptotic interpretation are explicit. The general semiring claim and full Frankl conjecture remain open. The original source archive is not yet committed; the handoff contains complete extracted manuscript text.
+
 ## 13 December 2026 — Information from predictable bits
 
 The [quadratic information bound](frequency/golden/tail.md) gives at least $0.846qe-15e^2$ nats of information about a parent from the union at a coordinate with omission probability $q$ and conditional entropy $e$ for iid parents. It strictly improves the golden-ratio term for small positive $e$. The [rational checks](frequency/golden/tail.txt) cover 57 interpolation intervals and the two unbounded ranges. The universal frequency bound is unchanged.

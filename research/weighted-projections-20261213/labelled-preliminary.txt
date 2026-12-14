@@ -1,0 +1,802 @@
+Extracted PDF text (not original LaTeX; mathematical layout may be imperfect). Read README.md for status and source archive information.
+
+<PARSED TEXT FOR PAGE: 1 / 13>
+
+UNION-CLOSED FAMILIES                                                     RESEARCH NOTE    /   13 DEC 2026
+
+
+Labelled resampling and incidence rank
+for union-closed families
+Research draft for independent verification   /       Natural logarithms throughout
+
+Let F be a finite union-closed family of m distinct sets with nonempty union. Write p for its
+largest uniform element frequency. The main deduction of this note is
+
+                          0.07688                     3455265
+             p>b+                    ,        b=              = 0.401776027799 . . .   (m ≥ 3).
+                       log(m/4) + 2b                  8599978
+
+For m = 1, 2 one has p ≥ 1/2. The deduction uses the local inequalities of the fixed-parent draft
+[1]. The same weights pass a revised test at a slightly smaller omission probability. The conditional
+extension and the underlying analytic inequalities still warrant independent review. Frankl’s target
+is 1/2.
+
+Where the gain enters. A row can carry a label that tells us which law produced it. Keep both
+labels during posterior resampling and start the positively correlated experiment with a common
+label. Two of the four ways to take one arm from each posterior pair now use the same source law.
+This reduces the coefficient of the cost of mixing different sources from 1.8456 to 1.29. A second
+use of the label, revealing the trace of a uniform set on any chosen coordinates, gives the finite-size
+term.
+
+How rank enters. The interpolation of Vrana and Zuiddam [4] suggests keeping both a row law
+and its linear configuration. The second part gives the exact finite optimization, a rate–distortion
+formula for degrees growing with the number of copies, and a limitation. In a range of small linear
+degrees even the input already attains the maximum possible entropy. The frequency gain above
+comes from the conditioning argument. The rank calculation gives a further, family-dependent
+test for the entropy of the independent union.
+
+
+1    A comparison for two randomly chosen laws
+On a common finite ground let µ be drawn from a finite mixture of laws. Each law has a union-
+closed support and is increasing there, meaning µ(A) ≤ µ(B) for A ⊆ B in the support. Use an
+independent copy ν of the random law. Write
+
+                                P = max Eµ Pr(i ∈ X),              L = Eµ H(µ).
+                                         i        µ
+
+Let k(µ, ν) be the entropy of X ∪ Y under independent draws from the two laws and j(µ, ν) its
+maximum entropy over all couplings with those marginals. Put K = Ek(µ, ν) and J = Ej(µ, ν).
+Here the output must be the actual union. This convention can give a smaller j than the version
+allowing a further upward move in [3]. For any such law, j(µ, µ) = H(µ). Indeed a union Z of
+two copies is in the support and contains the first copy, so H(Z) ≤ E[− log µ(Z)] ≤ H(µ), with
+equality for identical copies.
+
+
+
+
+Labelled resampling and incidence rank                                                                  1
+
+<PARSED TEXT FOR PAGE: 2 / 13>
+
+UNION-CLOSED FAMILIES                                             RESEARCH NOTE       /   13 DEC 2026
+
+
+Use the following parameters, with the shift justified in Section 5.
+
+  a = 0.401775,     q = 1 − a,    ϵ = 330/108 ,   κ0 = 0.764,   κ1 = 0.85,   s = 0.016,t = 0.026,
+                                                                                      aC
+        D = 1 + κ0 + s(1 + κ1 ) + 2t = 1.8456,        C = 12 + κ0 + t = 1.29,     b=      .
+                                                                                     C −ϵ
+Theorem 1 (Labelled transfer). With the local resampling estimates specified in Section 4, one
+has
+                                           (C + ϵ)L,
+                                          {
+                                                           P ≤ a,
+                        2 J + 0.790K ≥                                                      (1)
+                        1
+                                           C(2 − P/b)L, P ≥ a.
+
+Proof. First let P ≤ a. Use one random label T consisting of the choice of law and an independent
+mask. If qi is the unconditional probability that a sampled row omits i, put ui = 1 − q/qi .
+We have 0 ≤ ui ≤ a < 1/2. Replace the bit of membership of i by two copies and take their
+coordinatewise OR with mask 10, 01, 00 with probabilities ui , ui , 1 − 2ui respectively. Choose the
+masks independently over points. Each new bit has omission probability q. Given the label, one
+unmasked copy remains at every point. Thus for the encoded row X, H(X | T ) = L. The union of
+two encoded rows, given the two labels, is a function of the original union.
+   Use the three experiments in Section 4. All output entropies in the following table condition
+on the ordered labels. For the first two experiments the cross-union entropy means the average of
+the four entropies.
+
+             Experiment             Label choices    First union G   Resampled union U
+             Independent pair 0     Independent          ≤K              ≤ (L + J)/2
+             Correlated pair 1      Identical            ≤L                  ≤L
+             Fixed parent ∗         Independent          ≤K                  ≤L
+
+Each posterior pair has the original pair law conditional on the labels after averaging out its record.
+In experiment 0 two orientations therefore use two copies of the same law, and two use unlike
+arm positions. In experiment 1 both arms use the same law throughout. The last experiment
+always resamples the second arm. These facts and the same-law upper bound prove the table.
+Substitution into (4) gives (D + ϵ)L ≤ (D − C)L + 12 J + 0.790K.
+    For P ≥ a, choose the original mixture with probability r = a/P , and otherwise choose the
+deterministic empty row as a separate label. The new quantities are rL, r2 J + 2r(1 − r)L and
+r2 K + 2r(1 − r)L, respectively. Substitute in the first case and divide by r2 . This gives the second
+case.
+
+The dilution uses a separate label for the empty row. No change to the members of the original
+family is required.
+
+
+
+
+Labelled resampling and incidence rank                                                               2
+
+<PARSED TEXT FOR PAGE: 3 / 13>
+
+UNION-CLOSED FAMILIES                                                 RESEARCH NOTE        /   13 DEC 2026
+
+
+2    Consequences for the frequency problem
+For the single uniform law on F, J = L = log m. If m ≥ 2 then P ≤ a is impossible by (1). Write
+G for the union of two independent uniform rows, and U for the uniform law. The second case
+gives
+                                          0.790 DKL (L(G)∥U )
+                                     (                        )
+                              p ≥ b 1+                          .                           (2)
+                                            C       log m
+The divergence is strictly positive, since the probability of containing a nonconstant point changes
+from x to 2x − x2 . In particular p > b. The original parameters and transfer in [1] gave
+4634444101/11535000000 = 0.4017723537928045 . . ..
+
+Corollary 2 (Every projection). Fix any point set S. Let I, I ′ be the traces on S of two independent
+uniform rows. Put ni = |{A ∈ F : A ∩ S = i}| and LS = E log nI . Then
+                                                                nI
+                                         (p/b − 1)LS ≥ E log          .
+                                                               nI∪I ′
+Proof. Use the trace as label, with a uniform law on each fibre. Every fibre is union closed. Both
+kinds of union for labels i, j land in the fibre of i ∪ j. Thus J, K ≤ E log nI∪I ′ and P = p. Apply
+(1).
+
+    For a single point of frequency x ∈ (0, 1) this says
+                                                                          1−x
+                            (p − b)(log m − h(x)) ≥ bx(1 − x) log             ,                        (3)
+                                                                           x
+where h is binary entropy. For b < p ≤ 1/2 take x = p and put B(p) = (p − b)h(p) + bp(1 −
+p) log((1 − p)/p). Then
+
+                           B ′ (p) = h(p) − b + p(1 − 2b) log((1 − p)/p) > 0.
+
+Indeed h(p) ≥ 2p log 2 > b. Consequently
+
+                                                     1−b
+             (p − b) log m > B(b) = b2 (1 − b) log       = 0.03844074292 . . . > 0.03844.
+                                                      b
+For p > 1/2 use (1/2 − b) log 2 > 0.03844. This proves a first finite-size gain. The accompanying
+check uses a positive partial sum for the logarithm.
+
+What improvement would suffice? For a sequence with p → b, (2) forces the independent
+union’s entropy deficit to be o(log m). Corollary 2 additionally forces the expected logarithmic loss
+of fibre size to be at most o(LS ) whenever LS > 0. A lower bound by a positive fraction of LS for
+a suitable projection would increase the universal constant. Neither estimate alone gives such a
+projection.
+For scale, the next theorem gives the following strict lower bounds, rounded down. They concern
+arbitrary ground size.
+
+         Number of rows                         1,000       10,000                106          1012
+         Maximum frequency above           0.41393094   0.41068696        0.40758584    0.40461835
+
+
+Labelled resampling and incidence rank                                                                  3
+
+<PARSED TEXT FOR PAGE: 4 / 13>
+
+UNION-CLOSED FAMILIES                                                RESEARCH NOTE      /   13 DEC 2026
+
+
+3    Two coordinates double the finite-size gain
+Theorem 3. If m ≥ 3, then, with c∗ = 2b2 (1 − b) log((1 − b)/b) > 0.07688,
+                                                        c∗
+                                         p>b+                    .
+                                                   log(m/4) + 2b
+
+Proof. Suppose m is the smallest size of a failure. For three rows, the top row and a second
+nonempty row give p ≥ 2/3, which suffices. For m ≥ 4 the claimed bound is below 1/2, since
+
+                                      1−b                        1/2 − b
+                                              ∫ 1/2
+                                                         dx
+                                log       =                    <          .
+                                       b       b      x(1 − x)   b(1 − b)
+
+Hence b < p < 1/2. Take a point of frequency p and put q1 = 1 − p. The fibre omitting
+this point is union closed and contains q1 m > m/2 ≥ 2 rows. By minimality it has a point
+of conditional frequency v > p, since the claimed lower bound decreases with family size. Its
+whole-family frequency y satisfies p ≥ y ≥ q1 v > 1/5. Let z be the frequency of joint presence.
+Then z − py = q1 (y − v) < 0. In the order 00, 01, 10, 11, the trace law and its independent union
+law are
+
+Pz = (A, B, E, z) = (1−p−y+z, y−z, p−z, z),              Qz = (A2 , B 2 +2AB, E 2 +2AE, 2z−z 2 +2BE).
+
+All entries of Pz are positive. Indeed z > 0 by union closure, B = q1 v > 1/5, E ≥ B, and A ≥ z.
+Set P∗ = Ppy and let T (z) = Qz log(Pz /P∗ ), summed by cell. Writing ℓ(x) = log((1 − x)/x), put
+                              ∑
+
+Fp (x) = (p − b)h(x) + bx(1 − x)ℓ(x). By Corollary 2 and ni = mPz (i),
+
+                   (p − b) log m ≥ (p − b)H(Pz ) + b        (Pz − Qz ) log Pz
+                                                         ∑
+
+                                  = Fp (p) + Fp (y) + (2b − p)DKL (Pz ∥P∗ ) − bT (z).
+
+The last identity separates the product of the marginals. Its cross entropy uses only the two
+marginal probabilities of the union.
+   Hold p, y fixed and vary z. With θ = Az/(BE), direct differentiation gives
+
+                T ′ (z) = 2A log θ + 1 − 2A + 2BE/z = 1 + 2A(log θ + θ−1 − 1) ≥ 1.
+
+As z < py and T (py) = 0, the correction −bT (z) is positive. The divergence term is also
+nonnegative.
+     By differentiation Fp is concave on [1/5, 1/2]. At 1/5 its value is at least 0.16b log 4 >
+(1/2 − b) log 2 ≥ B(p), where B(p) = Fp (p) is increasing by Section 2. Thus Fp (y) ≥ B(p). In fact
+B ′ (p) ≥ log 2 − b. To see this, convexity of ℓ on this interval gives log 2 − h(p) = p1/2 ℓ(x) dx ≤
+                                                                                      ∫
+
+(1/2 − p)ℓ(p)/2, and p(1 − 2b) > (1/2 − p)/2 for b ≤ p ≤ 1/2. Combining the estimates gives
+
+                         (p − b) log m > 2B(p) ≥ 2B(b) + 2(log 2 − b)(p − b).
+
+This contradicts the assumed failure since 2B(b) = c∗ .
+
+
+
+
+Labelled resampling and incidence rank                                                               4
+
+<PARSED TEXT FOR PAGE: 5 / 13>
+
+UNION-CLOSED FAMILIES                                                     RESEARCH NOTE    /   13 DEC 2026
+
+
+4    Why the local score permits labels
+This section specifies the input from [1] and verifies the change of conditioning. All bits here denote
+omission, so a union multiplies bits. The law of the encoded row X has an initial finite label T ,
+and Pr(Xi = 1) = q at every step. For a bit order fixed in advance, use
+
+                        xi = Pr(Xi = 1 | T, X<i ),         µi = L(xi ),   ei = Eh(xi ).
+
+Thus Exi = q and ei = H(X | T ). The range choice in the certificate uses the averaged ei . The
+                    ∑
+
+conditional mean at an individual label need not be q.
+
+The two pairs. Write W for the ordered pair of initial labels. In experiment 0 the labels are
+independent, and in experiment 1 they are identical. Conditional on W , generate the two rows of
+a pair Pb sequentially. For their two current forecasts x, y, the probabilities of both omitting, only
+the first omitting, only the second omitting and neither omitting are
+
+                                                      u(x)u(y)
+π = (g, x−g, y −g, 1−x−y +g),             g = xy +ρ            ,   u(x) = min{x(1−d), d(1−x)}, d = 0.62.
+                                                      d(1 − d)
+
+In experiment 0 take ρ = 0. In experiment 1 use 0, 0.115, 0.22 on the successive ranges with cuts at
+0.53, 0.57 from [1]. Each arm has its prescribed law given W , since each next-bit marginal depends
+only on its own labelled history. In experiment 0 the histories are independent. In experiment 1
+their joint probability matrix is positive semidefinite. Initially it is diagonal. Given a history H,
+write a function of its extension as f (H) + (B − x)l(H). The expectation of its product with the
+corresponding function for the other arm equals
+                                                  ρ
+                         Ef (H)f (H ′ ) +               E[u(x)l(H)u(y)l(H ′ )] ≥ 0
+                                               d(1 − d)
+
+by induction. In particular every feature product in the certificate has expectation at least its
+independent counterpart, by centering the feature.
+
+Posterior repetitions. Write Gb for the first union and generate the prescribed signal word M ,
+independently across coordinates given W, Pb . Draw Pb′ independently from the same posterior
+given (W, Gb , M ). Let H b be the average of the four entropies H(Pb,j ∪ Pb,k
+                                                                           ′ | W ) for arm indices
+
+j, k ∈ {1, 2}. The four laws can differ. At a coordinate let F contain W and the four pasts, S, S ′
+the present pair outcomes and Di the signal alphabet size. Define
+                                                ′
+                   Lb,i = 14                        )i | F ),
+                               ∑
+                                     H((Pb,j ∪ Pb,k
+                               j,k
+
+                   Rb,i = 2EH(π) + 2H(Mi | Pb , W ) − log Di − H(S, S ′ , Mi | F ).
+
+Then    i Lb,i ≤ H b by conditioning. Also           i Rb,i ≤ H(Gb | W ) by the chain rule and the identity
+       ∑                                          ∑
+
+
+                        H(Pb , Pb′ , M | W ) = 2H(Pb , M | W ) − H(Gb , M | W ).
+
+Here H(M | W, Gb ) ≤ i log Di , and omitting past signals in the last conditional entropy of Rb,i
+                        ∑
+
+can only decrease the score.
+
+
+
+
+Labelled resampling and incidence rank                                                                   5
+
+<PARSED TEXT FOR PAGE: 6 / 13>
+
+UNION-CLOSED FAMILIES                                                    RESEARCH NOTE   /   13 DEC 2026
+
+
+Fixed parent. Independently draw two labelled rows A, B. Draw the prescribed binary signal
+word and condition on (W, A, G∗ , M ), with G∗ = A ∪ B. Resample B ′ from that posterior and put
+U∗ = B ∪ B ′ . With F now denoting the three pasts and W , and S = (Ai , Bi , Bi′ ), use
+
+                S∗,i = H(U∗,i | F ) + 3ei + 2H(Mi | A, B, W ) − log 2 − H(S, Mi | F )
+                        + H(G∗,i | W, G∗,<i ) − H(G∗,i | A, W, G∗,<i ).
+
+The posterior identity becomes
+
+            H(A, B, B ′ , M | W ) = 3H(X | T ) + 2H(M | A, B, W ) − H(G∗ , M | A, W ).
+
+Thus    i S∗,i ≤ H(U∗ | W ) + H(G∗ | W ). The 3ei accounting is after averaging over labels.
+       ∑
+
+
+Local input and its hypotheses. We use the analytic comparisons and integer inequalities in
+the fixed-parent draft, including its dependencies, for
+
+                                      sb (Lb,i + κb Rb,i ) + tS∗,i ≥ (D + ϵ)ei .
+                               ∑
+
+                              b=0,1
+
+The following points explain why the same numerical input suffices.
+
+   • The two-pair proof uses the original laws of the first-pair outcomes given their own two
+     histories. After adjoining W these are still π. Averaging a posterior repetition gives these
+     same laws. The conditional cross-union probabilities still have the common both-omit event
+     plus the four disjoint increments. The local comparison already uses their four-way entropy
+     average.
+   • In the small-entropy argument, the squared conditional means use iid repetitions given the
+     common record. The record is now (W, Gb , M ), so the same square identity holds. The later
+     expectations for experiment 0 use independent forecasts of mean q. For experiment 1 the
+     positive semidefinite comparison above gives exactly the feature inequalities used in the
+     Gram comparison.
+   • In the fixed-parent estimate take w = Pr(G∗,i = 1 | W, G∗,<i ). Given W , the input rows are
+     independent. Knowing A and the union past restricts B only on earlier positions omitted
+     by A. The predictor replacement, the signal cancellation and the chord test therefore apply
+     with this w. Swapping the two labelled inputs, including the labels, preserves w and the
+     joint law. Symmetrize after averaging over W . The elementary branch uses the symmetric
+     conditional information inequality (5) with the same conditioning, then independence after
+     averaging. No symmetry of two different conditional row laws is assumed.
+
+Summing now gives the estimate used in Theorem 1:
+
+           (D + ϵ)H(X | T ) ≤           sb H b + κb H(Gb | W ) + t H(U∗ | W ) + H(G∗ | W ) .         (4)
+                                 ∑        (                     )    (                       )
+
+                                b=0,1
+
+
+
+
+Labelled resampling and incidence rank                                                                6
+
+<PARSED TEXT FOR PAGE: 7 / 13>
+
+UNION-CLOSED FAMILIES                                                     RESEARCH NOTE      /   13 DEC 2026
+
+
+5    Reusing the certificate at a different mean
+The fixed-parent data use q0 = 0.598232 and ϵ0 = 0.000020. With these constants alone, Theorem 1
+yields 6478509/16124750 = 0.40177422905 . . .. We next justify using the same weights at
+
+                     q = 0.598225,          ∆ = q0 − q = 7 · 10−6 ,          ϵ = 330/108 .
+
+The posterior experiments, pivot, mixing coefficients, grid, signal parameters and all pointwise
+comparison functions remain as in the original data. The mean of the random forecast changes.
+We must therefore account for a signed term that used to have zero expectation.
+
+An exact upper bound for a piecewise linear mean. On a grid 0 = x0 < · · · < xN = 1, let
+f be linear between successive knots. The largest possible Ef (X) for EX = q is
+
+                                                    (xj − q)f (xi ) + (q − xi )f (xj )
+                         Uq (f ) =       max                                           .
+                                     xi ≤q≤xj , i<j             xj − xi
+
+Indeed replace each point by a random endpoint of its grid interval preserving the conditional
+mean. This also preserves the expected function value. The finite linear program has two equality
+constraints, so an extreme maximizer has support at most two. If q is itself a knot its value is
+included. The verifier takes upper interval endpoints and rounds up.
+
+The two mean tests. The comparison polynomial used with independent forecasts X, Y contains
+
+                                      f (X)(Y − q0 ) + f (Y )(X − q0 ).
+
+Its expectation is −2∆ Ef (X) ≥ −2∆Uq (f ). In the lower entropy range take the table called v in
+low_entropy. In the higher range take w in Plane. Leave q0 in these pointwise expressions. In
+each test of the expected polynomial replace the two forecast means by q, then subtract 2∆Uq (f ).
+This correction is constant on the auxiliary mean and entropy intervals, so endpoint testing still
+applies. The nonnegative Gram terms and the higher-range entropy interval terms retain their
+signs. The low-range envelope uses 0.9(0.366) + 0.1q ≤ 0.39.
+    The elementary fixed-parent contribution where used becomes 2.618 tqe. The top of the entropy
+range still satisfies h(q) ≤ 0.674. At e ≤ 1/8000 the small-entropy argument is evaluated directly
+at the new q, ϵ. The rational surplus per unit entropy is at least 4169793/1010 . The patch and
+replay instructions accompany this note.
+
+Separating the changes. At the shifted mean the earlier unlabelled conversion would give
+98868968781/246080000000. The labelled conversion gives 3455265/8599978, which is strictly
+larger. Neither change requires refitting the signal or solving a new optimization problem for the
+weights.
+
+
+
+
+Labelled resampling and incidence rank                                                                    7
+
+<PARSED TEXT FOR PAGE: 8 / 13>
+
+UNION-CLOSED FAMILIES                                                    RESEARCH NOTE          /   13 DEC 2026
+
+
+The rank calculation
+The remaining results are independent of the numerical certificate. The entropy below is a convex-
+corner entropy in the sense of [5], applied to the antiblocker of the independence polytope. For
+related probabilistic refinements see [6]. We include a direct proof.
+
+
+6    An explicit interpolation for configurations
+Use natural logarithms. Let V = (vi )i∈E be an indexed list of nonzero vectors over one field, with
+repetitions allowed. Write r(S) for the dimension spanned by S ⊆ E, r = r(E), and PV for the
+convex hull of indicators of independent sublists. Put hV (a) = maxx∈PV a · x. For a ≥ 0, scanning
+in decreasing order of weight and accepting independent vectors gives
+                                               ∫ ∞
+                                    hV (a) =         r({i : ai ≥ u}) du,
+                                                 0
+
+since the selected indices in each positive upper level set span that set. In particular PV = {x ≥
+0 : x(S) ≤ r(S) ∀S ⊆ E}, since integrating these inequalities bounds every nonnegative support
+functional and negative weights can be discarded. Use direct sum and the list of all pairwise tensors
+as operations. Write V ⪯ W if a sublist of W maps linearly onto the indexed list V entry by entry.
+
+Theorem 4. For 0 < t < 1 the spectral point interpolating count and rank by the transitive-
+subconfiguration construction is
+                                 Φt (V ) = max
+                                               ∑
+                                                   xti .
+                                                      x∈PV
+                                                             i∈E
+
+It is monotone, additive on direct sums and multiplicative on tensor products. The continuous
+endpoints are |E| and r.
+
+Proof. Independence lifts along the preorder, and direct sums separate. For nonnegative weights,
+hV ⊗W (a ⊗ b) = hV (a)hW (b). Indeed, any independent set meets each rectangle of upper level
+sets in at most the product of their ranks. Integrate over both levels for the upper bound and
+take a product of maximizing independent sets for equality. Maximizers x, y in the theorem are
+positive, since mixing with a positive feasible point improves a zero coordinate by order ϵt at cost
+O(ϵ) elsewhere. Each maximizes the linear functional given by its gradient. The product x ⊗ y is
+feasible by randomizing products of independent sets. Its gradient is proportional to the product
+of the two gradients, so the support identity proves optimality by concavity.
+    Averaging a basis over a transitive group of linear symmetries gives xi = r/|E|, attaining the
+Jensen bound |E|1−t rt . In V ⊗k each empirical type is transitive under factor permutations. The
+whole list is below the direct sum of its types, each below the list. Thus Φt (V )k lies between the
+largest type value and (k + 1)|E| times that value. Taking roots proves equality with the supremum
+over all transitive A ⪯ V ⊗k of (|A|1−t r(A)t )1/k , over all k ≥ 1. The endpoints follow from the
+Jensen bound, a positive feasible point and a basis.
+
+    For a law p on E, restrict to its support whenever needed. Repeating the vectors in proportions
+pi and dividing Φt by the total multiplicity to the power 1 − t gives maxx∈PV i p1−ti xi by equal
+                                                                                         t
+                                                                                ∑
+
+sharing among copies. This expression extends to real probabilities. Its logarithmic derivative at
+zero is                                                 (                       )
+                EV (p) = H(p) + max           pi log xi = inf      log hV (a) −       pi log ai .
+                                          ∑                                       ∑
+                                   x∈PV                  a>0
+                                          i                                       i
+
+
+Labelled resampling and incidence rank                                                                       8
+
+<PARSED TEXT FOR PAGE: 9 / 13>
+
+UNION-CLOSED FAMILIES                                                    RESEARCH NOTE         /   13 DEC 2026
+
+
+Indeed, let x maximize the logarithmic objective. It maximizes weight pi /xi by first-order optimality,
+hence saturates every upper level set of these weights by the greedy formula. So it maximizes
+the weights (pi /xi )1−t too, giving the same optimizer for all t by concavity. Jensen gives the
+dual bound, with equality at ai = pi /xi . Thus E is concave in the law, equals H on independent
+supports, and has capacity log r by taking a = 1 and the uniform law on a basis. Equality holds
+exactly when rp ∈ PV , by Jensen in the primal formula.
+
+Proposition 5. For any coupling of X, Y on two index sets,
+
+                      EV (X) + EW (Y | X) ≤ EV ⊗W (X, Y ) ≤ EV (X) + EW (Y ),
+
+where conditioning means averaging. The upper bound follows from product dual weights. For
+the lower bound use xi yj|i in the primal, with conditional optimizers in the second factor. This is
+feasible since over each independent first-factor index one may independently select an independent
+second-factor sublist.
+
+
+7    Incidence degrees and a rate–distortion formula
+For F ⊆ 2[n] , use the column vd (A) of all squarefree monomials of degree at most d evaluated at
+1A . Denote the rank and entropy by rd and Ed = Ed . Union acts linearly on the tensor product of
+two such lists since each output bit is xi + yi − xi yi . Linear images can only reduce E, and parallel
+copies merge by proportional sharing. Thus Ed (X ∪ Y ) ≤ Ed (X) + Ed (Y ) for every coupling.
+    If F is union closed, let BS be the union of all members avoiding S, omitting S if there are none,
+and set c(B) = min{|S| : BS = B}. Passing to absence monomials changes the row basis invertibly
+before evaluation. Each nonzero row becomes 1{A⊆BS } . Distinct such rows are independent by
+triangularity of the inclusion matrix. Hence rd = |{B : c(B) ≤ d}| over every field.
+    For an order π of the members let giπ be the least degree at which column i is independent of
+earlier columns. Equivalently a polynomial of this degree is one at i and zero on its predecessors.
+These pivot polynomials of degree at most d form a basis of the row space at degree d, by
+triangularity and greedy selection. For a supersets-first order on a union-closed family one has
+ π = c(B), by the preceding rows and their counts.
+gB
+
+Theorem 6. Let p have full support on m = |F| ≥ 2 members. On F k use total degree D = ⌊kδ⌋
+over all k blocks. Then
+
+                    lim k −1 ED (p⊗k ) = fp (δ) := max H(X | Π) = H(p) − Rp (δ),
+                   k→∞                               Π ≤δ
+                                                   EgX
+
+where X ∼ p, the reproduction alphabet consists of orders Π, and Rp is Shannon’s rate–distortion
+function with distortion g. The rate reaches H(p) exactly when δ ≥ minπ i pi giπ . Sorting by
+                                                                            ∑
+
+decreasing pi attains this minimum, which for uniform p on a union-closed family is the mean of c.
+
+Proof. For δ > 0 the finite-alphabet entropy dual gives
+                                           (                                             )
+                                                                 −sgiπ
+                     fp (δ) =     inf      sδ + log max                          pi log ai .
+                                                          ∑                  ∑
+                                                              ai e       −
+                                s≥0, a>0            π
+                                                          i                  i
+
+Indeed, on joint masses use multipliers s for cost and βi for input marginals. Maximizing the
+homogeneous conditional entropy in each output column gives a finite supremum precisely if
+
+
+Labelled resampling and incidence rank                                                                      9
+
+<PARSED TEXT FOR PAGE: 10 / 13>
+
+UNION-CLOSED FAMILIES                                                  RESEARCH NOTE     /   13 DEC 2026
+
+
+∑        −βi −sgiπ ≤ 1 for every π, by Gibbs’ inequality. Strict feasibility follows by mixing a zero-cost
+    ie
+channel with a little uniform noise. Rescaling ai = e−βi gives the display.
+    Order by decreasing ai . This maximizes the displayed sum by greedy optimality at every
+degree. Products of pivot polynomials of total degree at most D form a basis by expanding
+blockwise. Their pivot words maximize the product weights. Sort words by decreasing product,
+breaking ties consistently with coordinatewise precedence. Each pivot polynomial vanishes on
+earlier words, and every nonpivot column lies in the span of earlier pivots by triangular elimination.
+                                                                    π
+Hence the product weighted rank is at most esD (maxπ i ai e−sgi )k . The dual formula for E gives
+                                                          ∑
+
+ED ≤ kfp (δ).
+    Conversely sample k independent copies of an optimal channel. Reveal the orders and also
+the suffix of letters starting at the first cumulative cost exceeding D, of length L (zero if absent).
+Given these data the possible words are independent columns by the product pivot argument,
+using orders placing the fixed suffix letters first. Concavity therefore gives
+
+                                   ED ≥ kfp (δ) − log(k + 1) − E[L] log m.
+
+For mean cost µ ≤ δ, let Mj be the centered partial
+                                                  √ sums. At a crossing, δ(L − 1) ≤ maxj≤k |Mj |.
+Doob’s inequality and 0 ≤ g ≤ n give EL ≤ 1 + 2 kn/δ. At δ = 0 both sides of the rate identity
+vanish. Finally zero mutual information requires an independent order. Greedy selection maximizes
+the mass of {i : giπ ≤ d} simultaneously at every degree, proving the threshold.
+
+
+8        Exact saturation on disjoint products
+Write F k for k copies of F on disjoint ground sets. We impose one total degree budget d across
+the copies. This differs from allowing degree d separately in every copy.
+
+Theorem 7. Let p have full support on a family F of m ≥ 2 distinct sets, let δ = minA p(A), and
+put R = rd (F k ). Over every field,
+
+                                  R(1 − δ)k ≤ 1     =⇒     Ed (p⊗k ) = log R.
+
+In particular, for some c = c(m, δ) > 0 the equality holds for every k ≥ 1 and every integer
+0 ≤ d ≤ ck.
+
+Proof. It suffices to show that Rp⊗k belongs to the base polytope of the degree-d evaluation
+matroid. Its total mass is R, so we need only prove Rp⊗k (S) ≤ rd (S) for nonempty S ⊆ F k .
+    Choose a basis f0 = 1, f1 , . . . , fm−1 of functions on F by extending a basis of each polynomial
+degree space to the next. Write wj for the degree at which fj enters. Then w0 = 0, w1 = 1, and
+all wj for j > 0 are positive. The products i fei (Ai ) indexed by words in
+                                                  ∏
+
+
+                                  W = {e ∈ {0, . . . , m − 1}k :   i wei ≤ d}
+                                                                   ∑
+
+
+form a basis at total degree d. Indeed every monomial factors across the copies, and the full
+product basis is independent. Thus |W | = R.
+   Order words lexicographically, and call a word an extension of another if it agrees at every
+nonzero position of the latter. By elimination, the space of functions of degree at most d vanishing
+on S has a basis with distinct largest words forming a set B ⊆ W of size R − rd (S). Denote by
+↑ B all extensions in the full alphabet, without any degree restriction.
+
+
+Labelled resampling and incidence rank                                                                 10
+
+<PARSED TEXT FOR PAGE: 11 / 13>
+
+UNION-CLOSED FAMILIES                                                RESEARCH NOTE      /   13 DEC 2026
+
+
+A bound on the mass of S. Let Z have independent letters with probability δ for each positive
+label and 1 − (m − 1)δ for zero. We claim that
+
+                                         p⊗k (S) ≤ 1 − Pr(Z ∈↑ B).
+
+Independently mark each position free with probability mδ. Sample free positions uniformly from
+F, and fix the rest using the residual probabilities (p(A) − δ)/(1 − mδ). If mδ = 1 all positions
+are free. Condition on the free positions and the fixed values. A largest word supported on free
+positions survives restriction, since the first difference from any smaller word occurs at a positive
+label of the largest word. Multiplying its function by basis factors in zero positions produces any
+prescribed extension on the free positions as largest word, by the same first-difference argument.
+These functions still vanish on the slice of S. Distinct largest words give independent functions.
+Their number is therefore at most the size of the complement of the slice. Dividing by the free
+grid size and averaging proves the claim, since uniform labels on free positions and zeros elsewhere
+have law Z.
+Comparison with the degree budget. Let Y be uniform on W . For either random word, conditional
+on the counts of its positive labels, all placements are equally likely. The fraction of placements in
+↑ B is increasing in the counts, because uniformly deleting excess occurrences preserves uniform
+placement. We compare the probabilities of every increasing event G of the count vector.
+   If G is attainable in W , choose an admissible count vector in G with the smallest total count s.
+Then                                                         ( )
+                                                         ∑ k
+                                                      −1
+                                      Pr(Y ∈ / G) ≥ R            ,
+                                                         j<s
+                                                              j
+
+using only words with j occurrences of label 1 and zeros elsewhere, since s ≤ d. Request the s
+labels in the chosen vector in any fixed order. Scan Z, advancing to the next request whenever the
+current letter matches. Each trial has conditional success probability δ. Completing all requests
+implies G, so
+                                ( )                                   ( )
+                               ∑ k                                   ∑ k
+                Pr(Z ∈
+                     / G) ≤         j
+                                          δ (1 − δ)k−j ≤ (1 − δ)   k
+                                                                             ≤ Pr(Y ∈
+                                                                                    / G).
+                               j<s
+                                     j                             j<s
+                                                                         j
+
+Here δ ≤ 1/2. If G is unattainable in W , the comparison is immediate. Applying it to the upper
+level sets of the fraction of placements gives Pr(Z ∈↑ B) ≥ Pr(Y ∈↑ B) ≥ |B|/R. The claimed
+base inequalities follow.
+    Finally, for d ≤ ck and 0 < c < 1/2, counting nonzero positions gives R ≤ j≤ck kj (m − 1)j ≤
+                                                                             ∑    ( )
+
+exp(k[h(c) + c log(m − 1)]) with natural logarithms and binary entropy h. Choose c so that the
+exponent per copy is below − log(1 − δ).
+
+    For m = 2 the criterion is also necessary, by applying the base inequality to the most likely
+singleton. For a union-closed family, the union of two independent rows of law p has full support
+since each row can occur twice. Applying the theorem to both laws shows that their entropies
+agree exactly at all sufficiently small linear degree budgets. In this range no coupling can give an
+output entropy above the input, since log R is already the capacity.
+
+
+
+
+Labelled resampling and incidence rank                                                              11
+
+<PARSED TEXT FOR PAGE: 12 / 13>
+
+UNION-CLOSED FAMILIES                                                             RESEARCH NOTE          /   13 DEC 2026
+
+
+9    A rank test for the independent union
+Fix a law Q on F. Define
+                                                          n−1
+                                                          ∑(                                     )
+                     τ (Q) = min                =                   1−           max
+                                   ∑
+                                              π
+                                         Q(A)gA                                               Q(I) .
+                               π                                         I independent at d
+                                    A                     d=0
+
+The last equality holds by the simultaneous greedy rule. For a uniform law on a union-closed
+family the distribution of degrees is determined by the shortest omission witnesses c(A). In fact
+the multiset of pivot degrees is the same for every order. Thus for λ ≥ 0, Gibbs’ inequality applied
+to weights exp(−λgA  π ) in a minimizing order proves
+
+                                                {                                      }
+                                                                    −λc(A)
+                               H(Q) ≤ inf           log                      + λτ (Q) .                              (5)
+                                                          ∑
+                                                                e
+                                          λ≥0
+                                                          A∈F
+
+Taking Q = L(G) gives a computable lower bound on the divergence in (2) by subtraction from
+log m. It is positive exactly when τ (Q) < m−1 c(A), by convexity and the derivative at zero.
+                                               ∑
+
+    For comparison, consider any decision tree recognizing the row by coordinate queries. At each
+split predict one branch. Visit the predicted child first. The product of the indicators for the
+mistaken answers on a row’s path is one there and zero on every earlier leaf, by the first differing
+branch. Thus its pivot degree is at most its mistake count. In particular τ (Q) is at most the best
+expected number of mistakes, even with adaptive queries.
+
+A strict separation. Take all unions of edges of a pentagon, including the empty union. There
+are 17 rows. The distribution Q of the union of two independent uniform rows has the following
+counts. The third column is per individual row.
+
+                     Row                                   Multiplicity           289Q(A)       c(A)
+                     All vertices                                            1          123          0
+                     Four vertices                                           5           21          1
+                     Three consecutive vertices                              5            9          2
+                     An edge                                                 5            3          2
+                     Empty                                                   1            1          3
+
+For an edge, omitting the two exterior neighbours leaves the edge and an isolated vertex. For the
+empty row one needs a vertex cover. This gives ranks 1, 6, 16, 17. A probability order is supersets
+first, so τ (Q) = (166 + 61 + 1)/289 = 228/289.
+     The first two tails of the mistake count have numerators at least 166 and 61, by the degree-zero
+and degree-one ranks. If the first guess is absence, the full row cannot have zero mistakes, making
+the first tail alone larger than 231. Otherwise the absence branch has seven rows and one mistake
+already. With four coordinates left, at most five of these can make at most one more mistake.
+Thus the third tail costs at least 1 + 3 = 4. The accompanying exact dynamic program attains
+231/289. Both costs are below 28/17, the mean of c under uniform counting. Consequently using
+τ strictly improves the optimized right side of (5) over substituting even the best tree cost. This
+example has frequency 10/17.
+
+
+
+
+Labelled resampling and incidence rank                                                                               12
+
+<PARSED TEXT FOR PAGE: 13 / 13>
+
+UNION-CLOSED FAMILIES                                               RESEARCH NOTE       /    13 DEC 2026
+
+
+10     Verification and scope
+The calculations used the fixed-parent snapshot at commit c8bed6943a20 of the Frankl repository.
+The rational low-entropy checks and C++ integer replay were run from the source and weights,
+with the undefined-behaviour and float-conversion sanitizer options in the draft. The original logs
+matched the retained checks. The shifted run passed with the same pair counts. The uncompressed
+certificate has SHA-256
+
+                  cefb644283cb05d183e19a1bb5edc43c25e6f661cb052e3d61457f8186d844dd.
+
+
+              Conditional entropy interval     Experiment 0 pairs      Experiment 1 pairs
+              [0.366, 0.480]                            19,322,436              19,322,436
+              [0.480, 0.530]                             8,386,560               8,386,560
+              [0.530, 0.570]                             4,747,821               4,747,821
+              [0.570, 0.674]                            20,024,956              20,024,956
+              Total                                     52,481,773              52,481,773
+
+The low range additionally tested 1,193,500 corners per experiment. The separate accompanying
+Python check uses exact fractions for the constants and the pentagon calculation, including rational
+Gaussian elimination on the incidence matrices.
+
+Referee checks. A replay tests the inequalities implemented in the verifier. The key analytic
+dependencies are the selection of local signals, the transfer from the corner comparisons to all
+forecasts, and the treatment of ordered initial labels in Section 4. The comparison requires all four
+orientations even when the two labels differ. A proof retaining only one orientation because of
+unlabelled symmetry would leave a gap.
+
+
+References
+[1] C. D. Long, A universal frequency bound by resampling one parent, research draft, 13 December 2026.
+    See also the two first-pair laws and four-history proof, building on Mira’s resampling manuscript.
+
+[2] C. D. Long, Beyond two fifths in Frankl’s union-closed sets conjecture via coupled resampling and
+    ordered entropy projections, Hexagon 2612.01607v1. This earlier paper uses a different parameter set.
+
+[3] C. D. Long, Frankl as an inequality for optimized entropy rates, research draft, 11 December 2026. See
+    also the normal form argument and decision-tree inequalities.
+
+[4] P. Vrana and J. Zuiddam, The asymptotic spectrum of tensors is connected, arXiv:2611.34664, Section
+    2.
+
+[5] I. Csiszár, J. Körner, L. Lovász, K. Marton and G. Simonyi, Entropy splitting for antiblocking corners
+    and perfect graphs, Combinatorica 10 (1990), 27–40.
+
+[6] P. Vrana, Probabilistic refinement of the asymptotic spectrum of graphs, arXiv:1903.01857.
+
+
+
+
+Labelled resampling and incidence rank                                                                 13

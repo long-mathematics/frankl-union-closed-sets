@@ -1,0 +1,516 @@
+Extracted PDF text (not original LaTeX; mathematical layout may be imperfect). Read README.md for status and source archive information.
+
+<PARSED TEXT FOR PAGE: 1 / 10>
+
+UNION-CLOSED FAMILIES                                                 REVISED NOTE   /   13 DEC 2026
+
+
+How fast can union-closed families
+approach the infimum?
+Revised after proof audit   /   Natural logarithms throughout
+
+Let p denote the maximum fraction of the members of a finite union-closed family containing
+a common point, and let c be the infimum of p over families with nonempty union. Frankl’s
+conjecture is equivalent to c = 1/2. Write m for the number of sets and L = log m.
+
+Main result.      If c < 1/2, then along any sequence with m → ∞,
+
+                                      (p − c) log m     cΓc
+                            lim inf                 ≥          > 0.04(1 − 2c),
+                                        log log m     log(1/c)
+
+where Γc = c(1 − c) log((1 − c)/c) − (1 − 2c)/e. Thus the approach to an infimum below half cannot
+be as fast as O(1/ log m). A finite inequality appears in Theorem 1.
+
+How the proof works. The product descent construction in [1] needs one expected loss bound
+valid for every number of inputs to a union. We sample a short list of points according to a
+weighting of small variance. Different lists are put on disjoint copies of the family, so we can
+average over the lists before taking the worst number of inputs. An exponential moment controls
+relative entropy. A power series for binary entropy bounds the remaining term uniformly over
+all union orders. The argument √ has no computer-assisted premise. A separate proof in Section 3
+raises the coefficient 0.04 to 5 − 2 in a weak inequality. It also strengthens the simultaneous
+reweighting threshold in Theorem 2.
+
+A structural consequence. If p → c < 1/2, one increasing change of row law raises the
+frequencies of all points sufficiently close to c by a fixed positive amount while retaining entropy
+L − o(L). Theorem 2 gives explicit thresholds and a pointwise upper bound on the new row
+probabilities. The existence of this law is a necessary condition. We do not know how to rule it
+out.
+
+Status. This is the part of the weighted projection argument that can be reviewed without the
+labelled resampling estimates. It includes the product and weighting arguments to specify exactly
+what is used from [1].
+
+
+
+
+Random traces and frequency descent                                                               1
+
+<PARSED TEXT FOR PAGE: 2 / 10>
+
+UNION-CLOSED FAMILIES                                                REVISED NOTE      /   13 DEC 2026
+
+
+1    Random traces at an arbitrary universal bound
+Let c be the infimum
+                 √ of the largest point frequency over finite union-closed families with nonempty
+union. Fix (3 − 5)/2 ≤ d ≤ c ≤ 1/2. Write h for binary entropy, with 0 log 0 = 0, and DKL for
+relative entropy. For a finite union-closed family F of m ≥ 2 rows, set
+
+      U = Unif(F),     L = log m,     pi = Pr(i ∈ X),     p = max pi ,   δ = p − d,    q = 1 − d.
+                                             U                  i
+
+This section uses d directly and is independent of the resampling certificate.
+
+A product principle. We include the descent argument from the frequency descent note and the
+weighting argument of [1]. On a common ground, let A be a finitely supported random nonempty
+union-closed family, with M = E log |A| > 0 and P = maxi Epi (A), counting uniformly within each
+family. Let Ms be the expected log size of the union product of s independent draws. The product
+A ∨ B consists of all a ∪ b with a ∈ A, b ∈ B. Then
+
+                  Ms ≤ M − g      (s ≥ 2),       g>0     =⇒         P ≥ d(1 + g/M ).                (1)
+
+    First prove P ≥ d under these hypotheses. Take lists of length r from the support, with
+proportions converging to the label probabilities. Let bs denote the mean log product size for s
+positions sampled without replacement. Then bs → Ms for fixed s. For large s the probability
+of missing any positive-probability label is uniformly small, by the union bound and the positive
+limiting proportions. Repeated labels have no effect since A ∨ A = A, so the limiting full-list
+product has log size lims→∞ Ms ≤ M − g. Thus for all sufficiently large r, b1 > max2≤s≤r bs .
+    Fix such a list. Over all r! permutations, on disjoint ground copies, let Pj be the Cartesian
+product of the families occurring at position j. A union product of s distinct Pj has log size r! bs .
+Take N disjoint copies of this construction and close the union of the r families Pj×N under unions.
+The r equal-sized families dominate the count as N → ∞. All multiway products are exponentially
+smaller, and each pairwise intersection is contained in the corresponding product. For fixed r the
+total overlap and the added rows are negligible relative to one singleton product. Each copied
+point therefore has limiting frequency equal to its list average, uniformly over the copies. Taking
+r → ∞ proves P ≥ d.
+    Now replace each draw independently by the empty-row family with probability u < g/(M + g).
+The new one-draw mean is (1 − u)M . For s ≥ 2 the new gap is at least (1 − us−1 )[(1 − u)g − uM ],
+by counting the event that the first draw and at least one other survive. The new maximum is
+(1 − u)P . Letting u ↑ g/(M + g) proves (1).
+
+A weighting that controls the variance.            There is a probability vector w on the points such
+                 ∑
+that for sw (X) = i∈X wi ,
+
+                                        log(m/|A|)
+              EX∼Unif(A) sw (X) ≥ d −                    (∅ ̸= A ⊆ F, A union closed).              (2)
+                                            L
+Indeed, take any mixture of such subfamilies with mean log size M . If M = 0 the averaged
+right side is nonpositive. Otherwise, with probability 1 − r replace a draw by the one-row family
+consisting of the entire ground, where 0 < r < M/L. The new mean is rM and every new product
+of length at least two has mean log size at most r2 L < rM . Thus 1 − r + rP ≥ d. Letting r ↑ M/L
+gives P ≥ (M/L)P ≥ d − (1 − M/L). Apply finite minimax to the payoff pi (A) − d + log(m/|A|)/L
+to obtain one w for all A.
+
+Random traces and frequency descent                                                                  2
+
+<PARSED TEXT FOR PAGE: 3 / 10>
+
+UNION-CLOSED FAMILIES                                                        REVISED NOTE        /   13 DEC 2026
+
+
+   In particular 0 ≤ EU sw − d ≤ δ. Each nonempty omission fibre is union closed. Multiply (2)
+by wi (1 − pi ) on that fibre and sum, counting empty fibres as zero. Then
+                  EU [(1 − sw )(sw − d)] ≥ L−1
+                                                     ∑
+                                                          wi (1 − pi ) log(1 − pi ) ≥ −1/(eL).
+                                                      i
+
+Consequently EU (sw − d)2 ≤ qδ + 1/(eL). Suppose δ < 1/40. Discard points with pi < 0.35, of
+total weight at most 40δ since i wi (p − pi ) ≤ δ. Renormalize to obtain v. The weighted mean of
+                                ∑
+
+pi only increases, and |sv − sw | ≤ 40δ. Thus
+                                                                              (√                         )2
+                                                                     2
+       Ev (d − pi )+ ≤ δ,     Ev |pi − d| ≤ 2δ,       EU (sv − d) ≤ V :=           qδ + 1/(eL) + 40δ          .   (3)
+
+
+Simultaneous use of different traces. Sample a tuple J of k ≥ 1 points independently from
+v, allowing repetitions, with k log 2 < L. Write PJ for the law of the trace XJ under U and Qs,J
+for the law of the union of s independent copies of that trace. Define
+                      ∑
+           Λs (J) =        (PJ (y) − Qs,J (y)) log PJ (y) = DKL (Qs,J ∥PJ ) + H(Qs,J ) − H(PJ )
+                       y
+
+on the trace support, which is union closed. Tuple positions count with multiplicity. For any
+sampling law on tuples,        (             )
+                              δ L − EJ H(PJ ) ≥ d inf EJ Λs (J).                           (4)
+                                                               s≥2
+
+    To see why the average over J comes inside the infimum, approximate the law of J by a list of
+tuples with rational proportions. Use one disjoint copy of F per list position. Independently in
+each copy, draw its trace y from PJ and select the corresponding fibre, of size mPJ (y). Use the
+Cartesian product of the selected fibres as one random family. Its maximum averaged frequency is
+p, and its mean log size per copy is the list average of L − H(PJ ). Every s-fold product in a copy
+lies in the fibre of the union trace. Its expected log size is therefore at most L − H(PJ ) − Λs (J).
+Apply (1) with the infimum of the averaged gaps when positive. If nonpositive the bound is
+automatic. Passage to the limit is uniform in s since |Λs (J)| ≤ L.
+
+A divergence estimate uniform in the number of draws. For s ≥ 2 put
+                                              zs q                         zs                 1 − zs
+            zs = 1 − q s ,      ts = log              ,      Ds = zs log      + (1 − zs ) log        .
+                                           (1 − zs )d                      d                    q
+Then
+                       EJ DKL (Qs,J ∥PJ ) ≥ kDs − 5kδ − log 1 + kδ/d + 4d−k V .
+                                                                     (                    )
+                                                                                                                  (5)
+Test relative entropy with ts times the number of ones in the tuple. Here 0 < ts ≤ s log 2 +
+log(1.62) ≤ s. On the retained points the derivative of x 7→ 1 − (1 − x)s is at most s(0.65)s−1 . The
+product s2 (0.65)s−1 is below five, as is seen at s = 2, 3, 4, 5 and by the successive ratio thereafter.
+Thus by (3) the averaged linear term is at least kts zs − 5kδ.
+    For the log moment use Jensen over the random tuple. Conditional on a row, the sampled
+bits are independent Bernoulli variables with mean sv . Writing Bs = 1 + (exp(ts ) − 1)d and
+us = (exp(ts ) − 1)/Bs ≤ 1/d, we get
+                      EJ log EPJ exp(ts |XJ |) ≤ k log Bs + log EU (1 + us (sv − d))k .
+For |x| ≤ q, the terms of degree at least two in the binomial expansion of (1 + us x)k are bounded in
+absolute sum by x2 (1 + us q)k /q 2 ≤ 4d−k x2 . Apply this with x = sv − d, use (3) and EU sv ≤ d + δ,
+and note ts zs − log Bs = Ds . This proves (5).
+
+Random traces and frequency descent                                                                                3
+
+<PARSED TEXT FOR PAGE: 4 / 10>
+
+UNION-CLOSED FAMILIES                                                     REVISED NOTE        /   13 DEC 2026
+
+
+The entropy loss under multiple unions. Let Z be an omission forecast in [0, 1] with mean
+u and let Z1 , . . . , Zs be independent copies. For the retained points 0.45 ≤ u ≤ 0.65. Put
+
+                      A0 = EZ log Z − u log u,       Bn = EZ n − un          (n ≥ 2).
+
+These quantities are nonnegative. Using h(x) = x − x log x −
+                                                                      ∑          n /[n(n − 1)] gives
+                                                                         n≥2 x
+
+                                                       ∑     Bn
+                               h(u) − Eh(Z) = A0 +                  ,
+                                                       n≥2
+                                                           n(n − 1)
+                                                                ∑ (EZ n )s − uns
+                       h(us ) − Eh(Z1 · · · Zs ) = sus−1 A0 +                          .
+                                                                n≥2
+                                                                        n(n − 1)
+
+The coefficient sus−1 is at most 2u since u ≤ 0.65. Factoring the difference of powers, the coefficient
+of Bn in the numerator is at most us−1 (1 + u + · · · + us−1 ) ≤ u + u2 . Indeed the ratio at successive
+s ≥ 2 is at most u(1 + u2 /(1 + u)) < 1. Since q + q 2 ≤ 1, A0 ≤ 1/e and Bn /[n(n − 1)] ≤ log 2,
+                                                                              ∑
+
+subtraction gives
+                                                                  2q − 1
+                    Eh(Z1 · · · Zs ) − Eh(Z) ≥ h(q s ) − h(q) −          − 9|u − q|.
+                                                                     e
+For the error bound, u 7→ h(us ) − h(u) has derivative of absolute value at most 6 on this
+interval. Indeed |h′ (us )| ≤ s log(1/0.45) and s2 (0.65)s−1 < 5. The coefficient errors cost at most
+(2/e + 3 log 2)|u − q|.
+    Apply this estimate at each position of J, forecasting omission from the preceding trace bits.
+To lower-bound the union entropy condition on the s separate pasts, which determine the union
+past. The resulting conditional omission probability is the product of s independent forecasts.
+This works also for repeated points. Average over J using (3), and combine with (5). The identity
+Ds + h(q s ) − h(q) = (q − q s ) log(q/d) yields, simultaneously for all s ≥ 2,
+
+      EJ Λs (J) ≥ k(Γd − 23δ) − log(1 + kδ/d + 4d−k V ),              Γd = dq log(q/d) − (2q − 1)/e.
+
+
+
+
+Random traces and frequency descent                                                                        4
+
+<PARSED TEXT FOR PAGE: 5 / 10>
+
+UNION-CLOSED FAMILIES                                             REVISED NOTE     /   13 DEC 2026
+
+
+Theorem 1 (Rate at the true infimum). If c < 1/2, every sequence of finite union-closed families
+with m → ∞ and nonempty union satisfies
+
+                                  (p − c) log m     cΓc
+                        lim inf                 ≥          > 0.04(1 − 2c).
+                         m→∞        log log m     log(1/c)
+
+More generally, at any d in the stated interval the finite estimate for δ < 1/40 and integers k ≥ 1
+with k log 2 < L is              [                                        ]
+                       δL ≥ d k(Γd − 23δ) − log(1 + kδ/d + 4d−k V ) .
+
+Proof.√The finite inequality follows from (4). To see the positivity, log(q/d) ≥ 2(2q − 1) and
+dq ≥ 5 − 2 > 0.236. Thus Γd > (0.472 − 0.368)(1 − 2d) for d < 1/2. Also d/ log(1/d) > 0.39 in
+this interval.
+    Take d = c. The assertion is immediate if the liminf is infinite. Otherwise take a subsequence
+realizing the liminf, with δL/ log L bounded. For fixed 0 < η < 1 put k = ⌊(1 − η) log L/ log(1/c)⌋.
+Then V = O((log L)/L), c−k V = o(1) and kδ = o(1). For large L the tuple length is positive and
+k log 2 < L. Divide the finite inequality by log L, take the limit along the subsequence, and then
+let η ↓ 0.
+
+Why the√interval contains c. √For completeness the usual elementary entropy argument gives
+c ≥ (3 − 5)/2. With ϕ = (1 + 5)/2, Boppana’s inequality [2] is h(x2 ) ≥ ϕxh(x). Applying
+midpoint concavity of t 7→ et h(e−t ) at −2 log x, −2 log y gives 2h(xy) ≥ ϕ[xh(y) + yh(x)]. The
+concavity follows immediately by dividing the entropy series above by x = e−t . Apply this at
+the two independent omission forecasts in the chain rule for a union. The output has entropy at
+least ϕ(1 − p)L and at most L. This proof also explains why the rate theorem needs no numerical
+resampling input.
+
+Interpretation. The strict descent result in [1] excludes a finite minimizer below half. The
+estimate above constrains how rapidly a sequence could approach such an infimum. Its right side
+tends to zero as c approaches one half. It supplies no contradiction to an infimum below half.
+
+
+
+
+Random traces and frequency descent                                                               5
+
+<PARSED TEXT FOR PAGE: 6 / 10>
+
+UNION-CLOSED FAMILIES                                                  REVISED NOTE    /   13 DEC 2026
+
+
+2    An upper tail forced by near minimality
+The preceding argument can also be used in reverse. A family close to a universal bound must
+have many rows with a high weighted score, for every weighting on its almost most frequent points.
+A second minimax step gives a single law increasing the frequencies of all those points at once.
+
+Theorem 2. Use the notation of Section 1, with d < 1/2. Put
+
+                                                                4(δL/d + log 2)
+                                                                  ⌈                ⌉
+                  η = Γd /100,       T = {i : pi ≥ d − η},   k=                 .
+                                                                     Γd
+Suppose δ ≤ η and k log 2 < L. For every probability vector v on T one has
+
+                                      U {sv (X) > d + dΓd /4} ≥ dk .
+
+Moreover there exists one law ν on F, increasing under inclusion, with
+
+                    max ν(X) ≤ d−k /m,           Pr(i ∈ X) ≥ d + dΓd /4    (i ∈ T ).
+                       X                          ν
+
+In particular H(ν) ≥ L − k log(1/d).
+
+Proof. The set T is nonempty and all its frequencies lie within η of d. These points satisfy
+pi > 0.35, since Γd ≤ dq log(q/d) < 1/4. Use this arbitrary v in the random trace argument. In
+the exponential moment bound keep the normalized moment, and write P for the probability of
+the stated upper tail. Uniformly in s ≥ 2,
+                                                 )k
+                                                      ≤ exp(kΓd /4) + d−k P,
+                                 (
+                            EU 1 + us (sv − d)
+
+since 0 ≤ us ≤ 1/d. The linear term costs at most 5kη and the entropy term at most 9kη in the
+preceding estimates. Hence (4) implies
+
+                log exp(kΓd /4) + d−k P ≥ k(Γd − 14η) − δL/d ≥ 0.61kΓd + log 2.
+                   (                        )
+
+
+Consequently d−k P ≥ 2e0.61kΓd − ekΓd /4 ≥ 1. The rows above this threshold form an upper
+subfamily. Take the convex hull of uniform laws on upper subfamilies of size at least mdk . Against
+each weighting v one such law has expected score at least d + dΓd /4. Minimax supplies a law in
+the hull working for every v. The mass and monotonicity bounds hold throughout the hull, and
+the upper bound on each mass gives the entropy bound.
+
+   For d = c < 1/2 and p → c along a sequence with m → ∞, both hypotheses eventually hold.
+The law then has entropy L − o(L) and raises every frequency in T by at least cΓc /4 − o(1).
+
+
+
+
+Random traces and frequency descent                                                                 6
+
+<PARSED TEXT FOR PAGE: 7 / 10>
+
+UNION-CLOSED FAMILIES                                                          REVISED NOTE      /   13 DEC 2026
+
+
+3    A sharper entropy comparison found during review
+The previous two theorems stand independently. We can eliminate the subtraction of (2q − 1)/e in
+Γd , and improve the denominator in the rate. We adapt the first variation in Sawin’s proof of the
+multiplicative bound [3, Lemma 3] to the additive difference.
+
+Lemma 3 (Entropy difference for two                          ′
+                                         √ factors). Let Z, Z be independent copies of a random
+variable in [0, 1] with mean q ∈ [0.45, ( 5 − 1)/2]. For binary entropy h,
+
+                                      Eh(ZZ ′ ) − Eh(Z) ≥ h(q 2 ) − h(q).
+
+Equality holds for Z = q almost surely.
+
+Proof. The functional on the left is continuous on the compact space of laws of mean q. Let µ
+minimize it, take Z ∼ µ, and set ψ(x) = 2Eh(xZ) − h(x). On replacing µ by (1 − t)µ + tν for any
+law ν of the same mean, the change is exactly
+                             ∫                        ∫∫
+                                                  2
+                         t       ψ d(ν − µ) + t            h(xy) d(ν − µ)(x) d(ν − µ)(y).
+                                                                               ∫
+The quadratic coefficient is bounded by 4 log 2, so µ minimizes ψ dν as well. The minimum of
+this integral as a function of the prescribed mean is convex by mixing. A supporting line at the
+interior point q lies below ψ (use point masses) and agrees with ψ throughout the support of µ by
+continuity.
+    If Z takes only the values 0, 1, the left side vanishes. Otherwise, for 0 < x < 1,
+
+                                                                      Z(1 − x)
+                                       x(1 − x)ψ ′′ (x) = 1 − 2E
+                                                                       1 − xZ
+is strictly increasing, since the fraction decreases strictly for 0 < Z < 1. Differentiation is valid
+locally inside the interval since z log z is bounded and 1 − xz ≥ 1 − x. Thus ψ is strictly concave
+then strictly convex, allowing an empty part. An affine minorant cannot touch inside the strictly
+concave part, and can touch at most once on the closed convex part. Hence the support lies in
+{0, r} for some r ∈ [q, 1], including the endpoint case above. The value is
+
+              q2          q                           q
+    F (r) =     2
+                  h(r2 ) − h(r),        F ′ (r) =        f (r),   f (r) = (2q − r) log(1 − r) + 2q log(1 + r).
+              r           r                           r3
+Now f (q) = q log((1 − q)(1 + q)2 ) ≥ 0 since q + q 2 ≤ 1, and
+
+           f ′ (q)   − log(1 − q)    1   2     q q2    1   2
+                   =              −    +    ≥1+ +   −    +    > 0.04.
+              q           q         1−q 1+q    2  3   1−q 1+q
+
+The lower bound decreases up to 0.619 since 1/2 + 2q/3 < 1 whereas 1/(1 − q)2 ≥ 1. At 0.619
+the bound exceeds 0.04. Also (1 − r2 )2 f ′′ (r) = 2 − 4q + 3r − 4qr2 − r3 is concave in r and equals
+2 − q − 5q 3 > 0 at r = q. Thus f ′′ , then f ′ , then f can each change sign at most once, from positive
+to negative. Consequently F has its minimum at an endpoint. Since q 2 ≤ min(q, 1 − q), we have
+F (q) = h(q 2 ) − h(q) ≤ 0 = F (1).
+
+
+
+
+Random traces and frequency descent                                                                              7
+
+<PARSED TEXT FOR PAGE: 8 / 10>
+
+UNION-CLOSED FAMILIES                                                  REVISED NOTE     /   13 DEC 2026
+
+
+                                             √
+Extension to all union orders. Put a = ( 5 − 1)/2. For a forecast Z of mean u ≥ a, multiply
+Z by an independent Bernoulli variable with success probability a/u. At the new mean a the right
+side of Lemma 3 is zero, since a2 = 1 − a. Thinning the two factors independently therefore gives
+
+                                      (a/u)2 Eh(ZZ ′ ) ≥ (a/u)Eh(Z).
+
+Thus Eh(ZZ ′ ) ≥ (u/a)Eh(Z) ≥ Eh(Z). Applied to omission forecasts, this also gives the golden-
+ratio starting bound on c directly.
+    For 0.45 ≤ u ≤ 0.65 put Js = h(us ) − Eh(Z1 · · · Zs ), with iid factors as in Section 1. The
+series in that section gives Js ≤ J2 for all s ≥ 2. Indeed sxs−1 ≤ 2x on [0, 0.65]. Integrating this
+inequality from un to EZ n ≤ u bounds each power difference by the corresponding difference of
+squares. The coefficient of A0 satisfies the same comparison. It follows that
+
+                        Eh(Z1 · · · Zs ) − Eh(Z) ≥ h(us ) − max{h(u), h(u2 )}.
+
+On this interval the right side is 7-Lipschitz uniformly in s. The first term has derivative of absolute
+value at most 5 log(1/0.45) < 4. The other two functions have derivatives of absolute value below
+3, by |h′ (u)| < 1 and 2u|h′ (u2 )| ≤ 1.3 · 2 log(1/0.45). At u = q = 1 − d ≤ a the maximum is h(q).
+Thus the original error budget 9|u − q| suffices with no constant subtraction.
+
+Keeping the dependence on s in the moment. Write ℓ = log(q/d) and define
+
+                               Gd = dqℓ,        Cd = log(1/d) − q 2 ℓ > 0.
+
+Here 0 ≤ ℓ < 1 and Cd ≥ log(1/d) − ℓ = log(1/q) > 0. In (5), 1 + qus = zs /d, so the term 4d−k V
+can be replaced by 4(zs /d)k V . Meanwhile the entropy calculation retains (q − q s )ℓ = Gd + (zs − z2 )ℓ.
+Since z 7→ log(z/d) − (z − z2 )ℓ is increasing up to 1,
+
+                                  (zs /d)k ≤ exp kCd + k(zs − z2 )ℓ .
+                                                  (                    )
+
+
+Factor exp(k(zs − z2 )ℓ) ≥ 1 out of the upper bound for the entire logarithm argument. The
+resulting additive term cancels the extra entropy gain. This comparison is uniform over all s.
+
+
+
+
+Random traces and frequency descent                                                                     8
+
+<PARSED TEXT FOR PAGE: 9 / 10>
+
+UNION-CLOSED FAMILIES                                            REVISED NOTE     /   13 DEC 2026
+
+
+Corollary 4 (Strengthened rate). Under the hypotheses of the finite part of Theorem 1,
+                                [                                      )]
+                         δL ≥ d k(Gd − 23δ) − log 1 + kδ/d + 4ekCd V
+                                                   (
+                                                                            .
+
+If c < 1/2, then
+
+               (p − c) log m        c2 (1 − c) log((1 − c)/c)       √
+           lim inf           ≥                     2
+                                                                 ≥ ( 5 − 2)(1 − 2c).
+           m→∞   log log m     log(1/c) − (1 − c) log((1 − c)/c)
+
+Theorem 2 also holds with Γd replaced throughout by Gd , including the definitions of η and k.
+
+Proof. The finite assertion follows from the preceding calculation and (4). In the subsequence
+argument of Theorem 1, use k = ⌊(1 − η) log L/Cc ⌋ with 0 < η < 1. This gives the first lower
+bound.
+   To verify the last constant let d = 1 − q, 1/2 < q ≤ a, and consider
+
+                                                   d2 qℓ
+                                       R(q) =              .
+                                                (2q − 1)Cd
+                                                      d
+The derivative of log(d2 q) is −2/d + 1/q ≤ −2, while dq C1−q = 1 − 2qℓ > 0 since q < 0.619 and
+ℓ < 0.5. The inequality ℓ ≥ 2(2q − 1) gives
+
+                      d         ℓ      1       2        2(2q − 1)
+                         log        =     −        ≤                < 0.51.
+                      dq     2q − 1   dqℓ 2q − 1      1 − (2q − 1)2
+                                             √
+Consequently R decreases, and R(a) = a3 = 5 − 2, using 1 − a = a2 and 2a − 1 = a3 .
+   Finally, the upper-tail argument uses the entropy bound with error at most 9η per coordinate
+and the unchanged direct moment bound in Theorem 2. It applies with Gd since Gd < 1/4 and
+the new entropy estimate has error at most 7η per coordinate.
+
+The strengthened statement still allows an infimum below one half. The coefficient constrains the
+rate of approach to c.
+
+
+
+
+Random traces and frequency descent                                                              9
+
+<PARSED TEXT FOR PAGE: 10 / 10>
+
+UNION-CLOSED FAMILIES                                                REVISED NOTE      /   13 DEC 2026
+
+
+Proof checks and references
+Uniformity in the number of draws. In the list construction every member of the finite
+support occurs with frequency bounded away from zero for sufficiently long lists. The probability
+of missing one specified label in s draws without replacement is at most (1 − α)s if its list frequency
+is at least α. The full union product is unchanged when a label occurs more than once. These
+facts control all large s simultaneously, without a limit depending on a chosen union order.
+
+Why different projections need separate copies. A union of two rows from prescribed fibres
+of the same trace has a prescribed trace. This can fail if each row is constrained on a different set
+of points. In the disjoint product, the tuple is fixed within each copy. Only the pattern on that
+tuple varies across the independent draws. Thus the loss in (4) is inf s EJ Λs (J), which is the order
+of operations used by the exponential moment argument.
+
+Where the rate comes from. The exponential moment error is controlled by d−k V . In the
+regime p−d = O((log L)/L) this error goes to zero for tuple length k = (1−η) log L/ log(1/d)+O(1).
+A linear tuple length would require a stronger upper-tail estimate. Theorem 2 exhibits an obstruction
+for every weighting carried by the indicated points.
+
+Constants. The short auxiliary script checks/rate.py verifies the elementary rational bounds,
+including the estimates on powers uniform in s. All the necessary inequalities also follow directly
+from the proof. The original two theorems do not depend on Section 3.
+
+
+References
+[1] C. D. Long, A strict decrease of maximum frequency and the exact half case and A common weighting
+    for subfamilies and row laws at any frequency bound, research drafts, 13 December 2026.
+
+[2] R. B. Boppana, A useful inequality for the binary entropy function, arXiv:2301.09664 (2023).
+
+[3] W. Sawin, An improved lower bound for the union-closed set conjecture, arXiv:2211.11504v3 (2023),
+    Lemma 3.
+
+
+
+
+Random traces and frequency descent                                                                 10
