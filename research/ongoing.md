@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Frequency above 0.40181748618
+
+The [shifted mean proof](frequency/resampling/mixture/predictable/shift.md) gives $p>13049022663/32474999500$. It uses the same pointwise certificate and [additional rational checks](frequency/resampling/mixture/predictable/shifted.txt) at a smaller omission mean. A single entropy multiplier on $[0.620,0.625]$ suffices. The gain of about $0.00000328$ also applies to the labelled trace bounds. The result is a research draft for independent review.
+
 ## 13 December 2026 — Joint rank interpolation for union tables
 
 The [filtered table construction](../tensor/filtered-tables/) verifies the cover condition of [Vrana and Zuiddam](https://arxiv.org/abs/2611.34664) for every collection of spectral points of this model. It gives one finite optimization combining several graded ranks. On a 20-row chain the [joint bound](../tensor/filtered-tables/union.md) saves more than $0.00427$ nats over every single two-level rank test of the stated form for the entropy of the independent union. This gives a family-dependent test, with no change to the universal constant.

@@ -1,6 +1,6 @@
 # A frequency bound from predictable coordinates and labelled resampling
 
-[Transfer to labels and projections](labels.md) · [Integer certificate](weights.txt.gz) · [Verifier](../check.cpp) · [Replay](verified.txt) · [Rational checks](check.py) · [Research log](../../../../ongoing.md)
+[Improved bound above 0.40181748618](shift.md) · [Transfer to labels and projections](labels.md) · [Integer certificate](weights.txt.gz) · [Verifier](../check.cpp) · [Replay](verified.txt) · [Rational checks](check.py) · [Research log](../../../../ongoing.md)
 
 **Computer-assisted research draft for independent review, 13 December 2026.** In every finite union-closed family of distinct finite sets with nonempty union the maximum uniform point frequency satisfies
 $$

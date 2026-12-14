@@ -8,8 +8,8 @@ def require(ok):
         raise ArithmeticError("comparison failed")
 
 
-def main():
-    q, s, t, eps = F(59819600, 10**8), F(16, 1000), F(35, 1000), F(33, 10**6)
+def tiny(q, eps):
+    s, t = F(16, 1000), F(35, 1000)
     k0, k1, start = F(191, 250), F(17, 20), F(1, 8000)
     a, b = k0 + F(3, 4), k1 + F(3, 4)
     total = 1 + k0 + s * (1 + k1) + 2*t
@@ -52,9 +52,14 @@ def main():
     slack = 2*q*a + t*(F(2846, 1000)*q-15*start) - total - eps - bound**2*start
     require(slack > 0)
     print("Very small entropy surplus per unit of entropy at least", slack)
+    return total, k0+t+F(1, 2)
+
+
+def main():
+    q, eps = F(59819600, 10**8), F(33, 10**6)
+    total, cost = tiny(q, eps)
     unlabelled = (1-q)*(total+eps)/total
     old = F(4634444101, 11535000000)
-    cost = k0+t+F(1, 2)
     require(cost == F(1299, 1000))
     threshold = (1-q)*cost/(cost-eps)
     require(threshold == F(43495283, 108247250))
