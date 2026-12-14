@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — One distribution for every union product
+
+The [order characterization](../tensor/amplification/descent/orders/) gives one distribution of mean at most $1/c$ controlling all random families at the true infimum $c$. In particular, as $p\to c<1/2$, [the joint trace](../tensor/amplification/descent/orders/traces.md) on all points of frequency at most one third carries $o(\ln m)$ entropy. One change of row weights raises every frequency in $(1-1/\sqrt2,1/2)$ above half with entropy loss $o(\ln m)$. The [rational checks](../tensor/amplification/descent/orders/scalar.md) cover the scalar comparisons. The draft awaits independent review and leaves the uniform half bound open.
+
 ## 13 December 2026 — Frequency above 0.40181748618
 
 The [shifted mean proof](frequency/resampling/mixture/predictable/shift.md) gives $p>13049022663/32474999500$. It uses the same pointwise certificate and [additional rational checks](frequency/resampling/mixture/predictable/shifted.txt) at a smaller omission mean. A single entropy multiplier on $[0.620,0.625]$ suffices. The gain of about $0.00000328$ also applies to the labelled trace bounds. The result is a research draft for independent review.
