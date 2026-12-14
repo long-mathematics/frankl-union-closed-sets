@@ -1,0 +1,63 @@
+"""Charge the two final coordinates, using half the output divergence for each."""
+import single,forest
+from single import S,step,phi0,L,K,el,logbot,roof,mul,up,table,HB,chord,isqrt,lru_cache
+def fifth(n):
+    a=0;b=1<<((n.bit_length()+4)//5)
+    while a+1<b:
+        c=(a+b)//2
+        if c**5<=n:a=c
+        else:b=c
+    return a
+def saving(x):
+    a=isqrt(isqrt(x**5//S))+1
+    return (S+x-fifth((S+a)**4*S)-1)//2
+SV=table(saving)
+def test():
+    single.test()
+    forest.run()
+def cover(box,arr,terms,N,f,pad,c2,need,end,marks):
+    if single.cover(box,arr,terms,N,f,pad,c2,need,end):return 2
+    p,q,h,k,w,y=box
+    if p<370 or q>406 or need>=forest.G:return False
+    if marks==15 and logbot(end*k*step)+10000+roof(L,q*step)+roof(K,y*step)>5878*step:return False
+    for d,share in [(440,46),(514,54)]:
+        coeff=(9*mul(381*step,d*step)-roof(phi0+1,(1000-p)*step))//10
+        if coeff<=0:return False
+        if not charge(box,arr,terms,N,f,pad,c2,up(end*need*share,100),coeff,d):return False
+    return 3
+def charge(box,arr,terms,N,f,pad,c2,goal,coeff,direction):
+    k=box[3]
+    C,A,B,t,z,u,v,r,*beta=arr
+    active=[(w,b)for w,(b,_,_)in zip(beta,terms) if w]
+    @lru_cache(None)
+    def lower(a,b):
+        def poly(x):return mul(A,x)-roof(B,roof(x,x))
+        P=C+min(poly(a),poly(b))+sum(mul(w,el(-j*b))for w,j in active)
+        X=el(-roof(L,b)-roof(K,roof(b,b)))
+        return el(P),X*S//(k*step)
+    def cost(a,b,c,d):
+        Y,X=lower(a,b);Z,W=lower(c,d)
+        return chord(Y,Z,SV)+mul(current,chord(X,W,HB))
+    def check(a,b,l,h):
+        c=a+l
+        if c>S:return True
+        d=min(S,b+h)
+        v=cost(a,min(b,S-l),c,d)
+        if v>=target:return True
+        if b-a<=S//100000 or b-a<h-l:return False
+        mid=(a+b)//2
+        return check(a,mid,l,h) and check(mid,b,l,h)
+    todo=[(0,285*step)]
+    while todo:
+        l,h=todo.pop()
+        current=coeff
+        if direction==514 and h<=150*step:current+=(9*mul(381*step,35*step))//10
+        # On this interval the adjusted value at M_i is bounded by a local grid maximum.
+        j=(S-h)*N//S;last=up((S-l)*N,S)
+        credit=c2-pad-max(f[i]-r*(N-i)//N for i in range(j,last+1))
+        target=up(goal-cost(S-h,S-l,S,S)-credit,4)
+        if target<=0 or check(0,S-l,l,h):continue
+        if h-l<=S//10000:return False
+        mid=(l+h)//2
+        todo.extend([(l,mid),(mid,h)])
+    return True

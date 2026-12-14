@@ -2,7 +2,7 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[401-set paper](finite401/manuscript/frankl401.pdf) · [Replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[501-set draft and verification](finite501/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
@@ -13,6 +13,10 @@ The [two capped moment estimates](frequency/resampling/mixture/predictable/clipp
 ## 13 December 2026 — Frequency above 0.40181760030
 
 A [common coordinate order across labels](frequency/resampling/mixture/predictable/ordered.md) gives $p>2609805312/6494999995$. This gains about $0.000000114$ using a projection estimate near conditional entropy $0.625$. The [rational comparisons](frequency/resampling/mixture/predictable/ordered.txt) use the same integer table. This computer-assisted research draft awaits independent review.
+
+## 13 December 2026 — A proposed 501-set lower bound
+
+The [501-set draft](finite501/README.md) extends the published 401-set result through size 500 on arbitrary finite grounds. The final interval uses [Gram matrix bounds](finite501/Frankl-gram-triangles.md) and the joint entropy cost of the last two coordinates. The [verification guide](finite501/README.md#proof-and-verification-guide) links all stages and their reference logs. Independent review is needed. Excluding all families on fifteen points remains open.
 
 ## 13 December 2026 — A stronger rate from sampled counts
 

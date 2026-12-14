@@ -1,0 +1,29 @@
+Matched the three inputs from 0627682
+Verified last-coordinate selection on 1870 weight intervals
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 238 boxes 4840 minimum 1180978955785697
+Low directions 4 weight limit in thousandths 593 boxes 14850 minimum 300232390091308
+Low directions 5 weight limit in thousandths 896 boxes 20295 minimum 300000168961509
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300005223963129
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 320946492249201
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 466444402131409
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 617072458495783
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 776352871153631
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 942175665349311
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1092115289783564
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 290 boxes 7154 minimum 896255586811655
+Low directions 4 weight limit in thousandths 627 boxes 16590 minimum 300139659558357
+Low directions 5 weight limit in thousandths 928 boxes 21762 minimum 300007764577826
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300064872551694
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 369428711080694
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 520088568565146
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 676627468700849
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 840550927647850
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 1004046004558171
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1157909943822595
+Power prices 342
+Half-grid boxes 24
+Sizes [(15, 425, 431)] accepted 1276 ordinary, triangle, one last, two last 93 398 299 486 empty 64
+Compared the trace inequality with direct unions 1716
+Checked directed power evaluations 14014

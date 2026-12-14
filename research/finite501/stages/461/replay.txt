@@ -1,0 +1,69 @@
+Matched the three inputs from 0627682
+Weighted comparison 395 396 5280 25100 700 1439323 1471153 217 226 1200 107583
+Weighted comparison 396 397 5370 25100 700 1539896 1572588 217 226 1200 111632
+Weighted comparison 397 398 5460 25100 700 1644136 1677713 217 226 1200 116795
+Weighted comparison 398 399 5550 25100 700 1752127 1786617 217 226 1200 123247
+Weighted comparison 399 400 5640 25100 700 1863960 1899392 217 226 1200 131346
+Weighted comparison 400 401 5730 25100 700 1979729 2016133 217 226 1200 142518
+Weighted comparison 401 402 5820 25100 700 2099536 2136942 217 226 1200 160822
+Weighted comparison 402 403 5910 25100 700 2223481 2261925 217 226 1200 189314
+Weighted comparison 403 404 6000 25100 700 2351676 2391193 217 226 1200 243780
+Weighted comparison 404 405 6090 25100 700 2484236 2524866 217 226 1200 364139
+Weighted comparison 398 399 5550 25100 700 1767708 1805561 222 231 1200 90227
+Weighted comparison 399 400 5640 25100 700 1876921 1915168 222 231 1200 95555
+Weighted comparison 400 401 5730 25100 700 1988429 2027057 222 231 1200 102327
+Weighted comparison 401 402 5820 25100 700 2102209 2141209 222 231 1200 112411
+Weighted comparison 402 403 5910 25100 700 2218237 2257595 222 231 1200 126532
+Weighted comparison 403 404 6000 25100 700 2336489 2376194 222 231 1200 152301
+Weighted comparison 404 405 6090 25100 700 2456940 2496979 222 231 1200 207012
+Weighted comparison 405 406 6180 25100 700 2579565 2619925 222 231 1200 346573
+Weighted comparison 409 410 6400 25200 705 2871866 2914312 222 232 1550 537846
+Weighted comparison 410 411 6470 25200 675 3014123 3057342 222 232 1650 349960
+Weighted comparison 390 391 4900 24900 805 1164072 1197748 219 221 1700 95567
+Weighted comparison 390 391 4900 25200 600 840839 875434 219 221 1150 101754
+Weighted comparison 393 394 5040 25200 600 1029584 1064433 218 221 1150 101848
+Weighted comparisons by direct convolution 13460 including repeated columns 2880
+Shared pair obstruction, stable nonempty trace families 530822
+Cycle obstruction, stable nonempty trace families 316452
+Verified last-coordinate selection on 1870 weight intervals
+Matched pairs and three-coordinate tests checked
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 238 boxes 4840 minimum 1180978955785697
+Low directions 4 weight limit in thousandths 593 boxes 14850 minimum 300232390091308
+Low directions 5 weight limit in thousandths 896 boxes 20295 minimum 300000168961509
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300005223963129
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 320946492249201
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 466444402131409
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 617072458495783
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 776352871153631
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 942175665349311
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1092115289783564
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 290 boxes 7154 minimum 896255586811655
+Low directions 4 weight limit in thousandths 627 boxes 16590 minimum 300139659558357
+Low directions 5 weight limit in thousandths 928 boxes 21762 minimum 300007764577826
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300064872551694
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 369428711080694
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 520088568565146
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 676627468700849
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 840550927647850
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 1004046004558171
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1157909943822595
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 278 boxes 6580 minimum 958650027689283
+Low directions 4 weight limit in thousandths 619 boxes 16172 minimum 300270905259866
+Low directions 5 weight limit in thousandths 920 boxes 21391 minimum 300008356637224
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300036264429615
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 358024274351838
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 510832773181942
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 665448394992436
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 831078878546968
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 999082532767075
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1151138276934493
+Central matched pairs and three-coordinate tests checked
+Power prices 2258
+Half-grid boxes 1696
+Quarter-grid boxes 0
+Sizes [(15, 451, 459)] accepted 3193 ordinary, triangle, one last, two last, empty alone, third test, central test 168 791 793 520 49 867 5 empty 100
+Compared the trace inequality with direct unions 2580
+Checked directed power evaluations 14014

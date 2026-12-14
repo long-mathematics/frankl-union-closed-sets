@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** Our [computer-assisted proof](research/finite401/README.md) covers all families through **400 distinct sets** on any finite ground. A counterexample must have at least **401 sets** and at least three distinct incidence columns of degree 200 or more. The [full replay](research/finite401/replay.txt) passed. The proof and computation await independent review.
+**The unrestricted conjecture remains open.** Our [501-set research draft](research/finite501/README.md) gives a computer-assisted proof through **500 distinct sets** on any finite ground. A counterexample must have at least **501 sets** and at least three distinct incidence columns of degree 250 or more. The proof and computation await independent review. The fifteen-point case remains open.
 
-[401-set paper (PDF)](research/finite401/manuscript/frankl401.pdf) · [LaTeX](research/finite401/manuscript/main.tex) · [Proof and replay instructions](research/finite401/README.md) · [Detailed results](RESULTS.md)
+[501-set proof and verification guide](research/finite501/README.md) · [Published 401-set paper (PDF)](research/finite401/manuscript/frankl401.pdf) · [LaTeX](research/finite401/manuscript/main.tex) · [401-set replay](research/finite401/README.md) · [Detailed results](RESULTS.md)
 
 **Guaranteed frequency at every size.** Every finite union-closed family with nonempty union has an element in strictly more than **0.40168055558** of its members. The published proof combines coupled resampling with an entropy inequality for consecutive coordinates. A later [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) raises the bound to **0.40177235379** and awaits independent review.
 
@@ -17,7 +17,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | Scope | Result | Details |
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
-| Any ground size | At least **401 sets** in a counterexample | [Proof and inputs](research/finite401/README.md) · [Replay log](research/finite401/replay.txt) |
+| Any ground size | At least **501 sets** in a counterexample (draft) | [Proof and inputs](research/finite501/README.md) · [Replay logs by interval](research/finite501/README.md#proof-and-verification-guide) |
 | $n\le14$ | No counterexample at any size | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
