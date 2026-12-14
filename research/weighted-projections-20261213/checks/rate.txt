@@ -1,0 +1,2 @@
+Rate constants and the bounds uniform over s >= 2 passed.
+Strengthened rate constants passed.

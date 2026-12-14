@@ -1,0 +1,8 @@
+Low endpoint tests: 100 minimum surplus above epsilon > 39815176350 / 10^14
+Block 366 480 planes 8 distinct (tilt,cut,z) 8
+First two z numerators: 241895717130 238137587459
+Block 480 530 planes 5 distinct (tilt,cut,z) 5
+Block 530 570 planes 4 distinct (tilt,cut,z) 4
+Block 570 674 planes 17 distinct (tilt,cut,z) 17
+High endpoint tests: 88 minimum surplus above epsilon > 114546 / 10^14 at 31/50
+Additional margin accepted. Stronger baseline 518292975/1289999899 exceeds old baseline by 20731719/66563989628400404

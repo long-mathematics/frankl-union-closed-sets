@@ -16,7 +16,7 @@ The .txt files are complete page-text extractions, not original TeX; displayed f
 - frankl-audit-source.zip: 8dbb177d50263be7d77f954cc1ff7c3df64cde59a88fdd8fbe730c4a705822b5
 - frankl-labels-source.zip: aa2e84c2826210cf872b1af288ed6a8d4567c27dd5c3f2eda1ed33a06b8f73af
 
-The actual binary archives and original LaTeX are not part of this text handoff. The source packages contain the full original and revised manuscripts, certificate patches, auxiliary checks, and replay transcripts; obtain them from the author for exact reproduction.
+The actual binary archives and original LaTeX are not part of this text handoff. The source packages contain the full original and revised manuscripts, certificate patches, auxiliary checks, and replay transcripts. The primary replay files and separate rate, finite-size and mean checks are included below; obtain the complete archive from the author for typesetting and the earlier archival variants.
 
 ## Results and scope
 
@@ -84,6 +84,32 @@ Use [the 401-set proof](../finite401/README.md) for $m\le400$, and [the shifted-
 
 The previous internal replay checked four pinned input hashes, 127 tiny intervals and the tail, 1,193,500 low-entropy corners per experiment, and 104,963,546 higher-entropy rectangle pairs across two experiments. A separate rational implementation verified 100 intermediate and 88 higher endpoint comparisons, including 44 mixture regions. The minimum higher-range surplus above the original target exceeded $1.14546\times10^{-9}$ per unit at $e=0.62$. These are recorded outcomes of the earlier replay, not a fresh replay upon committing this handoff.
 
-The fixed-parent source is pinned at [c8bed6943a20d077065979487f7bc8d62a388ea7](https://github.com/long-mathematics/frankl-union-closed-sets/tree/c8bed6943a20d077065979487f7bc8d62a388ea7/research/frequency/resampling/mixture/anchor). The exact certificate package is required in addition to the extracted manuscripts for full reproducibility.
+The fixed-parent source is pinned at [c8bed6943a20d077065979487f7bc8d62a388ea7](https://github.com/long-mathematics/frankl-union-closed-sets/tree/c8bed6943a20d077065979487f7bc8d62a388ea7/research/frequency/resampling/mixture/anchor). The [checks directory](checks/) contains the revised patch, mixture weights, recorded output and the standalone rational checks. The large input table and original verifier are already in the pinned repository revision.
 
 Priorities: independently audit the strengthened rate; test the fixed-entropy inequality as a replacement for scalar comparisons in the finite-size proof; combine labelled projection inequalities and rank constraints; quantify the common-projection error at useful finite sizes. Keep true-infimum estimates, numerical uniform-frequency results, and member-count exclusions distinct. No new member-count cutoff is claimed here.
+
+
+### Replay from a clean checkout
+
+The scripts in this directory are copied from the revised audit archive and their original SHA-256 digests are recorded. Do not overwrite the original verifier or weight table. Run from the repository root, with GNU patch, gzip, Python 3.10+, GCC C++20, OpenMP and assertions enabled.
+
+~~~sh
+set -euo pipefail
+root=$(pwd)
+dir="$root/research/weighted-projections-20261213/checks"
+(cd "$dir" && sha256sum -c SHA256SUMS)
+for test in rate bounds; do
+  python3 -IB "$dir/$test.py" | diff -u "$dir/$test.txt" -
+done
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+git archive c8bed6943a20d077065979487f7bc8d62a388ea7 research/frequency/resampling/mixture | tar -x -C "$work"
+input="$work/research/frequency/resampling/mixture"
+OMP_NUM_THREADS=8 bash "$dir/replay.sh" "$input" | diff -u "$dir/replay-log.txt" -
+mkdir -p "$work/mean/checks" "$work/mean/original/anchor"
+cp "$dir/mean_audit.py" "$dir/mix.hpp" "$work/mean/checks/"
+cp "$input/anchor/weights.txt.gz" "$work/mean/original/anchor/weights.gz"
+python3 -IB "$work/mean/checks/mean_audit.py" | diff -u "$dir/mean_audit.txt" -
+~~~
+
+The mean checker does not duplicate the pair-norm verifier. The original golden-ratio auxiliary check is already at research/frequency/golden/check.py at the pinned revision. The numeric output mentioning the separation coefficient is retained for the finite theorem only; see the audit.
