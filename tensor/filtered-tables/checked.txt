@@ -1,0 +1,3 @@
+Best single bound at j=8 [2.859702111, 2.859702112]
+Joint bound at j=6,11 [2.855429960, 2.855429961]
+Advantage in nats [0.004272151, 0.004272152]

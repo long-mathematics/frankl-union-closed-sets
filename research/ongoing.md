@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Joint rank interpolation for union tables
+
+The [filtered table construction](../tensor/filtered-tables/) verifies the cover condition of [Vrana and Zuiddam](https://arxiv.org/abs/2611.34664) for every collection of spectral points of this model. It gives one finite optimization combining several graded ranks. On a 20-row chain the [joint bound](../tensor/filtered-tables/union.md) saves more than $0.00427$ nats over every single two-level rank test of the stated form for the entropy of the independent union. This gives a family-dependent test, with no change to the universal constant.
+
 ## 13 December 2026 — Raising many frequencies above half simultaneously
 
 The [union trace argument](../tensor/amplification/descent/rate/lift.md) gives one increasing probability law with entropy loss at most $2(p-b)\ln(m)/b$ for any universal lower bound $b$. It raises every point whose uniform frequency is in $[(3-\sqrt5)/2,1/2)$ strictly above half. With the labelled baseline, the two-draw comparison also gives a joint projection constraint on all lower-frequency points. These results concern reweighted rows. The conjecture concerns uniform counting.
