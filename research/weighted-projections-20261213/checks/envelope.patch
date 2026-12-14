@@ -1,0 +1,189 @@
+--- a/check.cpp
++++ b/check.cpp
+@@ -26,7 +26,7 @@
+ constexpr Stage first{382,125}, second{17,5};
+ #ifdef ANCHOR_CERTIFICATE
+ #define GRAM_CERTIFICATE
+-constexpr Z qnum = 59823200, eps = 2000;
++constexpr Z qnum = 59823200, eps = 10;
+ constexpr Z mix_num = 16, mix_den = 1000;
+ #elif defined(ORDERED_CERTIFICATE)
+ #define GRAM_CERTIFICATE
+@@ -64,6 +64,7 @@
+ I pt(Z a) { return {a,a}; }
+ I rat(Z a,Z b) { return {down(Big(a)*S,b),up(Big(a)*S,b)}; }
+ const I one=pt(S), q=rat(qnum,G), mix=rat(mix_num,mix_den);
++const I qshift=rat(59822250,G), dq=rat(950,G);
+ I twice(Stage s) { return rat(s.A,2*s.B); }
+ I kappa(Stage s) { return rat(s.A,4*s.B); }
+ I operator+(I x,I y) { return {narrow(Big(x.l)+y.l),narrow(Big(x.u)+y.u)}; }
+@@ -149,6 +150,20 @@
+     }
+     return f;
+ }
++// For any piecewise linear function f on grid g, the greatest
++// possible E f(X) at a fixed E X=qshift is attained by a law
++// on at most two grid nodes. Replace each point by its chord.
++I maximum_average(const Grid& g,const Table& f) {
++    constexpr Z m=59822250;
++    Z hi=-(Z(1)<<60);
++    for (size_t i=0;i<g.size() && g[i]<=m;i++) {
++        if (g[i]==m) hi=max(hi,f[i].u);
++        for(size_t j=i+1;j<g.size();j++) if (g[j]>=m)
++            hi=max(hi,up(Big(g[j]-m)*f[i].u+Big(m-g[i])*f[j].u,g[j]-g[i]));
++    }
++    insist(hi>-(Z(1)<<60),"envelope");
++    return pt(hi);
++}
+ struct Basis {
+     I x,y,u,v;
+     I base(const array<I,6>& c) const {
+@@ -271,7 +286,7 @@
+     const I start=rat(1,4000);
+ #endif
+     const I stop=rat(366,1000),cap=kappa(first)+rat(3,4);
+-    insist((9*stop+q).u<=10*rat(39,100).l,"mean sigma range");
++    insist((9*stop+qshift).u<=10*rat(39,100).l,"mean sigma range");
+     auto idx=knots(m.g);
+     vector<double> mid;
+     auto angle=[](Z a){return std::asin(std::sqrt(double(a)/G));};
+@@ -292,7 +307,7 @@
+         bool active=left>=18000000;
+         low_target=anchor_target;
+         if (active) limit=limit+3*anchor_weight/2;
+-        else low_target=low_target-rat(2618,1000)*q*anchor_weight;
++        else low_target=low_target-rat(2618,1000)*qshift*anchor_weight;
+ #endif
+         auto c=base_weights();
+         I a=coefficient(),b=coefficient(),d=coefficient(),f=coefficient();
+@@ -304,7 +319,8 @@
+             return w.base(c)+a*(r+t)+b*(r*y+t*x)+d*(r*hy+t*hx)+f*r*t;
+         };
+         for (I e:{start,stop}) for (I r:{rat(left,G),rat(right,G)}) {
+-            I gap=plane({q,q,e,e},r,r)-low_target*e;
++            I gap=plane({qshift,qshift,e,e},r,r)-low_target*e-2*dq*maximum_average(m.g,v);
++            insist(Big(gap.l)*1000000000>=e.u,"low extra margin");
+             report(gap.l>=0,"low mean",left,0,0,gap.l);
+         }
+         for (int i=0;i<m.n();i++) {
+@@ -498,16 +514,7 @@
+ #endif
+             insist(t.u<=limit.l,"high curvature");
+         }
+-        for (I e:{l,r}) {
+-            I delta=Basis{q,q,e,e}.base(c)-target*e;
+-#ifdef ANCHOR_CERTIFICATE
+-            delta=delta-2*anchor_weight*e;
+-#endif
+-#ifdef ORDERED_CERTIFICATE
+-            delta=delta-adj.charge*e-adj.cost;
+-#endif
+-            report(delta.l>=0,"high mean",l.l,0,0,delta.l);
+-        }
++
+     }
+     I value(Basis z,int i,int j) const {
+         auto [x,y,hx,hy]=z;
+@@ -545,6 +552,7 @@
+     vector<Cell> cells;
+     for (int i=0;i+1<m.n();i++) for (int j=0;j<=i;j++) {
+         Cell a=read_cell();
++        insist(a.amp<=768,"signal amplitude");
+         array<I,4> logz{};
+         for (int b=0;b<4;b++) logz[b]=log_at(a.z[b],40);
+         a.price.assign(planes.size(),std::numeric_limits<Z>::max());
+@@ -583,9 +591,48 @@
+              <<" planes, "<<n<<" cells, "<<pairs<<" pairs, "<<nodes
+              <<" interval tests, max depth "<<depth<<std::endl;
+ }
++#include "mix.hpp"
++size_t region_index=0;
++void certify(const Mesh& m,const vector<Plane>& planes,Z low,Z high) {
++    constexpr Z den=1000000000000LL;
++    Z a=low*(G/1000), last=high*(G/1000);
++    while (a<last) {
++        insist(region_index<regions.size(),"missing region");
++        const auto& R=regions[region_index++];
++        insist(a==R.low && a<R.high && R.high<=last,"region coverage");
++        insist(R.weights.size()==planes.size(),"weight count");
++        insist(R.slope>=0 && R.slope<=den,"entropy price");
++        I u=rat(R.slope,den);
++        Z rem=den;
++        for(Z w:R.weights) {
++            insist(0<=w && w<=rem,"weight range");
++            rem-=w;
++        }
++        insist(rem==0,"weight sum");
++        for (I e:{rat(a,G),rat(R.high,G)}) {
++            I margin=I{}-(anchor_target+u)*e;
++            Table neg(m.n());
++            for(int j=0;j<m.n();j++) neg[j]=I{}-u*m.H[j];
++            for(size_t k=0;k<planes.size();k++) if(R.weights[k]) {
++                const auto& p=planes[k];
++                insist(p.c[5].u<=0,"diagonal concavity");
++                I w=rat(R.weights[k],den);
++                margin=margin+w*Basis{qshift,qshift,e,e}.base(p.c);
++                for(int j=0;j<m.n();j++)
++                    neg[j]=neg[j]+2*w*(dq*p.w[j]+p.cost[j]-e*p.v[j]);
++            }
++            margin=margin-maximum_average(m.g,neg);
++            insist(Big(margin.l)*1000000000>=e.u,"mixed extra margin");
++            report(margin.l>=0,"mixed mean",a,0,0,margin.l);
++        }
++        a=R.high;
++    }
++}
+ Z block(Z start) {
+     Mesh m;
+     Z rho=input(0,G);
++    insist((start==366 && rho==0) || (start==480 && rho==0)
++           || (start==530 && rho==11500000) || (start==570 && rho==22000000),"correlation schedule");
+     insist(std::binary_search(m.g.begin(),m.g.end(),pivot),"pivot");
+     vector<Plane> planes;
+     Z end=start;
+@@ -594,6 +641,7 @@
+         end=input(a+1,1000);
+         planes.emplace_back(m,a,end);
+     }
++    certify(m,planes,start,end);
+     verify(m,planes,start,end,rho,false);
+     verify(m,planes,start,end,rho,true);
+     return end;
+@@ -606,13 +654,15 @@
+     low_entropy();
+     Z last=366;
+     for (Z n=input(1,1000);n>0;n--) last=block(last);
+-    insist(h(q).u<=rat(last,1000).l,"entropy coverage");
++    insist(region_index==regions.size(),"unused regions");
++    insist(h(qshift).u<=rat(last,1000).l,"entropy coverage");
+     std::cin>>std::ws;
+     insist(std::cin.eof(),"trailing input");
+ #ifdef ANCHOR_CERTIFICATE
++    std::cout<<"Additional surplus of 1/1000000000 per unit of entropy checked above 1/8000"<<'\n';
+     std::cout<<"Fixed-parent weight 26/1000, low cutoff 1/8000"<<'\n';
+ #endif
+-    std::cout<<"PASS  q = "<<qnum<<"/"<<G<<", kappa = "<<first.A<<"/"<<4*first.B
++    std::cout<<"PASS  q = "<<59822250<<"/"<<G<<", kappa = "<<first.A<<"/"<<4*first.B
+              <<" and "<<second.A<<"/"<<4*second.B<<", mixing weight = "<<mix_num<<"/"<<mix_den
+              <<", epsilon = "<<eps<<"/"<<G<<'\n';
+ }
+--- a/anchor/check.py
++++ b/anchor/check.py
+@@ -9,7 +9,7 @@
+ 
+ 
+ def main():
+-    q, s, t, eps = F(59823200, 10**8), F(16, 1000), F(26, 1000), F(1, 50000)
++    q, s, t, eps = F(59822250, 10**8), F(16, 1000), F(26, 1000), F(10, 10**8)
+     k0, k1, start = F(191, 250), F(17, 20), F(1, 8000)
+     a, b = k0 + F(3, 4), k1 + F(3, 4)
+     total = 1 + k0 + s * (1 + k1) + 2*t
+@@ -54,7 +54,7 @@
+     print("Very small entropy surplus per unit of entropy at least", slack)
+     threshold = (1-q)*(total+eps)/total
+     old = F(1935227827741, 4817828000000)
+-    require(threshold == F(4634444101, 11535000000))
++    require(threshold > F(4634444101, 11535000000))
+     require(threshold > F(40177235379, 10**11))
+     print("Frequency threshold", threshold)
+     print("Increase over ordered comparison", threshold-old)

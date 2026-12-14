@@ -1,0 +1,4 @@
+Two independent-pair squares, 127 intervals and the tail from 15 passed.
+Very small entropy surplus per unit of entropy at least 41243913/100000000000
+Frequency threshold 2966082376711/7382400000000
+Increase over ordered comparison 862202327411327/8891783356800000000
