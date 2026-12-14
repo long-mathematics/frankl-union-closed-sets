@@ -1,0 +1,10 @@
+1181 intervals. Absorbing coefficient exceeds 0.045.
+Order 3 minimum margin in millionths at least 21354
+Order 4 minimum margin in millionths at least 12858
+Order 5 minimum margin in millionths at least 7202
+Order 6 minimum margin in millionths at least 2214
+Order 7 minimum margin in millionths at least 2292
+Order 8 minimum margin in millionths at least 11960
+Order 9 minimum margin in millionths at least 31311
+Order 10 minimum margin in millionths at least 58197
+Tail from order 11 and comparison with the earlier coefficient passed.

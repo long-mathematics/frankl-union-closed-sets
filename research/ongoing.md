@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — An improved rate at the true infimum
+
+If the infimum $c$ of maximum frequencies is below half, [random traces with an absorbing row](../tensor/amplification/descent/rate/) give $\liminf (p-c)\ln m/\ln\ln m\ge(10c-1)(1-2c)/9$. This improves the coefficient in the [revised note](weighted-projections-20261213/infimum-revised.txt). The argument caps the exponential tilt and uses a small probability of the whole ground to handle high union orders. It requires no resampling certificate and still allows $c<1/2$.
+
 ## 13 December 2026 — A frequency bound above 0.40181420775
 
 The [new certificate](frequency/resampling/mixture/predictable/) combines the refined information estimate at predictable coordinates with the [labelled comparison](frequency/resampling/mixture/predictable/labels.md). The research draft gives $p>43495283/108247250$ for every family with nonempty union. Its trace inequality also retains the entropy loss within each pair of fibres. The proof and numerical checks are available for independent review. The target of $0.425$ remains open.

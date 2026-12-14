@@ -105,4 +105,4 @@ Uncompressed SHA-256
 ecaec062983105416987dd0513bb79bc939565a9902b47c04cbbfc6e1759dc8e
 ~~~
 
-The [replay](verified.txt) covers 1,193,500 lower-entropy corners per experiment and 104,963,546 higher-entropy rectangle pairs in total. The comparisons verify the numerical part of the proof. The entropy arguments and the transfer to labels require mathematical review.
+The [replay](verified.txt) covers 1,193,500 lower-entropy corners per experiment and 104,963,546 higher-entropy rectangle pairs in total. GCC 15.2 with OpenMP and Clang 21.1 without OpenMP produced identical logs under the indicated sanitizers. Both builds use the same implementation. With GCC the four earlier certificate modes also reproduced their saved logs. The comparisons verify the numerical part of the proof. The entropy arguments and the transfer to labels require mathematical review.
