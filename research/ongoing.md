@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — A stronger rate from sampled counts
+
+If $c<1/2$, the [sampled count argument](../tensor/amplification/descent/orders/counts/) gives $\liminf (p-c)\ln m/\ln\ln m\ge(4c/5+3/50)(1-2c)$. The number of sampled memberships lets us recover the full binary divergence for pairs. The [interval checks](../tensor/amplification/descent/orders/counts/checked.txt) verify the comparison against higher orders. This improves the earlier rate throughout the range of $c$ and gives no absolute finite cutoff.
+
 ## 13 December 2026 — One distribution for every union product
 
 The [order characterization](../tensor/amplification/descent/orders/) gives one distribution of mean at most $1/c$ controlling all random families at the true infimum $c$. In particular, as $p\to c<1/2$, [the joint trace](../tensor/amplification/descent/orders/traces.md) on all points of frequency at most one third carries $o(\ln m)$ entropy. One change of row weights raises every frequency in $(1-1/\sqrt2,1/2)$ above half with entropy loss $o(\ln m)$. The [rational checks](../tensor/amplification/descent/orders/scalar.md) cover the scalar comparisons. The draft awaits independent review and leaves the uniform half bound open.

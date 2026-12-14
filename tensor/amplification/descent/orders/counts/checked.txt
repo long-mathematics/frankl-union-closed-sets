@@ -1,0 +1,11 @@
+1181 intervals. R > 0.25 and v > 0.06.
+Order 3 margin in millionths at least 4909
+Order 4 margin in millionths at least 1344
+Order 5 margin in millionths at least 6862
+Order 6 margin in millionths at least 28310
+Order 7 margin in millionths at least 63602
+Order 8 margin in millionths at least 113553
+Order 9 margin in millionths at least 167817
+Order 10 margin in millionths at least 225908
+Order 11 margin in millionths at least 286318
+Tail from order 12 and comparison with the earlier coefficient passed.
