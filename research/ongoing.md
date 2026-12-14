@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 13 December 2026 — Raising many frequencies above half simultaneously
+
+The [union trace argument](../tensor/amplification/descent/rate/lift.md) gives one increasing probability law with entropy loss at most $2(p-b)\ln(m)/b$ for any universal lower bound $b$. It raises every point whose uniform frequency is in $[(3-\sqrt5)/2,1/2)$ strictly above half. With the labelled baseline, the two-draw comparison also gives a joint projection constraint on all lower-frequency points. These results concern reweighted rows. The conjecture concerns uniform counting.
+
 ## 13 December 2026 — An improved rate at the true infimum
 
 If the infimum $c$ of maximum frequencies is below half, [random traces with an absorbing row](../tensor/amplification/descent/rate/) give $\liminf (p-c)\ln m/\ln\ln m\ge(10c-1)(1-2c)/9$. This improves the coefficient in the [revised note](weighted-projections-20261213/infimum-revised.txt). The argument caps the exponential tilt and uses a small probability of the whole ground to handle high union orders. It requires no resampling certificate and still allows $c<1/2$.

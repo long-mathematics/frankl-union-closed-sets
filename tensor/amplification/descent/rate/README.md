@@ -1,6 +1,6 @@
 # Random traces with an absorbing row
 
-[Descent lemma](../) · [Earlier random trace argument](../../../../research/weighted-projections-20261213/infimum-revised.txt) · [Rational interval checks](check.py) · [Replay](checked.txt) · [Research log](../../../../research/ongoing.md)
+[Simultaneous reweighting](lift.md) · [Descent lemma](../) · [Earlier random trace argument](../../../../research/weighted-projections-20261213/infimum-revised.txt) · [Rational interval checks](check.py) · [Replay](checked.txt) · [Research log](../../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Let $p$ denote the largest uniform point frequency of a finite union-closed family of $m$ distinct sets with nonempty union. Write $c$ for the infimum of $p$ over all such families. Use natural logs. If $c<1/2$, then along every sequence with $m\to\infty$,
 $$
