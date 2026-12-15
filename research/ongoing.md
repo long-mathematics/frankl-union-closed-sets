@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 14 December 2026 — A frequency correction to Reimer's bound
+
+The [entropy correction](../tensor/decision-trees/stability/) bounds the deficit in twice the average size by a sum of squared frequency gaps weighted by incidences. For maximum frequency at most $0.425$ it gives $\log_2 m<0.829854n$ on a nonempty ground. Two rows start independently and share randomness after a chosen prefix. The [exact checks](../tensor/decision-trees/stability/checked.txt) cover the constants and small instances including pairs of labelled families. The proof awaits independent review.
+
 ## 14 December 2026 — Information retained by blocks with few completions
 
 For each block, count how many occupied rows give the same exterior trace on average. In a counterexample, group points under representatives of maximal incidence columns. The [block entropy argument](full-conjecture/union-products/block-entropy/) shows that blocks averaging fewer than four must retain at least $(161/75)(1-2p)\ln m$ nats of occupancy information given the remaining occupancy bits, where $p$ is the maximum frequency. At $p\le0.425$ this is at least 32.2% of row entropy. [Exact checks](full-conjecture/union-products/block-entropy/checked.txt) cover the scalar bounds and small compression examples. The general argument awaits review and gives no increase in the universal frequency.
