@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 14 December 2026 — A smaller linear term for the four-set threshold
+
+The [four-set draft](four-sets/) gives $FC(4,n)\le1+\lfloor n^2/4+(3053/12)n\rfloor$ with unused points allowed. A weighted count through each pair cuts the light-set bound from 421 to 236 per pair. The [recursive version](four-sets/recursion.md) also certifies some five-uniform systems with a common pair. The finite certificates replay with exact arithmetic. The written argument awaits independent review and leaves the unrestricted conjecture open.
+
 ## 13 December 2026 — Frequency above 0.42521 through 100 trillion members
 
 The [two capped moment estimates](frequency/resampling/mixture/predictable/clipped/) give $p>0.42521$ whenever $m\le10^{14}$. A change of measure relates the upper tail of the tilted union to the intersection of two uniform rows. It also controls all four posterior unions on the coordinates used by the tilt. The [rational checker](frequency/resampling/mixture/predictable/clipped/check.py) covers 812 intervals. This computer-assisted draft depends on the ordered entropy argument and needs independent review. For larger families, the [explicit formula](frequency/resampling/mixture/predictable/clipped/large.md) gives a correction with leading coefficient $b(1-b)$ on $\ln\ln m/\ln m$, including $p>0.40739$ at $10^{100}$ members. The unrestricted 0.425 target remains open.

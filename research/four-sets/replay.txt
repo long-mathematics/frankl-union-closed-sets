@@ -1,0 +1,41 @@
+0 [11, 13, 14] robust 13
+1 [19, 22, 25] robust 34
+2 [35, 38, 56] robust 67
+3 [7, 11, 28] robust 33
+4 [7, 25, 50, 196] robust 243
+5 [7, 25, 50, 100] robust 117
+6 [7, 25, 26, 100] robust 113
+7 [7, 25, 44, 50] robust 39
+8 [7, 11, 52, 88] robust 118
+9 [7, 11, 52, 56] robust 53
+10 [7, 56, 67, 140, 304] common 773
+11 [7, 35, 76, 152, 304] robust 569
+12 [7, 35, 76, 152, 784] common 1544
+13 [7, 11, 19] branch leaves 13
+14 [7, 25, 97] common 160
+15 [7, 25, 98, 388] common 729
+16 [7, 28, 35, 88] common 187
+17 [7, 11, 19, 35] branch leaves 47
+18 [7, 25, 97, 385] robust 538
+19 [131, 133, 152, 224] robust 251
+20 [67, 69, 88, 104] robust 119
+21 [67, 69, 73, 112] robust 121
+PASS all inequalities and intersection patterns
+PASS walk cases, local counts and coefficient 3053/12
+PASS all 256 fibres at both endpoints
+0 153
+1 180
+2 207
+3 234
+4 236
+5 211
+6 189
+7 187
+8 162
+PASS link bound 236 and coefficient 3053/12
+PASS core size 2 layer pairs 144
+PASS core size 3 layer pairs 784
+PASS core size 4 layer pairs 3600
+PASS core size 5 layer pairs 15376
+PASS core size 6 layer pairs 63504
+PASS five-set example
