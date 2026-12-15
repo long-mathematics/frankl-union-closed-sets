@@ -1,0 +1,10 @@
+1600 2200 in hundredths, P = 42613/100000 margin in millionths at least 253110
+2200 2800 in hundredths, P = 42613/100000 margin in millionths at least 89386
+2800 3100 in hundredths, P = 42613/100000 margin in millionths at least 23210
+3100 3210 in hundredths, P = 42613/100000 margin in millionths at least 1463
+3210 3224 in hundredths, P = 42613/100000 margin in millionths at least 1617
+3224 3330 in hundredths, P = 21253/50000 margin in millionths at least 63656
+3330 3400 in hundredths, P = 21253/50000 margin in millionths at least 28059
+3400 3454 in hundredths, P = 21253/50000 margin in millionths at least 437
+927 intervals passed. Frequency > 0.42613 through 10^14 members.
+Frequency > 0.42506 through 10^15 members or on at most 60 points.

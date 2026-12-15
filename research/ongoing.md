@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 14 December 2026 — Frequency above 0.42506 through a quadrillion members or on 60 points
+
+The [new moment estimate](frequency/resampling/mixture/predictable/clipped/soft.md) gives $p>0.42613$ through $10^{14}$ members, a gain of $0.00092$, and $p>0.42506$ through $10^{15}$ members. The same $0.42506$ bound holds on at most 60 points by the Reimer correction below. The test keeps growing beyond its cutoff and uses pointwise information from the negative tilt. The [rational replay](frequency/resampling/mixture/predictable/clipped/soft.txt) covers 927 intervals. This computer-assisted draft depends on the ordered entropy argument and needs independent review. The unrestricted $0.425$ target remains open.
+
 ## 14 December 2026 — A frequency correction to Reimer's bound
 
 The [entropy correction](../tensor/decision-trees/stability/) bounds the deficit in twice the average size by a sum of squared frequency gaps weighted by incidences. For maximum frequency at most $0.425$ it gives $\log_2 m<0.829854n$ on a nonempty ground. Two rows start independently and share randomness after a chosen prefix. The [exact checks](../tensor/decision-trees/stability/checked.txt) cover the constants and small instances including pairs of labelled families. The proof awaits independent review.
