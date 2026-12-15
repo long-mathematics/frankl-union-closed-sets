@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 14 December 2026 — Information retained by blocks with few completions
+
+For each block, count how many occupied rows give the same exterior trace on average. In a counterexample, group points under representatives of maximal incidence columns. The [block entropy argument](full-conjecture/union-products/block-entropy/) shows that blocks averaging fewer than four must retain at least $(161/75)(1-2p)\ln m$ nats of occupancy information given the remaining occupancy bits, where $p$ is the maximum frequency. At $p\le0.425$ this is at least 32.2% of row entropy. [Exact checks](full-conjecture/union-products/block-entropy/checked.txt) cover the scalar bounds and small compression examples. The general argument awaits review and gives no increase in the universal frequency.
+
 ## 14 December 2026 — A smaller linear term for the four-set threshold
 
 The [four-set draft](four-sets/) gives $FC(4,n)\le1+\lfloor n^2/4+(3053/12)n\rfloor$ with unused points allowed. A weighted count through each pair cuts the light-set bound from 421 to 236 per pair. The [recursive version](four-sets/recursion.md) also certifies some five-uniform systems with a common pair. The finite certificates replay with exact arithmetic. The written argument awaits independent review and leaves the unrestricted conjecture open.

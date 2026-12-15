@@ -1,0 +1,3 @@
+PASS logarithmic estimates for the diagonal bound
+PASS two polynomial comparisons on six intervals and constants
+PASS compression and collision outputs through four points 75019
