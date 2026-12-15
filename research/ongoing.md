@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 14 December 2026 — Global frequency above 0.40420516155
+
+The [global frequency draft](frequency/core-margin/) keeps the spare margin in Shao and Zhou's 637 tail intervals and combines it with a lower bound for independent union entropy. This gains more than $0.00000457954$ over their v1 bound. The [labelled projection inequality](frequency/core-margin/projections.md) and Reimer correction imply that at $p\le0.425$ the trace on points of frequency at most one third carries less than 39.536% of row entropy. The [numerical replay](frequency/core-margin/replay.md) uses their certificate. The entropy arguments await independent review. The unrestricted 0.425 target remains open.
+
 ## 14 December 2026 — Frequency above 0.42506 through a quadrillion members or on 60 points
 
 The [new moment estimate](frequency/resampling/mixture/predictable/clipped/soft.md) gives $p>0.42613$ through $10^{14}$ members, a gain of $0.00092$, and $p>0.42506$ through $10^{15}$ members. The same $0.42506$ bound holds on at most 60 points by the Reimer correction below. The test keeps growing beyond its cutoff and uses pointwise information from the negative tilt. The [rational replay](frequency/resampling/mixture/predictable/clipped/soft.txt) covers 927 intervals. This computer-assisted draft depends on the ordered entropy argument and needs independent review. The unrestricted $0.425$ target remains open.

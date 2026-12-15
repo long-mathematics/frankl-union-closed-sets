@@ -1,0 +1,26 @@
+Joint cost checked in 3419 boxes.
+Joint cost checked in 1108 boxes.
+Joint cost checked in 3743 boxes.
+Gibbs bounds checked in 444 cells.
+Report bounds checked in 119 bands, 621 boxes, 12729 intervals.
+Moment bounds checked in 9 sectors, 637 bands, 130789 intervals.
+Minimum gap / upper endpoint squared, floored in 10^-9: 332971
+Small end passed at reserve 0.000024
+M 77 strips checked.
+Rate in 10^-13, floored: 206639698
+R1 31 strips checked.
+Rate in 10^-13, floored: 284208736
+R2 30 strips checked.
+Rate in 10^-13, floored: 1560983479
+R3 30 strips checked.
+Rate in 10^-13, floored: 1483135049
+R4 35 strips checked.
+Rate in 10^-13, floored: 840615685
+R5 27 strips checked.
+Rate in 10^-13, floored: 812912827
+R6 31 strips checked.
+Rate in 10^-13, floored: 420594182
+R7 27 strips checked.
+Rate in 10^-13, floored: 1465280351
+1763800 corners checked.
+Extra checks passed. Replay the ten-atom tests separately.
