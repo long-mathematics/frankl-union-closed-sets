@@ -1,0 +1,3 @@
+Matched all four inherited inputs. Odd sizes 501 to 599.
+Marks 27 tested 1927 direct/pair 113 triangle 1200 empty-output credit 95 cluster 519 empty boxes 92 using powers 873 half-grid 71 quarter-grid 9
+Marks 26 tested 1935 direct/pair 118 triangle 954 empty-output credit 76 cluster 787 empty boxes 92 using powers 890 half-grid 71 quarter-grid 8

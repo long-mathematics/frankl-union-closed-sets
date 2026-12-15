@@ -2,9 +2,13 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[501-set draft and verification](finite501/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[511-set draft and verification](finite511/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
+
+## 14 December 2026 — A proposed 511-set lower bound
+
+The [511-set draft](finite511/README.md) first excludes failures through 600 members on [at least 25 distinct columns](finite511/columns/25/README.md). For the remaining grounds it changes the input weights and uses every omission witness to pay for the dimension in the moment bound. A [single tree](finite511/replay.txt) covers odd sizes 501–509. The proof and verification require independent review. The unrestricted 601-set bound and the fifteen-point case remain open.
 
 ## 14 December 2026 — Global frequency above 0.40420516155
 

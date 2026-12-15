@@ -1,0 +1,49 @@
+Matched three comparison tables at 9e1a276
+Scalar intervals 9637
+Prefix 370 150 12545493006828106
+Prefix 370 370 10859858307457795
+Prefix 416 150 12836533448177522
+Prefix 416 416 10293991939050180
+Extended comparisons used [164, 313, 332, 474, 504, 505] on 10 boxes
+Verified last-coordinate selection on 1870 weight intervals
+Matched pairs and three-coordinate tests checked
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 235 boxes 4720 minimum 1228185712795189
+Low directions 4 weight limit in thousandths 591 boxes 14751 minimum 300425658326293
+Low directions 5 weight limit in thousandths 896 boxes 20295 minimum 300023206382881
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300026937057477
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 327585670563035
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 476473919625686
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 630671468220240
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 793406525034904
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 957518013771571
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1109718870602810
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 288 boxes 7057 minimum 921390413634903
+Low directions 4 weight limit in thousandths 626 boxes 16537 minimum 300049999578430
+Low directions 5 weight limit in thousandths 927 boxes 21715 minimum 300007799234943
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300011375350423
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 377171648062395
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 530128549845475
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 690320856412348
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 853394513322983
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 1024584307144175
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1181398202094797
+Checked low-entropy selection and diagonal threshold
+Low directions 3 weight limit in thousandths 275 boxes 6440 minimum 997398801854489
+Low directions 4 weight limit in thousandths 618 boxes 16120 minimum 300028993073522
+Low directions 5 weight limit in thousandths 919 boxes 21344 minimum 300024364979624
+Low directions 6 weight limit in thousandths 1000 boxes 16867 minimum 300142656479243
+Low directions 7 weight limit in thousandths 1000 boxes 12072 minimum 366928646424005
+Low directions 8 weight limit in thousandths 1000 boxes 9072 minimum 519397623801517
+Low directions 9 weight limit in thousandths 1000 boxes 7070 minimum 679128721506473
+Low directions 10 weight limit in thousandths 1000 boxes 5668 minimum 846111710033824
+Low directions 11 weight limit in thousandths 1000 boxes 4646 minimum 1017136664753632
+Low directions 12 weight limit in thousandths 1000 boxes 3878 minimum 1174674302946426
+Central matched pairs and three-coordinate tests checked
+Power prices 679
+Half-grid boxes 0
+Quarter-grid boxes 0
+Sizes [(15, 501, 509)] accepted 1090 ordinary, triangle, one last, two last, empty alone, third test, central test, feedback 261 337 4 0 5 16 418 49 empty 49
+Compared the trace inequality with direct unions 4308
+Checked directed power evaluations 14014

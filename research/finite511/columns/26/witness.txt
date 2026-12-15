@@ -1,0 +1,3 @@
+Nonempty closed families 4959 separating on all four points 4078
+Nonempty ordered suffixes with all omission witnesses available 88256
+Distinct proper principal ideals tested 28815
