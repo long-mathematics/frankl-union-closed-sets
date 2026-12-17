@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** Our [521-set research draft](research/finite521/README.md) gives a computer-assisted proof through **520 distinct sets** on any finite ground. A counterexample must have at least **521 sets** and at least three distinct incidence columns of degree 260 or more. The proof and computation await independent review. The fifteen-point case remains open.
+**The unrestricted conjecture remains open.** Our [521-set manuscript](research/finite521/manuscript/README.md) gives a computer-assisted proof through **520 distinct sets** on any finite ground. A counterexample must have at least **521 sets** and at least three distinct incidence columns of degree 260 or more. The proof and computation await independent review. The fifteen-point case remains open.
 
-[521-set proof and verification guide](research/finite521/README.md) · [Published 401-set paper (PDF)](research/finite401/manuscript/frankl401.pdf) · [LaTeX](research/finite401/manuscript/main.tex) · [401-set replay](research/finite401/README.md) · [Detailed results](RESULTS.md)
+[521-set proof and verification guide](research/finite521/README.md) · [521-set paper (PDF)](research/finite521/manuscript/frankl521.pdf) · [LaTeX](research/finite521/manuscript/main.tex) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
 
 **Guaranteed frequency at every size.** Every finite union-closed family with nonempty union has an element in strictly more than **0.40168055558** of its members. The published proof combines coupled resampling with an entropy inequality for consecutive coordinates. A later [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) raises the bound to **0.40177235379** and awaits independent review.
 
@@ -17,7 +17,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | Scope | Result | Details |
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
-| Any ground size | At least **521 sets** in a counterexample (draft) | [Proof and inputs](research/finite521/README.md) · [Replay log](research/finite521/replay.txt) |
+| Any ground size | At least **521 sets** in a counterexample (submitted) | [Proof and inputs](research/finite521/README.md) · [Replay log](research/finite521/replay.txt) |
 | $n\ge25$ | At least **601 sets** in a counterexample (draft) | [Proof for larger grounds](research/finite511/columns/25/README.md) |
 | $n\le14$ | No counterexample at any size | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
@@ -30,7 +30,7 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
-The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
+The [521-set manuscript](research/finite521/manuscript/README.md) was submitted as a revision on 17 December 2026 UTC. The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
 
 [Frequency source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered) · [401-set source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401) · [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
 

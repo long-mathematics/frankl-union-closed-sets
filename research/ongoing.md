@@ -2,13 +2,13 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[521-set draft and verification](finite521/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[521-set manuscript](finite521/manuscript/README.md) · [521-set verification](finite521/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
 ## 16 December 2026 — Four final coordinates and a 521-set lower bound
 
-The [521-set draft](finite521/README.md) uses four light points whose subsets contain no nonempty member. Choosing the final coordinates backwards lets us bound the entropy gained in their union. A single [parameter tree](finite521/replay.txt) treats all required sizes. The mathematics and computation await independent review. The general fifteen-point case remains open.
+The [521-set manuscript](finite521/manuscript/README.md) uses four light points whose subsets contain no nonempty member. Choosing the final coordinates backwards lets us bound the entropy gained in their union. A single [parameter tree](finite521/replay.txt) treats all required sizes. The mathematics and computation await independent review. The general fifteen-point case remains open.
 
 ## 14 December 2026 — A proposed 511-set lower bound
 
