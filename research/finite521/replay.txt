@@ -1,0 +1,12 @@
+Scalar intervals 9637
+Empty boxes 49
+Comparison rows 86
+Full interval [(0, 257), (1, 327), (9, 443)]
+Subdivided leaves 63
+(31, 159) [(1, 63)]
+(161, 299) [(1, 63)]
+(301, 399) [(1, 48), (4, 6), (9, 9)]
+(401, 459) [(9, 63)]
+(461, 499) [(9, 63)]
+(501, 519) [(9, 63)]
+All 1090 nonempty boxes passed
