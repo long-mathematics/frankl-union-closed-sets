@@ -9,6 +9,10 @@ $$
 $$
 This gives $1/[2(k-2)!]$ for the limit asked about in [Liu, Section 7](https://hexagonmath.org/2612.04284v2). In particular the five-set threshold is $n^3/12+O(n^{59/20})$. The next coefficient is open. The result concerns forcing an abundant element in a specified support.
 
+## Hexagon
+
+Submitted 20 December 2026 at 16:04 UTC as **2612.04927**, pending moderation. [Deposited source ZIP](fc-leading-hexagon.zip) · [Submission record](../hexagon-submissions.json). The ZIP contains main.tex and the verification materials in anc/. Run `python3 anc/verify.py` and `python3 anc/audit_checks.py` from the expanded archive root.
+
 ## Reproduce
 
 From this directory with Python 3.10 or later, assertions enabled, run

@@ -38,6 +38,8 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
+[Sharp leading constants for Frankl-complete uniform families](research/fc-leading/README.md) was submitted to Hexagon on 20 December 2026 UTC as **2612.04927**. The receipt confirms submission, with moderation pending.
+
 The [521-set manuscript](research/finite521/manuscript/README.md) was submitted as a revision on 17 December 2026 UTC. The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
 
 [Frequency source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered) · [401-set source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401) · [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)

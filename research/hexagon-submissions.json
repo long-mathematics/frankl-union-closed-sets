@@ -142,6 +142,23 @@
       "provenance": "Christopher D. Long directed the research and has checked and understood the main ideas, statements and results. This is a partial human review. OpenAI Codex assisted with the mathematical arguments, computations, verification and writing. The text was primarily AI-generated.",
       "status": "published",
       "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered"
+    },
+    {
+      "title": "Sharp leading constants for Frankl-complete uniform families",
+      "identifier": "2612.04927",
+      "url": "https://hexagonmath.org/2612.04927",
+      "received_at_utc": "2026-12-20 16:04",
+      "source_package_sha256": "cda9f94c6c0eeb2d8da636f03449aa93635f08e3660ace1095c766c107023300",
+      "uploaded_zip_sha256": "3406373392089c876ee468a5b3af1e8a851515da4e3392d60b37b5a024614c3c",
+      "tex_sha256": "6b142078be00d0a48773f807535d3710da756326e11dbae51cd3f5dd8a85c190",
+      "source": "research/fc-leading/main.tex",
+      "manuscript": "research/fc-leading/fc-leading.pdf",
+      "source_zip": "research/fc-leading/fc-leading-hexagon.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading",
+      "human_understanding": "All parts",
+      "provenance": "OpenAI ChatGPT assisted with the mathematical arguments, drafted the manuscript and wrote verification code. The finite inequalities are checked with exact integer arithmetic in Python. The general argument is a written proof.",
+      "status": "submitted",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading"
     }
   ]
 }
