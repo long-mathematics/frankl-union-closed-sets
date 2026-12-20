@@ -1,0 +1,21 @@
+# Verification and priority notes
+
+20 December 2026. The manuscript supersedes the preliminary asymptotic note. The new single-centre charge and the restriction to out-of-order extensions give a proof with fixed thresholds. In particular, no constants must be uniform in a tolerance tending to zero.
+
+## Mathematical checks
+
+* A witnessing extension gives negative pooled balances by slicing. For the converse, two different incomplete tags unite to the full tag. Stability under each generator suffices for stability under the union closure. The four-point negative combination was independently recomputed.
+* In (3) record the proper core trace as well as the upper endpoint. For missing tops count inputs separately for each petal. In (4) one source per missing core top suffices. The multiplicity is at most 2 to the power of the petal size. The extraction uses strict scarcity only for singletons and pairs.
+* For Lemma 3 a receiving point is forced by every sending centre inside the same row in the same test. Fixing any one sender's input excludes all centres outside the at most r omitted points. One slot is occupied by the receiver. There are at most 2^(r-2) possible sources for fixed receiver, centre and generator. Normalization uses the largest singleton deficit in the generator. The loss from failed assignments is bounded before invoking the pair-load assumption.
+* For Lemma 4 the two-step extraction is applied to minimal kernels only for counting. The degree induction uses all kernels. On the set of bad extensions only, H(T) is at most three times each leaf deficit, so the entire error term can be absorbed. No assumption about ordering on ties is needed.
+* In Lemma 5 the predecessor copies outside the current slice are disjoint, even if the predecessors overlap elsewhere. The empty auxiliary slice is controlled using each singleton and the surplus of that singleton over the empty slice. The new total weight is 3mW. The maximum initial weight sum is 25/4, so 20 suffices. The multipartite induction uses the first d-1 class sizes in the exponent. For d=2 it gives the saving 1/20.
+* Slicing by the outside of a pattern preserves every missing-top fibre and both endpoint counts. The exact type B inequality is used solely on these slices. Type C patterns are connected and have bounded order. Counting their copies uses bounded point degree, not just a bound on the total number of cores.
+* The final sum uses the unique first point of each (k-2)-set. Each retained generator has a unique ordered decomposition. The lower bound uses the earliest block and identifies each new set as a union of the original generators.
+* Both certificate implementations were rerun and the manuscript table checked against the file. The worst scaled residual in the nonbranching rows is -2555 against a strict cutoff of -1000000000. Row 13 has 13 branch leaves. The auxiliary checks exhaust the exchange and endpoint-splitting inequalities on four points. This finite stress test supplements the general proof.
+* The checks are internal. They do not constitute external peer review or a formal verification of the full theorem.
+
+## Scope and priority
+
+The literature search covered the normalized threshold, Liu's question, five-sets and general uniformity across publicly indexed Hexagon, arXiv, aiXiv, Zenodo and GitHub material. No earlier matching upper bound for all fixed k >= 5 was found. Unindexed or concurrent work remains possible.
+
+Morris's Conjecture 2 asks for the order. Pulaj's Corollary 12 proves the exact triple case. Liu's Hexagon 2612.04284v2 (19 December) gives the order in Theorem 1.1, the general lower coefficient in Corollary B.5, and asks for the limit in Section 7. Faviel's 13 December paper gives the four-set coefficient and the pattern list. Its two tables were compared to the triple masks. The assignment of two of the longer patterns to the common-extension inequality differs here. Long's linear-system paper gives the earlier pair-load argument. The 14 December note supplies the actual numerical inequalities. The manuscript proves the multipartite estimate used from Erdős and gives the test argument directly, observing the correction to Poonen's stability condition. Publication details, primary links and proof dependencies are in the manuscript.

@@ -10,6 +10,14 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 [Frequency paper on Hexagon](https://hexagonmath.org/2612.01607v1) · [PDF](research/frequency/resampling/mixture/ordered/manuscript/frankl-frequency.pdf) · [LaTeX](research/frequency/resampling/mixture/ordered/manuscript/main.tex) · [Certificate and replay instructions](research/frequency/resampling/mixture/ordered/README.md)
 
+## Frankl-complete uniform families
+
+[Sharp leading constants for Frankl-complete uniform families](research/fc-leading/fc-leading.pdf) gives a computer-assisted proof that for every fixed $k\ge4$,
+$
+\mathrm{FC}(k,n)=\tfrac12\binom{n}{k-2}+O_k(n^{k-2-\delta_k})
+$
+for an explicit $\delta_k>0$. In particular $\mathrm{FC}(5,n)=n^3/12+O(n^{59/20})$. Here $n$ counts ambient points. This addresses [Liu's limit question](https://hexagonmath.org/2612.04284v2). [Source, certificates and audit](research/fc-leading/README.md) · [Four-set estimates](research/four-sets/README.md)
+
 ## Main results
 
 Count the empty set if present. Let $n$ count distinct nonzero incidence columns, identifying elements that occur in exactly the same members.

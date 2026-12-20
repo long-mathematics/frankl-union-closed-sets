@@ -1,0 +1,313 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Sharp leading constants for Frankl-complete uniform families},pdfauthor={Christopher D. Long}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\FC}{\mathrm{FC}}
+\newcommand{\G}{\mathcal G}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\K}{\mathcal K}
+\newcommand{\J}{\mathcal J}
+\newcommand{\R}{\mathcal R}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\sm}{\setminus}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\dataurl}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/232167876069eda4acdf6b30efffe4952cdd2911/research/#1}{#2}}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{Sharp leading constants for Frankl-complete uniform families}
+\author{Christopher D. Long}
+\date{20 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A configuration is Frankl-complete if every finite union-closed extension has an element of the original support in at least half its sets. For each fixed $k\ge 4$ we prove that the least number of distinct $k$-sets on $n$ points forcing Frankl-completeness is
+$\frac{1}{2}\binom{n}{k-2}+O_k(n^{k-2-\delta_k})$
+for an explicit $\delta_k>0$. In particular,
+$\mathrm{FC}(5,n)=n^3/12+O(n^{3-1/20})$.
+This answers Liu's limit question for all $k\ge 5$.
+The proof extracts approximately stable cores with one- and two-point petals. A fractional packing bound reduces the count to triples of bounded degree. We show that a weighted inequality for triple patterns persists under repeated extension by new point classes. This permits the use of the four-set patterns of Faviel at every fixed uniformity. The finite inequalities have exact integer certificates.
+\end{abstract}
+
+\section{The threshold}
+
+Write $[n]=\{1,\ldots,n\}$. A family is union-closed if it contains the union of any two of its members. A finite family $\G$ is \emph{Frankl-complete} (FC) if every finite union-closed family containing $\G$, possibly on a larger ground set, has a point of $\supp\G=\bigcup\G$ in at least half its members. Write $\FC(k,n)$ for the least $m$ such that every $m$-member subfamily of $\binom{[n]}k$ is FC, when this threshold exists. Unused points are allowed. Throughout, $k$ is fixed and $n$ tends to infinity.
+
+Morris \cite[Conjecture 2]{morris} proposed the order $n^{k-2}$. Pulaj \cite[Corollary 12]{pulaj} proved $\FC(3,n)=\lfloor n/2\rfloor+1$ for $n\ge4$. Liu \cite[Theorem 1.1 and Corollary B.5]{liu} proved the conjectured order in general and obtained the lower bound
+\begin{equation}\label{lower}
+ \FC(k,n)\ge \frac{n^{k-2}}{2(k-2)!}-O_k(n^{k-3})\qquad(k\ge4)
+\end{equation}
+from Morris's ordered blocks. Faviel \cite{faviel} proved $\FC(4,n)=n^2/4+O(n)$ by ordering the points and packing pairs. Liu \cite[Section 7]{liu} asks whether the normalized threshold converges for each $k\ge5$ and what its limit is.
+
+\begin{theorem}\label{main}
+Let $m_1=20$, $m_{i+1}=3m_i^2+1$ and $\delta_k=(\prod_{i=1}^{k-4}m_i)^{-1}$, with the empty product equal to one. For fixed $k\ge4$,
+\[
+ \FC(k,n)=\frac12\binom n{k-2}+O_k(n^{k-2-\delta_k}).
+\]
+In particular the limit of $\FC(k,n)/n^{k-2}$ is $1/(2(k-2)!)$ for every fixed $k\ge3$.
+\end{theorem}
+
+We use the weighted tests of Poonen \cite{poonen}, the boundary viewpoint of Liu \cite{liu}, the point order and seventeen triple patterns of Faviel \cite{faviel}, and the fractional pair loads of \cite{linear}. The new steps are a reduction through several ranks of approximately stable sets and a way to iterate an inequality for common extensions. The same finite data suffice at every rank. Section~\ref{sec:finite} specifies the certificates and their verification. We include a short proof of the lower bound for completeness.
+
+\section{Counting missing rows}
+
+Fix a non-FC family $\G\subseteq\binom Vk$, $|V|=n$. A \emph{test} on $V$ is a union-closed $\B\subseteq 2^V$. It is admissible for $\G$ if $X\cup E\in\B$ for all $X\in\B$, $E\in\G$. The balance at $v$ is the number of rows containing $v$ minus the number omitting it. Write $s_w(\B)$ for the sum of balances with weights $w_v$.
+
+There is a list of admissible tests with strictly negative total balance at each point. Indeed, take a witnessing extension, relabel any unused points of $V$ away from the extension, and slice by the exact trace outside $V$. Conversely such a list proves non-completeness. Include the union closure of $\G$ with the empty set, and repeat the list until it has at least two entries and its total balances remain negative after including this closure. Take a new point set $I$ indexing the repeated list. Give the rows of test $i$ the additional trace $I\sm\{i\}$, and include every subset of $V$ with trace $I$. Leave the closure untagged. Admissibility handles unions with the closure, and two distinct incomplete traces unite to $I$. The full cube contributes zero balance. This is the separator argument used in \cite{liu,faviel}.
+
+Pool the following counts over the original list, keeping different tests separate. For nonempty $C\subseteq V$, let $L(C)$ count present rows $X$ disjoint from $C$ with $X\cup C$ absent, and let $H(C)$ count present rows $Y\supseteq C$ with $Y\sm C$ absent. Let $M(C)$ count nonempty fibres with missing top, where a fibre fixes the trace outside $C$ and its top contains $C$. We abbreviate a singleton argument by its point and put $\ell_v=L(v)$. Then
+\begin{equation}\label{basics}
+ L(C)\le M(C),\quad H(C)<L(C)\ \ (|C|\le2),\qquad
+ H(C\cup P)\le H(C)+H(P)\ \ (C\cap P=\varnothing).
+\end{equation}
+Indeed the total balance on a pair is $2(H-L)$, and on a singleton it is $H-L$. For the last inequality delete $C$ first, then $P$, recording the first failed deletion. Each case is injective. Thus $\ell_v>0$ and $H(C)<\sum_{v\in C}\ell_v$.
+
+\subsection{Extraction by disjoint petals}
+
+Call $C$ $\eta$-stable if $M(C)\le\eta H(C)$. Every original generator is $0$-stable. For disjoint sets we sometimes write $C+P=C\cup P$.
+
+\begin{lemma}\label{exchange}
+Let $|C|=r\ge1$ and let $P_1,\ldots,P_t$ be pairwise disjoint $p$-sets outside $C$, $p\in\{1,2\}$. Write $E_i=C+P_i$. Then
+\begin{align}
+ \sum_i L(P_i)&\le (2^r-1)H(C)+2^r\sum_i M(E_i),\label{a}\\
+ tM(C)&\le 2^p\sum_i\bigl(H(P_i)+M(E_i)\bigr).\label{b}
+\end{align}
+If $0<\varepsilon\le1/2$, $t\ge32\cdot2^r/\varepsilon$ and every $E_i$ is $\eta$-stable for $\eta\le\varepsilon/(100\cdot2^r)$, then $C$ is $\varepsilon$-stable.
+\end{lemma}
+\begin{proof}
+For $X$ counted by $L(P_i)$ put $Y=X\cup E_i$. If present, $Y$ is counted by $H(C)$ since otherwise $X\cup(Y\sm C)=X+P_i$ would be present. Record $Y$ and the proper trace $X\cap C$. These recover $X$ given $i$. Two different petals with the same record would have inputs whose union is the missing $X+P_i$, by disjointness. If $Y$ is absent there are at most $2^r$ choices of $X$ per missing $E_i$-top for fixed $i$. This proves \eqref{a}.
+
+Choose one present $X$ per missing $C$-top. For each $i$, if $Y=X\cup E_i$ is present, $Y\sm P_i$ is absent because its union with $X$ would fill the missing top. Otherwise $Y$ is a missing $E_i$-top. For fixed $i,Y$ the traces of $X$ outside $C$ can vary only on $P_i$, proving \eqref{b}.
+
+Set $S=\sum_i H(P_i)$. By \eqref{basics} and \eqref{a},
+\[
+ (1-2^r\eta)S\le (2^r-1+2^r\eta t)H(C).
+\]
+Thus \eqref{b} bounds $M(C)$ by
+\[
+ 2^p\left((1+\eta)\frac{(2^r-1)/t+2^r\eta}{1-2^r\eta}+\eta\right)H(C).
+\]
+The coefficient is at most $4(2(1/32+1/100)+1/100)\varepsilon<\varepsilon$.
+\end{proof}
+
+\subsection{Fractional capacity with missing tops}
+
+The following adaptation of the charging argument of \cite[Sections 2--3]{linear} loses a constant factor but tolerates failures of stability.
+
+\begin{lemma}\label{capacity}
+Let $\J$ consist of $\eta$-stable $r$-sets, $r\ge2$, with nonnegative weights $c_E$ of total load at most one on each pair. Then
+\[
+ (1-r2^{r-1}\eta)\sum_{E\in\J}c_E\le (r-1)2^{r-2}n .
+\]
+If $r2^{r-1}\eta\le1/2$ and each $t$-set has load at most one, $2\le t\le r$, then $\sum_E c_E=O_r(n^{t-1})$.
+\end{lemma}
+\begin{proof}
+Choose for each $E$ a point $v\in E$ maximizing $\ell_v$. For each $X$ counted by $L(v)$ give charge $c_E/\ell_v$ unless $X\cup E$ is absent. At most $2^{r-1}M(E)$ inputs are skipped, and $H(E)\le r\ell_v$. Hence the total charge is at least the left side.
+
+For a charged input take an inclusion-minimal present $Y$ with
+$X\cup\{v\}\subseteq Y\subseteq X\cup E$. Choose $j\in Y\sm(X\cup\{v\})$, possible since $X\cup\{v\}$ is absent. Every present subset of $Y$ containing $v$ must contain $j$, since otherwise its union with $X$ contradicts minimality. Thus $Y$ is counted by $H(j)$. Send the charge to $(Y,j)$ in its test.
+
+Fix a receiving pair $(Y,j)$ and any one input $X_0$ sending charge there. Every sending centre $v$ must belong to $Y\sm X_0$, since $X_0$ omits $j$ and the implication just proved applies to each sender. This leaves at most $r-1$ centres other than $j$. For fixed $v,E$, $Y\sm X$ lies in $E$ and contains $v,j$, giving at most $2^{r-2}$ choices. Since $\ell_v\ge\ell_j$ and the pair $\{v,j\}$ has load at most one, the received charge is at most $(r-1)2^{r-2}/\ell_j$. Sum using $\sum_j H(j)/\ell_j<n$.
+
+Finally count the $t$-sets containing a given pair. Its load is at most $\binom{n-2}{t-2}/\binom{r-2}{t-2}$, so rescaling proves the last assertion.
+\end{proof}
+
+\section{Reduction to ordered triples}\label{sec:order}
+
+Take $\varepsilon_r=2^{-10r^2}$ and $t_r=\lceil32\cdot2^r/\varepsilon_r\rceil$. Set $\K_k=\G$. In descending order, let $\K_r$ consist of the $r$-sets $C$ admitting $t_r$ disjoint petals of some one size $p\in\{1,2\}$ outside $C$ with $r+p\le k$ and $C+P_i\in\K_{r+p}$. Since $\varepsilon_{r+p}\le\varepsilon_r/(100\cdot2^r)$, Lemma~\ref{exchange} makes every member of $\K_r$ $\varepsilon_r$-stable. By \eqref{basics}, $\K_1=\K_2=\varnothing$.
+
+\begin{lemma}\label{order}
+There is an order of $V$ and a family of triples $\K_3$ of bounded point degree such that, except for $O_k(n^{k-3})$ members of $\G$, the first three points of each member form a triple in $\K_3$.
+\end{lemma}
+\begin{proof}
+Let $\J_r$ consist of members of $\K_r$ containing no member of a lower rank. For fixed $D$ of size $r-2$ and $r\ge3$, form the graph with edges $xy$ when $D+\{x,y\}\in\J_r$. Its maximum degree is less than $t_{r-1}$ and its matching number less than $t_{r-2}$. Otherwise a lower rank would contain $D+\{x\}$ or $D$. The endpoints of a maximal matching cover every edge, so this graph has bounded size. For $r=3$ this proves the degree bound since $\J_3=\K_3$. For $r\ge4$ use Lemma~\ref{capacity} with $t=r-2$ and constant capacities reciprocal to the degree bound. It gives $|\J_r|=O_k(n^{r-3})$. Each member of $\G$ contains a minimal member of some rank, so at most $\sum_{r=4}^k|\J_r|n^{k-r}=O_k(n^{k-3})$ contain no triple of $\K_3$.
+
+Order by decreasing $\ell$, breaking ties arbitrarily. For $T\in\K_3$ choose $c\in T$ with smallest $\ell_c$ and put $P=T\sm\{c\}$. Use \eqref{a} with core $\{c\}$ and one petal $P$. Then
+\[
+ H(T)\le H(c)+H(P)\le 2\ell_c+2M(T)\le 2\ell_c+2\varepsilon_3H(T),
+ \qquad H(T)\le3\ell_c.
+\]
+Restrict attention to $A=\{x\notin T:T+\{x\}\in\K_4,\ \ell_x\ge\ell_c\}$. By \eqref{a} with core $T$,
+\[
+ \sum_{x\in A}\ell_x
+ \le7H(T)+8\varepsilon_4\sum_{x\in A}(H(T)+H(x))
+ \le21\ell_c+32\varepsilon_4\sum_{x\in A}\ell_x .
+\]
+Hence $|A|=O(1)$. Over $O(n)$ triples these extensions account for $O_k(n^{k-3})$ sets.
+
+For $r<k$, any $r$-set outside $\K_r$ belongs to $O_k(n^{k-r-1})$ members of $\G$. At $r=k-1$ this follows from the threshold $t_r$. Descending, fewer than $t_r$ singleton extensions lie in $\K_{r+1}$, each with at most $n^{k-r-1}$ completions. The others contribute at most $n\cdot O_k(n^{k-r-2})$ by induction. For $k>4$, apply this at $r=4$ to $T+\{x\}\notin\K_4$, with $O(n^2)$ choices of $T,x$. This costs $O_k(n^{k-3})$ further sets. For $k=4$ no such extension occurs in $\G$. Every remaining set with core $T$ has its other points strictly later than $T$.
+\end{proof}
+
+\section{Extending a pattern by several point classes}
+
+For a nonempty configuration $\PP$ of nonempty sets on its support $U$, consider the following inequality with positive weights $w$. For every admissible test $\B$ and every $\R\supseteq\B$ on $U$ such that
+\begin{equation}\label{condition}
+ X\cup Z\in\B\qquad(X\in\R,\ Z\in\PP\cup\B),
+\end{equation}
+require
+\begin{equation}\label{margin}
+ s_w(\B)\ge |\R\sm\B|.
+\end{equation}
+Taking $\R=\B$ proves that $\PP$ is FC by the test criterion. Inequality \eqref{margin} quantifies the common-leaf argument of \cite{faviel}. It occurs for triples in \cite[Section 2]{four}. We need it again after each new class is added.
+
+\begin{lemma}\label{iterate}
+Suppose \eqref{margin} holds, $W=\sum w_i\ge1$, and $A$ consists of $m\ge3W+1$ new points. Then
+\[
+ \PP'=\{T+\{x\}:T\in\PP,\ x\in A\}
+\]
+satisfies \eqref{margin} with weights $mw$ on $U$ and $2W$ at each new point.
+\end{lemma}
+\begin{proof}
+Take $\B',\R'$ satisfying the hypotheses for $\PP'$. For $I\subseteq A$ denote their slices by $\B_I,\R_I$, and set $N_I=|\B_I|$, $s_I=s_w(\B_I)$. For $I\ne\varnothing$, the slice $\B_I$ is admissible for $\PP$ by adjoining a generator with a point already in $I$. Also $\R_I$ satisfies \eqref{condition} with $\B_I$. Thus $s_I\ge|\R_I\sm\B_I|\ge0$.
+
+All the predecessor slices $\B_{I\sm\{y\}}$, $y\in I$, may be added simultaneously to $\R_I$ in \eqref{condition}. A predecessor row can be joined to a generator using $y$, or united with a row in $\B_I$. A row outside $\B_I$ is in at most one predecessor, by union closure. Consequently
+\[
+ \sum_{y\in I}(N_I-N_{I\sm\{y\}})\ge-s_I.
+\]
+For $I=\{y\}$ write $p_I=|\B_\varnothing\sm\B_I|$, $q_I=|\B_I\sm\B_\varnothing|$. Then $p_I\le s_I$ and $s_\varnothing\ge s_I-W(p_I+q_I)$ by the bound on individual row scores. Moreover $\R_\varnothing$ can also be added to $\R_I$, by \eqref{condition} for $\PP'$, so $|\R_\varnothing\sm\B_I|\le s_I$.
+
+The new weighted balance is
+\[
+ m\sum_{I\subseteq A}s_I+2W\sum_{I\subseteq A}\sum_{y\in I}(N_I-N_{I\sm\{y\}}).
+\]
+Allocate $s_\varnothing$ to each singleton. For $|I|\ge2$ the contribution is at least $(m-2W)s_I\ge2s_I$. For a singleton it is at least
+\[
+ ms_I+s_\varnothing+2W(q_I-p_I)
+ \ge(m+1-3W)s_I+Wq_I\ge 2s_I+q_I.
+\]
+These terms cover all extra rows on nonempty slices, and also those on the empty slice, since for any singleton $I$,
+$|\R_\varnothing\sm\B_\varnothing|\le s_I+q_I$.
+\end{proof}
+
+\begin{lemma}\label{tails}
+Suppose $\PP$ satisfies \eqref{margin} with $1\le W\le25/4$. Fix a copy on $U\subseteq V$ and let $d=k-3\ge1$, with $\PP$ consisting of triples. Then
+\[
+ \left|\left\{S\in\binom{V\sm U}{d}: T+S\in\G\text{ for all }T\in\PP\right\}\right|
+ =O_k(n^{d-\delta_k}).
+\]
+\end{lemma}
+\begin{proof}
+Apply Lemma~\ref{iterate} successively with class sizes $m_1,\ldots,m_d$ from Theorem~\ref{main}. The first is at least $3W+1$. Each step changes the weight sum to $3m_iW\le m_i^2$, so the next size suffices. The displayed family of tails contains no complete $d$-partite $d$-graph with these class sizes. Otherwise the iterated configuration is an FC subfamily of $\G$.
+
+Here is the required form of the classical multipartite estimate of Erd\H{o}s \cite{erdos}. For fixed part sizes $a_1,\ldots,a_d$ the forbidden complete $d$-partite graph gives the exponent $d-1/(a_1\cdots a_{d-1})$. For $d=1$ the count is bounded. Pass to a $d$-partite subgraph retaining at least $d!/d^d$ of the edges by random colouring. For each tuple $z$ in the last $d-1$ classes write $b_z$ for its number of first-class neighbours. Every $a_1$-set in the first class has a common link avoiding the remaining complete pattern. By induction, with $\gamma=1/(a_2\cdots a_{d-1})$,
+\[
+ \sum_z\binom{b_z}{a_1}=O(n^{a_1+d-1-\gamma}).
+\]
+Since $b^{a_1}=O_{a_1}(1+\binom b{a_1})$, H\"older's inequality gives
+$\sum_z b_z=O(n^{d-\gamma/a_1})$, as claimed.
+\end{proof}
+
+\section{The finite triple inequalities}\label{sec:finite}
+
+Table~\ref{patterns} uses the triple configurations in the two tables of Faviel \cite{faviel}. We give the precise finite input because the iteration requires control of the extra rows in \eqref{margin}. The numbering and the integer certificates are from \cite{four}. Masks use bit positions starting at zero. A copy is an injection on the support and allows additional triples.
+
+\begin{lemma}\label{finite}
+For each row of type B in Table~\ref{patterns}, every test $\B$ on its support satisfies, with some fixed positive weights,
+\begin{equation}\label{boundary}
+ s_w(\B)\ \ge\ \sum_{T\in\PP}\left(H_\B(T)-L_\B(T)-K M_\B(T)\right),
+\end{equation}
+where $K=111/7$ for row 2 and $66/7$ otherwise. Each row of type C satisfies \eqref{margin} with $1\le W\le25/4$.
+\end{lemma}
+\begin{table}[ht]
+\centering\small
+\caption{Triple masks and the inequality used for each pattern.}\label{patterns}
+\begin{tabular}{rcl@{\hspace{2em}}rcl}
+\toprule
+ID&Type&Masks&ID&Type&Masks\\\midrule
+0&B&11,13,14&9&B&7,11,52,56\\
+1&B&19,22,25&10&C&7,56,67,140,304\\
+2&B&35,38,56&11&B&7,35,76,152,304\\
+3&B&7,11,28&12&C&7,35,76,152,784\\
+4&B&7,25,50,196&13&C&7,11,19\\
+5&B&7,25,50,100&14&C&7,25,97\\
+6&B&7,25,26,100&15&C&7,25,98,388\\
+7&B&7,25,44,50&16&C&7,28,35,88\\
+8&B&7,11,52,88&&&\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Verification of Lemma~\ref{finite}]
+The \dataurl{four-sets/certificates.json}{integer data} and \dataurl{fc-leading/verify.py}{independent checker} are pinned in \cite{replay}. Run the checker with Python 3.10 or later, assertions enabled. No optimizer is used. We describe the verification so that each step can also be reconstructed from the data.
+
+Let $u_X$ be the membership bit in $\B$. For type B, $H_\B(T)-L_\B(T)$ is the count of rows containing $T$ minus the count disjoint from $T$. Write $f_{T,Z}$ for the bit indicating a nonempty fibre with missing top $Z\supseteq T$. The bits sum to $M_\B(T)$ for fixed $T$. Each step $X\mapsto X\cup T=Z$ gives $u_X\le u_Z+f_{T,Z}$. If both $X,Y$ can reach $Z$ through a listed collection of such steps, then
+\[
+ u_X+u_Y\le u_{X\cup Y}+u_Z+\sum_{(T,D)\ {\rm listed}} f_{T,D}.
+\]
+When the sum vanishes, either present input forces $Z$. When it is positive, union closure suffices. The checker verifies reachability for both inputs.
+
+For type C use bits $r_X$ of $\R$, with $u_X\le r_X$. If $X$ contains a pattern triple then $r_X=u_X$ by \eqref{condition}. When $Z$ is reached from $X$ by adjoining at least one triple, $r_X\le u_Z$. If $Y$ also reaches $Z$, then $r_X+u_Y\le u_Z+u_{X\cup Y}$ by \eqref{condition}. The same rows with $u_X$ in place of $r_X$ are valid.
+
+Except in row 13, the data give the type flag, a denominator $D$, weight numerators and nonnegative integer multipliers. Multiply the target difference by $7D$ to make it integral, then by $10^9$. Subtract the listed elementary inequalities with multipliers scaled by seven. Sum the negative coefficients of the residual as a lower bound on its value on bits. The least such lower bound among these rows is $-2555>-10^9$, proving nonnegativity by integrality.
+
+For row 13 use weights $(75,75,50,50,50)/48$. After clearing 48 and scaling by $10^8$, branch on membership bits. Each branch includes both values. The 13 leaves use $u_X+u_Y\le 1+u_{X\cup Y}$, $u_X\le r_X$, $r_X\le u_{X\cup T}$ and $r_X+u_Y\le 1+u_{X\cup Y}$. Subtract the indicated combinations, substitute fixed bits, and add the constant to the sum of remaining negative coefficients. Every lower bound exceeds $-10^8$. This proves the last inequality. The weight sums in type C are checked directly, with equality $W=25/4$ in row 13.
+\end{proof}
+
+\begin{lemma}\label{half}
+A triple family $\A$ avoiding all rows of Table~\ref{patterns} has $2|\A|\le|\supp\A|$.
+\end{lemma}
+\begin{proof}
+We recall the intersection argument of \cite{faviel}. Three triples through one point give a three-edge graph on deleting the point. The five possibilities are a triangle, a three-edge path, two incident edges and a disjoint edge, a star, or a matching. These give rows 0, 1, 2, 13 and 14. Hence every point has degree at most two.
+
+Make a multigraph with one vertex per triple and an edge per shared point. Degrees are at most three and multiplicities at most two. An induced multigraph specifies the corresponding triples up to relabeling, since each remaining slot is filled by a private point. A vertex with three distinct neighbours gives rows 15, 4, 5 or 7 according as there are zero through three single edges among the neighbours. A double among them gives row 6 and precludes any other edge among them. Thus each component of the underlying simple graph is a path or cycle, including isolated vertices.
+
+Doubles cannot be consecutive. The induced paths of multiplicities $(2,1,2)$, $(2,1,1,2)$ and $(2,1,1,1)$ give rows 16, 10 and 12. Hence a path has at most one double and a cycle of length at least six has none. A triangle with a double gives row 3. A four-cycle with one or two doubles gives row 8 or 9. A five-cycle with one double gives row 11 and with two it contains the first forbidden path. Thus the multigraph has at most $|\A|$ edges. Each edge saves one point from $3|\A|$, proving the assertion.
+\end{proof}
+
+\section{Counting the tails}
+
+\begin{proof}[Proof of Theorem~\ref{main}, upper bound]
+No type B pattern occurs in $\K_3$. Indeed, slice all tests by the outside trace of a putative copy. Each slice is union-closed and all terms in \eqref{boundary} add over slices. For $T\in\K_3$ the pooled summand is at least
+\[
+ \bigl(1-(K+1)\varepsilon_3\bigr)H(T)\ge0
+\]
+by \eqref{basics} and approximate stability. This contradicts strictly negative pooled balances with positive weights.
+
+Use the ordering in Lemma~\ref{order} and discard its exceptions. Group the remaining members of $\G$ by their last $d=k-3$ points $S$. Write $\A_S$ for the corresponding first triples. Each type C pattern is connected under intersection. Since $\K_3$ has bounded point degree and $O(n)$ triples, it contains $O_k(n)$ copies of each such pattern, by growing along a spanning tree. For each fixed copy, Lemma~\ref{tails} gives $O_k(n^{d-\delta_k})$ tails common to its triples. In each $\A_S$ mark one triple per occurrence of a type C pattern, and delete the marked triples. This costs $O_k(n^{d+1-\delta_k})$ members in total.
+
+The triples left for $S$ use only the $p_S$ points preceding every element of $S$. By Lemma~\ref{half} their number is at most $p_S/2$. Since a $(d+1)$-set has a unique first point, $\sum_{|S|=d}p_S=\binom n{d+1}$. Therefore
+\[
+ |\G|\le \tfrac12\binom n{k-2}+O_k(n^{k-2-\delta_k}).
+\]
+This is below $\binom nk$ for large $n$, so the threshold exists, and adding one gives the asserted upper bound.
+\end{proof}
+
+\begin{proof}[Proof of the lower bound]
+We give a direct verification of the leading term in \eqref{lower}, using the block construction in \cite{morris,liu} and the extension argument of \cite{faviel}. On $B=\{a,b,c,d\}$ take the triples $abc,abd$ and the four-set $abcd$. For each point take all subsets omitting it together with the supersets of generators containing it. These tests are admissible. Their balance matrix, with the indicated points in order, satisfies
+\[
+ (5,5,2,2)
+ \begin{pmatrix}
+ -5&3&1&1\\3&-5&1&1\\2&2&-6&0\\2&2&0&-6
+ \end{pmatrix}=(-2,-2,-2,-2).
+\]
+
+Start with a non-FC four-family on $A$ with negative pooled tests. Prepend the disjoint block $B$, adding $abcd$ and both triples extended by each point of $A$. For each old test use its rows on every $B$-trace containing neither triple and the full $A$-cube on other traces. These tests are union-closed by upward closure of the full-cube condition. They are admissible since every new generator enters such a trace, and the pooled balances on $A$ stay negative. The four displayed tests on $B$ times the full $A$-cube are also admissible and have zero $A$-balances. Repeating their indicated combination makes every $B$-balance negative. This proves the step.
+
+Start with the empty configuration on $n\bmod 4$ points and the test consisting of the empty row. Iterate for $q=\lfloor n/4\rfloor$ blocks. From each block take either triple and any $k-3$ points strictly after that block. Every resulting set is a union of four-generators, so the same extension witnesses non-completeness. The earliest block and its trace identify the triple uniquely. The number of distinct sets is
+\[
+ 2\sum_{i=0}^{q-1}\binom{n-4i-4}{k-3}
+ =\frac{n^{k-2}}{2(k-2)!}+O_k(n^{k-3}),
+\]
+by summing the leading monomial with step four. This proves the matching bound.
+\end{proof}
+
+The error exponent comes from the size of the point classes needed for the iteration. Even for $k=5$, the argument leaves open whether the error is $O(n^2)$. It also leaves open the coefficient of the linear term for $k=4$.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{erdos} P. Erd\H{o}s, On extremal problems of graphs and generalized graphs, \emph{Israel J. Math.} \textbf{2} (1964), 183--190. \href{https://www.renyi.hu/~p_erdos/1964-13.pdf}{Author's archive}.
+\bibitem{faviel} E. Faviel, \emph{The Frankl-complete threshold for four-sets}, working paper, 13 December 2026. \href{https://systemstheology.com/papers/frankl-four-set-threshold/}{Paper and verification materials}.
+\bibitem{liu} M. Liu, \emph{Frankl-complete configurations and Morris's asymptotic conjecture}, \href{https://hexagonmath.org/2612.04284v2}{Hexagon 2612.04284v2} (2026).
+\bibitem{linear} C. D. Long, \emph{Frankl-completeness of linear set systems}, \href{https://hexagonmath.org/2612.01186v1}{Hexagon 2612.01186v1} (2026).
+\bibitem{four} C. D. Long, \emph{A smaller linear error for the Frankl-complete four-set threshold}, research note, 14 December 2026. \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/09ef5b942317672d2e838a005f86a8cf27b3e0f5/research/four-sets}{Note and integer certificates}.
+\bibitem{replay} C. D. Long, \emph{Verification of the seventeen triple patterns}, 20 December 2026. \dataurl{fc-leading/verify.py}{Checker}, \dataurl{four-sets/certificates.json}{certificate data} and \dataurl{fc-leading/replay.txt}{replay log}, revision \texttt{232167876069}.
+\bibitem{morris} R. Morris, FC-families and improved bounds for Frankl's conjecture, \emph{European J. Combin.} \textbf{27} (2006), 269--282. \href{https://arxiv.org/abs/math/0702348}{arXiv:math/0702348}.
+\bibitem{poonen} B. Poonen, Union-closed families, \emph{J. Combin. Theory Ser. A} \textbf{59} (1992), 253--268. See the \href{https://math.mit.edu/~poonen/papers/errata.pdf}{correction to Theorem 1, condition 2}.
+\bibitem{pulaj} J. Pulaj, Characterizing 3-sets in union-closed families, \emph{Exp. Math.} \textbf{32} (2023), 350--361. \href{https://arxiv.org/abs/1903.02317}{arXiv:1903.02317}.
+\end{thebibliography}
+\end{document}
