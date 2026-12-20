@@ -1,0 +1,19 @@
+0 residual 0
+1 residual -21
+2 residual 0
+3 residual 0
+4 residual -154
+5 residual 0
+6 residual 0
+7 residual 0
+8 residual -42
+9 residual 0
+10 residual -1190
+11 residual -385
+12 residual -2555
+13 branch leaves 13
+14 residual -42
+15 residual -651
+16 residual -133
+Graph completion counts: [11, 2, 4, 7]
+PASS independent integer certificates and local patterns
