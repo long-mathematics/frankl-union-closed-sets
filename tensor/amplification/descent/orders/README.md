@@ -1,6 +1,6 @@
 # One distribution on union orders for every family
 
-[Product descent](../) · [Trace consequences](traces.md) · [Two-family formulation](../../../../research/full-conjecture/union-products/equivalence.md) · [Research log](../../../../research/ongoing.md)
+[Transport across a split](transport/) · [Product descent](../) · [Trace consequences](traces.md) · [Two-family formulation](../../../../research/full-conjecture/union-products/equivalence.md) · [Research log](../../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Let $c$ be the infimum of the largest uniform point frequency over finite union-closed families of distinct finite sets with nonempty union. We prove that there is **one distribution on the integers $s\ge2$**, of mean at most $1/c$, under which the expected log size of a union product cannot decrease for any random union-closed family with averaged frequencies at most $c$. The same distribution works for every finite ground and every input law. The bound on the mean limits how much of the comparison can come from high orders.
 

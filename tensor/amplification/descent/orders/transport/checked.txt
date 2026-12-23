@@ -1,0 +1,8 @@
+Three-point families, splits, upper cuts, full products failing domination: 121 336 2766 30
+Exact example checked through three copies. Loss per copy in bits: 1/4
+Near-half block sizes: [6, 14, 30, 62, 126, 254]
+At cap .425 and densities >= .4, exponent x 10^5 floored: 81857
+At cap .425 and densities >= .4, exponent x 10^5 floored: 83927
+Size, degree, overlap lower bounds: 521 260 13 14
+Size, degree, overlap lower bounds: 523 261 13 14
+Size, degree, overlap lower bounds: 1000 499 19 20

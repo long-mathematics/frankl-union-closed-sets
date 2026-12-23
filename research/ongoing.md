@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Transport between the two sides of a split
+
+The [new necessary condition](../tensor/amplification/descent/orders/transport/) requires a high-entropy law on the rows hitting a set of points that can be reached by moving rows upwards from either side. It gives lower bounds on intersections with arbitrary upper events, including [finite tests](../tensor/amplification/descent/orders/transport/checked.txt) at 521 and 523 rows. The [simultaneous version](../tensor/amplification/descent/orders/transport/simultaneous.md) retains the conditional input laws after further observations. The proofs await independent review. The global frequency bound is unchanged.
+
 ## 23 December 2026 — Global frequency above 0.40421009919
 
 The [new argument](frequency/core-margin/joint/bands/) chooses a comparison according to the uncertainty remaining after the tail shift. It also uses the greater conditional entropy of earlier coordinates in a random order. This raises the proposed unrestricted guarantee by more than $0.00000321131$ over the preceding fraction. The [supplementary replay](frequency/core-margin/joint/bands/checked.txt) covers 254,232 corners and the posterior bounds. The mathematical argument awaits independent review.
