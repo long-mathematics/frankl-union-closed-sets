@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Finite corrections for triple paths
+
+The [finite triple bounds](triple-offset/) force at least 3,533 members in a counterexample containing the four-triple path with single intersections and at least 6,345 for the path with a double intersection. The [integer replay](triple-offset/checked.txt) finds exact minimum contributions from rows contained in the marked support. The argument uses the sharp triple paper and awaits independent review.
+
 ## 23 December 2026 — A dual test for local allocations
 
 The [ordered-pair inequalities](feedback/prices/) give a common system of prices that must exist for all members of a counterexample. In the other direction the local allocation bound gains an explicit positive term for minimal members. [Exact integer witnesses](feedback/prices/checked.txt) distinguish the 15 positive triple patterns covered by the local method from the two requiring stronger arguments. The general proof awaits independent review.
