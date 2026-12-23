@@ -1,0 +1,6 @@
+points closed full_ground at_most_half_on_full_ground
+1 4 2 1
+2 14 8 2
+3 122 90 5
+4 4960 4542 15
+5 2771104 2747402 52
