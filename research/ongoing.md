@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Dense configurations on a marked set
+
+A collection containing at least $199/300$ of a nonempty marked power set [forces an abundant point there](../density/marked/) in every union-closed extension. The draft uses Reimer's rising map, a Fourier estimate and a coloring of missing sets. The same nonempty subset of marked points works by averaging in every exterior fibre. The [exact checks](../density/marked/checked.txt) cover the constants and small examples. The proof awaits independent review. This threshold concerns the density of a subfamily and leaves the global frequency bound unchanged.
+
 ## 16 December 2026 — Four final coordinates and a 521-set lower bound
 
 The [521-set manuscript](finite521/manuscript/README.md) uses four light points whose subsets contain no nonempty member. Choosing the final coordinates backwards lets us bound the entropy gained in their union. A single [parameter tree](finite521/replay.txt) treats all required sizes. The mathematics and computation await independent review. The general fifteen-point case remains open.

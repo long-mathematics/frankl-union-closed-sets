@@ -1,0 +1,4 @@
+c, z, beta0, s0, r = 199/300 3/398 39601/60600 9751/30300 3/202
+Influence margin = 8851/3060300
+Coloring margin = 517201/8262810000
+4 points, 4959 families, 112464 nonempty upper subsets, 79344 colorings, 503 below-half subset means
