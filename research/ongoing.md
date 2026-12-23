@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Block predictions and recent literature
+
+The [block prediction argument](../tensor/decision-trees/prediction-moments/) gives a finite test for charging entropy to adaptive groups of coordinates. It can use the same stable families as the uniform threshold proof. The [reading notes](literature/2026-12-23.md) include a quantitative rounding argument for increasing laws and the scope of a recent obstruction to scalar entropy methods. These drafts leave the unrestricted frequency guarantee unchanged.
+
 ## 23 December 2026 — Strict abundance for minimal triples
 
 In any of the seventeen minimal Frankl-complete triple systems, [one triple minimal among nonempty rows forces strict abundance](triple-equality/) on the support. The argument also covers increasing row probabilities. A smallest obstruction in this weighted version would have a strongly connected graph of minimal members through each point. The [equality checks](triple-equality/checked.txt) use the two new papers below and leave their submitted versions intact. The proof and replay await independent review.
