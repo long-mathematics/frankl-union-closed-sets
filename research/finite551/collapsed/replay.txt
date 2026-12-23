@@ -1,0 +1,6 @@
+Required after empty credit, scaled by 599 and 1e16 84213212838855891
+Five baseline gains on this scale 52965139899629995
+Edge gain scaled by 1e16 9707152760806370
+Minimum slack in units of 1e-12 5741137435
+Scaled additional gain in units of 1e-12 2262238167034
+Passed the stated one-low-bit branch only
