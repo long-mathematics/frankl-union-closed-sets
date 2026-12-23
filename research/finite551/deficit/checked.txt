@@ -1,0 +1,6 @@
+Binary split 2/3 passed
+Binary split 9/10 passed
+Exterior split 9/10 2/5 3/10 passed
+Exterior split 9/10 7/15 11/30 passed
+Exterior split 4/3 1/9 4/9 passed
+Exterior split 4/3 1/4 7/12 passed
