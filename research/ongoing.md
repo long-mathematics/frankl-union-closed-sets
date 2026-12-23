@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — A smaller error for uniform families
+
+The [common-extension argument](fc-tail/) gives a draft proof of $\mathrm{FC}(k,n)=\tfrac12\binom n{k-2}+O_k(n^{k-3})$ for every fixed $k\ge4$. In particular it gives the $O(n^2)$ error left open for five-sets in the [earlier paper](fc-leading/). The [replay](fc-tail/checked.txt) checks the transfer inequalities on small families and samples for the six relevant triple patterns. The general proof awaits independent review.
+
 ## 23 December 2026 — Optional blocks and entropy weights
 
 The [new composition rule](full-conjecture/union-products/upper/blocks/) preserves one entropy inequality on every upper subfamily when a new block is available above an increasing condition. Under the stated correlation hypothesis an arbitrary $n$-row block may be used up to availability $1/(1+\sqrt n)$. The [checks](full-conjecture/union-products/upper/blocks/checked.txt) include a sequence of two conditions. The result awaits independent review and leaves the global frequency bound unchanged.
