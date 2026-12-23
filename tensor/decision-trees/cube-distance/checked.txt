@@ -1,0 +1,4 @@
+C < 10/3, endpoint gap positive, 0.224149 < psi(3/4) < 9/40
+Families 2771103, exterior comparisons 88675296
+Half-distance mean checks 187471
+Equalities 357, positive distance 325
