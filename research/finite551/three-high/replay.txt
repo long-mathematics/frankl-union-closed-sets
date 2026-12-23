@@ -1,0 +1,10 @@
+Required after empty credit, scaled by 599 and 1e16 84213212838855891
+Three baselines 31779083939777997
+Small total weight edge minimum 12001055455346008
+Peak 24273832962651
+Minimum slack in units of 1e-12 615276408
+Scaled additional gain in units of 1e-12 2096035969161
+Small total weight margin in units of 1e-16 26230792532106
+Large total weight margin for 1 selected bits 19660036792718898
+Large total weight margin for 2 selected bits 9023119889866269
+Large total weight margin for 3 selected bits 887121367755567
