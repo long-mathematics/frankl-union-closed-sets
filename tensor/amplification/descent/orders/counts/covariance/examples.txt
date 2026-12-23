@@ -1,0 +1,2 @@
+Sampled trace checks on all nonempty binary supports in dimension 3: 30600
+Two-point comparisons across orders 2 to 21: 198000

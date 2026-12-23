@@ -1,6 +1,6 @@
 # A sharper rate from the number of sampled memberships
 
-[Universal order law](../) · [Earlier rate](../../rate/) · [Rational checks](check.py) · [Output](checked.txt) · [Research log](../../../../../research/ongoing.md)
+[Stronger covariance bound](covariance/) · [Universal order law](../) · [Earlier rate](../../rate/) · [Rational checks](check.py) · [Output](checked.txt) · [Research log](../../../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Write $c$ for the infimum of the maximum point frequency $p$ in a union-closed family of $m$ distinct sets with nonempty union. If $c<1/2$, then along every sequence with $m\to\infty$,
 $$

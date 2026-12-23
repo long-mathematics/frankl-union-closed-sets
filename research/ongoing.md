@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Covariance and convergence to the infimum
+
+If the true frequency infimum $c$ is below half, the [covariance argument](../tensor/amplification/descent/orders/counts/covariance/) raises the lower bound for $\liminf (p-c)\ln m/\ln\ln m$ from $(4c/5+3/50)(1-2c)$ to $(4c/5+9/50)(1-2c)$. The same covariance matrix controls the variability of union counts and the entropy saved by predicting bits. The [rational replay](../tensor/amplification/descent/orders/counts/covariance/checked.txt) covers 160,000 parameter boxes. Independent proof review is pending. This gives no explicit finite cutoff or change to the unrestricted guarantee.
+
 ## 23 December 2026 — Transport between the two sides of a split
 
 The [new necessary condition](../tensor/amplification/descent/orders/transport/) requires a high-entropy law on the rows hitting a set of points that can be reached by moving rows upwards from either side. It gives lower bounds on intersections with arbitrary upper events, including [finite tests](../tensor/amplification/descent/orders/transport/checked.txt) at 521 and 523 rows. The [simultaneous version](../tensor/amplification/descent/orders/transport/simultaneous.md) retains the conditional input laws after further observations. The proofs await independent review. The global frequency bound is unchanged.

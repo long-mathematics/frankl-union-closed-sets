@@ -1,0 +1,22 @@
+Frequency bands, covariance bins: 1000 160
+Minimum tail slope in millionths: 56026
+Order 3 margin in millionths: 3472
+Order 4 margin in millionths: 835
+Order 5 margin in millionths: 1163
+Order 6 margin in millionths: 13194
+Order 7 margin in millionths: 40358
+Order 8 margin in millionths: 79303
+Order 9 margin in millionths: 126608
+Order 10 margin in millionths: 176751
+Order 11 margin in millionths: 228219
+Order 12 margin in millionths: 281352
+Order 13 margin in millionths: 335487
+Order 14 margin in millionths: 390337
+Order 15 margin in millionths: 445635
+Order 16 margin in millionths: 501212
+Order 17 margin in millionths: 556962
+Order 18 margin in millionths: 612819
+Order 19 margin in millionths: 668742
+Order 20 margin in millionths: 724705
+Order 21 margin in millionths: 780693
+Tail from order 22 passed.
