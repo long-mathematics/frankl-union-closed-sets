@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Strict abundance for minimal triples
+
+In any of the seventeen minimal Frankl-complete triple systems, [one triple minimal among nonempty rows forces strict abundance](triple-equality/) on the support. The argument also covers increasing row probabilities. A smallest obstruction in this weighted version would have a strongly connected graph of minimal members through each point. The [equality checks](triple-equality/checked.txt) use the two new papers below and leave their submitted versions intact. The proof and replay await independent review.
+
 ## 23 December 2026 — Equality and marked frequencies
 
 The [equality paper](equality/) proves the missing implication in Bouchard’s question by sampling fibres without replacement. The equivalence concerns all finite grounds. It leaves the unrestricted half-frequency bound open.
