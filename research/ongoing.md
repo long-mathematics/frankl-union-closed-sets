@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — A linear bound at every size
+
+For $n$ distinct nonzero incidence columns the [new deletion argument](../entropy/deletion/all-sizes/) gives $m>(93466/15341)n+1>6.0925624144n+1$ in any counterexample. A test function decreasing above twice the tilt parameter controls the deleted rows in both union experiments. The [new checks](../entropy/deletion/all-sizes/checked.txt) cover the changed short interval and large-size constants. The proof uses the 401-set, weighted-pairs and ordered entropy calculations and awaits independent review.
+
 ## 23 December 2026 — Arbitrary row laws and the exact limiting ratio
 
 The [entropy argument](../tensor/amplification/descent/weights/masks/) allows arbitrary probability laws on the rows. It gives a [sharp relation](../tensor/amplification/descent/weights/masks/consequences.md) between maximum frequency and the limiting number of distinct columns per row. In particular the unrestricted $0.425$ goal is equivalent to a lower bound of $23/3$ on the limiting inferior of sets per distinct nonzero column in growing counterexamples. The argument also constrains intersections of dense upper events near the true infimum. The [small checks](../tensor/amplification/descent/weights/masks/checked.txt) supplement the proof, which awaits independent review.
