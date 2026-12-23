@@ -6,6 +6,12 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Equality and marked frequencies
+
+The [equality paper](equality/) proves the missing implication in Bouchard’s question by sampling fibres without replacement. The equivalence concerns all finite grounds. It leaves the unrestricted half-frequency bound open.
+
+The [triple-systems paper](triple-systems/) gives exact infima in the seven non-FC connected cases. The five programs in its source bundle verified the positive witnesses, 471 extensions, minimality, strict bounds and constructions. The separate [uniform threshold paper](fc-leading/) answers Liu’s question for fixed $k\ge5$.
+
 ## 23 December 2026 — Sharp stability near a power set
 
 The [distance estimate](../tensor/decision-trees/cube-distance/) gives the sharp leading term in the error when approximating families close to equality in Reimer's theorem by power sets. Combined with the marked set result, a counterexample must have twice its average size more than $0.224149$ above the binary logarithm of its cardinality. The [enumeration](../tensor/decision-trees/cube-distance/checked.txt) checks all 2,771,103 nonempty union-closed families on five labelled points. The proof awaits independent review.

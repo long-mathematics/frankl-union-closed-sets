@@ -1,5 +1,7 @@
 # Frankl-complete triple systems and sharp marked frequencies
 
+The [23 December paper](../../../../research/triple-systems/) presents the classification and sharp frequencies with a self-contained verification bundle. This longer draft also covers small grounds.
+
 The draft classifies which collections of triples force an element of their support into at least half the members of every union-closed extension. It gives the 17 inclusion-minimal configurations that suffice. The other triple systems have components of seven possible types. The paper determines the sharp infimum of the largest frequency among the marked points for each type and gives extensions approaching it. Its references credit Pulaj’s extremal theorem and earlier marked-frequency estimates. [Manuscript](morris_triples.pdf) · [LaTeX](morris_triples.tex) · [Related linear-system recognition theorem](../../../../generators/completeness/README.md)
 
 ## Consequences on fifteen points

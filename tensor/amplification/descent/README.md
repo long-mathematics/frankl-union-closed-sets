@@ -1,5 +1,7 @@
 # A strict decrease of maximum frequency and the exact half case
 
+The [23 December paper](../../../research/equality/) gives a finite sampling proof and explains the link to Bouchard’s question.
+
 [Amplification](../) · [A common weighting for row laws](weights/) · [Balanced separators](weights/separators.md) · [Exact sizes for regular families](sizes.md) · [Arithmetic checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Families here are finite union-closed families of distinct finite sets with nonempty union. Frequencies count rows uniformly. Write $b(F)$ for the maximum frequency and $c=\inf_F b(F)$. We use natural logarithms.

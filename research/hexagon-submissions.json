@@ -81,7 +81,7 @@
       "submitted_revision": {
         "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
         "version": "2612.01184v7",
-        "status": "compiling",
+        "status": "published",
         "received_at_utc": "2026-12-17 02:18:56",
         "source_tree_sha256": "845542cb2c0568a28d64f875d208e4a1d26ac789d46f125f7d3ede77c562b73e",
         "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
@@ -90,6 +90,18 @@
         "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
         "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
         "url": "https://hexagonmath.org/2612.01184v7"
+      },
+      "published_revision": {
+        "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
+        "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
+        "source": "research/finite521/manuscript/main.tex",
+        "manuscript": "research/finite521/manuscript/frankl521.pdf",
+        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
+        "version": "2612.01184v8",
+        "url": "https://hexagonmath.org/2612.01184v8",
+        "status": "published",
+        "version_created_at_utc": "2026-12-17 06:22:43"
       }
     },
     {
@@ -146,7 +158,7 @@
     {
       "title": "Sharp leading constants for Frankl-complete uniform families",
       "identifier": "2612.04927",
-      "url": "https://hexagonmath.org/2612.04927",
+      "url": "https://hexagonmath.org/2612.04927v1",
       "received_at_utc": "2026-12-20 16:04",
       "source_package_sha256": "cda9f94c6c0eeb2d8da636f03449aa93635f08e3660ace1095c766c107023300",
       "uploaded_zip_sha256": "3406373392089c876ee468a5b3af1e8a851515da4e3392d60b37b5a024614c3c",
@@ -157,8 +169,44 @@
       "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading",
       "human_understanding": "All parts",
       "provenance": "OpenAI ChatGPT assisted with the mathematical arguments, drafted the manuscript and wrote verification code. The finite inequalities are checked with exact integer arithmetic in Python. The general argument is a written proof.",
-      "status": "submitted",
-      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading"
+      "status": "published",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading",
+      "version": "2612.04927v1"
+    },
+    {
+      "title": "Frankl's conjecture and the equality case for union-closed families",
+      "identifier": "2612.06645",
+      "version": "2612.06645v1",
+      "url": "https://hexagonmath.org/2612.06645v1",
+      "received_at_utc": "2026-12-23 16:46:53",
+      "source_tree_sha256": "37cba673f2aa660300c28d5922d5c0eb8c82244da45ba4ee4598ac2c2d2d7f01",
+      "uploaded_zip_sha256": "7f20cfb78aaae3ee9a9f2a9827f83bdf0dec0a2446e2c8dc7e6fdb24cfaad812",
+      "tex_sha256": "a44920ca434cf74748cf7dd9acbae20685976dc92596285e35a4c932a55a4a47",
+      "source": "research/equality/main.tex",
+      "manuscript": "research/equality/main.pdf",
+      "source_zip": "research/equality/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/90bfc79a71705db9ce75c5de3a17670b3801c7b9/research/equality",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "status": "published"
+    },
+    {
+      "title": "Frankl-complete triple systems and sharp marked frequencies",
+      "identifier": "2612.06648",
+      "version": "2612.06648v1",
+      "url": "https://hexagonmath.org/2612.06648v1",
+      "received_at_utc": "2026-12-23 16:53:54",
+      "source_tree_sha256": "585a309cde65c652477c9660e2d0747da9c55c8bd288eff8396f9ef317725a52",
+      "uploaded_zip_sha256": "0c0b9c2d0b553f4efae8ec009ffdb094f1bf762e884340633e7dbdfdd0fe29c7",
+      "tex_sha256": "388625821ce45c5aa22c18fbf2b738493781edc618495c4295f0283aac1854c7",
+      "source": "research/triple-systems/main.tex",
+      "manuscript": "research/triple-systems/main.pdf",
+      "source_zip": "research/triple-systems/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/90bfc79a71705db9ce75c5de3a17670b3801c7b9/research/triple-systems",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "status": "under_review",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/90bfc79a71705db9ce75c5de3a17670b3801c7b9/research/triple-systems/anc"
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Frankl's conjecture and the equality case for union-closed families
 
-Christopher D. Long, 23 December 2026. [PDF](main.pdf) · [LaTeX](main.tex) · [Source ZIP](source.zip) · [Submission record](../hexagon-submissions.json)
+Christopher D. Long, 23 December 2026. Hexagon [2612.06645v1](https://hexagonmath.org/2612.06645v1) · [PDF](main.pdf) · [LaTeX](main.tex) · [Source ZIP](source.zip) · [Submission record](../hexagon-submissions.json)
 
 For finite union-closed families of distinct finite sets with nonempty union, write $b$ for the largest fraction of sets containing any one point. A separating family has distinct incidence columns. The following universal statements are equivalent.
 
