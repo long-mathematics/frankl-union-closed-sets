@@ -1,0 +1,15 @@
+Conditional sections 7570
+Checked 87 inequalities on 11981 six-point rank profiles
+Extra rows 9830
+Anchored rows 2660
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 911 to 989 linear rows 714318 Gram blocks 7874
+Integer vectors 31898
+Constant after subtracting objective -9809072137664419770641227042794101438678346
+Maximum loss on unit intervals 2665727395119425688748513027228265472
+Upper numerator 9809074803391814890066915791307128666943818 denominator 10000000000000000000000000000000000000000
+Margin below 981 in numerator units 925196608185109933084208692871333056182
