@@ -1,0 +1,11 @@
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 985 to 1035 linear rows 625753 Gram blocks 7874
+Integer vectors 26362
+Constant after subtracting objective -10279252210403963386594842958665973700067150
+Maximum loss on unit intervals 2474171844239685798404690894554652560
+Upper numerator 10279254684575807626280641363356868254719710 denominator 10000000000000000000000000000000000000000
+Margin below 1029 in numerator units 10745315424192373719358636643131745280290
