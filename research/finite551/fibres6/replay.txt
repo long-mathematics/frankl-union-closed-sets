@@ -1,0 +1,10 @@
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 943 to 1045 linear rows 603481 Gram blocks 7874
+Integer vectors 25221
+Constant after subtracting objective -10363263971745237399175704822928867246803482
+Maximum loss on unit intervals 3236605596667794275707661102081429164
+Upper numerator 10363267208350834066969980530589969328232646 denominator 10000000000000000000000000000000000000000
+Margin below 1037 in numerator units 6732791649165933030019469410030671767354
