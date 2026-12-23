@@ -1,0 +1,9 @@
+Required gain on scale 1e16 84213212838855891
+Minimum middle gain 10736284320000000
+Low selections 1 gain 14740000000000000 middle bits needed 7
+Low selections 2 gain 29240000000000000 middle bits needed 6
+Low selections 3 gain 43460000000000000 middle bits needed 4
+Low selections 4 gain 52080000000000000 middle bits needed 3
+Low selections 5 gain 63890000000000000 middle bits needed 2
+Low selections 6 gain 74870000000000000 middle bits needed 1
+Low selections 7 gain 85290000000000000 middle bits needed 0
