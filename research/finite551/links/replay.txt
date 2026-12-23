@@ -1,0 +1,9 @@
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 1031 to 1085 linear rows 414736 Gram blocks 7874
+Integer vectors 19351
+Constant after subtracting objective -10724393355287458498104707895047
+Maximum loss on unit intervals 911709142081929359775733
+Upper numerator 10724394266996600580034067670780 denominator 10000000000000000000000000000
+Margin below 1073 in numerator units 5605733003399419965932329220

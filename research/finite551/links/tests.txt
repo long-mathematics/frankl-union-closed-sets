@@ -1,0 +1,12 @@
+Rank 3 coordinates 59 sum of squares 1329246149
+Rank 4 coordinates 69 sum of squares 628725774
+Rank 5 coordinates 76 sum of squares 1947155478
+Rank 6 coordinates 81 sum of squares 949250143
+Rank 7 coordinates 83 sum of squares 926604933
+Rank 8 coordinates 83 sum of squares 5689263148
+Rank 9 coordinates 81 sum of squares 29414935850
+Rank 10 coordinates 77 sum of squares 196768555
+Rank 11 coordinates 71 sum of squares 1759208912
+Rank 12 coordinates 63 sum of squares 181155367
+Rank 13 coordinates 53 sum of squares 322957114
+Rank 14 coordinates 42 sum of squares 107550671

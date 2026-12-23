@@ -1,0 +1,77 @@
+"""Integer contradiction in the conditional fifteen-point relaxation."""
+import gzip,json,sys
+from pathlib import Path
+import hashlib
+from math import comb
+from itertools import chain
+folder=Path(__file__).resolve().parent
+here=folder.parent/"middle"
+manifest=(here/"SHA256SUMS").read_bytes()
+if hashlib.sha256(manifest).hexdigest()!="faf6fd08b805d77c66e8a0a592b5c000064815691aaeeb752fdc35d8eb17bf60":
+    raise ValueError("wrong version of middle")
+for line in manifest.decode().splitlines():
+    digest,name=line.split()
+    if hashlib.sha256((here/name).read_bytes()).hexdigest()!=digest:
+        raise ValueError(name)
+sys.path.insert(0,str(here))
+src=folder.parent/"predecessors"
+prior=(src/"SHA256SUMS").read_bytes()
+if hashlib.sha256(prior).hexdigest()!="e5a2b232897b94491bfa4fec8347c5174a21cb1af7202f091ed0e49293f019e7":
+    raise ValueError("wrong version of predecessors")
+for line in prior.decode().splitlines():
+    digest,name=line.split()
+    if hashlib.sha256((src/name).read_bytes()).hexdigest()!=digest:
+        raise ValueError(name)
+sys.path.insert(0,str(src))
+from flagged import newrows,hulls
+from shapes import shape_rows
+from traces import check_traces
+from check import system,blocks
+from carry import carry,edge, integral, joincuts, axes,bands,swaps,chosen,fibers
+from slacks import crossed
+from hostcuts import hostcuts
+from unioncuts import direct,unioncuts
+from inside import tagged,cond,interior
+from compact import compact
+from rankcross import insidecuts
+from collections import Counter
+def verify():
+    check_traces(hulls())
+    with gzip.open(folder/'weights.json.gz','rt')as f:
+        lo,hi,unit,lam,ds=json.load(f)
+    assert all(type(t)==int for t in (lo,hi,unit))
+    assert (lo,hi,unit)==(1031,1085,10**28)
+    assert len(lam)==414736 and len(ds)==7874
+    assert all(type(w)==int and w>=0 for w in lam)
+    for filename,n in (("edges.json",6),("carry.json",8)):
+        for key in json.loads((here/filename).read_text()):
+            assert len(key)==n and all(type(i)==int for i in key)
+    z=Counter()
+    for w,row in zip(lam,chain(system(3,lo,hi,"bri"),axes(3),bands(3,lo,hi),swaps(3),joincuts(3,json.loads((here/"upperforms.json").read_text())),(w for _,w in fibers(3,chosen("upperfaces.json"))),integral(3,lo,hi),(edge(3,*k)for k in json.loads((here/"edges.json").read_text())),(carry(3,*k)for k in json.loads((here/"carry.json").read_text())),crossed(lo,hi),[{(3,):455,():-3}],hostcuts(),direct(),(row for _,row in unioncuts()),tagged(),cond(),insidecuts(),newrows(),shape_rows(lo,hi),joincuts(3,json.loads((folder/"newjoin.json").read_text()))),strict=True):
+        for k,v in row.items():
+            assert type(v)==int
+            z[k]+=w*v
+    for (U,G,_),D in zip(chain(blocks(3,"pre"),compact()),ds,strict=True):
+        assert all(len(d)==len(U) and all(type(x)==int for x in d) for d in D)
+        for i,line in enumerate(G):
+            for j,r in enumerate(line):
+                w=sum(d[i]*d[j] for d in D)
+                for k,v in r.items():
+                    assert type(v)==int
+                    z[k]-=w*v
+
+    print('Odd sizes',lo,'to',hi,'linear rows',len(lam),'Gram blocks',len(ds))
+    z[()]-=2*unit
+    for a in range(3,15):
+        z[(a,)]-=comb(15,a)*unit
+    constant=z.pop(())
+    cost=sum(-v for v in z.values() if v<0)
+    print('Integer vectors',sum(map(len,ds)))
+    print('Constant after subtracting objective',constant)
+    print('Maximum loss on unit intervals',cost)
+    print('Upper numerator',cost-constant,'denominator',unit)
+    print('Margin below 1073 in numerator units',1073*unit+constant-cost)
+    assert cost-constant < 1073*unit
+if __name__=='__main__':
+    if not __debug__:raise RuntimeError('enable assertions')
+    verify()
