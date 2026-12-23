@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Allocations that depend on the source row
+
+The [adaptive criterion](feedback/adaptive/) gives an exact FC threshold for all $k$-subsets of regular $(k+1)$-point blocks meeting pairwise in at most one point. The required block degree is at least $(2^k-k-1)/(k(k-1))$. The [integer verifier](feedback/adaptive/checked.txt) and [direct search](feedback/adaptive/direct.txt) also certify a six-point system beyond the previous allocation test. The proofs await independent review.
+
 ## 23 December 2026 — A local criterion exact for triples
 
 The [restricted allocation test](feedback/links/) proves Frankl-completeness for arbitrary ranks when feasible. It is also necessary for triple systems, using the [path classification](triple-systems/). The [integer checks](feedback/links/checked.txt) cover all 17 positive systems including M3 and M4. The same argument supplies a second proof of the finite input for the uniform-family estimate below. Independent review is pending.

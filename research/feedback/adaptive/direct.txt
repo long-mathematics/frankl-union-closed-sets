@@ -1,0 +1,2 @@
+direct sign check, nonnegative terminal bounds 1782
+PASS

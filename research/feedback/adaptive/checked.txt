@@ -1,0 +1,19 @@
+six points, weights [76, 76, 76, 60, 60, 60] old minimum price gap 96
+sources 135 positive choices 247 budget checks 2742
+k 2 new 1/2 old lower bound 1/2 degree ceilings 1 1
+k 3 new 2/3 old lower bound 5/6 degree ceilings 1 1
+k 4 new 11/12 old lower bound 4/3 degree ceilings 1 2
+k 5 new 13/10 old lower bound 43/20 degree ceilings 2 3
+k 6 new 19/10 old lower bound 53/15 degree ceilings 2 4
+k 7 new 20/7 old lower bound 83/14 degree ceilings 3 6
+k 8 new 247/56 old lower bound 71/7 degree ceilings 5 11
+k 9 new 251/36 old lower bound 1271/72 degree ceilings 7 18
+k 10 new 1013/90 old lower bound 1403/45 degree ceilings 12 32
+k 11 new 1018/55 old lower bound 6133/110 degree ceilings 19 56
+k 12 new 1361/44 old lower bound 3325/33 degree ceilings 31 101
+scalar inequalities checked through k = 80
+removed cube rows 5 1 26
+removed cube rows 6 1 57
+removed cube rows 7 2 14400
+removed cube rows 8 2 61009
+PASS
