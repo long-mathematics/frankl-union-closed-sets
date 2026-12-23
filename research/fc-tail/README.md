@@ -145,6 +145,8 @@ $$
 $$
 Adding the exceptions gives the upper bound on the size of a non-FC family. Passing to the threshold adds at most one for all sufficiently large $n$. Input 4 proves (1). The argument replaces the earlier common-extension lemma, without changing the published paper or its data.
 
+A [second proof](../feedback/links/#5-the-uniform-threshold-with-smaller-certificates) applies the common-extension theorem to all seventeen patterns with larger constants. It also gives a shorter verification of the positive triple cases.
+
 ## 7. Verification and limitations
 
 Run from this directory with Python 3.10 or later and assertions enabled.

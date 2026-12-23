@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — A local criterion exact for triples
+
+The [restricted allocation test](feedback/links/) proves Frankl-completeness for arbitrary ranks when feasible. It is also necessary for triple systems, using the [path classification](triple-systems/). The [integer checks](feedback/links/checked.txt) cover all 17 positive systems including M3 and M4. The same argument supplies a second proof of the finite input for the uniform-family estimate below. Independent review is pending.
+
 ## 23 December 2026 — A smaller error for uniform families
 
 The [common-extension argument](fc-tail/) gives a draft proof of $\mathrm{FC}(k,n)=\tfrac12\binom n{k-2}+O_k(n^{k-3})$ for every fixed $k\ge4$. In particular it gives the $O(n^2)$ error left open for five-sets in the [earlier paper](fc-leading/). The [replay](fc-tail/checked.txt) checks the transfer inequalities on small families and samples for the six relevant triple patterns. The general proof awaits independent review.
