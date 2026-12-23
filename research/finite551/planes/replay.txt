@@ -1,0 +1,6 @@
+Odd sizes 1081 to 1149 linear rows 387271 Gram blocks 7874
+Integer vectors 14459
+Constant after subtracting objective -110002329683979793252497710101
+Maximum loss on unit intervals 107153993607610576914125
+Upper numerator 110002436837973400863074624226 denominator 100000000000000000000000000
+Margin below 1101 in numerator units 97563162026599136925375774
