@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — A dual test for local allocations
+
+The [ordered-pair inequalities](feedback/prices/) give a common system of prices that must exist for all members of a counterexample. In the other direction the local allocation bound gains an explicit positive term for minimal members. [Exact integer witnesses](feedback/prices/checked.txt) distinguish the 15 positive triple patterns covered by the local method from the two requiring stronger arguments. The general proof awaits independent review.
+
 ## 23 December 2026 — Block predictions and recent literature
 
 The [block prediction argument](../tensor/decision-trees/prediction-moments/) gives a finite test for charging entropy to adaptive groups of coordinates. It can use the same stable families as the uniform threshold proof. The [reading notes](literature/2026-12-23.md) include a quantitative rounding argument for increasing laws and the scope of a recent obstruction to scalar entropy methods. These drafts leave the unrestricted frequency guarantee unchanged.

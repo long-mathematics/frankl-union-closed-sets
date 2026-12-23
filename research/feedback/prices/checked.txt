@@ -1,0 +1,18 @@
+4 total weight 104
+C total weight 130
+D total weight 36
+E total weight 20
+E1 total weight 852
+E2 total weight 36
+M1 total weight 8
+M2 total weight 12
+M3 strict price gap 1
+M4 strict price gap 1
+M5 total weight 24
+P total weight 1560
+T1 total weight 56
+T2 total weight 78
+X total weight 36
+Y total weight 270
+Z total weight 750
+15 allocations, 2 strict alternatives
