@@ -48,7 +48,7 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 ## Hexagon submissions
 
 - Frankl's conjecture and the equality case for union-closed families · [2612.06645v1](https://hexagonmath.org/2612.06645v1)
-- Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](research/triple-systems/) (under review)
+- Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](https://hexagonmath.org/2612.06648v1)
 - Sharp leading constants for Frankl-complete uniform families · [2612.04927v1](https://hexagonmath.org/2612.04927v1)
 
 The [521-set revision (2612.01184v8)](https://hexagonmath.org/2612.01184v8) excludes counterexamples through 520 sets. The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
