@@ -1,6 +1,6 @@
 # A global frequency bound above 0.40420516155
 
-Computer-assisted research draft for independent review · 14 December 2026 · [Verification](replay.md) · [Projection consequences](projections.md) · [Research log](../../ongoing.md)
+Computer-assisted research draft for independent review · 14 December 2026 · [Improved bound above 0.40420688787](joint/) · [Verification](replay.md) · [Projection consequences](projections.md) · [Research log](../../ongoing.md)
 
 For every finite union-closed family of distinct sets with nonempty union, the proposed bound on maximum point frequency is
 $$

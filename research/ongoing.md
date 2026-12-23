@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Global frequency above 0.40420688787
+
+The [joint forecast comparison](frequency/core-margin/joint/) raises the proposed unrestricted bound by more than $0.00000172632$. It uses the same ordinary forecast law in the marked and unmarked experiments before minimizing. The [exact replay](frequency/core-margin/joint/checked.txt) checks 115,560 new corners and the other 75 middle strips. This draft builds on the Shao–Zhou certificate and the earlier labelled argument. Independent review is pending.
+
 ## 23 December 2026 — Failed deletions and a frequency cap
 
 The [new entropy estimate](../tensor/decision-trees/stability/credits/) gives $2m\log_2m\le3s+e$ for total set size $s$ and $e$ pairs differing by one element. Under a frequency cap of $0.425$ it gives $\log_2 m<0.827903n$ on $n>0$ points, improving $0.829854n$. The [checks](../tensor/decision-trees/stability/credits/checked.txt) cover constants and small families. The proof awaits review and the unrestricted frequency bound is unchanged.

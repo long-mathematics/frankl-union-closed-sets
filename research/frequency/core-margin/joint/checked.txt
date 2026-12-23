@@ -1,0 +1,9 @@
+Small end passed at 3/100000
+alpha 257/2272200 delta 16808/986357125 nu 5050607/7890857 bound 15947421997/39453612680
+23/40 461/800 23112 corners, rate x 10^11 floored: 2860899
+461/800 923/1600 23112 corners, rate x 10^11 floored: 3044898
+923/1600 231/400 23112 corners, rate x 10^11 floored: 2825196
+231/400 463/800 23112 corners, rate x 10^11 floored: 3285942
+463/800 29/50 23112 corners, rate x 10^11 floored: 2770942
+M 77 strips checked.
+Other M strips: 75 minimum rate x 10^11 floored: 4516119
