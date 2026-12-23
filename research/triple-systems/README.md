@@ -1,6 +1,6 @@
 # Frankl-complete triple systems and sharp marked frequencies
 
-Christopher D. Long, 23 December 2026. Hexagon 2612.06648v1 (submitted) · [PDF](main.pdf) · [LaTeX](main.tex) · [Source ZIP](source.zip) · [Certificates and checkers](anc/)
+Christopher D. Long, 23 December 2026. Hexagon 2612.06648v1 (under review) · [PDF](main.pdf) · [LaTeX](main.tex) · [Source ZIP](source.zip) · [Certificates and checkers](anc/)
 
 Prescribe a nonempty collection of distinct triples and mark the points in their union. Among all finite union-closed families containing those triples, how small can the largest frequency on a marked point be? Exterior points are unrestricted.
 
