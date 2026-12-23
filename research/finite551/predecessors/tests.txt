@@ -1,0 +1,6 @@
+Layer 0 members 180 predecessor classes 37
+Layer 1 members 201 predecessor classes 38
+Layer 2 members 251 predecessor classes 44
+Layer 3 members 343 predecessor classes 48
+Layer 4 members 223 predecessor classes 41
+Layer 5 members 209 predecessor classes 38
