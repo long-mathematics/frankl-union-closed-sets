@@ -1,6 +1,6 @@
 # Entropy loss below the true frequency infimum
 
-[Applications to intersections and sparse families](consequences.md) · [Comparison for independent labels](../#1-a-comparison-for-independent-labels) · [Local checks](check.py) · [Output](checked.txt)
+[Transport for arbitrary conditional laws](transport.md) · [Applications to intersections and sparse families](consequences.md) · [Comparison for independent labels](../#1-a-comparison-for-independent-labels) · [Local checks](check.py) · [Output](checked.txt)
 
 **Research draft, 23 December 2026.** Independent review is pending. All logarithms are natural. Let $c$ be the infimum of maximum uniform point frequencies over finite union-closed families of distinct finite sets with nonempty union. Fix $0<d\le c\le1/2$.
 

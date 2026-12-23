@@ -12,7 +12,7 @@ For $n$ distinct nonzero incidence columns the [new deletion argument](../entrop
 
 ## 23 December 2026 — Arbitrary row laws and the exact limiting ratio
 
-The [entropy argument](../tensor/amplification/descent/weights/masks/) allows arbitrary probability laws on the rows. It gives a [sharp relation](../tensor/amplification/descent/weights/masks/consequences.md) between maximum frequency and the limiting number of distinct columns per row. In particular the unrestricted $0.425$ goal is equivalent to a lower bound of $23/3$ on the limiting inferior of sets per distinct nonzero column in growing counterexamples. The argument also constrains intersections of dense upper events near the true infimum. The [small checks](../tensor/amplification/descent/weights/masks/checked.txt) supplement the proof, which awaits independent review.
+The [entropy argument](../tensor/amplification/descent/weights/masks/) allows arbitrary probability laws on the rows. It gives a [sharp relation](../tensor/amplification/descent/weights/masks/consequences.md) between maximum frequency and the limiting number of distinct columns per row. In particular the unrestricted $0.425$ goal is equivalent to a lower bound of $23/3$ on the limiting inferior of sets per distinct nonzero column in growing counterexamples. Near the true infimum, [a common high-entropy destination](../tensor/amplification/descent/weights/masks/transport.md) is reachable by moving rows upwards from either of two arbitrary dense groups. The [small checks](../tensor/amplification/descent/weights/masks/checked.txt) supplement the proof, which awaits independent review.
 
 ## 23 December 2026 — Covariance and convergence to the infimum
 
