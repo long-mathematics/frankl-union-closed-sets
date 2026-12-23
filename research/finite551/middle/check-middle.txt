@@ -1,0 +1,6 @@
+0 100 passed
+1 109 passed
+2 196 passed
+3 210 passed
+4 205 passed
+5 286 passed
