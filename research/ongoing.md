@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Arbitrary row laws and the exact limiting ratio
+
+The [entropy argument](../tensor/amplification/descent/weights/masks/) allows arbitrary probability laws on the rows. It gives a [sharp relation](../tensor/amplification/descent/weights/masks/consequences.md) between maximum frequency and the limiting number of distinct columns per row. In particular the unrestricted $0.425$ goal is equivalent to a lower bound of $23/3$ on the limiting inferior of sets per distinct nonzero column in growing counterexamples. The argument also constrains intersections of dense upper events near the true infimum. The [small checks](../tensor/amplification/descent/weights/masks/checked.txt) supplement the proof, which awaits independent review.
+
 ## 23 December 2026 — Covariance and convergence to the infimum
 
 If the true frequency infimum $c$ is below half, the [covariance argument](../tensor/amplification/descent/orders/counts/covariance/) raises the lower bound for $\liminf (p-c)\ln m/\ln\ln m$ from $(4c/5+3/50)(1-2c)$ to $(4c/5+9/50)(1-2c)$. The same covariance matrix controls the variability of union counts and the entropy saved by predicting bits. The [rational replay](../tensor/amplification/descent/orders/counts/covariance/checked.txt) covers 160,000 parameter boxes. Independent proof review is pending. This gives no explicit finite cutoff or change to the unrestricted guarantee.
