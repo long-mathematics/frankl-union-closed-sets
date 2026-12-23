@@ -1,0 +1,12 @@
+Anchored rows 2660
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 975 to 1027 linear rows 628413 Gram blocks 7874
+Integer vectors 27755
+Constant after subtracting objective -10160103545224733992150755072428242195538949
+Maximum loss on unit intervals 2551628673064471738935548418986208668
+Upper numerator 10160106096853407056622494007976661181747617 denominator 10000000000000000000000000000000000000000
+Margin below 1017 in numerator units 9893903146592943377505992023338818252383
