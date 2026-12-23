@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Optional blocks and entropy weights
+
+The [new composition rule](full-conjecture/union-products/upper/blocks/) preserves one entropy inequality on every upper subfamily when a new block is available above an increasing condition. Under the stated correlation hypothesis an arbitrary $n$-row block may be used up to availability $1/(1+\sqrt n)$. The [checks](full-conjecture/union-products/upper/blocks/checked.txt) include a sequence of two conditions. The result awaits independent review and leaves the global frequency bound unchanged.
+
 ## 23 December 2026 — Finite corrections for triple paths
 
 The [finite triple bounds](triple-offset/) force at least 3,533 members in a counterexample containing the four-triple path with single intersections and at least 6,345 for the path with a double intersection. The [integer replay](triple-offset/checked.txt) finds exact minimum contributions from rows contained in the marked support. The argument uses the sharp triple paper and awaits independent review.
