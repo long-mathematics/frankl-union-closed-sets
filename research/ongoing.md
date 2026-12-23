@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Global frequency above 0.40421009919
+
+The [new argument](frequency/core-margin/joint/bands/) chooses a comparison according to the uncertainty remaining after the tail shift. It also uses the greater conditional entropy of earlier coordinates in a random order. This raises the proposed unrestricted guarantee by more than $0.00000321131$ over the preceding fraction. The [supplementary replay](frequency/core-margin/joint/bands/checked.txt) covers 254,232 corners and the posterior bounds. The mathematical argument awaits independent review.
+
 ## 23 December 2026 — Global frequency above 0.40420688787
 
 The [joint forecast comparison](frequency/core-margin/joint/) raises the proposed unrestricted bound by more than $0.00000172632$. It uses the same ordinary forecast law in the marked and unmarked experiments before minimizing. The [exact replay](frequency/core-margin/joint/checked.txt) checks 115,560 new corners and the other 75 middle strips. This draft builds on the Shao–Zhou certificate and the earlier labelled argument. Independent review is pending.

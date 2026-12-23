@@ -1,6 +1,6 @@
 # Joint comparison of the marked and unmarked forecasts
 
-Computer-assisted research draft · 23 December 2026 · [Previous argument](../README.md) · [Research log](../../../ongoing.md)
+Computer-assisted research draft · 23 December 2026 · [Improved bound above 0.40421009919](bands/) · [Previous argument](../README.md) · [Research log](../../../ongoing.md)
 
 For a finite union-closed family of distinct sets with nonempty union, the proposed bound on the largest point frequency is
 $$
