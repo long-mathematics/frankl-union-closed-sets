@@ -1,0 +1,6 @@
+Required after empty credit, scaled by 599 and 1e16 84213212838855891
+Six baseline gains on this scale 63558167879555994
+Five baselines and one middle gain 85132113105843500
+Minimum slack in units of 1e-12 5741137435
+Scaled additional gain in units of 1e-12 2262238167034
+Passed the stated high-entropy branch only
