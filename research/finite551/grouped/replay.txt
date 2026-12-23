@@ -1,0 +1,8 @@
+Required after empty credit, scaled by 599 and 1e16 84213212838855891
+Four baseline gains on this scale 42372111919703996
+Peak allowance on scale 1e16 246143015826066861
+Minimum slack in units of 1e-12 5741137435
+Scaled additional gain in units of 1e-12 2262238167034
+Light pair edge minimum 11049790377242764
+Heavy pair margin 1456082368023804
+Passed the four-high-bit branch on the stated box
