@@ -1,0 +1,15 @@
+Layer 0 maximum checks 45632
+Layer 0 layer checks 101311
+Layer 1 maximum checks 45632
+Layer 1 layer checks 101311
+Layer 2 maximum checks 45632
+Layer 2 layer checks 101311
+Layer 3 maximum checks 45632
+Layer 3 layer checks 101311
+Layer 4 maximum checks 45632
+Layer 4 layer checks 101311
+Layer 5 maximum checks 45632
+Layer 5 layer checks 101311
+Centers 1 members 9286 inequalities 472
+Centers 2 members 2023 inequalities 472
+Centers 3 members 517 inequalities 472
