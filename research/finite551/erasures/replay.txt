@@ -1,0 +1,9 @@
+Erased 1 admissible nonempty selections 1
+Erased 2 admissible nonempty selections 11
+Erased 3 admissible nonempty selections 185
+1 3 .200 40597
+2 5 .070 43968
+2 6 .180 43266
+2 7 .200 40930
+3 8 .025 43727
+3 9 .095 43819
