@@ -1,0 +1,247 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\author{Christopher D. Long}
+\date{23 December 2026}
+\title{Frankl's conjecture and the equality case\\for union-closed families}
+\hypersetup{pdftitle={Frankl's conjecture and the equality case for union-closed families},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that Frankl's conjecture implies that every separating union-closed family with maximum element frequency exactly one half is a power set. This answers a question of Bouchard and makes Poonen's strict version equivalent to Frankl's conjecture. The main step is a strict decrease of all element frequencies whenever one used element has frequency below one half. A second application to a pair of elements rules out negative covariance in the equality case. Using Peng's regularization theorem, we also obtain an equivalent statement restricted to families in which every element has frequency exactly one half.
+\end{abstract}
+
+\section{The converse question}
+
+Let $\F$ be a finite family of distinct finite sets with nonempty union $V$,
+closed under pairwise unions. Put
+\[
+ p_i(\F)=|\{A\in\F:i\in A\}|/|\F|,\qquad b(\F)=\max_{i\in V}p_i(\F).
+\]
+We count the empty set if present. The family is \emph{separating} if
+distinct points of $V$ have distinct incidence columns. Deleting all but
+one representative of each column preserves union closure, distinguishes
+all the original sets and preserves the surviving frequencies.
+
+\begin{theorem}\label{main}
+The following assertions are equivalent.
+\begin{enumerate}
+\item\label{fr} Every such family satisfies $b(\F)\ge 1/2$.
+\item\label{po} Every separating such family other than $2^V$ has $b(\F)>1/2$.
+\item\label{bo} Every separating such family with $b(\F)=1/2$ equals $2^V$.
+\end{enumerate}
+\end{theorem}
+
+Assertion \ref{fr} is Frankl's conjecture. Assertion \ref{po} is Poonen's
+strengthening \cite{poonen}, in the separating formulation of Bruhn and
+Schaudt \cite[Conjecture~14]{survey}. Separation matters since
+$\{\varnothing,\{1,2\}\}$ has both frequencies equal to one half.
+Bouchard \cite[Theorem~4.4]{bouchard} proved
+(\ref{bo})$\Rightarrow$(\ref{fr}) and asked on page~59 whether the converse holds.
+Carvalho and Machiavelo \cite[Theorem~5.3]{cm} also relate the strict and
+exact-half formulations. We prove (\ref{fr})$\Rightarrow$(\ref{po}).
+Our argument assumes Frankl's conjecture on \emph{all} finite grounds,
+since the constructions can increase the ground size considerably.
+
+\section{A construction from fibres}
+
+For nonempty families on the same ground, write
+$\mathcal A\vee\mathcal B=\{A\cup B:A\in\mathcal A,\ B\in\mathcal B\}$.
+Write $\times$ for the Cartesian product on disjoint grounds, identifying
+a tuple with the union of its entries. All logarithms are natural.
+
+\begin{lemma}\label{list}
+Let $\mathcal A_1,\ldots,\mathcal A_t$ be a list of nonempty union-closed
+families on $V$, with repetitions allowed. For $1\le s\le t$ put
+\[
+ b_s=\binom ts^{-1}\sum_{\substack{I\subseteq[t]\\|I|=s}}
+            \log\left|\bigvee_{j\in I}\mathcal A_j\right|.
+\]
+If $t\ge2$ and $b_1>b_s$ for every $s\ge2$, there are union-closed
+families on disjoint copies of $V$, of unbounded size, in which the frequency
+at each copy of $i$ tends uniformly to $t^{-1}\sum_j p_i(\mathcal A_j)$.
+Here an unused point has frequency zero.
+\end{lemma}
+\begin{proof}
+Use one block for each permutation $\sigma$ of $[t]$. In position $j$ form
+the product $P_j=\prod_\sigma\mathcal A_{\sigma(j)}$. For $I$ of size $s$,
+choices in the blocks are independent and $\sigma(I)$ runs equally often
+through the $s$-subsets. Hence $\log|\bigvee_{j\in I}P_j|=t!\,b_s$.
+
+For a positive integer $a$ take
+\[
+ Q_I=\bigvee_{j\in I}P_j^{\times a},\qquad
+ \mathcal H_a=\bigcup_{\varnothing\ne I\subseteq[t]}Q_I .
+\]
+Each $P_j$ is union-closed, so $Q_I\vee Q_J=Q_{I\cup J}$.
+Set $M=\exp(a\,t!\,b_1)$ and $g=b_1-\max_{s\ge2}b_s>0$.
+Each singleton-indexed family has size $M$, and the others have
+size at most $M\exp(-a\,t!\,g)$. The intersection of any two distinct
+singleton-indexed families lies in their union product, by taking a row
+twice. Thus, for fixed $t$, counting just the singleton-indexed families
+with multiplicity changes the total count and each point count by at most
+\[
+ \left(2^t+\binom t2\right) M\exp(-a\,t!\,g).
+\]
+In this count the size is $tM$ and the frequency in each block is exactly
+the list average. Let $a$ tend to infinity. Since $b_1>0$, the sizes
+tend to infinity as well.
+\end{proof}
+
+Take a uniform row of $\F$ and record its trace $Y$ on a set of points $S$.
+Write $\pi_y=\Pr(Y=y)$ and let $\F_y$ be the family of original rows
+with that trace. In particular $|\F_y|=|\F|\pi_y$.
+Products of fibres lie in the fibre indexed by the union of their traces.
+
+\begin{lemma}\label{drop}
+Make a list of the fibres, one entry per row of $\F$, and repeat that list
+any positive number of times. Put $L=\sum_y\pi_y\log|\F_y|$. Suppose that,
+for every such list of length $r$ and every $2\le s\le r$, the traces at
+$s$ positions drawn uniformly without replacement satisfy
+\begin{equation}\label{gap}
+ \E\log|\F_{Y_1\cup\cdots\cup Y_s}|\le L-D
+\end{equation}
+for a fixed $D>0$. Then there is a larger union-closed family in which
+every copy of each point of $V$ has strictly smaller frequency than in $\F$.
+\end{lemma}
+\begin{proof}
+Choose $r$ with $(r-1)D>L$ and append one entry $\{\varnothing\}$.
+For this new list $b_1=rL/(r+1)$. When $s\ge2$, at least two original
+positions are drawn except possibly when $s=2$ and the appended entry
+is selected, an event of probability $2/(r+1)$. Conditional on their
+number, the original positions form a uniform sample. The appended
+entry is neutral for $\vee$, so
+\[
+ b_s\le L-\frac{r-1}{r+1}D < b_1 .
+\]
+The new list average at $i$ is $rp_i(\F)/(r+1)$ because fibres were
+sampled in proportion to size. Lemma~\ref{list} now gives the claim,
+as the original frequencies are positive and there are finitely many.
+\end{proof}
+
+\section{One point and two points}
+
+\begin{proposition}\label{decrease}
+If some $i\in V$ has $p_i(\F)<1/2$, then a larger union-closed family
+exists with all copied frequencies strictly decreased. In particular, if
+$\inf_{\F} b(\F)<1/2$, no finite family attains this infimum.
+\end{proposition}
+\begin{proof}
+Use $S=\{i\}$ and write $p=p_i(\F)$, $q=1-p$. In a single draw the
+larger fibre, of size $q|\F|$, occurs with probability $q$. In the
+union of $s\ge2$ traces its probability is at most $q^s\le q^2$.
+Indeed, after each omission the remaining proportion of omissions
+can only decrease. Thus \eqref{gap} holds with
+$D=pq\log(q/p)>0$. Apply Lemma~\ref{drop}. If the infimum were attained
+below one half, this construction would decrease the maximum as well.
+\end{proof}
+
+\begin{lemma}\label{pair}
+Assume Frankl's conjecture. If $b(\F)\le1/2$, every point has frequency
+$1/2$ and every pair of distinct points has nonnegative covariance under
+the uniform law on $\F$.
+\end{lemma}
+\begin{proof}
+Proposition~\ref{decrease} excludes any lower frequency. For a pair of
+negative covariance, the trace probabilities in order $00,01,10,11$ must
+therefore be $v,w,w,v$, where $v+w=1/2$ and $v<1/4<w$.
+The union of all rows belongs to $\F$, so $v>0$. In the union of $s$
+sampled traces the probability of disagreement is at most $2(1/2)^s$,
+since one bit must be absent throughout. This is at most $1/2$ for
+$s\ge2$, whereas a single trace has disagreement probability $2w$.
+The fibres for disagreement are the larger ones, so \eqref{gap} holds with
+$D=(2w-1/2)\log(w/v)>0$. Lemma~\ref{drop} would give a violation of
+Frankl's conjecture.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Assume \ref{fr} and let $\F$ be separating with $b(\F)\le1/2$.
+We induct on $|V|$. For one point the conclusion follows immediately.
+For any $i$, let $\G_i$ consist of the rows omitting $i$.
+By Lemma~\ref{pair}, the columns of $i$ and any $j\ne i$ have equal size.
+They are distinct, so $j$ occurs in $\G_i$. Nonnegative covariance gives
+\[
+ p_j(\G_i)=\frac{1/2-\Pr(i,j\text{ both present})}{1/2}\le 1/2 .
+\]
+Applying Lemma~\ref{pair} to $\G_i$ gives equality for every such $j$.
+As $i$ was arbitrary, every two distinct coordinates of $\F$ are independent.
+
+If two remaining columns coincided on $\G_i$, their disagreements,
+of total probability $1/2$ by independence, would occupy every row
+containing $i$. They agree on the top row, a contradiction. Hence
+$\G_i$ is separating. By induction it has $2^{|V|-1}$ rows, exactly half
+of $\F$. This forces $\F=2^V$, proving \ref{po}.
+
+Clearly \ref{po} implies \ref{bo}. For completeness, if \ref{fr} fails,
+identify equal columns in a counterexample and take its product with
+$\{\varnothing,\{z\}\}$ for a fresh $z$. The new point has frequency
+$1/2$, all old frequencies remain lower, and the product is separating.
+It cannot be a power set. This is Bouchard's reverse implication.
+\end{proof}
+
+The construction uses only finite products. In particular, the argument
+for Bouchard's converse does not use an entropy bound, a classification
+of small families or the regularization theorem used below. It provides
+no uniform lower bound on the size of the decrease in
+Proposition~\ref{decrease} as the input varies.
+
+\clearpage
+\section{Equality in every coordinate}
+
+The exact-half condition in assertion~\ref{bo} concerns a maximum.
+One can ask for the same conclusion under the additional hypothesis
+that all the column sizes coincide. To recover Frankl's conjecture from
+this restricted statement, we first obtain a common frequency below
+one half and then raise it to exactly one half.
+
+\begin{corollary}\label{regular}
+Frankl's conjecture is equivalent to the assertion that every separating
+union-closed family in which all points occur in exactly half the rows
+is a power set.
+\end{corollary}
+\begin{proof}
+One direction follows from Theorem~\ref{main}. If Frankl's conjecture
+fails, Peng's regularization theorem \cite[Theorem~1.2]{peng} gives a
+separating family of common frequency $p<1/2$, since such frequencies
+approach the maximum frequency of a counterexample. Take a large
+Cartesian power, with $M$ rows, $n$ points and common degree $d=pM$.
+Replace each point by a block of at least two identical copies, with
+\[
+ N=M-2d+2
+\]
+copies in all. This is possible since $M$ grows exponentially in the
+exponent and $n$ grows linearly. Add the $N$ sets missing just one point
+of the new ground. They are new because every old row uses whole blocks.
+The union of an added row with any row is itself or the top.
+The new rows separate all points, and each degree is
+$d+N-1=(M+N)/2$. For large powers $2^N>M+N$, as required.
+\end{proof}
+
+\paragraph{Provenance.}
+The descent and equality arguments appeared in the author's research
+notes \cite{notes}. The finite sampling proof here uses one extra
+copy of $\{\varnothing\}$ in the list. Christopher D. Long
+directed the research. OpenAI ChatGPT and Codex assisted with the
+mathematics, verification and writing. The text is primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bouchard} C. Bouchard, \href{https://gradmath.org/wp-content/uploads/2024/09/GJM2024-Bouchard.pdf}{Conjectures on union-closed families of sets}, Graduate J. Math. \textbf{9} (2024), no.~1, 51--59.
+\bibitem{survey} H. Bruhn and O. Schaudt, \href{https://arxiv.org/abs/1309.3297v2}{The journey of the union-closed sets conjecture}, Graphs Combin. \textbf{31} (2015), 2043--2074.
+\bibitem{cm} A. Carvalho and A. Machiavelo, \href{https://arxiv.org/abs/2408.11213v1}{On supratopologies, normalized families and Frankl conjecture}, 2024.
+\bibitem{notes} C. D. Long, \href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/3b3eda69da0d6e00e488e736c6cec16b176d25fd/tensor/amplification/descent/README.md}{A strict decrease of maximum frequency and the exact half case}, research notes, 13 December 2026.
+\bibitem{peng} X. Peng, \href{https://hexagonmath.org/2612.00255v1}{Frequent elements in union-closed families via random prefixes and coupled unions}, Hexagon 2612.00255v1, 2026.
+\bibitem{poonen} B. Poonen, \href{https://doi.org/10.1016/0097-3165(92)90068-6}{Union-closed families}, J. Combin. Theory Ser. A \textbf{59} (1992), 253--268.
+\end{thebibliography}
+\end{document}
