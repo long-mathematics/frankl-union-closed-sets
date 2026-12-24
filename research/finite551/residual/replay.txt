@@ -1,0 +1,28 @@
+Further centered, labelled and triangle rows 45 474 452
+New centered, labelled and triangle rows 89 480 33
+Labelled directions 1063
+Incidence directions 60 triangle inequalities 1453
+Additional rank and event directions 66 1258
+Conditional sections 7570
+Checked 87 inequalities on 11981 six-point rank profiles
+Extra rows 9830
+Anchored rows 2660
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Exactly three disjoint triples False
+Odd sizes 835 to 941 linear rows 721369 Gram blocks 7874
+Integer vectors 39160
+Constant after subtracting objective -9305170324230252030634257017780338648719219
+Maximum loss on unit intervals 3327868259123294384634440116553091171
+Upper numerator 9305173652098511153928641652220455201810390 denominator 10000000000000000000000000000000000000000
+Margin below 931 in numerator units 4826347901488846071358347779544798189610
+Exactly three disjoint triples True
+Odd sizes 835 to 941 linear rows 768463 Gram blocks 7874
+Integer vectors 39180
+Constant after subtracting objective -9219368565694717660483936621460485174916452
+Maximum loss on unit intervals 8544927919917640654071597210508330337
+Upper numerator 9219377110622637578124590693057695683246789 denominator 10000000000000000000000000000000000000000
+Margin below 923 in numerator units 10622889377362421875409306942304316753211
