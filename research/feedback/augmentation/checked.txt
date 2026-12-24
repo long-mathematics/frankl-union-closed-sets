@@ -1,0 +1,6 @@
+(0, 3) extension candidates 10690
+(0, 3) interval sizes 22
+(0, 1, 3) extension candidates 10395
+(0, 1, 3) interval sizes 58
+(0, 1, 2, 3) extension candidates 9402
+(0, 1, 2, 3) interval sizes 120
