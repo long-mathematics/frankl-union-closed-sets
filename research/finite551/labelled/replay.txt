@@ -1,0 +1,18 @@
+Labelled directions 1063
+Incidence directions 60 triangle inequalities 1453
+Additional rank and event directions 66 1258
+Conditional sections 7570
+Checked 87 inequalities on 11981 six-point rank profiles
+Extra rows 9830
+Anchored rows 2660
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 875 to 963 linear rows 766383 Gram blocks 7874
+Integer vectors 35413
+Constant after subtracting objective -9564824604393751332758767765462474636204656
+Maximum loss on unit intervals 4843155677478948265319890638349874334
+Upper numerator 9564829447549428811707033085353112986078990 denominator 10000000000000000000000000000000000000000
+Margin below 957 in numerator units 5170552450571188292966914646887013921010
