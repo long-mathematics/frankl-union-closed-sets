@@ -1,0 +1,5 @@
+Extensions 5 3 profiles 150 prices 2
+Extensions 6 4 profiles 698 prices 1
+Nonzero multipliers 152
+Lower bound 189714019588686001 / 1000000000000000
+Nonempty members before adjoining the top: at least 189
