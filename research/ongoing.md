@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Global frequency above 0.40421188772
+
+The [revised tail estimate](frequency/core-margin/joint/bands/tail/) raises the proposed global bound to $11228676/27779183$, a gain of more than $0.00000178853$. It keeps the reporting cost and the moment in the same calculation and gives the same entropy gain on the core and the tail. The [rational replay](frequency/core-margin/joint/bands/tail/checked.txt) covers all 637 moment bands. The argument uses Shao and Zhou's certificate and the earlier core calculation. Independent mathematical review is pending.
+
 ## 23 December 2026 — A linear bound at every size
 
 For $n$ distinct nonzero incidence columns the [new deletion argument](../entropy/deletion/all-sizes/) gives $m>(93466/15341)n+1>6.0925624144n+1$ in any counterexample. A test function decreasing above twice the tilt parameter controls the deleted rows in both union experiments. The [new checks](../entropy/deletion/all-sizes/checked.txt) cover the changed short interval and large-size constants. The proof uses the 401-set, weighted-pairs and ordered entropy calculations and awaits independent review.

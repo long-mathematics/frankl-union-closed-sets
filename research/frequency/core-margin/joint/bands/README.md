@@ -1,6 +1,6 @@
 # Posterior bands and random order in the frequency bound
 
-Computer-assisted research draft · 23 December 2026 · [Joint comparison](../README.md) · [Moment argument](../../README.md) · [Research log](../../../../ongoing.md)
+Computer-assisted research draft · 23 December 2026 · [Improved bound above 0.40421188772](tail/) · [Joint comparison](../README.md) · [Moment argument](../../README.md) · [Research log](../../../../ongoing.md)
 
 We obtain the following proposed global bound for the largest point frequency in any finite union-closed family of distinct sets with nonempty union.
 $$
