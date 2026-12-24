@@ -1,0 +1,34 @@
+Five bits 579 profiles 0 0 1
+Five bits 581 profiles 1 2 3
+Five bits 583 profiles 1 2 3
+Five bits 585 profiles 0 2 3
+Five bits 587 profiles 0 0 3
+Five bits 589 profiles 0 0 1
+Five bits 591 profiles 0 0 0
+Five bits 593 profiles 0 0 0
+Five bits 595 profiles 0 0 0
+Five bits 597 profiles 0 0 0
+Five bits 599 profiles 0 0 0
+Six bits 579 profiles 18
+Six bits 581 profiles 16
+Six bits 583 profiles 17
+Six bits 585 profiles 11
+Six bits 587 profiles 4
+Six bits 589 profiles 1
+Six bits 591 profiles 1
+Six bits 593 profiles 1
+Six bits 595 profiles 0
+Six bits 597 profiles 0
+Six bits 599 profiles 0
+Scalar intervals 51261
+Leaves 1795 old parents 83
+New Gram 396 397 5410 25800 400 345000 382500 221 224 650 447985
+New Gram 396 397 5410 25800 400 360000 397500 220 225 650 205723
+New Gram 402 403 5940 26300 480 260000 305186 223 227 900 99213
+New Gram 402 403 5940 26300 480 392000 437186 222 229 900 69957
+New Gram 402 405 5940 26300 480 400000 535558 222 230 900 114668
+New Gram 405 406 5940 26300 480 519213 564399 225 230 900 57042
+New Gram 405 406 6300 26500 480 405000 452431 225 229 900 69661
+New Gram 405 406 6300 26500 480 555000 602431 224 231 900 58706
+New Gram 405 406 6300 26500 480 640000 687431 222 231 900 59400
+Passed 579 through 585 with at least 15 columns [(0, 288), (1, 315), (4, 5), (11, 684), (16, 269), (26, 141), (27, 20), (47, 73)]
