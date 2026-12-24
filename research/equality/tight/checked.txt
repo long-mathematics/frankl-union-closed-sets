@@ -1,0 +1,3 @@
+Pair and triple orientation laws and mod-7 differences pass.
+17400 toy row subsets pass exact balance and size checks.
+81568 sampled integer fibre parameters pass.

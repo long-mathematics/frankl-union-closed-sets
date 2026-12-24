@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Tight families and odd counterexamples
+
+[Van der Hout and Roos](https://doi.org/10.23952/jano.8.2026.1.02) asked whether Conjectures 6.1–6.3 are each equivalent to Frankl. The [equality theorem](equality/) supplies the missing implication. A [new draft and checks](equality/tight/) give a quantitative reduction from a separating tight family other than a power set, with $m$ rows and $n$ used points, to an odd strict counterexample on $O(nm\log^2 m)$ points. The equivalence leaves the conjectures open. The quantitative argument awaits independent review.
+
 ## 23 December 2026 — Entropy with the point names visible
 
 Suppose the true frequency infimum is $.4\le c<1/2$. Along every sequence approaching $c$, the [named-column argument](../tensor/amplification/descent/blocks/visible.md) gives fixed lists of any growing length $k=o(\ln m)$ with frequencies tending uniformly to $c$, concentrated row density and a positive conditional entropy at every step. A common weighting also limits prediction from any signal of sublinear information. The [scalar checks](../tensor/amplification/descent/blocks/visible.txt) give a threshold of $.0007$ nats when $c<.405$. This conditional result awaits independent review and does not establish independence.
