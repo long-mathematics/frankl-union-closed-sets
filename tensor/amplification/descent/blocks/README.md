@@ -1,6 +1,6 @@
 # Dense traces on distinct columns and a common lower tail
 
-[Independent-label comparison](../weights/) · [Random omission masks](../weights/masks/) · [Finite tests](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
+[Entropy with the point names visible](visible.md) · [Independent-label comparison](../weights/) · [Random omission masks](../weights/masks/) · [Finite tests](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
 
 **Research draft for independent review, 23 December 2026.** Write $c$ for the infimum of maximum point frequencies over finite union-closed families with nonempty union. Take any $0<d\le c$. For a union-closed family $F$ of $m\ge2$ distinct sets write $U$ for uniform counting, $L=\ln m$, $q=1-d$ and $p$ for the largest frequency. Keep one point per distinct nonzero incidence column. This preserves the rows and union. All entropy is in nats.
 

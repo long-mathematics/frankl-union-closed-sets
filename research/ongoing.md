@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Entropy with the point names visible
+
+Suppose the true frequency infimum is $.4\le c<1/2$. Along every sequence approaching $c$, the [named-column argument](../tensor/amplification/descent/blocks/visible.md) gives fixed lists of any growing length $k=o(\ln m)$ with frequencies tending uniformly to $c$, concentrated row density and a positive conditional entropy at every step. A common weighting also limits prediction from any signal of sublinear information. The [scalar checks](../tensor/amplification/descent/blocks/visible.txt) give a threshold of $.0007$ nats when $c<.405$. This conditional result awaits independent review and does not establish independence.
+
 ## 23 December 2026 — Dense traces on distinct columns
 
 From any universal frequency bound $d$, the [block argument](../tensor/amplification/descent/blocks/) selects $k=\lfloor\epsilon\log_2 m\rfloor$ distinct points where all but at most $m\exp(-k\epsilon^2/2)$ rows have density at least $d-\epsilon$, for $0<\epsilon<d$ and sufficiently large $m$. A single weighting gives a lower tail at all scales and works for arbitrary row laws. The [finite tests](../tensor/amplification/descent/blocks/checked.txt) cover 16,485 mixed omission moments. Independent review is pending. Neither result raises the unrestricted constant.

@@ -1,0 +1,7 @@
+Order 2 gap x 10^6 floored 414
+Order 3 gap x 10^6 floored 38352
+Order 4 gap x 10^6 floored 18713
+Order 5 gap x 10^6 floored 18774
+Order 6 gap x 10^6 floored 60259
+Order 7 gap x 10^6 floored 143156
+Fixed threshold and order average checked
