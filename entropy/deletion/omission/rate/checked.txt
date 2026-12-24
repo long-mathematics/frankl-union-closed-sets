@@ -1,0 +1,6 @@
+long lower bound in millionths 700450
+short 11/100 lower bound in millionths 702702
+short 81/200 lower bound in millionths 708472
+short 1 lower bound in millionths 701935
+frequency coefficient 39300366/138895915
+column coefficient 2183464118161956/141609425962805

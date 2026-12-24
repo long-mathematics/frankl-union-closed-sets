@@ -1,6 +1,6 @@
 # Revealing one omitted point and bounding the number of columns
 
-[New frequency estimate](../../../research/frequency/core-margin/joint/bands/tail/) · [Earlier all-size argument](../all-sizes/) · [Scalar checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
+[Asymptotic correction](rate/) · [New frequency estimate](../../../research/frequency/core-margin/joint/bands/tail/) · [Earlier all-size argument](../all-sizes/) · [Scalar checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
 
 **Computer-assisted research draft, 23 December 2026.** This argument uses the proposed labelled frequency bound and the earlier finite calculations below. Independent mathematical review is pending.
 
