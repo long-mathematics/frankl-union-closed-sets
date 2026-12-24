@@ -1,6 +1,6 @@
 # Averaging additive entropy surpluses over the clock
 
-[Previous bound](../tail/) · [Core checker](check.py) · [Core output](checked.txt) · [Tail checker](tail.py) · [Tail output](tail.txt) · [Research log](../../../../../ongoing.md)
+[Improved bound above 0.40421396851](../blend/) · [Previous bound](../tail/) · [Core checker](check.py) · [Core output](checked.txt) · [Tail checker](tail.py) · [Tail output](tail.txt) · [Research log](../../../../../ongoing.md)
 
 **Computer-assisted research draft, 23 December 2026.** For every finite union-closed family of distinct sets containing a nonempty set, we obtain the proposed lower bound
 $$

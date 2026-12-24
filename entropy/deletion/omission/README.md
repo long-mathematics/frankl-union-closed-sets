@@ -1,17 +1,17 @@
 # Revealing one omitted point and bounding the number of columns
 
-[Asymptotic correction](rate/) · [New frequency estimate](../../../research/frequency/core-margin/joint/bands/clock/) · [Earlier all-size argument](../all-sizes/) · [Scalar checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
+[Asymptotic correction](rate/) · [New frequency estimate](../../../research/frequency/core-margin/joint/bands/blend/) · [Earlier all-size argument](../all-sizes/) · [Scalar checks](check.py) · [Output](checked.txt) · [Research log](../../../research/ongoing.md)
 
 **Computer-assisted research draft, 23 December 2026.** This argument uses the proposed labelled frequency bound and the earlier finite calculations below. Independent mathematical review is pending.
 
 Write $m$ for the number of distinct sets in a finite union-closed family $F$ with nonempty union, $n$ for the number of distinct nonzero incidence columns and $L=\ln m$. Put
 $$
-              b=\frac{3742892}{9259699},\qquad P=b+\frac{.01}{L}.
+              b=\frac{935723}{2314920},\qquad P=b+\frac{.01}{L}.
 $$
 In every strict counterexample we obtain
 $$
  \boxed{\quad m>1+\left(1+\frac1{1-2P}\right)n
-        >1+\frac{11033614}{1773915}n>1+6.21992260057n .\quad}       \tag{1}
+        >1+\frac{1379197}{221737}n>1+6.21996779969n .\quad}       \tag{1}
 $$
 For example, at 521 members this permits at most 82 distinct nonzero columns. No minimality is required.
 
@@ -35,7 +35,7 @@ Draw label $I=i$ with probability proportional to $w_i|F_i|$, where $F_i$ consis
 $$
              M=H(X\mid I)\ge L-\ln 2,\qquad D=L-H(W\mid I,J).
 $$
-Each $F_i$ is union-closed and has at least $m/2$ rows. All union products lie in $F$. Hence the [arbitrary-cap transfer](../../../research/frequency/core-margin/projections.md#1-arbitrary-pooled-frequency) with the [updated labelled constants](../../../research/frequency/core-margin/joint/bands/clock/#3-global-conclusion) gives
+Each $F_i$ is union-closed and has at least $m/2$ rows. All union products lie in $F$. Hence the [arbitrary-cap transfer](../../../research/frequency/core-margin/projections.md#1-arbitrary-pooled-frequency) with the [updated labelled constants](../../../research/frequency/core-margin/joint/bands/blend/#3-global-conclusion) gives
 $$
  \nu D\le L-f(R)M,\qquad \nu=\frac{889}{1389},\qquad
  f(R)=
@@ -43,7 +43,7 @@ $$
  (1+\delta)(1-R)/.5958 & R\le .4042,\\
  2-R/b & R\ge .4042,
  \end{cases}
- \qquad \delta=\frac{301}{9260000}.                               \tag{3}
+ \qquad \delta=\frac{2}{57875}.                               \tag{3}
 $$
 
 ## 2. Variance from the choice of label
@@ -125,7 +125,7 @@ Thus always $P_0>P$. Rearranging $n/N<1-2P$ proves (1).
 
 ## Verification
 
-Run the [previous checks](../all-sizes/#4-verification), including the weighted-pairs calculation and the 401-set dependencies, and the [new frequency replay](../../../research/frequency/core-margin/joint/bands/clock/#4-replay). Then from this directory run
+Run the [previous checks](../all-sizes/#4-verification), including the weighted-pairs calculation and the 401-set dependencies, and the [new frequency replay](../../../research/frequency/core-margin/joint/bands/blend/#4-replay). Then from this directory run
 
 ~~~sh
 python3 -IB check.py | diff -u checked.txt -

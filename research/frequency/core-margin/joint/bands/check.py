@@ -93,7 +93,7 @@ def posterior(core,s0,group,mix,price,coeff):
     return used
 
 
-def ordinary(core,archive,idx,price,coeff,late=False):
+def ordinary(core,archive,idx,price,coeff,late=False,interval=None):
     knots,bare = sheet(archive.raw['plain-s07.txt'],0)
     core.plain(archive.raw['plain-s07.txt'])
     knots2,mark = sheet(archive.raw['R1-b05.txt' if late else 'M-b05.txt'],idx)
@@ -103,6 +103,8 @@ def ordinary(core,archive,idx,price,coeff,late=False):
     lo,hi = [(CUT,Q('.5775')),(Q('.5775'),Q('.58'))][idx]
     if late:
         lo,hi = Q('.58'),Q('.5825')
+    if interval is not None:
+        lo,hi = interval
     g,A,C = coeff[:n],coeff[n:2*n],coeff[2*n:]
     b = 3*B-1+GAMMA*Q('.1316')
     assert min(coeff)>=0 and max(A)<=b

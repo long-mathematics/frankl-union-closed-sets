@@ -6,9 +6,13 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Global frequency above 0.40421396851
+
+[Using the same entropy and minimizing index at both early clock nodes](frequency/core-margin/joint/bands/blend/) raises the proposed guarantee to $935723/2314920$, a gain above $0.00000082940$. The [core](frequency/core-margin/joint/bands/blend/checked.txt), [posterior](frequency/core-margin/joint/bands/blend/posterior-checked.txt) and [tail](frequency/core-margin/joint/bands/blend/tail.txt) checks pass. The [deletion bound](../entropy/deletion/omission/) now gives $m>1+6.21996779969n$ for distinct nonzero columns, and the [asymptotic frequency correction](../entropy/deletion/omission/rate/) has coefficient above $0.28294977$. The proofs depend on Shao and Zhou and the labelled extension. Independent review is pending.
+
 ## 23 December 2026 — Global frequency above 0.40421313910
 
-[Moving the entropy boundaries and averaging additive surpluses](frequency/core-margin/joint/bands/clock/) raises the proposed frequency bound to $3742892/9259699$, a gain above $0.00000125138$. The [core checks](frequency/core-margin/joint/bands/clock/checked.txt) and [tail checks](frequency/core-margin/joint/bands/clock/tail.txt) cover the new comparisons. The updated [omission argument](../entropy/deletion/omission/) gives $m>1+6.21992260057n$ at every size, and the [asymptotic correction](../entropy/deletion/omission/rate/) has frequency coefficient above $0.28294919$. These drafts depend on the labelled extension of Shao and Zhou's argument. Independent review is pending.
+[Moving the entropy boundaries and averaging additive surpluses](frequency/core-margin/joint/bands/clock/) raises the proposed frequency bound to $3742892/9259699$, a gain above $0.00000125138$. The [core checks](frequency/core-margin/joint/bands/clock/checked.txt) and [tail checks](frequency/core-margin/joint/bands/clock/tail.txt) cover the new comparisons. The updated [omission argument](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7a6f382aa8965ace49602f00c1c6f83814d0fc83/entropy/deletion/omission/) gives $m>1+6.21992260057n$ at every size, and the [asymptotic correction](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7a6f382aa8965ace49602f00c1c6f83814d0fc83/entropy/deletion/omission/rate/) has frequency coefficient above $0.28294919$. These drafts depend on the labelled extension of Shao and Zhou's argument. Independent review is pending.
 
 ## 23 December 2026 — Frequency and deletion from two trace lengths
 

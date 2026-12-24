@@ -17,11 +17,12 @@ CUT = Q(".581266")
 
 def corner_rate(core, ar, name, idx, lo, hi, line):
     data = ar.strips[name.split('-')[0]][name.split('-')[1]]
-    assert core.q(data["gamma"]) == Q(".13626373627")
+    weight = 1-GAMMA/core.q(data["gamma"])
+    assert weight in (0,W)
     row = data["rows"][idx]
-    if name == "M-b042":
+    if name.startswith("M-"):
         t = core.q(row["cm"])
-        assert t == Q(".6725")
+        assert t in (Q(".735"),Q(".725"),Q(".6725"))
         records = core.json.loads((core.DATA/"M.cm").read_text())
         profile, = [p for r in records if core.q(r["t"]) == t for p in r["profiles"]]
         m, l, c = (core.q(profile[key]) for key in ("M", "L", "C"))
@@ -39,8 +40,12 @@ def corner_rate(core, ar, name, idx, lo, hi, line):
                        for m,v in row["prices"])/10**6
 
     marked, f = sheet(ar.raw[name+".txt"], idx)
-    plain, g = sheet(ar.raw["plain-s07.txt"], 0)
-    core.plain(ar.raw["plain-s07.txt"])
+    if weight:
+        plain, g = sheet(ar.raw["plain-s07.txt"], 0)
+        core.plain(ar.raw["plain-s07.txt"])
+    else:
+        core.plain(ar.raw[name+".txt"])
+        plain, g = [], f
     X = sorted(set(marked+plain))
     n = len(X)
     coeff = [Q(int(v), SCALE) for v in line.split()]
@@ -55,7 +60,7 @@ def corner_rate(core, ar, name, idx, lo, hi, line):
               for j,x in enumerate(X)] for i in range(n)]
     worst, count = None, 0
     for u,v in combinations_with_replacement(range(n-1),2):
-        a,d,r,s = [(1-W)*p+W*q for p,q in zip(f(X[u],X[v]),g(X[u],X[v]))]
+        a,d,r,s = [(1-weight)*p+weight*q for p,q in zip(f(X[u],X[v]),g(X[u],X[v]))]
         for i,j in product((u,u+1),(v,v+1)):
             x,y = X[i],X[j]
             z = (a*x+r*(1-x))*y+(d*x+s*(1-x))*(1-y)+(terms[i][j]+terms[j][i])/2
@@ -63,6 +68,38 @@ def corner_rate(core, ar, name, idx, lo, hi, line):
             count += 1
     print(name, idx, count, "corners, rate x 10^11 floored", worst*SCALE//hi, flush=True)
     return worst-RATE*hi
+
+
+def collect(core, root, indices):
+    """Recover the original scores, including the unmarked mixture."""
+    original = core.verify
+    tables = core.Archive()
+    _, plain, _ = core.plain_section(tables,root)
+    models = core.models()
+    result = {}
+
+    def observe(path, *args, **kwargs):
+        rows = original(path,*args,**kwargs)
+        key = "R"+str(idx) if idx else "M"
+        meta = tables.strips[key][path.stem.removeprefix(key+"-")]
+        weight = 1-GAMMA/core.q(meta["gamma"])
+        assert weight in (0,W)
+        for lo,hi,score,_ in rows:
+            if weight:
+                score = (1-weight)*score+weight*core.smallest(plain,lo,min(hi,Q(".675")))
+            result[idx].append((lo,hi,score))
+        return rows
+
+    core.verify = observe
+    try:
+        for idx in indices:
+            result[idx] = []
+            core.section(tables,idx,root,plain,models)
+            result[idx].sort()
+            assert len(result[idx]) == [77,31,30,30,35,27,31,27][idx]
+            yield idx, result[idx]
+    finally:
+        core.verify = original
 
 
 def core_check(core, root):
@@ -74,36 +111,16 @@ def core_check(core, root):
     # Previously verified minima, in units of 10^-11, through .575
     # and from .5775 to .58, including all five posterior groups.
     assert min(4516119,7968052,4581646,8669988,13355454,21034859) >= SCALE*RATE
-    original = core.verify
-    tables = core.Archive()
-    _, plain, _ = core.plain_section(tables,root)
-    models = core.models()
     minima = []
-
-    def observe(path, *args, **kwargs):
-        rows = original(path,*args,**kwargs)
-        meta = tables.strips["R"+str(idx)][path.stem[3:]]
-        weight = 1-GAMMA/core.q(meta["gamma"])
-        assert weight in (0,W)
-        for lo,hi,score,_ in rows:
+    for idx, rows in collect(core,root,range(1,8)):
+        surplus = list(late) if idx == 1 else []
+        for lo,hi,score in rows:
             if idx == 1 and lo < Q(".585"):
-                assert path.stem == "R1-b05" and hi <= Q(".585")
+                assert hi <= Q(".585")
                 continue
-            if weight:
-                score = (1-weight)*score+weight*core.smallest(plain,lo,min(hi,Q(".675")))
             surplus.append(score-RATE*hi)
-        return rows
-
-    core.verify = observe
-    try:
-        for idx in range(1,8):
-            surplus = list(late) if idx == 1 else []
-            core.section(tables,idx,root,plain,models)
-            assert len(surplus) == [0,31,30,30,35,27,31,27][idx]
-            minima.append(min(surplus))
-            print("R",idx,"additive surplus x 10^11 floored",min(surplus)*SCALE//1,flush=True)
-    finally:
-        core.verify = original
+        minima.append(min(surplus))
+        print("R",idx,"additive surplus x 10^11 floored",min(surplus)*SCALE//1,flush=True)
     a,b,c,d,e,f,g = minima
     gain = (16*a+min(b,c)+min(d,e)+2*min(f,g))/20
     print("Mean surplus x 10^11 floored", gain*SCALE//1,flush=True)

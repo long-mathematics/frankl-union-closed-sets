@@ -2,5 +2,5 @@ d 0 margin x 10^6 floored 34986
 d 3/250 margin x 10^6 floored 40623
 PASS 5.7 6631
 PASS 9.0 341
-Limiting coefficient 11033614/1773915
+Limiting coefficient 1379197/221737
 At 521 members at most 82 distinct nonzero columns
