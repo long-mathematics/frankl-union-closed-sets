@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — More than 6.21985 sets per distinct column at every size
+
+[Revealing one omitted point](../entropy/deletion/omission/) gives $m>1+(33101014/5321831)n$ for any counterexample with $n$ distinct nonzero columns. The stronger size-dependent form permits at most 82 such columns at 521 sets. The [scalar checks](../entropy/deletion/omission/checked.txt) accompany the proof. This draft depends on the labelled frequency estimate and the earlier finite calculations and awaits independent review.
+
 ## 23 December 2026 — Global frequency above 0.40421188772
 
 The [revised tail estimate](frequency/core-margin/joint/bands/tail/) raises the proposed global bound to $11228676/27779183$, a gain of more than $0.00000178853$. It keeps the reporting cost and the moment in the same calculation and gives the same entropy gain on the core and the tail. The [rational replay](frequency/core-margin/joint/bands/tail/checked.txt) covers all 637 moment bands. The argument uses Shao and Zhou's certificate and the earlier core calculation. Independent mathematical review is pending.
