@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Dense traces on distinct columns
+
+From any universal frequency bound $d$, the [block argument](../tensor/amplification/descent/blocks/) selects $k=\lfloor\epsilon\log_2 m\rfloor$ distinct points where all but at most $m\exp(-k\epsilon^2/2)$ rows have density at least $d-\epsilon$, for $0<\epsilon<d$ and sufficiently large $m$. A single weighting gives a lower tail at all scales and works for arbitrary row laws. The [finite tests](../tensor/amplification/descent/blocks/checked.txt) cover 16,485 mixed omission moments. Independent review is pending. Neither result raises the unrestricted constant.
+
 ## 23 December 2026 — Global frequency above 0.40421396851
 
 [Using the same entropy and minimizing index at both early clock nodes](frequency/core-margin/joint/bands/blend/) raises the proposed guarantee to $935723/2314920$, a gain above $0.00000082940$. The [core](frequency/core-margin/joint/bands/blend/checked.txt), [posterior](frequency/core-margin/joint/bands/blend/posterior-checked.txt) and [tail](frequency/core-margin/joint/bands/blend/tail.txt) checks pass. The [deletion bound](../entropy/deletion/omission/) now gives $m>1+6.21996779969n$ for distinct nonzero columns, and the [asymptotic frequency correction](../entropy/deletion/omission/rate/) has coefficient above $0.28294977$. The proofs depend on Shao and Zhou and the labelled extension. Independent review is pending.

@@ -1,0 +1,4 @@
+Scalar checks passed
+2355 union-closed families on four positions with at least eight rows
+43188 positive-probability lists of three distinct positions
+16485 mixed omission moments checked
