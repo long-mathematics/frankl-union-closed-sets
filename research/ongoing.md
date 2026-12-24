@@ -12,7 +12,7 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 * [Noncompact extremizers](compactness/) — Under review at Hexagon
 * [Tight families](equality/tight/) — Under review at Hexagon
 
-The [uniform threshold revision](fc-leading/revision/) is prepared separately for the existing [Hexagon record](https://hexagonmath.org/2612.04927v1).
+Hexagon received the [uniform threshold revision](fc-leading/revision/) at 03:02 UTC. It is under moderator review. [Version 1](https://hexagonmath.org/2612.04927v1) remains public.
 
 ## 23 December 2026 — Conditional entropy, compactness and two revisions
 

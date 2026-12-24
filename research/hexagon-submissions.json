@@ -171,7 +171,22 @@
       "provenance": "OpenAI ChatGPT assisted with the mathematical arguments, drafted the manuscript and wrote verification code. The finite inequalities are checked with exact integer arithmetic in Python. The general argument is a written proof.",
       "status": "published",
       "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/381198ce6115d2e14f8ab1492e6a6095f3a1017a/research/fc-leading",
-      "version": "2612.04927v1"
+      "version": "2612.04927v1",
+      "submitted_revision": {
+        "title": "Sharp leading constants for Frankl-complete uniform families",
+        "status": "under_review",
+        "received_at_utc": "2026-12-24 03:02:01",
+        "source_tree_sha256": "e63500c022d7bedb9e2b3414adbde107f2665455ef49bcc33c74506fd58eab5d",
+        "uploaded_zip_sha256": "0cf71c774eefdad985e1250f00a0495bc69ddd27194e41a7f5cc99d3916f8c4b",
+        "tex_sha256": "bdc5ded72b61b0b18cd98dcbcdf42a5872d6d44f4831560ba7615e6c77bb0051",
+        "source": "research/fc-leading/revision/main.tex",
+        "manuscript": "research/fc-leading/revision/main.pdf",
+        "source_zip": "research/fc-leading/revision/revision-source.zip",
+        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/30785b7bbab15ee980be7bf37a7205742ff1c6f4/research/fc-leading/revision",
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/30785b7bbab15ee980be7bf37a7205742ff1c6f4/research/fc-leading/revision/anc",
+        "human_understanding": "All parts",
+        "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
+      }
     },
     {
       "title": "Frankl's conjecture and the equality case for union-closed families",

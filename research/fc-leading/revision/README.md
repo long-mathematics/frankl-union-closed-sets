@@ -2,7 +2,7 @@
 
 Christopher D. Long. [Revised manuscript](main.pdf) · [LaTeX](main.tex) · [Original version](https://hexagonmath.org/2612.04927v1) · [Research log](../../ongoing.md)
 
-Proposed revision to Hexagon 2612.04927. The published version and its verification materials are preserved [one directory up](../). For each fixed $k\ge4$ the revised estimate is
+Hexagon received the [revised source ZIP](revision-source.zip) on 24 December 2026 at 03:02 UTC. It compiled successfully and is under moderator review. Version 1 and its verification materials are preserved [one directory up](../). For each fixed $k\ge4$ the revised estimate is
 
 $$
 \mathrm{FC}(k,n)=\tfrac12\binom n{k-2}+O_k(n^{k-3}).

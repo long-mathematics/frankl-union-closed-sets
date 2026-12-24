@@ -9,7 +9,7 @@ $$
 $$
 This gives $1/[2(k-2)!]$ for the limit asked about in [Liu, Section 7](https://hexagonmath.org/2612.04284v2). In particular the five-set threshold is $n^3/12+O(n^{59/20})$. The next coefficient is open. The result concerns forcing an abundant element in a specified support.
 
-[Proposed revision](revision/) gives a full power of saving by counting common extensions. The published files and the estimates above describe version 1.
+The [revision submitted on 24 December 2026](revision/) improves the error to $O_k(n^{k-3})$ by counting common extensions. It is under review at Hexagon. The files in this directory and the estimates above describe version 1.
 
 ## Hexagon
 
