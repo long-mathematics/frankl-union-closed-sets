@@ -1,0 +1,6 @@
+4638 union-closed families of at least two rows with prescribed full union on 1–4 points
+15109 applicable rank bounds checked using 1/2 in place of c
+Minimum maximum degrees through size 6: [1, 2, 2, 3, 4]
+Labelled separating noncompact six-row optimizers on four points: 137
+With all points essential: 101
+The separating degree bound rules out larger grounds through size 6.

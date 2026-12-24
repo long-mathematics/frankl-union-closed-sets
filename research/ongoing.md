@@ -6,6 +6,13 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Conditional entropy, compactness and two revisions
+
+* [Conditional entropy](frequency/conditional/) identifies the exact threshold for a positive proportion of entropy after all less frequent coordinates are revealed. The proportion can approach zero at the frequency infimum itself. The Das–Wu equivalence and the finite rank estimate are due to Jaime Nistal.
+* [Noncompact extremizers](compactness/) answers Question 39 of Bruhn and Schaudt as printed. The sizes with an essential noncompact optimizer have lower density at least one half. Existence of a compact optimizer at every size remains open.
+* [Tight families](equality/tight/) now includes the equivalence of Conjectures 2 and 3 of Kabela, Polák and Teska in Section 6. This uses all finite grounds. The van der Hout–Roos equivalence and the quantitative reduction are in the same manuscript.
+* [Proposed revision of the uniform threshold paper](fc-leading/revision/) proves an error of order $n^{k-3}$ for fixed $k\ge4$. The [original version](fc-leading/) remains available.
+
 ## 23 December 2026 — Tight families and odd counterexamples
 
 [Van der Hout and Roos](https://doi.org/10.23952/jano.8.2026.1.02) asked whether Conjectures 6.1–6.3 are each equivalent to Frankl. The [equality theorem](equality/) supplies the missing implication. A [new draft and checks](equality/tight/) give a quantitative reduction from a separating tight family other than a power set, with $m$ rows and $n$ used points, to an odd strict counterexample on $O(nm\log^2 m)$ points. The equivalence leaves the conjectures open. The quantitative argument awaits independent review.

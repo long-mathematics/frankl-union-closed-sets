@@ -20,7 +20,7 @@
 \maketitle
 \begin{abstract}
 We answer the equivalence question of van der Hout and Roos by applying
-the equality theorem for Frankl's conjecture. We also give a quantitative
+the equality theorem for Frankl's conjecture. We also prove the equivalence of the two unique-abundance conjectures of Poonen in the formulations of Kabela, Polák and Teska. We give a quantitative
 reduction. From any separating union-closed family of $m$ sets on $n$
 used points with all frequencies at most one half, other than a power set,
 we obtain a separating counterexample of odd size on
@@ -59,8 +59,7 @@ makes every separating family other than a power set have maximum
 frequency strictly above half. This gives the first assertion.
 \end{proof}
 
-The corollary is a direct application of the earlier theorem. The remaining
-sections give an independent proof with a bound on the larger ground
+The corollary is a direct application of the earlier theorem. The next four sections give an independent proof with a bound on the larger ground
 needed in the reverse construction. In particular, we do not assume
 Frankl's conjecture in that construction.
 
@@ -68,7 +67,7 @@ Frankl's conjecture in that construction.
 For integers $m\ge2$ put
 \begin{equation}\label{params}
  R=2^{16}\lceil\log_2 m\rceil,\quad q=7(Rm+1),\quad
- T=2q,\quad a=512\lceil\ln T\rceil,\quad B(m)=aT .
+ T=2q,\quad a=512\lceil\log_2 T\rceil,\quad B(m)=aT .
 \end{equation}
 Thus $B(m)=O(m\log^2 m)$. We use the estimates
 $T>10^6$ and $T/m\ge30000\ln T$. Indeed, with $r=\lceil\log_2 m\rceil$
@@ -270,6 +269,7 @@ Consequently $|\HH|\le(T+1)M$ and each copied frequency is positive and at most
 $(1-14/T)p_i+T^{-3}\le(1-1/T)p_i$, since $p_i\ge1/m$.
 \end{proof}
 
+\newpage
 \section{Finding the array}
 
 \begin{corollary}\label{algorithm}
@@ -279,6 +279,8 @@ length in $m$ of a clean odd counterexample, using products, union
 closure, projection and deletion of one specified row.
 \end{corollary}
 \begin{proof}
+All rounded logarithms in the construction are computable by integer
+bit lengths, using $\lceil\log_2(T^8)\rceil$ for $k$.
 First construct an array by conditional expectations. Count the failed
 pair and triple tests in the proof of Lemma~\ref{array}. Also count,
 for each bit, the $k$-row subsets whose union misses that bit in more
@@ -320,9 +322,44 @@ column by containment. These unions are all distinct and exclude the top,
 so there are at most $m$ of them even if the empty set must be added.
 \end{proof}
 
-The reduction controls the cost of passing from a tight family other
-than a power set to an odd counterexample. It leaves Frankl's conjecture
-open.
+\newpage
+\section{A unique point above half}
+
+We use the formulations of Poonen's conjectures in
+Kabela, Polák and Teska \cite[Conjectures 2 and 3]{kpt}. Here the
+empty set is absent and the frequency inequality is strict.
+
+\begin{corollary}\label{star}
+The following statements, each quantified over all finite union-closed
+families of nonempty finite sets with precisely one point $x$ of
+frequency strictly greater than $1/2$, are equivalent.
+\begin{enumerate}
+\item Every member contains $x$.
+\item If the family is separating, its members are exactly the subsets
+of the used ground containing $x$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The second implies the first by \cite[Proposition 7]{kpt}. Indeed, one
+may identify equal incidence columns. The point $x$ has no twin, and
+neither the number of sets nor any surviving frequency changes.
+
+Conversely, assume the first assertion. By \cite[Proposition 7]{kpt}
+it implies their Conjecture 4 and hence Frankl's conjecture. In a
+separating instance erase $x$ from every member. Since $x$ is
+universal, the resulting rows are distinct. The remaining columns are
+still distinct and their frequencies are at most half. If there are no
+remaining points the family is $\{\varnothing\}$. Otherwise the
+equality theorem \cite[Theorem~1]{eq} makes it a power set.
+Restoring $x$ gives the second assertion.
+\end{proof}
+
+The argument uses Frankl's conjecture on all finite grounds. It does
+not establish the reverse of the bounded-ground implication of \cite[Proposition 10]{kpt}
+at a prescribed ground size. Neither uniqueness assertion is proved
+unconditionally.
+
+Frankl's conjecture remains open.
 
 \paragraph{Provenance.}
 The fibre construction is based on \cite{eq}. Christopher D. Long
@@ -334,6 +371,8 @@ mathematics, verification and writing. The text is primarily AI-generated.
 \href{https://doi.org/10.1080/01621459.1963.10500830}{Probability
 inequalities for sums of bounded random variables},
 J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{kpt} A. Kabela, M. Polák and J. Teska,
+\href{https://arxiv.org/abs/2212.09279v2}{The number of abundant elements in union-closed families without small sets}, arXiv:2212.09279v2, 2023.
 \bibitem{eq} C. D. Long,
 \href{https://hexagonmath.org/2612.06645v1}{Frankl's conjecture and the
 equality case for union-closed families}, Hexagon 2612.06645v1, 2026.
