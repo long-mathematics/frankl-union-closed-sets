@@ -1,21 +1,21 @@
 # Two trace lengths and the rate above the frequency bound
 
-[Omission argument](../) · [Labelled inequality](../../../../research/frequency/core-margin/joint/bands/tail/) · [Arithmetic](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
+[Omission argument](../) · [Labelled inequality](../../../../research/frequency/core-margin/joint/bands/clock/) · [Arithmetic](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
 
 **Research draft for independent review, 23 December 2026.** This is a deduction from the proposed labelled inequality. Use natural logarithms. Put
 $$
- b=\frac{11228676}{27779183},\qquad \nu=\frac{889}{1389},
+ b=\frac{3742892}{9259699},\qquad \nu=\frac{889}{1389},
  \qquad L=\ln m,\qquad J=\ln L.
 $$
 For a finite union-closed family of $m$ distinct sets with nonempty union let $p$ be the largest uniform point frequency. Along any sequence with $m\to\infty$ we obtain
 $$
- \boxed{\displaystyle \liminf (p-b)\frac L J\ \ge\ .70 b>.28294832 .}       \tag{1}
+ \boxed{\displaystyle \liminf (p-b)\frac L J\ \ge\ .70 b>.28294919 .}       \tag{1}
 $$
 The same holds with $p$ replaced by the largest residual frequency $P$ after [deleting the top and the largest avoiding sets](../#4-applying-it-at-every-size) when $p\le1/2$. Consequently in any growing sequence of strict counterexamples, with $n$ distinct nonzero columns,
 $$
  \boxed{\displaystyle
- \liminf\left(\frac{m-1}n-\frac{33101014}{5321831}\right)\frac L J
- \ \ge\ \frac{1.4b}{(1-2b)^2}>15.41891 .}                              \tag{2}
+ \liminf\left(\frac{m-1}n-\frac{11033614}{1773915}\right)\frac L J
+ \ \ge\ \frac{1.4b}{(1-2b)^2}>15.41936 .}                              \tag{2}
 $$
 Indeed $(m-1)/n\ge 1+1/(1-2P)$, so use the tangent at $b$. These are asymptotic corrections with no explicit cutoff. They give no increase in the constant $b$ and would be automatic if the true infimum were strictly larger.
 
@@ -39,7 +39,7 @@ $$
 $$
 For each label pair maximize over couplings of the two conditional input laws with an output $V$ containing both inputs and belonging to $F_D\vee F_{D'}$. Denote the coupled inputs by $\widetilde X,\widetilde Y$. Their marginals given **both** labels must equal the respective conditional laws.
 
-The [arbitrary-cap comparison](../../../../research/frequency/core-margin/projections.md#1-arbitrary-pooled-frequency) with the [updated constants](../../../../research/frequency/core-margin/joint/bands/tail/#6-global-conclusion) gives the stronger form
+The [arbitrary-cap comparison](../../../../research/frequency/core-margin/projections.md#1-arbitrary-pooled-frequency) with the [updated constants](../../../../research/frequency/core-margin/joint/bands/clock/#3-global-conclusion) gives the stronger form
 $$
                f(R)M\le (1-\nu)T+\nu Z .                               \tag{4}
 $$

@@ -1,0 +1,18 @@
+M-b042 2 23544 corners, rate x 10^11 floored 4569284
+R1-b05 0 23112 corners, rate x 10^11 floored 3629294
+R1-b05 1 23112 corners, rate x 10^11 floored 3631760
+R1 31 strips checked.
+R 1 additive surplus x 10^11 floored -516696
+R2 30 strips checked.
+R 2 additive surplus x 10^11 floored 7211642
+R3 30 strips checked.
+R 3 additive surplus x 10^11 floored 6499300
+R4 35 strips checked.
+R 4 additive surplus x 10^11 floored 2490340
+R5 27 strips checked.
+R 5 additive surplus x 10^11 floored 2276900
+R6 31 strips checked.
+R 6 additive surplus x 10^11 floored -207069
+R7 27 strips checked.
+R 7 additive surplus x 10^11 floored 6488194
+Mean surplus x 10^11 floored 4747

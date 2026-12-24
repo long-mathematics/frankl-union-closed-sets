@@ -1,6 +1,6 @@
 # A common entropy gain on the core and the tail
 
-Computer-assisted research draft for independent review · 23 December 2026 · [Core calculation](../) · [Exact checks](check.py) · [Output](checked.txt) · [Research log](../../../../../ongoing.md)
+Computer-assisted research draft for independent review · 23 December 2026 · [Improved clock bound](../clock/) · [Core calculation](../) · [Exact checks](check.py) · [Output](checked.txt) · [Research log](../../../../../ongoing.md)
 
 For every finite union-closed family of distinct sets containing a nonempty set, we obtain the proposed bound
 $$

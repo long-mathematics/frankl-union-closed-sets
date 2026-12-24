@@ -6,13 +6,17 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 23 December 2026 — Global frequency above 0.40421313910
+
+[Moving the entropy boundaries and averaging additive surpluses](frequency/core-margin/joint/bands/clock/) raises the proposed frequency bound to $3742892/9259699$, a gain above $0.00000125138$. The [core checks](frequency/core-margin/joint/bands/clock/checked.txt) and [tail checks](frequency/core-margin/joint/bands/clock/tail.txt) cover the new comparisons. The updated [omission argument](../entropy/deletion/omission/) gives $m>1+6.21992260057n$ at every size, and the [asymptotic correction](../entropy/deletion/omission/rate/) has frequency coefficient above $0.28294919$. These drafts depend on the labelled extension of Shao and Zhou's argument. Independent review is pending.
+
 ## 23 December 2026 — Frequency and deletion from two trace lengths
 
-With $b=11228676/27779183$, the [two-trace argument](../entropy/deletion/omission/rate/) gives $\liminf(p-b)\ln m/\ln\ln m\ge .70 b>.28294832$ for maximum frequency and the same correction after deletion in a counterexample. The corresponding coefficient for the ratio of sets to distinct columns exceeds $15.41891$. The [scalar checks](../entropy/deletion/omission/rate/checked.txt) cover both cases. This draft uses the labelled bound and awaits independent review. It gives no explicit cutoff or change in the global constant.
+With $b=11228676/27779183$, the [two-trace argument](https://github.com/long-mathematics/frankl-union-closed-sets/tree/2a6262bdb37569c5426ea886281a37278f4c3578/entropy/deletion/omission/rate/) gives $\liminf(p-b)\ln m/\ln\ln m\ge .70 b>.28294832$ for maximum frequency and the same correction after deletion in a counterexample. The corresponding coefficient for the ratio of sets to distinct columns exceeds $15.41891$. The [scalar checks](https://github.com/long-mathematics/frankl-union-closed-sets/blob/2a6262bdb37569c5426ea886281a37278f4c3578/entropy/deletion/omission/rate/checked.txt) cover both cases. This draft uses the labelled bound and awaits independent review. It gives no explicit cutoff or change in the global constant.
 
 ## 23 December 2026 — More than 6.21985 sets per distinct column at every size
 
-[Revealing one omitted point](../entropy/deletion/omission/) gives $m>1+(33101014/5321831)n$ for any counterexample with $n$ distinct nonzero columns. The stronger size-dependent form permits at most 82 such columns at 521 sets. The [scalar checks](../entropy/deletion/omission/checked.txt) accompany the proof. This draft depends on the labelled frequency estimate and the earlier finite calculations and awaits independent review.
+[Revealing one omitted point](https://github.com/long-mathematics/frankl-union-closed-sets/tree/b06ea869ccdadc5bdbaeedc85c2aa8ce08f71e3c/entropy/deletion/omission/) gives $m>1+(33101014/5321831)n$ for any counterexample with $n$ distinct nonzero columns. The stronger size-dependent form permits at most 82 such columns at 521 sets. The [scalar checks](https://github.com/long-mathematics/frankl-union-closed-sets/blob/b06ea869ccdadc5bdbaeedc85c2aa8ce08f71e3c/entropy/deletion/omission/checked.txt) accompany the proof. This draft depends on the labelled frequency estimate and the earlier finite calculations and awaits independent review.
 
 ## 23 December 2026 — Global frequency above 0.40421188772
 

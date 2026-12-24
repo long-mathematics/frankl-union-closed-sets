@@ -17,7 +17,7 @@ def exp_bounds(x):
     return total, total+term*x/(41-x)
 
 
-b = Q(11228676, 27779183)
+b = Q(3742892, 9259699)
 nu = Q(889, 1389)
 alpha = Q(".01")
 eps = Q(".0005")/40
@@ -62,7 +62,7 @@ for H in (57*short.B//10,9*short.B):
     short.run(H)
 
 slope = 1+1/(1-2*b)
-assert slope == Q(33101014,5321831) > Q("6.21985440725")
+assert slope == Q(11033614,1773915) > Q("6.21992260057")
 print("Limiting coefficient", slope)
 # For m=521, ln m < 6.3 by the positive series.
 assert exp_bounds("2.1")[0]**3 > 521

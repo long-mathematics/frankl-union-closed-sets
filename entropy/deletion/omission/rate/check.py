@@ -17,7 +17,7 @@ def entropy(p, side):
     return sum(t*log_bounds(1/t)[side] for t in (p, 1-p))
 
 
-b, nu = Q(11228676, 27779183), Q(889, 1389)
+b, nu = Q(3742892, 9259699), Q(889, 1389)
 z = 2*b-b*b
 R, eta = Q(".247"), Q(".0001")
 assert Q(".404") < b < Q(".405")
@@ -42,6 +42,6 @@ for t in [Q(".11"), Q(".405"), Q(1)]:
 
 alpha = Q(".70")*b
 beta = 2*alpha/(1-2*b)**2
-assert alpha > Q(".28294832") and beta > Q("15.41891")
+assert alpha > Q(".28294919") and beta > Q("15.41936")
 print("frequency coefficient", alpha)
 print("column coefficient", beta)

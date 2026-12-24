@@ -12,7 +12,6 @@ import sys
 SHA = "d63b7a6ecab39c20d0a2e7b691bac3b1b0ffc04c6edf47bb51590fe44dc2116c"
 S, B, GAMMA, ETA = map(Q, (".5958", ".765", ".124", ".03"))
 RATE, OLD, N = map(Q, (".00004085", ".000002", "1.515"))
-DIFF = RATE-OLD
 C = 2*N*S-B-1+GAMMA*(2*S-1-2*ETA)-RATE
 CAP, LOWER = Q(".12"), Q("1.38628")
 assert C == Q(".05655155") and 2*S-1-2*ETA == Q(".1316")
@@ -22,7 +21,10 @@ def normal(b, new):
     return min((Q(".314") if new else Q(".315"))+100*b, Q(".4256"))
 
 
-def boxes(data, reports, gaps):
+def boxes(data, reports, gaps, rate=RATE):
+    DIFF = rate-OLD
+    C = 2*N*S-B-1+GAMMA*(2*S-1-2*ETA)-rate
+    assert C > 0 and DIFF >= 0
     stats = Counter()
     slopes = sorted(map(tuple, data["slopes"]))
     assert slopes[0] == (Q(".31596"), Q("5.22"))
@@ -107,7 +109,7 @@ def boxes(data, reports, gaps):
     print("Refinement", sorted(stats.items()), flush=True)
 
 
-def replay(root):
+def verify_inputs(root):
     sys.path.insert(0,str(root/"certificate"))
     import verify
     import verify_causal
@@ -153,7 +155,11 @@ def replay(root):
     data = json.loads((core.DATA/"duogain124.json").read_text(),
                       parse_float=Q,parse_int=Q)
     assert data["slopes"] == reports["slopes"]
-    boxes(data,reports,gaps)
+    return data, reports, gaps
+
+
+def replay(root):
+    boxes(*verify_inputs(root))
     assert RATE < Q(".00005")   # small end in the parent replay
     K = B+GAMMA+Q(".5")
     delta,nu = RATE/K,1-Q(".5")/K
