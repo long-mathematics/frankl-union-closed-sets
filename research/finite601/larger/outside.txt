@@ -1,0 +1,3 @@
+inside 148 152582651758574899136 / 1000000000000000
+outside 10 248794760666685 / 1000000000000000
+A free seven in every thirteen points of the restricted minimum
