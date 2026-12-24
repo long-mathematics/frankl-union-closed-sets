@@ -6,6 +6,14 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 24 December 2026 UTC — Hexagon submissions
+
+* [Conditional entropy](frequency/conditional/) — Under review at Hexagon
+* [Noncompact extremizers](compactness/) — Under review at Hexagon
+* [Tight families](equality/tight/) — Under review at Hexagon
+
+The [uniform threshold revision](fc-leading/revision/) is prepared separately for the existing [Hexagon record](https://hexagonmath.org/2612.04927v1).
+
 ## 23 December 2026 — Conditional entropy, compactness and two revisions
 
 * [Conditional entropy](frequency/conditional/) identifies the exact threshold for a positive proportion of entropy after all less frequent coordinates are revealed. The proportion can approach zero at the frequency infimum itself. The Das–Wu equivalence and the finite rank estimate are due to Jaime Nistal.

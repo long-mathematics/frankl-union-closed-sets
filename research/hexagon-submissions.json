@@ -207,6 +207,48 @@
       "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
       "status": "published",
       "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/90bfc79a71705db9ce75c5de3a17670b3801c7b9/research/triple-systems/anc"
+    },
+    {
+      "title": "The conditional entropy threshold for frequent elements in union-closed families",
+      "received_at_utc": "2026-12-24 02:53:08",
+      "source_tree_sha256": "40f7be91d8520500ead661fd2f8e6b726985d60b620d06a9add2a94f37809750",
+      "uploaded_zip_sha256": "166b66d2d047f64d271db126b892a06bdc3c1397336b840577c68551ace2c731",
+      "tex_sha256": "e1c2b556e3a2ede477e639eae5e7566f89255bab719c4ffa506432ea7fc84614",
+      "source": "research/frequency/conditional/main.tex",
+      "manuscript": "research/frequency/conditional/main.pdf",
+      "source_zip": "research/frequency/conditional/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/30785b7bbab15ee980be7bf37a7205742ff1c6f4/research/frequency/conditional",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "status": "under_review"
+    },
+    {
+      "title": "Noncompact extremizers for union-closed families",
+      "received_at_utc": "2026-12-24 02:53:12",
+      "source_tree_sha256": "c07bd4b2beb20ca89b8f2103c508bc9626a0ab1b526df2323a4a2e5110ace867",
+      "uploaded_zip_sha256": "2cd713b9155d448a441250d304bc81f90f0815fba94eb6fe01214ca30aeb193e",
+      "tex_sha256": "b970afd864403480dc7e87506d7e0e19d57536098ee2967da6c3783a218c05ea",
+      "source": "research/compactness/main.tex",
+      "manuscript": "research/compactness/main.pdf",
+      "source_zip": "research/compactness/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/30785b7bbab15ee980be7bf37a7205742ff1c6f4/research/compactness",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "status": "under_review"
+    },
+    {
+      "title": "Tight union-closed families and odd counterexamples to Frankl's conjecture",
+      "received_at_utc": "2026-12-24 02:53:17",
+      "source_tree_sha256": "72bb5fa5ac8f5dff19269a0511723fb890bc1faa176a0d46db77e455c8d9cc32",
+      "uploaded_zip_sha256": "eb6a2ed7e3f59de354a3d385b7c31984a8732d36ce1b1320028bb73c35e402ab",
+      "tex_sha256": "06a33b56857d5539d6eb2371b493f44c1f95035c7eb8c3d3453b7c6d47e56f8f",
+      "source": "research/equality/tight/main.tex",
+      "manuscript": "research/equality/tight/main.pdf",
+      "source_zip": "research/equality/tight/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/30785b7bbab15ee980be7bf37a7205742ff1c6f4/research/equality/tight",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "status": "under_review"
     }
   ]
 }

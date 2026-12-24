@@ -2,7 +2,9 @@
 
 [Manuscript (PDF)](main.pdf) · [LaTeX](main.tex) · [Local checks](check.py) · [Output](checked.txt) · [Equality theorem](../) · [Research log](../../ongoing.md)
 
-Research draft, 23 December 2026. The new quantitative argument awaits independent review.
+Under review at Hexagon. [Submitted source ZIP](source.zip)
+
+The new quantitative argument awaits independent review.
 
 ## The question and answer
 

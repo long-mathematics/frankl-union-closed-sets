@@ -2,6 +2,8 @@
 
 Christopher D. Long, 23 December 2026. [Manuscript](main.pdf) · [LaTeX](main.tex) · [Checks](check.py) · [Output](checked.txt) · [Research log](../../ongoing.md)
 
+Under review at Hexagon. [Submitted source ZIP](source.zip)
+
 Let $c$ be the infimum of maximum element frequencies over finite union-closed families with nonempty union. In a uniform member $X$ of an $m$-row family, let $J_u$ be the points of frequency **strictly above** $u$. After revealing all other coordinates, what proportion of the entropy must remain?
 
 Write $R(u)$ for the infimum over families of $H(X\cap J_u\mid X\setminus J_u)/\ln m$. The paper proves
