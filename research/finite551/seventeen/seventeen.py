@@ -1,0 +1,193 @@
+"""Integer replay for 17 or more columns. Run with Python 3.10 or newer."""
+import hashlib
+import json
+import sys
+from collections import Counter
+from concurrent.futures import ProcessPoolExecutor
+from pathlib import Path
+
+if not __debug__:
+    raise RuntimeError("Enable assertions")
+here = Path(__file__).resolve().parent
+prev = Path(sys.argv[1]).resolve()
+manifest = (prev/'SHA256SUMS').read_bytes()
+assert hashlib.sha256(manifest).hexdigest() == '6ed628242b3f2d4817f29b24732e5969fca33eb73f84a84ffafc65781e485383'
+for line in manifest.decode().splitlines():
+    digest, name = line.split()
+    assert hashlib.sha256((prev/name).read_bytes()).hexdigest() == digest
+sys.path.insert(0,str(prev))
+sys.argv[1] = str(prev.parent)
+sys.argv.append('17')
+from frontier import check, walk, refine, root, tables, first_new, strong, charge
+sys.argv[1] = str(prev)
+sys.argv.pop()
+import edge
+from functools import lru_cache
+six = prev.parent/'six'
+pinned=(six/'SHA256SUMS').read_bytes()
+assert hashlib.sha256(pinned).hexdigest()=='fe1555d06f5a263c8a057568f37836dbbc5044018efe6c3f2470547061034112'
+for line in pinned.decode().splitlines():
+    digest,name=line.split()
+    assert hashlib.sha256((six/name).read_bytes()).hexdigest()==digest
+sys.path.insert(0,str(six))
+import edges, quadratic
+from bounds import S, step, up, mul, roof, el, eu, phi0
+
+M = 599
+assert eu(693*step)<2*S and 2*693*722>10**6
+assert 6*200>=1000 and 7*858>=6000 and 3*667>=2000
+assert 350*(38190*20*10-1074**2) > 113*20*10**6
+assert 3819*quadratic.S<10000*(2*quadratic.S-quadratic.phi)
+
+@lru_cache(None)
+def improved(q,k,th):
+    Q=(1000-q)*step
+    d=1000*S//(M*k)
+    best=quadratic.gain((1000-q)*quadratic.S//1000,1000*quadratic.S//(M*k),
+                        120*quadratic.S//1000)*S//quadratic.S
+    for i in range(th,120):
+        x,y=i*step,(i+1)*step
+        v=max(min(z*(381*d+c*(Q-d)-l*z)//(1000*S) for z in (x,y))
+              for c,l in strong.lines)
+        best=min(best,v)
+    return best
+
+@lru_cache(None)
+def slope(q,th,t,count,goal):
+    """Either meet the individual goal or retain this slope in thousandths."""
+    Q=(1000-q)*step
+    F=edge.f(t*step)
+    assert F>0 and goal>0
+    for i in range(th*10,0,-1):
+        x=i*step//10
+        loss=up(722*th*count*step,1000)+up(x*S,F)
+        value=max((381*Q-(381-c)*loss-k*x)//1000
+                  for c,k in [(0,0)]+strong.lines)
+        if value*((i-1)*step//10)//S<goal:
+            return value//step
+    raise AssertionError("positive goal at zero")
+
+def baseline(box,arr,terms,N,f,pad,c2,need,H):
+    """First try the inherited five-coordinate estimate."""
+    p,q,h,k,w,y=box
+    th=next((a for a in range(15,41) if strong.high(q,k,M,a)>=H and
+            (5*H>=need or 4*H+strong.mid(q,k,M,a)>=need)),40)
+    if 5*H<need:
+        if 4*H+strong.mid(q,k,M,th)<need:
+            return False
+        bonus=sum(strong.last(box,arr,585,M,terms,i) for i in (1,2))
+        if 5*H+bonus//M<need:
+            return False
+    tests=[]
+    for r in range(1,6):
+        x=need-(5-r)*H
+        if x>0:
+            D=strong.low(q,556,th,x,r)
+            if 9*D*step<=roof(phi0+1,(1000-p)*step):
+                return False
+            tests.append((D,200,r))
+    for mesh in (10,5,2):
+        result=charge.table(box,arr,terms,N,f,pad,c2,tests,mesh)
+        if all(r*v[0]>=(need-(5-r)*H)*M for v,(_,_,r) in zip(result,tests,strict=True)):
+            return True
+    return False
+
+def suffix(start,box,arr,terms,N,f,pad,c2,need,end,marks):
+    p,q,h,k,w,y=box
+    assert (start,end,marks)==(585,M,17) and q<=500 and k*M>=2000
+    z=up(S**3,start*(h*step)**2)
+    A=el(arr[0]+sum(arr[8:]))
+    credit=max(mul(S-eu(-j*100*step),A)-roof(j*100*step,z) for j in range(31))
+    need-=credit//M
+    if need<=0:
+        return 4
+    H=strong.high(q,k,M,40)
+    if baseline(box,arr,terms,N,f,pad,c2,need,H):
+        return 11
+    for high,offset in ((lambda th: strong.high(q,k,M,th),0),
+                        (lambda th: improved(q,k,th),1)):
+        result=attempt(box,arr,terms,N,f,pad,c2,need,high)
+        if result:
+            return result+offset
+    # Fourteen points are available. Leave out the heaviest two.
+    assert 3*334>=1000 and 8*750>=6000
+    for th in (18,20):
+        H=improved(q,k,th)
+        if 6*H<need:
+            if 5*H+strong.mid(q,k,M,th)<need:
+                continue
+            bonus=sum(strong.last(box,arr,start,M,terms,i) for i in (1,2))
+            if 6*H+bonus//M<need:
+                continue
+        B=min(H,up(need,6))
+        first=max(need-5*B,B)
+        tests=[(slope(q,th,t,j,target),bounds,6) for t,j,target,bounds in
+               [(200,0,first,(0,200)),(334,0,first,(200,340)),(750,5,B,(0,340))]]
+        if 9*min(x[0]for x in tests)*step<=roof(phi0+1,(1000-p)*step):
+            continue
+        a,b,c=edges.table(box,arr,terms,N,f,pad,c2,tests,10)
+        if min(a[0],b[0])>=first*M and c[0]>=B*M:
+            return 37
+    raise AssertionError(box)
+
+def attempt(box,arr,terms,N,f,pad,c2,need,high):
+    p,q,h,k,w,y=box
+    H=high(40)
+    th=next((a for a in range(15,41) if high(a)>=H and
+            (6*H>=need or 5*H+strong.mid(q,k,M,a)>=need)),40)
+    if 6*H<need:
+        if 5*H+strong.mid(q,k,M,th)<need:
+            return None
+        bonus=sum(strong.last(box,arr,585,M,terms,i) for i in (1,2))
+        if 6*H+bonus//M<need:
+            return None
+    H=min(H,up(need,6))
+    first_goal=max(H,need-5*H)
+    cases=[(200,0,first_goal),(500,0,first_goal),(1000,0,first_goal),(858,5,H),(1000,5,H),(667,1,H)]
+    D=[slope(q,th,*case) for case in cases]
+    if 9*min(D)*step<=roof(phi0+1,(1000-p)*step):
+        return None
+    limits=[(0,200),(200,500),(500,1000),(0,500),(0,500),(0,500)]
+    sizes=[6] if 6*H>=need else list(range(1,7))
+    tests=[(d,lim,r) for r in sizes for d,lim in zip(D,limits,strict=True)]
+    for mesh in (10,5,2):
+        result=edges.table(box,arr,terms,N,f,pad,c2,tests,mesh)
+        def covered(j,r):
+            a0,a,b,c,d,e=result[6*j:6*j+6]
+            first=min(a0[0],a[0],b[0])
+            rest=min(c[0],d[2])
+            if 6*H>=need:
+                return min(first,rest)>=H*M
+            if r==6:
+                return first+4*rest+min(e[0],d[2])>=need*M
+            return (first+(r-1)*rest >= (need-(6-r)*H)*M and
+                    rest>=H*M)
+        if all(covered(j,r) for j,r in enumerate(sizes)):
+            return 16 if 6*H>=need else 26
+    return None
+
+check.suffix=suffix
+def verify(leaf):
+    box,node=leaf
+    result=check.cell(box,node,[(17,585,M)],meshes=(4000,))
+    assert result in (0,1,4,11,16,17,26,27,37)
+    return result
+
+if __name__=='__main__':
+    quadratic.scalar()
+    raw=list(walk([0,500,70,1000,0,500],json.loads((root/'sizes.json').read_text())))
+    assert len(raw)==1139 and raw.count(None)==49
+    base=refine([l for l in raw if l],prev.parent/'patch.json')
+    assert len(base)==1153
+    leaves=refine(base,prev/'patch18.json')
+    assert len(leaves)==1302
+    parents=list(range(164))
+    for i,row in enumerate(tables.c):
+        parents.extend([104+i]*(230-row[8]))
+    assert len(parents)==first_new
+    used={parents[m-2] for _,(m,vec) in leaves if 2<=m<first_new+2}
+    assert used<=set(tables.used())
+    print('Leaves',len(leaves),'old parents',len(used),flush=True)
+    with ProcessPoolExecutor(int(sys.argv[2])) as pool:
+        counts=Counter(pool.map(verify,leaves))
+    print('Passed 585 through',M,sorted(counts.items()))
