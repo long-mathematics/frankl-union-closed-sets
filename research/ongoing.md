@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — Conditioning a biased cube
+
+The [weighted density paper](frequency/biased-density/main.pdf) classifies union-closed events of probability at least half under independent coordinate biases in $[0.47,0.5]$. If conditioning raises no marginal, the event is certain, forbids one bit, or requires two bits to agree. The [checks](frequency/biased-density/) cover the proof constants and all families on at most four points at three biases per point. Independent review is pending. The unrestricted frequency guarantee is unchanged.
+
 ## 26 December 2026 UTC — A frequency bound at every union density
 
 For any family of $m$ sets let $s$ be the fraction of ordered pairs whose union lies in a target of at most $m$ sets. The [density paper](frequency/union-density/main.pdf) proves maximum frequency at least $((3-\sqrt5)/2)s-O(1/\sqrt{\ln m})$. Equality at a positive limiting density is possible exactly at reciprocals of integers. The paper characterizes the resulting partitions up to $o(m^2)$ pairs and gives a bound and equality criterion for $k$ inputs. The [checks](frequency/union-density/) passed. Independent review and the exact minimum at other densities remain open.

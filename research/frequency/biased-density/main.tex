@@ -1,0 +1,433 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\D}{\Delta}
+\newcommand{\one}{\mathbf 1}
+\title{Union-closed events of probability at least half\\on a biased cube}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={Union-closed events of probability at least half on a biased cube},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let the coordinates of a random subset be independent with inclusion
+probabilities in $[0.47,0.5]$. Suppose a union-closed event of probability
+at least half increases none of these probabilities upon conditioning.
+We prove that the event is certain, forbids a single coordinate, or
+requires two coordinates to agree. The proof bounds the quadratic
+Fourier coefficients using second differences and the missing sets
+with exactly two uncovered points. A weighted rising map controls
+the largest coefficients. Integrality of the first differences reduces
+the remaining estimate to interactions among at most seven coordinates.
+\end{abstract}
+
+\section{Conditioning on a union-closed event}
+
+Let $\mu$ be product measure on $\{0,1\}^n$ with
+$\Pr(X_i=1)=p_i$ and $q_i=1-p_i$. Identify a word with its set of ones.
+A family $\F$ is union-closed if $x,y\in\F$ implies $x\cup y\in\F$.
+
+\begin{theorem}\label{main}
+Suppose $0.47\le p_i\le 0.5$ for every $i$, $\F$ is union-closed and
+$\mu(\F)\ge 1/2$. If
+\[
+               \Pr(X_i=1\mid X\in\F)\le p_i\qquad(1\le i\le n),
+\]
+then $\F$ is the whole cube, $\{x:x_i=0\}$ for some $i$, or
+$\{x:x_i=x_j\}$ for some distinct $i,j$. All three possibilities work.
+\end{theorem}
+
+In particular, if every point is used and the incidence columns are
+distinct, every proper family under these density and bias assumptions
+strictly raises some marginal. For a common bias $t<1/2$ in the stated
+range, the largest probability of a proper event using every point and
+raising no marginal is $t^2+(1-t)^2$ in every dimension at least two.
+Indeed equality of two bits gives conditional inclusion probability
+$t^2/(t^2+(1-t)^2)$ on both. For unequal biases the analogous probability
+$p_i p_j/(p_i p_j+q_i q_j)$ is at most both biases, and the event has
+probability $1/2+2(1/2-p_i)(1/2-p_j)$.
+
+Karpas \cite{karpas} proved the half-density theorem on the uniform cube.
+For general biases, Gendler \cite[Theorem~2.5]{gendler} gives a marginal
+at least $p_i$ when $\mu(\F)\ge1-\min_i p_i$. This follows by
+complementing the event in that theorem. The $q_i$ in the printed
+Theorem~2.6 there must read $p_i$ for this deduction, as the whole cube
+already illustrates. We use the same starting Fourier estimate and
+retain the loss from sets outside the external upper shadow.
+Theorem~\ref{main} concerns a restricted range of biases. In the
+uniform case a marginal of at least half is known down to density
+$17/48$~\cite{density}.
+
+Call a coordinate active if changing it can change membership in $\F$.
+We may discard all inactive coordinates. A singleton member would make
+its coordinate increasing for membership in $\F$, hence inactive by the
+marginal condition and positivity of all word probabilities. With at
+most two active coordinates, the classification now follows immediately.
+In two dimensions neither the top nor the bottom word alone has mass
+at least half. We assume from here on that all coordinates are active
+and $n\ge3$, and derive a contradiction.
+
+\section{The Fourier estimate}
+
+Put $p=0.47$, $q=0.53$, $v=pq$, $v_i=p_iq_i\ge v$ and
+$f=\one_{\F^c}$. Write $d=\E f\le1/2$. Let $\D_i f$ be its one-section
+minus its zero-section, a function of the remaining coordinates. Define
+\[
+ d_i=\E\D_i f,\qquad u_i=\Pr(\D_i f=1),\qquad I_i=\E|\D_i f|.
+\]
+Our hypothesis gives $d_i\ge0$, since
+$\E[(X_i-p_i)f]=v_i d_i$. We have $I_i=2u_i-d_i$.
+Every missing set covers at most one member of $\F$ in the cube,
+since two different immediate predecessors have that set as their
+union. Thus
+\[
+                  r=d-\sum_i p_i u_i
+\]
+is the mass of missing sets covering no member.
+
+Use the orthonormal basis $\chi_S=\prod_{i\in S}\big((X_i-p_i)/\sqrt{v_i}\big)$
+and write $w_S=\widehat f(S)^2/v$ for nonempty $S$.
+Taking differences in the expansion gives
+\[
+ \sum_S w_S=\frac{d(1-d)}v,\qquad
+ w_{\{i\}}=\frac{v_i}v d_i^2,\qquad
+ \sum_{S\ni i}w_S=\frac{v_i}v I_i .
+\]
+Hence with $E=\sum_{|S|\ge3}(|S|-2)w_S$,
+\begin{equation}\label{budget}
+ E+\sum_i\frac{v_i}v d_i(1-d_i)+\frac{2r}p
+        \le K(d):=\frac{2d(d-p)}v .
+\end{equation}
+Indeed $\sum_i v_i I_i\le2q(d-r)-\sum_i v_i d_i$, while expanding
+the left side gives $2d(1-d)-\sum_i v_i d_i^2+vE$.
+As $d>0$, we have $p\le d\le1/2$ and $K(d)<0.1205$.
+
+\section{Pure sets and sections}
+
+Fix some coordinates and let $T$ be the nonempty set of remaining
+coordinates. Use $\mu_T$ for their product measure. Let $A$ be the
+section of $\F$ with all fixed coordinates zero, and write
+$\alpha=1-\mu_T(A)$. Every section $H$ is union-closed and is stable
+under adjoining members of $A$. Let $d_i(H)$ be defined on $T$ using
+$\one_{H^c}$ as above. Use $0\ln(1/0)=0$.
+
+\begin{lemma}\label{section}
+If $\alpha<p/q$, set $g=q\alpha/(p-q\alpha)$. For a section of
+mass $a=1-u$ we have
+\begin{equation}\label{test}
+ \frac p2\sum_{i\in T}d_i(H)
+ \ \le\ \min\{u,ga\}
+       -0.66\max\{u\ln(1/u),a\ln(1/a)\}.
+\end{equation}
+In particular $\alpha>0.19$ for every such choice of $T$.
+\end{lemma}
+
+\begin{proof}
+Take $H$ nonempty. Let $U$ be the upward closure of $H$ in the cube
+on $T$. We claim
+\begin{equation}\label{up}
+            \mu_T(U)\le a/(1-q\alpha/p).
+\end{equation}
+We give the weighted argument following the rising map of Reimer
+\cite{reimer} and its relative form in Nistal \cite[Section~7]{nistal}.
+The union-closed family $G=A\cup H$ contains $H$ as an upper subset
+by stability. For each $x\in G$ scan the coordinates in one fixed
+order, adding the current point if $x$ will remain the largest
+member of $G$ in the resulting set. Such a largest member exists by
+union closure. Write $\phi(x)$ for the result. The intervals
+$[x,\phi(x)]$ are disjoint since each set in one has largest member $x$.
+
+The image $V$ is increasing. For $y\supseteq\phi(x)$ start a new scan
+at the largest member $x'$ of $G$ in $y$. This contains $x$.
+Every desired addition is allowed inside $y$. For a point outside
+$y$, a member of $G$ using that point blocked its addition in the old
+scan. The new scan contains the old state at that step, by induction,
+so the same member blocks the addition. Thus $\phi(x')=y$.
+Also $V\cap U=\phi(H)$ by upperness within $G$.
+
+For a start $x$ and the set $J$ of added points, divide all masses
+by $\mu_T(\{x\})$. The loss in moving to the image is
+\[
+ 1-\prod_{i\in J}p_i/q_i
+ \le\sum_{i\in J}(q_i-p_i)/q_i
+ \le\frac{q-p}p\left(\prod_{i\in J}q_i^{-1}-1\right).
+\]
+The last parenthesis is the mass of the rest of the interval in
+these units. Summing shows $\mu_T(V)\ge1-q\alpha/p$. Increasing
+events have nonnegative covariance under a product measure, by
+induction conditioning on one bit. Thus
+$a\ge\mu_T(\phi(H))\ge\mu_T(U)\mu_T(V)$, proving \eqref{up}.
+
+Write $I_i(H),u_i(H)$ as in Section~2. The external upper shadow of
+$H$ lies in $U\setminus H$, giving
+$p\sum_{i\in T}u_i(H)\le\min(u,ga)$.
+Also
+\[
+ \max\{u\ln(1/u),a\ln(1/a)\}\le p\ln(1/p)\sum_{i\in T} I_i(H).
+\]
+Indeed for either event of probability $b>0$ the relative entropy of
+the conditional law from the product is $\ln(1/b)$. In its chain rule
+one can only increase the sum by conditioning each bit on all the
+others, since the reference is a product. Multiplication by $b$
+gives at most $p_i\ln(1/p_i)$ or $q_i\ln(1/q_i)$ per changing
+edge, weighted by the probability of the other bits. Both coefficients
+are at most $p\ln(1/p)$. This proves \eqref{test} since
+$1/(2\ln(1/p))>0.66$. Constant sections also satisfy it.
+
+If $\alpha\le0.19$ then $g<0.273$. For $0<u\le0.215$,
+$0.66\ln(1/u)>1$. For $0.215\le u<1$,
+$0.66\,u\ln(1/u)/(1-u)>0.273$ by monotonicity. Thus every
+nonconstant section has strictly negative sum in \eqref{test}.
+At least one section is nonconstant by activity. Averaging the sums
+over the fixed coordinates contradicts $\sum_{i\in T}d_i\ge0$.
+\end{proof}
+
+Taking one fixed bit gives $d-p_i d_i>0.19$, so
+$d_i<0.66$. By \eqref{budget}, $d_i(1-d_i)<0.1205$ then implies
+$d_i<0.141$. In particular
+\begin{equation}\label{one}
+              \sum_i w_{\{i\}}\le\sum_i(v_i/v)d_i(1-d_i).
+\end{equation}
+
+\section{The two-coordinate estimate}
+
+For $i\ne j$ put $Z=\D_i\D_j f$, $b_{ij}=\E Z$ and
+$\omega_{ij}=v_i v_j/v$. Write $w_{ij}=w_{\{i,j\}}$. Then
+\[
+ w_{ij}=\omega_{ij}b_{ij}^2,\qquad
+ V_{ij}:=\omega_{ij}\Var Z=\sum_{\substack{S\supseteq\{i,j\}\\|S|\ge3}} w_S .
+\]
+A point of a missing set is uncovered if no member of $\F$ inside
+that set contains the point. Let $r_{ij}$ be the mass of missing sets
+having exactly $i,j$ uncovered. None can cover a member, so
+$\sum_{i<j}r_{ij}\le r$. Use
+\[
+ \lambda_{ij}=\frac{2q_iq_j}v r_{ij},\qquad B_{ij}=V_{ij}+\lambda_{ij}.
+\]
+Then $\sum_{i<j}\lambda_{ij}\le 2qr/p$ and $B_{ij}\le K(d)$ by
+\eqref{budget}.
+
+Let $f_{xy}$ be the random value of $f$ after fixing bits $i,j$ at
+$x,y$. Write $m_{xy}=\E f_{xy}$. Thus
+\begin{equation}\label{sections}
+ m_{xy}=d+(x-p_i)d_i+(y-p_j)d_j+(x-p_i)(y-p_j)b_{ij}.
+\end{equation}
+Since $f_{11}\le f_{10}+f_{01}$, we have $Z\le f_{00}$. Hence
+$b_{ij}\le d+p_i p_j b_{ij}$ and $b_{ij}\le2/3$.
+
+For $b_{ij}=-c<0$, we have the more useful bound
+\begin{equation}\label{mixed}
+       B_{ij}\ge 2\omega_{ij}\big[d-q^2c-(1-c)(2-c)/2\big].
+\end{equation}
+Indeed if $f_{11}=1$ and $Z<0$, then $f_{00}=0$ and
+$f_{10}=f_{01}=1$. The top set has exactly $i,j$ uncovered.
+The bottom covers all other points, and adjoining any witness for a
+new point to the bottom would give one of the three missing sets.
+So
+\[
+ d-q^2c\le m_{11}\le\frac{r_{ij}}{p_i p_j}+
+           \E[(Z+1)(Z+2)]/2 .
+\]
+Here $Z$ is an integer and the quadratic majorizes $\one_{\{Z\ge0\}}$.
+Expansion gives \eqref{mixed}.
+
+\begin{lemma}\label{large}
+Every $b_{ij}>-0.9$.
+\end{lemma}
+\begin{proof}
+Suppose $c\ge0.9$. Lemma~\ref{section} with these two bits fixed
+applies since $n\ge3$. Thus $m_{00}>0.19$, giving
+$c<0.31/p^2<1.41$. On $[0.9,1.41]$,
+$q^2c+(1-c)(2-c)/2<0.308$ by convexity. It follows that
+\[
+ \sum_\ell d_\ell(1-d_\ell)
+ \le K(d)-B_{ij}\le K(d)-2v(d-0.308).
+\]
+The right side increases on $[p,1/2]$, is negative at $0.493$ and
+less than $0.025$ at $1/2$. Thus $d>0.493$ and $\sum_\ell d_\ell<0.03$
+since $d_\ell<0.141$. Now \eqref{sections} gives
+\[
+ m_{00}\le0.5-0.9p^2<0.302,\qquad
+ m_{11}\le0.5+0.03q-0.9/4<0.302.
+\]
+In either mixed section the mass $a=1-m_{xy}$ of the family is between
+$0.10$ and $0.32$. Indeed it is at least
+$0.5-0.03q-1.41q/2$ and at most $0.507+0.03q-0.9p/2$.
+
+In \eqref{test} we have $\alpha=m_{00}<0.302$, so $g<0.52$.
+In the equal-bit sections the right side is at most $0.064$,
+by bounding $u-0.66u\ln(1/u)$ at $0$ and $0.302$. In the mixed
+sections it is below $-0.074$ by bounding $0.52a-0.66a\ln(1/a)$
+at $0.10$ and $0.32$. Both functions are convex. The total probability
+of the mixed sections is at least $p_i/2+p_j/2\ge0.47$.
+Hence averaging \eqref{test} gives a strictly negative sum of the $d_\ell$
+off the two fixed bits, a contradiction.
+\end{proof}
+
+\begin{lemma}\label{pair}
+For the constant $C$ in the indicated interval,
+\[
+\begin{array}{c|rrrr}
+ d &[0.47,0.49]&[0.49,0.495]&[0.495,0.499]&[0.499,0.5]\\
+ \hline
+ C &3&2.5&2.36&2.30
+\end{array}
+\]
+we have $w_{ij}\le C B_{ij}$ for all pairs. Moreover
+$B_{ij}<0.049$ implies $|b_{ij}|<0.27$.
+\end{lemma}
+\begin{proof}
+Set $c=|b_{ij}|$. Integrality gives $\Var Z\ge c(1-c)$ by
+$\E Z^2\ge|\E Z|$. For $c\le 2/3$ this suffices for the first claim.
+For larger $c$ the sign is negative. If $l$ is the left endpoint of
+the interval, \eqref{mixed} gives
+\[
+ \frac{B_{ij}}{\omega_{ij}}\ge
+ \max\{c(1-c),\, 2l-2q^2c-(1-c)(2-c)\}.
+\]
+The terms cross at $c_0=(1-l)/(1-q^2)$. Up to $c_0$ use
+$c_0/(1-c_0)\le C$. From $c_0$ to $0.9$ the second term minus
+$c^2/C$ is concave and nonnegative at both endpoints.
+For the second claim, $0.27\le c\le0.73$ gives
+$B_{ij}\ge v(0.27)(0.73)>0.049$. Above $0.73$ use \eqref{mixed}
+at $c=0.73$ and $0.9$ by concavity. For $d\ge0.48$ this gives
+$B_{ij}>0.049$. For $d\ge0.47$ it gives $B_{ij}>0.046$,
+already impossible when $d\le0.48$ since $K(0.48)<0.039$.
+\end{proof}
+
+\section{Small errors in approximating first differences}
+
+Define
+\[
+ e_i=\sum_{\substack{S\ni i\\ |S|\ge3}}w_S,\qquad
+ a_i=e_i+\sum_{j\ne i}\lambda_{ij},\qquad
+ J=\{i:a_i\ge T\},\quad T=0.049 .
+\]
+In particular $B_{ij}\le a_i$.
+
+\begin{lemma}\label{light}
+If $i\notin J$, then $\sum_{j\ne i} w_{ij}\le 2.30e_i$.
+\end{lemma}
+\begin{proof}
+Approximate $\D_i f$ by its constant and linear terms
+\[
+ L_i=d_i+\sum_{j\ne i}b_{ij}(X_j-p_j).
+\]
+The mean square error is $t=(v/v_i)e_i<T$. Put
+$M=\Var L_i=\sum_{j\ne i} v_j b_{ij}^2$. We prove $M\le2.30t$.
+Since $\D_i f$ is integral, the mean squared distance of $L_i$ to the
+nearest integer is at most $t$. The function
+$x\mapsto\cos(2\pi\sqrt x)$ is decreasing and convex on $[0,1/4]$,
+as follows from the decrease of $\sin y/y$ on $[0,\pi]$. Thus
+\[
+ \cos(2\pi\sqrt t)
+ \le\E\cos(2\pi L_i)
+ \le\left|\E\exp(2\pi\mathrm i L_i)\right|
+ =\prod_{j\ne i}\sqrt{1-4v_j\sin^2(\pi b_{ij})}
+ \le \exp(-15.4M).
+\]
+In the last step use Lemma~\ref{pair} and
+$2(\sin(0.27\pi)/0.27)^2>15.4$.
+The ratio $-\ln\cos(2\pi\sqrt t)/t$ increases up to $T$, since
+$\tan y/y$ increases on $(0,\pi/2)$. At $T$ this ratio is less than
+$15.4\cdot2.30$ since
+\[
+ \cos(2\pi\sqrt T)>0.178>
+                  \exp(-15.4\cdot2.30T).
+\]
+This proves the assertion, including $t=0$ by the displayed product.
+\end{proof}
+
+\section{Summing over the remaining coordinates}
+
+Let $s=|J|$ and set $h_S=|S\cap J|$. Each term of order $k\ge3$
+is counted $k$ times in the sum of the $e_i$. Using
+$3(k-2)-k=2(k-3)$ and $\sum_{i<j}\lambda_{ij}\le 2qr/p$, we obtain
+\begin{equation}\label{number}
+ sT\le\sum_i a_i\le3K(d)-2\sum_{|S|\ge3}(|S|-3)w_S .
+\end{equation}
+Consequently $s\le7$. Use Lemma~\ref{light} on the pairs meeting
+the complement of $J$ and Lemma~\ref{pair} on those inside. Then
+\begin{equation}\label{second}
+ \sum_{i<j} w_{ij}\le
+ C\left(\sum_{|S|\ge3}\left[\binom{h_S}{2}+|S|-h_S\right]w_S+
+                 \sum_{i<j}\lambda_{ij}\right).
+\end{equation}
+
+By Parseval, $\sum_S w_S=d(1-d)/v\ge1$. Add the first and higher
+levels to \eqref{second}. By \eqref{one} and \eqref{budget}, we get
+\begin{align}
+ 1&\le (1+3C)K(d)+
+          \sum_{|S|\ge3} R(|S|,h_S)w_S,\label{finish}\\
+ R(k,h)&=1+C\left[\binom h2+k-h\right]-(1+3C)(k-2).\notag
+\end{align}
+Indeed the first level costs at most the middle term of \eqref{budget},
+and $C\sum\lambda_{ij}\le(1+3C)2r/p$.
+
+For $k=3,4$ we have $R(k,h)\le0$. For larger $k$, subject to
+$0\le h\le\min(s,k)$, the excess is at most $2(k-3)A_s$, where
+\[
+\begin{array}{c|rrrr}
+s&0\text{ to }4&5&6&7\\\hline
+A_s&0&(C-2)/4&(3C-3)/6&(6C-4)/8 .
+\end{array}
+\]
+To check the table take the endpoints in $h$ by convexity. At $h=k$
+the ratios for $k=5,6,7$ are the three displayed positive entries in
+increasing order. For fixed $h$, $R(k,h)$ decreases with $k$.
+Thus \eqref{number} and \eqref{finish} imply
+\[
+                  1\le(1+3C)K(d)+A_s(3K(d)-sT).
+\]
+Using the upper endpoint of each interval for $K(d)$, the bounds on
+the right, rounded upwards, are
+\[
+\begin{array}{c|rrrr}
+ C&3&2.5&2.36&2.30\\\hline
+ \text{upper bound over }0\le s\le7&0.787&0.852&0.976&0.996 .
+\end{array}
+\]
+This contradiction proves Theorem~\ref{main}.
+
+\paragraph{Checks.}
+All decimals in inequalities are rational constants. The elementary
+bounds on logarithms and trigonometric functions can be checked by
+Taylor series, as in the accompanying \texttt{check.py}. It also checks
+the two-bit cases and the summation constants, and tests the theorem
+on small families. The proof is analytic and holds in every dimension.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{gendler} G. Gendler,
+\href{https://arxiv.org/abs/2504.13347v3}{Partial results for union-closed conjectures on the weighted cube},
+arXiv:2504.13347v3, 2025.
+\bibitem{karpas} I. Karpas,
+\href{https://arxiv.org/abs/1708.01434}{Two results on union-closed families},
+arXiv:1708.01434, 2017.
+\bibitem{density} C. D. Long,
+\href{https://hexagonmath.org/pdf/2612.01185v1}{Frankl's conjecture at cube density $17/48$},
+Hexagon 2612.01185v1, 2026.
+\bibitem{nistal} J. Nistal,
+\href{https://conjectures.nist.al/papers/all-m-uc-stability/paper.pdf}{Linear stability for union-closed size and dense Frankl-complete configurations},
+2026.
+\bibitem{reimer} D. Reimer,
+\href{https://doi.org/10.1017/S0963548302005230}{An average set size theorem},
+Combin. Probab. Comput. \textbf{12} (2003), 89--93.
+\end{thebibliography}
+\end{document}

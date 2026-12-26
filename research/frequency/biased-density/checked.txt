@@ -1,0 +1,11 @@
+Section bounds and exclusion of large mixed differences passed.
+All 14 local tables and four pair bounds passed.
+Characteristic function constants passed.
+Band [47/100, 49/100]: upper bound 1960/2491 < 787/1000.
+Band [49/100, 99/200]: upper bound 3392441/3985600 < 213/250.
+Band [99/200, 499/1000]: upper bound 30386621/31137500 < 122/125.
+Band [499/1000, 1/2]: upper bound 24789699/24910000 < 249/250.
+n=1: 4 families including the empty family, 12 tests, 6 satisfying the hypotheses.
+n=2: 14 families including the empty family, 126 tests, 36 satisfying the hypotheses.
+n=3: 122 families including the empty family, 3294 tests, 189 satisfying the hypotheses.
+n=4: 4960 families including the empty family, 401760 tests, 891 satisfying the hypotheses.
