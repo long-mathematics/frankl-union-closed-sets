@@ -1,6 +1,8 @@
 # Boolean cube density, determinants and union roots
 
-The [density manuscript](frankl_density.pdf) proves Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
+The [8/25 research draft](../research/frequency/cube-density/) gives a strict majority down to density 8/25, except for the whole cube and the family defined by equality of a single pair of bits. The proof uses two fixed-dimensional interval checks and is awaiting independent review.
+
+The earlier [density manuscript](frankl_density.pdf) proves Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
 
 ```math
 |\mathcal F|\ge \frac{17}{48}\,2^n.
@@ -8,7 +10,7 @@ The [density manuscript](frankl_density.pdf) proves Frankl’s conjecture for a 
 
 The argument controls the odd Fourier levels by rounding the even part of a Boolean function to a quadratic polynomial. It applies antipodal isoperimetry to both the intersection and the union of a set with its antipode. The two external inputs to the proof are [Karpas, Theorem 1.3](https://arxiv.org/abs/1708.01434) and [Ellis and Leader, Theorem 2](https://arxiv.org/abs/1609.04270). The final inequality follows by recursion on a continuous triangle. No enumeration is needed for this proof.
 
-The [first-level Fourier correction to Ellis–Leader](b-correction/) would lower the threshold to one third. Combining antipodal reflection with Parseval and edge-count parity [proves it through dimension seven](b-correction/seven/). On the eight-cube every positive singleton correction is covered, and the [balanced calculation](b-correction/seven/joint/) leaves fifteen sizes. The [binary pullback argument](b-correction/seven/pullbacks/) covers functions of at most six independent parities in any dimension. The note also proves a structural case of unbounded Fourier rank, gives the finite gain from deleting the empty member, and tests which rooted-shadow constraints can improve the argument below one third.
+The [first-level Fourier correction to Ellis–Leader](b-correction/) would give a separate proof at one third. Combining antipodal reflection with Parseval and edge-count parity [proves it through dimension seven](b-correction/seven/). On the eight-cube every positive singleton correction is covered, and the [balanced calculation](b-correction/seven/joint/) leaves fifteen sizes. The [binary pullback argument](b-correction/seven/pullbacks/) covers functions of at most six independent parities in any dimension. The note also proves a structural case of unbounded Fourier rank, gives the finite gain from deleting the empty member, and tests which rooted-shadow constraints can improve the argument below one third.
 
 The [source](frankl_density.tex) and the [alternate proof at density 91/256](alternate/proof91.pdf) ([source](alternate/proof91.tex)) are available for independent review. The alternate proof uses a finite interpolation table. The Agentic Information Theory project reports the earlier threshold $1/2-1/200000$ using Karpas’s shadow bound. Its December 6 review identifies a gap in a separate claim that would avoid Karpas’s bound. [December 5 argument](https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-05-gemini-4-neon-explicit-dense-frankl.md) · [December 6 review](https://github.com/gokhanmergen/agentic-information-theory/blob/69b81459c51ad0c666d8dce087d526c36ea815c0/attempts/union-closed-sets-conjecture/2026-12-06-claude-opus-5-5-referee-dense-frankl.md)
 

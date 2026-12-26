@@ -1,6 +1,6 @@
 # Frankl at density one third under structural hypotheses
 
-Let $\mathcal A\subseteq 2^{[n]}$ be union-closed with union $[n]$, $n\ge1$, and write $m=|\mathcal A|$ and $c=m/2^n$. A point is abundant when its degree is at least $m/2$. The general theorem in this repository guarantees an abundant point at $c\ge17/48$. The unrestricted $1/3$ threshold remains open here. [Density manuscript](../frankl_density.tex) · [Hexagon submission](https://hexagonmath.org/2612.01185v1)
+Let $\mathcal A\subseteq 2^{[n]}$ be union-closed with union $[n]$, $n\ge1$, and write $m=|\mathcal A|$ and $c=m/2^n$. A point is abundant when its degree is at least $m/2$. The [new 8/25 draft](../../research/frequency/cube-density/) covers all families at density $1/3$ and gives a stronger degree bound. Independent review is pending. The earlier structural arguments and comparisons below predate that proof. [Density manuscript](../frankl_density.tex) · [Hexagon submission](https://hexagonmath.org/2612.01185v1)
 
 ## Two cases in arbitrary dimension
 
@@ -9,7 +9,7 @@ Let $\mathcal A\subseteq 2^{[n]}$ be union-closed with union $[n]$, $n\ge1$, and
 
 For any two strictly rare points in a family of density $c$, the fraction of rows on which their columns differ is less than $2/(1+\sqrt{1+8c})$. This follows from closure and the four-functions theorem. In a counterexample of density at least one third, all four membership patterns on every pair would occur more than $2^n/384$ times. [Distance inequality and replay](distance.md)
 
-## Consequences of an unrestricted proof
+## Earlier comparison of the 17/48 and 1/3 thresholds
 
 Write $N=2^n$ and $q=\lfloor(N-1)/3\rfloor$. A proof would imply $3m<N$ for every counterexample. It would lower the density ceiling by $1/48$ of the cube. Equality $3m=N$ is impossible on a finite cube.
 
