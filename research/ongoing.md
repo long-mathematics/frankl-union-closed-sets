@@ -2,7 +2,7 @@
 
 [Main results](../README.md) · [Research by topic](#research-by-topic) · [Manuscripts and verification](../RESULTS.md)
 
-[521-set manuscript](finite521/manuscript/README.md) · [521-set verification](finite521/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
+[Fifteen-point calculation](fifteen/README.md) · [601-set paper](finite601/manuscript/README.md) · [601-set verification](finite601/README.md) · [521-set manuscript](finite521/manuscript/README.md) · [521-set verification](finite521/README.md) · [401-set paper](finite401/manuscript/frankl401.pdf) · [401-set replay](finite401/README.md) · [203-set proof](finite203/README.md) · [Height manuscripts](height/README.md) · [Approaches to the full conjecture](full-conjecture/README.md)
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
@@ -29,6 +29,10 @@ If a signal carrying $o(\ln m)$ nats makes every point either absent or at least
 ## 25 December 2026 — Multiplicity of all traces near the infimum
 
 Suppose the true infimum satisfies $.4\le c<1/2$ and a sequence of families has maximum frequency $p\to c$ with $m\to\infty$ rows. The [new trace argument](../tensor/amplification/descent/blocks/fibres.md) selects $k\to\infty$, $k=o(\ln m)$ named points of frequency at least $c-O_c(p-c+k/\ln m)$ on which every pattern has at least $m\exp(-O_c(k))$ witnesses. For $k=o(\sqrt{\ln m})$ a second selection admits a conditional product approximation after revealing $o(\ln m)$ other bits. The [exact checks](../tensor/amplification/descent/blocks/fibres.txt) test finite counting and entropy identities. Independent review is pending. The argument leaves the value of $c$ open.
+
+## 24 December 2026 UTC — A 601-set lower bound
+
+The [ninth revision on Hexagon](https://hexagonmath.org/2612.01184v9) raises the lower bound to 601 members on arbitrary finite grounds. The [last size check](finite601/README.md) treats the odd sizes from 591 to 599 together. In separate work the [fifteen-point calculation](fifteen/README.md) combines the size theorem with paired edges and the entropy of a union.
 
 ## 24 December 2026 UTC — Hexagon submissions
 

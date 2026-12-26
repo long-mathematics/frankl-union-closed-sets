@@ -75,33 +75,47 @@
           "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401/manuscript",
           "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401",
           "url": "https://hexagonmath.org/2612.01184v6"
+        },
+        {
+          "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
+          "version": "2612.01184v7",
+          "status": "published",
+          "received_at_utc": "2026-12-17 02:18:56",
+          "source_tree_sha256": "845542cb2c0568a28d64f875d208e4a1d26ac789d46f125f7d3ede77c562b73e",
+          "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
+          "source": "research/finite521/manuscript/main.tex",
+          "manuscript": "research/finite521/manuscript/frankl521.pdf",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
+          "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
+          "url": "https://hexagonmath.org/2612.01184v7"
+        },
+        {
+          "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
+          "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
+          "source": "research/finite521/manuscript/main.tex",
+          "manuscript": "research/finite521/manuscript/frankl521.pdf",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
+          "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
+          "version": "2612.01184v8",
+          "url": "https://hexagonmath.org/2612.01184v8",
+          "status": "published",
+          "version_created_at_utc": "2026-12-17 06:22:43"
         }
       ],
       "human_understanding": "All parts",
-      "submitted_revision": {
-        "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
-        "version": "2612.01184v7",
-        "status": "published",
-        "received_at_utc": "2026-12-17 02:18:56",
-        "source_tree_sha256": "845542cb2c0568a28d64f875d208e4a1d26ac789d46f125f7d3ede77c562b73e",
-        "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
-        "source": "research/finite521/manuscript/main.tex",
-        "manuscript": "research/finite521/manuscript/frankl521.pdf",
-        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
-        "url": "https://hexagonmath.org/2612.01184v7"
-      },
       "published_revision": {
-        "title": "A computer-assisted lower bound of 521 sets for a counterexample to Frankl's conjecture",
-        "tex_sha256": "e676cccbe6f30bb2e8e0bfe41ace1afcb683588875c4f9b9c68dc5a9eea1c060",
-        "source": "research/finite521/manuscript/main.tex",
-        "manuscript": "research/finite521/manuscript/frankl521.pdf",
-        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/50d643af3da8d8596ec527f92f2dc6abcd997821/research/finite521/manuscript",
-        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/18258f3fbf294ec1a6cb84071dc7559620c16998/research/finite521",
-        "version": "2612.01184v8",
-        "url": "https://hexagonmath.org/2612.01184v8",
+        "title": "A computer-assisted lower bound of 601 sets for a counterexample to Frankl's conjecture",
+        "version": "2612.01184v9",
         "status": "published",
-        "version_created_at_utc": "2026-12-17 06:22:43"
+        "url": "https://hexagonmath.org/2612.01184v9",
+        "received_at_utc": "2026-12-24 03:02:39",
+        "source_tree_sha256": "218b81ba886a2b4a1aa21f9db7ca06db439151d0ca82013154d0d8afb289e363",
+        "tex_sha256": "f329e92d970704b91eb8dc1dbf8b6422663d4b95623cfd8a6e13e43c6c838e9f",
+        "pdf_sha256": "0a7e64b10ff53c1a5d3f663f869cc9d116a32274207c08b41c7727e87d0ecafe",
+        "source": "research/finite601/manuscript/main.tex",
+        "manuscript": "research/finite601/manuscript/frankl601.pdf",
+        "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/b11100aaca0aa46a42f35457ba8029f78b21a990/research/finite601/manuscript",
+        "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601"
       }
     },
     {

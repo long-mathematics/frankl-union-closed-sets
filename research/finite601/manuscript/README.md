@@ -2,9 +2,9 @@
 
 Christopher D. Long · Revised 23 December 2026 · CC BY 4.0
 
-[Paper](frankl601.pdf) · [LaTeX source](main.tex) · [Proof and verification files](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601) · [Previous version on Hexagon](https://hexagonmath.org/2612.01184v8)
+[Hexagon v9](https://hexagonmath.org/2612.01184v9) · [Paper](frankl601.pdf) · [LaTeX source](main.tex) · [Proof and verification files](https://github.com/long-mathematics/frankl-union-closed-sets/tree/5bacb24ef68849495be2122952ee679bb4f17bf5/research/finite601) · [Previous version on Hexagon](https://hexagonmath.org/2612.01184v8)
 
-This revision raises the lower bound from 521 to 601 distinct members, counting the empty set when present. Every counterexample has at least three distinct nonzero incidence columns of degree at least 300. The proof is computer-assisted and awaits independent review. The general fifteen-point case remains open.
+This revision raises the lower bound from 521 to 601 distinct members, counting the empty set when present. Every counterexample has at least three distinct nonzero incidence columns of degree at least 300. The proof is computer-assisted and awaits independent review. See the [separate fifteen-point calculation](../../fifteen/README.md) for subsequent work.
 
 ## Changes since version 8
 
