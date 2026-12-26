@@ -2,9 +2,9 @@
 
 [Manuscript](main.pdf) · [LaTeX](main.tex) · [Source bundle](source.zip) · [Exact checker](anc/check.py) · [Certificate](anc/certificate.json) · [Expected output](anc/checked.log)
 
-Published on Hexagon, 26 December 2026. [Version 1](https://hexagonmath.org/2612.08301v1) · [Published PDF](https://hexagonmath.org/pdf/2612.08301v1) · [Archived sources](https://hexagonmath.org/src/2612.08301v1)
+Published on Hexagon, 26 December 2026. [Version 2](https://hexagonmath.org/2612.08301v2) · [Published PDF](https://hexagonmath.org/pdf/2612.08301v2) · [Archived sources](https://hexagonmath.org/src/2612.08301v2)
 
-The five files in the public source archive match the submitted files byte for byte. The PDF has all eleven bibliography links. For the three Hexagon references, the direct links are [Aguilera, 5/48](https://hexagonmath.org/2612.08211v1), [Long, 17/48](https://hexagonmath.org/2612.01185v1) and [Long, the equality case](https://hexagonmath.org/2612.06645v1).
+Version 2 corrects three links in the HTML bibliography. The mathematics and verification files are unchanged from [version 1](https://hexagonmath.org/2612.08301v1). All eleven links agree across the TeX, published PDF and web record. The five files in the public source archive match the submitted files byte for byte.
 
 For a finite union-closed family $\mathcal F$ on its nonempty union of size $n$, suppose
 

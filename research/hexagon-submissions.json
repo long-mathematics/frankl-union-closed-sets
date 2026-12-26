@@ -268,21 +268,43 @@
     {
       "title": "Frankl's conjecture at cube density 3/50",
       "identifier": "2612.08301",
-      "version": "2612.08301v1",
-      "url": "https://hexagonmath.org/2612.08301v1",
+      "version": "2612.08301v2",
+      "url": "https://hexagonmath.org/2612.08301v2",
       "status": "published",
-      "received_at_utc": "2026-12-26 09:30:36",
-      "published_at_utc": "2026-12-26T09:38:50.953Z",
-      "source_tree_sha256": "a98ff3758c92ae8b672b3e21c6421e0350249ac41a69a252f4c4a0bdb43359a9",
-      "uploaded_zip_sha256": "77491db899d1938d40b5fb005590e3a0f274a53502a54d7ba641e0da6dbd4fea",
-      "tex_sha256": "a90c924b045c22f498807dce933b1e9abd111688b7305215515c4fae8ff55938",
+      "received_at_utc": "2026-12-26 09:43:43",
+      "published_at_utc": "2026-12-26 09:53:14",
+      "source_tree_sha256": "fbca3982f4cfd217fe69712143d01fea05bd9918a0081a29646e175a878c354a",
+      "uploaded_zip_sha256": "00e7cbf096b4712c2f14095a576df7e682dd47810aaf8a57485636cf477799b8",
+      "tex_sha256": "765eac642295249289e5c7a72a2e6d2f92494f73c3d29013aae179c92f57de2b",
       "source": "research/frequency/shadow-density/main.tex",
       "manuscript": "research/frequency/shadow-density/main.pdf",
       "source_zip": "research/frequency/shadow-density/source.zip",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/2ea636cbd1167475c809cbfd6d01061596c09342/research/frequency/shadow-density",
-      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/2ea636cbd1167475c809cbfd6d01061596c09342/research/frequency/shadow-density/anc",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0513677219965ff6a08d7b82feb15a6a084bdcee/research/frequency/shadow-density",
+      "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/0513677219965ff6a08d7b82feb15a6a084bdcee/research/frequency/shadow-density/anc",
       "human_understanding": "All parts",
-      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated. The author reports having checked and understood all parts."
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated. The author reports having checked and understood all parts.",
+      "change_note": "Bibliography only. This version corrects the spacing after three links for Hexagon’s HTML reference list. The mathematics, verification files and declarations are unchanged.",
+      "previous_versions": [
+        {
+          "title": "Frankl's conjecture at cube density 3/50",
+          "identifier": "2612.08301",
+          "version": "2612.08301v1",
+          "url": "https://hexagonmath.org/2612.08301v1",
+          "status": "published",
+          "received_at_utc": "2026-12-26 09:30:36",
+          "published_at_utc": "2026-12-26T09:38:50.953Z",
+          "source_tree_sha256": "a98ff3758c92ae8b672b3e21c6421e0350249ac41a69a252f4c4a0bdb43359a9",
+          "uploaded_zip_sha256": "77491db899d1938d40b5fb005590e3a0f274a53502a54d7ba641e0da6dbd4fea",
+          "tex_sha256": "a90c924b045c22f498807dce933b1e9abd111688b7305215515c4fae8ff55938",
+          "source": "research/frequency/shadow-density/main.tex",
+          "manuscript": "research/frequency/shadow-density/main.pdf",
+          "source_zip": "research/frequency/shadow-density/source.zip",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/2ea636cbd1167475c809cbfd6d01061596c09342/research/frequency/shadow-density",
+          "certificates_and_replay": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/2ea636cbd1167475c809cbfd6d01061596c09342/research/frequency/shadow-density/anc",
+          "human_understanding": "All parts",
+          "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated. The author reports having checked and understood all parts."
+        }
+      ]
     }
   ]
 }

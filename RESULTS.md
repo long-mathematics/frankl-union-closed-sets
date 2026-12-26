@@ -18,7 +18,7 @@ Christopher D. Long submitted these preprints under CC BY 4.0. All declare prima
 
 | Manuscript | Manuscript files | Hexagon version | Verification |
 | --- | --- | --- | --- |
-| Frankl's conjecture at cube density 3/50 | [PDF](research/frequency/shadow-density/main.pdf) · [TeX](research/frequency/shadow-density/main.tex) · [ZIP](research/frequency/shadow-density/source.zip) | [2612.08301v1](https://hexagonmath.org/2612.08301v1) | [Proof and exact checker](research/frequency/shadow-density/) |
+| Frankl's conjecture at cube density 3/50 | [PDF](research/frequency/shadow-density/main.pdf) · [TeX](research/frequency/shadow-density/main.tex) · [ZIP](research/frequency/shadow-density/source.zip) | [2612.08301v2](https://hexagonmath.org/2612.08301v2) | [Proof and exact checker](research/frequency/shadow-density/) |
 | Frankl's conjecture and the equality case for union-closed families | [PDF](research/equality/main.pdf) · [TeX](research/equality/main.tex) · [ZIP](research/equality/source.zip) | [2612.06645v1](https://hexagonmath.org/2612.06645v1) | [Proof and context](research/equality/README.md) |
 | Frankl-complete triple systems and sharp marked frequencies | [PDF](research/triple-systems/main.pdf) · [TeX](research/triple-systems/main.tex) · [ZIP](research/triple-systems/source.zip) | [2612.06648v1](https://hexagonmath.org/2612.06648v1) | [Certificates and replay](research/triple-systems/README.md) |
 | Sharp leading constants for Frankl-complete uniform families | [PDF](research/fc-leading/fc-leading.pdf) · [TeX](research/fc-leading/main.tex) · [ZIP](research/fc-leading/fc-leading-hexagon.zip) | [2612.04927v1](https://hexagonmath.org/2612.04927v1) | [Audit and replay](research/fc-leading/README.md) |
