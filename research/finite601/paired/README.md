@@ -2,7 +2,7 @@
 
 Computer-assisted research draft for independent review, 25 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 839 members**. The [601-set lower bound](../README.md) then leaves 120 odd sizes. The calculation treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 781 members**. The [601-set lower bound](../README.md) then leaves 91 odd sizes. Two calculations reduce the ceiling from 929 to 839 and then to 781. Both treat all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
 
 We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
 
@@ -72,7 +72,7 @@ $$
 $$
 with a separate positive rational $y$ in each cell. Empty cells contribute zero. Each middle summand is nonnegative and at most $10^7$ since $P/M\le m$ when $M>0$. Use that scale for the divergence variables. The code imposes a finite list of tangents on each variable, then (1) with their scaled sum in place of $m^2D$ for $3\le k\le9$.
 
-## Rounding and replay
+## Rounding and first replay
 
 The function loglower returns an integer $f(x)$ with $f(x)\le10^8\ln x\le f(x)+2$. Reduce by powers of two and use the series for $2\operatorname{arctanh} z$ through degree 33 with $0\le z\le1/3$. The absolute error after scaling is at most $33\cdot10^8\cdot2/(35\cdot3^{35}(1-1/9))<1$. The code checks by rational arithmetic that the interval obtained by adding and subtracting this error bound lies within the stated endpoints at every argument used.
 
@@ -82,14 +82,44 @@ The [integer replay](verify.py) checks nonnegative multipliers on 684,648 inequa
 
 The [direct test](direct.py) compares the combinatorial counts on six explicit union-closed families, including direct enumeration of forced omissions at each of the nine positions. These families are smaller than the size interval. It substitutes their actual size for the two endpoints in the refined cell bounds and omits the fourteen final entropy comparisons that assume strict failure and the size interval.
 
+
+## A second calculation with three sections
+
+For the next interval keep the lower endpoint 601 and use the first certificate to reduce the upper endpoint to 839. Group the bases at each point $i$ into three overlapping families on the other fourteen points,
+$$
+ F_1=\{A:i\notin A,\ A\in F\},\qquad F_2=\{A:i\notin A,\ A+i\in F\},\qquad F_0=F_1\cap F_2 .
+$$
+The [new rows](sections.py) use the counts $M_{xa,yb,c}$ of ordered pairs of bases of ranks $a,b$ and intersection size $c$ in $F_x,F_y$ respectively, summed over $i$. When $x=y=0$ this is $R$. For $x=0$ and $y=1,2$ use $K,U$ respectively. When both indices are positive, count the corresponding original pairs with the marked point excluded or included as indicated. The multiplicity is $15\binom{14}a\binom ac\binom{14-a}{b-c}$.
+
+If $A\subseteq B$, $A\in F_0$ and $B\in F_1$, then $B\in F_0$ by adjoining $A+i$. Consequently $M_{0a,1b,a}\le M_{0a,0b,a}$. For each rank $3\le a\le14$, also multiply $|F_2|+1\le |F_1|$ by the count of rank-$a$ bases in each of $F_0,F_1\setminus F_0,F_2\setminus F_0$, then sum over $i$. The empty base always belongs to $F_1$, which accounts for the constant term.
+
+For $0\le k\le7$ form a matrix on the allowed section and rank indices $(x,a)$, with $k\le a\le14-k$. Its entry at $(x,a),(y,b)$ is the sum over $c$ of
+$$
+ M_{xa,yb,c}
+ \sum_{j=0}^k(-1)^j\binom kj
+ (c)_{k-j}(14-a-b+c)_{k-j}(a-c)_j(b-c)_j
+$$
+where $(z)_j$ is a falling factorial. To prove positive semidefiniteness, for each $i$ and ordered list of $2k$ distinct other points $s_1,t_1,\ldots,s_k,t_k$, use the vector with entries
+$$
+ \sum_{A\in F_x,\ |A|=a}\prod_{v=1}^k
+ (\mathbf1_{s_v\in A}-\mathbf1_{t_v\in A}).
+$$
+The sum of the outer products is $2^k$ times the matrix. A contributing pair of points either joins the intersection to the complement of the union, or joins the two differences and contributes a minus sign. Each has two orientations. Use the diagonal inequalities and the [listed integer directions](directions.json). There are 348 additional linear inequalities altogether.
+
+The [second replay](verify_sections.py) gives $m<782.708$ from 684,996 inequalities and 7,874 inherited Gram blocks. By oddness $m\le781$. The [exact numerator](second/replay.txt) uses the same denominator as before. Discovery used Gurobi 14 with nine threads. The [section tests](examples.py) compare every section pair count with direct enumeration, check the comparable-base identities and compare signs of the weighted degree residuals on the six examples.
+
+## Reproduction
+
 ~~~bash
 set -eo pipefail
 sha256sum -c SHA256SUMS
 python3 -IB direct.py | diff -u direct.txt -
+python3 -IB examples.py | diff -u examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
 "$tmp/profiles" > "$tmp/p"
 "$tmp/ranks" > "$tmp/r"
 python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
+python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
 ~~~

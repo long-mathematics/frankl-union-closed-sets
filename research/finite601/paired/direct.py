@@ -115,6 +115,7 @@ def check(fam,idx):
         assert val(row)<=0,(idx,row,val(row))
     assert weighted<=target
     print(idx,len(fam),weighted,target)
+    return z
 
 if __name__=='__main__':
     rng=Random(1903)

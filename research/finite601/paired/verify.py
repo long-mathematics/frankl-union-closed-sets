@@ -7,7 +7,7 @@ import inherited
 from replay import *
 from paired import improve
 
-def verify():
+def verify(directory=root,upper_limit=929,target=839,extra_rows=(),count=684648):
     check_six(sys.argv[2])
     extra=json.loads((sixranks/"extra.json").read_text())
     assert len(extra)==9830 and len(set(map(tuple,extra)))==9830
@@ -20,18 +20,18 @@ def verify():
     check_envelopes()
     inequalities=check_profiles(sys.argv[1])
     check_traces(hulls())
-    with gzip.open(root/"prices.json.gz","rt") as f:
+    with gzip.open(directory/"prices.json.gz","rt") as f:
         lo,hi,unit,lam,ds=json.load(f)
     assert all(type(t)==int for t in (lo,hi,unit))
-    assert (lo,hi,unit)==(601,929,10**40)
-    assert len(lam)==684648 and len(ds)==7874
+    assert (lo,hi,unit)==(601,upper_limit,10**40)
+    assert len(lam)==count and len(ds)==7874
     assert all(type(w)==int and w>=0 for w in lam)
     for filename,n in (("edges.json",6),("carry.json",8)):
         for key in json.loads((here/filename).read_text()):
             assert len(key)==n and all(type(i)==int for i in key)
     z=Counter()
     rows=chain(system(3,lo,hi,"bri"),axes(3),bands(3,lo,hi),swaps(3),joincuts(3,json.loads((here/"upperforms.json").read_text())),(w for _,w in fibers(3,chosen("upperfaces.json"))),integral(3,lo,hi),(edge(3,*k)for k in json.loads((here/"edges.json").read_text())),(carry(3,*k)for k in json.loads((here/"carry.json").read_text())),crossed(lo,hi),[{(3,):455,():-3}],hostcuts(),direct(),(row for _,row in unioncuts()),tagged(),cond(),insidecuts(),newrows(),shape_rows(lo,hi),joincuts(3,json.loads((sixranks/"links.json").read_text())),harmonics(json.loads((sixranks/"rays.json").read_text())),cubes(),layer(),maximum(),transport(lo),section_rows(inequalities),rank_rows(),selected(tags),additional(extra))
-    rows=chain(rows,improve(lo,hi))
+    rows=chain(rows,improve(lo,hi),extra_rows)
     for w,row in zip(lam,rows,strict=True):
         for k,v in row.items():
             assert type(v)==int
@@ -54,7 +54,7 @@ def verify():
     print("Upper numerator",upper,"denominator",unit)
     ceiling=2*((upper-unit)//(2*unit))+1
     print("Odd ceiling",ceiling)
-    assert ceiling<hi
+    assert ceiling<=target<hi
 
 if __name__=="__main__":
     verify()
