@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — Frankl at cube density 1/20
+
+The [nested shadow argument](frequency/nested-shadows/) lowers the sufficient density from 3/50 to **1/20** with the same weighted conclusion and partition exceptions. It counts edges leaving larger generator levels and uses sign sums over several suffixes of the coordinate order. The [exact replay](frequency/nested-shadows/checked.log) gives at most 3,243 sets for an odd counterexample on 16 points and 3,230 for an even one, counting the empty set. Independent mathematical review is pending.
+
 ## 26 December 2026 UTC — Frankl at cube density 3/50
 
 The [3/50 preprint](https://hexagonmath.org/2612.08301v2) strengthens [Aguilera’s 5/48 threshold](https://hexagonmath.org/2612.08211v1) by truncating the transfer inequality and coupling consecutive sections. It gives a strict majority except for all unions of blocks of a partition. The [proof and exact replay](frequency/shadow-density/) include increasing weights and an upper limit of 3,897 sets for a counterexample on 16 elements, counting the empty set.

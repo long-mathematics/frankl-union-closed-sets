@@ -1,0 +1,33 @@
+Downset stability at slope 1/3, 2576 boxes
+n=7 total <= 3, density <= 3/128
+n=8 total <= 9, density <= 9/256
+n=9 total <= 149/6, density <= 149/3072
+a=37/20, u=0, h=1/4, 16 leaves, score <= 61623025/10^9 <= 31/500
+a=23/10, u=0, h=1/4, 8 leaves, score <= 104687501/10^9 <= 21/200
+a=31/12, u=0, h=1/4, 7 leaves, score <= 145833334/10^9 <= 73/500
+a=19/10, u=0, h=9/32, 60 leaves, score <= 66820432/10^9 <= 67/1000
+a=23/10, u=0, h=9/32, 20 leaves, score <= 109178291/10^9 <= 273/2500
+a=5/2, u=0, h=9/32, 21 leaves, score <= 140767593/10^9 <= 88/625
+a=3/10, u=1/15, h=1/3, 2642 leaves, score <= 12349475/10^9 <= 247/20000
+a=3/10, u=1/10, h=1/3, 1375 leaves, score <= 14449390/10^9 <= 289/20000
+a=5/4, u=0, h=1/3, 733 leaves, score <= 29539079/10^9 <= 1477/50000
+a=13/10, u=1/15, h=1/3, 723 leaves, score <= 37099169/10^9 <= 371/10000
+a=13/10, u=1/10, h=1/3, 404 leaves, score <= 41345575/10^9 <= 827/20000
+a=7/5, u=0, h=1/3, 957 leaves, score <= 34498387/10^9 <= 69/2000
+a=9/5, u=0, h=1/3, 96 leaves, score <= 63245204/10^9 <= 253/4000
+a=19/10, u=0, h=1/3, 106 leaves, score <= 72865173/10^9 <= 7293/100000
+a=2, u=0, h=1/3, 40 leaves, score <= 89798664/10^9 <= 9/100
+a=23/10, u=0, h=1/3, 45 leaves, score <= 131588533/10^9 <= 2633/20000
+n=10, epsilon=0, 5 boxes, density <= 49729976/10^9
+n=11, epsilon=0, 10 boxes, density <= 49916835/10^9
+n=12, epsilon=0, 32 boxes, density <= 49997322/10^9
+n=13, epsilon=0, 96 boxes, density <= 49368483/10^9
+n=14, epsilon=0, 96 boxes, density <= 49511803/10^9
+n=15, epsilon=0, 96 boxes, density <= 49583315/10^9
+n=16, epsilon=0, 96 boxes, density <= 49715723/10^9
+n=17, epsilon=0, 96 boxes, density <= 49801676/10^9
+n=18+, epsilon=0, 96 boxes, density <= 49994217/10^9
+n=16, epsilon=1, 96 boxes, density <= 49504122/10^9
+n=16, parity 1, m <= 3243
+n=16, epsilon=2, 96 boxes, density <= 49295224/10^9
+n=16, parity 0, m <= 3230
