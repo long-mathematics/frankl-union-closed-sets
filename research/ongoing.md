@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — The small-frequency question of Ganz
+
+The [residual entropy argument](frequency/residual/) gives $E(u)=h(u)/\ln 2$ for $0<u\le 1/400$ and separately at all $u=1-2^{-1/k}$, $k\ge2$. It answers the small-frequency limit question in [Ganz, §9](https://hexagonmath.org/pdf/2612.07043v1#page=12) and characterizes the finite equality cases. The proof adjusts two of the inputs in a many-fold union. The [rational checks](frequency/residual/checked.txt) passed. The argument awaits independent review and leaves the full interval below half open.
+
 ## 26 December 2026 UTC — Half frequency with dependence inside pairs
 
 The [two-point coupling theorem](full-conjecture/union-products/couplings/) gives an entropy inequality for all increasing probability laws on union-closed supports on two points. A [transfer argument](full-conjecture/union-products/couplings/blocks.md) gives asymptotic half frequency if a low-information signal leaves $o(\log m)$ total correlation between blocks of one or two columns on a projection preserving almost all entropy. A [further coupling on paths and cycles](full-conjecture/union-products/couplings/cycles.md) allows each class to choose its own pairing. The result includes products of three-member chains. The [cycle replay](full-conjecture/union-products/couplings/cycles.txt) includes 4,944 four-point examples. The [exact checks](full-conjecture/union-products/couplings/checked.txt) cover 53,824 ordered pairs of input laws. The proofs await independent review. The unrestricted frequency bound is unchanged.

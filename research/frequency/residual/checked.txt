@@ -1,0 +1,4 @@
+Near case, norm coefficient at most 652287184259/1592010000000
+Far case, lower bound 59796316/63521199 excess over .94 4319447/3176059950
+Transition and deviation checks 9261
+Diluted output laws 135
