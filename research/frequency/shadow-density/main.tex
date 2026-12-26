@@ -1,0 +1,708 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bd}{\partial}
+\newcommand{\up}{\mathcal P}
+\newcommand{\ks}{\kappa}
+\title{Frankl's conjecture at cube density $3/50$}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={Frankl's conjecture at cube density 3/50},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We prove that a union-closed family on its nonempty union has
+a point in at least half its sets if the family, with the empty set
+adjoined, occupies at least $3/50$ of the cube. The conclusion
+extends to inclusion-increasing weights of normalized density at
+least $3/50$. The majority is strict except for the families of
+all unions of blocks of a partition with constant weights. We
+apply a truncation to Aguilera's transfer inequality and use each
+successive shadow to control omissions in earlier sections. The
+numerical part of the proof uses a certificate checked by rational
+arithmetic.
+\end{abstract}
+
+\section{Introduction}
+A family $\F$ of distinct finite sets is union-closed if $A\cup B\in\F$
+whenever $A,B\in\F$. We take the ground set to be $I=\bigcup\F$ and
+assume $1\le n=|I|<\infty$. Frankl's conjecture asks whether some
+point belongs to at least half the members of every such family.
+Call a family a \emph{partition algebra} if its members are precisely
+the unions of arbitrary subcollections of one partition of $I$.
+
+\begin{theorem}\label{main}
+Suppose $\F$ is union-closed. If
+\[
+ |\F\cup\{\varnothing\}|\ \ge\ (3/50)2^n,
+\]
+some point belongs to strictly more than half the sets in $\F$,
+unless $\F$ is a partition algebra.
+
+More generally, let $V>0$ on $\F$ satisfy $V(A)\le V(B)$ for $A\subseteq B$
+and $V(I)=1$. If $2^{-n}\sum_{A\in\F} V(A)\ge 3/50$, some point has
+weighted frequency greater than $1/2$, unless $\F$ is a partition
+algebra and $V$ is constant.
+\end{theorem}
+
+Every point in an exception has frequency $1/2$. A partition into $r$
+blocks gives density $2^{r-n}$, so precisely the cases $n-r\le4$
+meet the density threshold. For example, at $n-r=4$ the density is
+$1/16$. This explains the need to include these cases as soon as the
+threshold falls below $1/16$.
+
+Aguilera \cite[Theorem~1]{ag} proved the half-frequency conclusion at
+density $5/48$, also for increasing weights. We use his ordering by
+small shadows and his method of transferring a sign sum to the
+boundaries of generator classes. We keep track of how these boundaries
+are distributed over the different class sizes. A truncation that
+fully counts classes of size at most $\ell$ also counts part of every
+class of size between $\ell$ and $2\ell$. The linear factor in
+Lemma~\ref{transfer} is useful even when most of the mass lies above
+the truncation. We also use information from the \emph{next} shadow,
+which restricts every remaining coordinate at once.
+
+Our proof gives the following quantitative version. Throughout put
+\[
+ L=4/3,\qquad P=5759/96000<3/50 .
+\]
+
+\begin{theorem}\label{margin}
+If every point has frequency strictly below half in $\F$, put
+$m=|\F\cup\{\varnothing\}|$ and let $\epsilon$ equal $1$ for odd $m$
+and $2$ for even $m$. For $n\ge9$ we have
+\begin{equation}\label{size}
+ m\le P2^n-\frac{4n+L-20+R_n}{3L}
+       -\frac{(\epsilon-1)(n-1)}{L},\qquad
+ R_n=\sum_{t=5}^{n-2}(L+t-5)(2^{n-t}\bmod 3).
+\end{equation}
+In particular, on $16$ points the bounds on odd and even $m$ are
+$3897$ and $3886$, respectively.
+\end{theorem}
+
+\section{Shadows and boundaries}\label{setup}
+Complementing the members gives an intersection-closed family $\D$
+containing $\varnothing$. Its rows $X$ have weights $W(X)=V(I\setminus X)$
+nonincreasing under inclusion, with $W(\varnothing)=1$. Write
+$\alpha=2^{-n}\sum_{X\in\D}W(X)$. Absence of a strict majority says
+that every coordinate has nonnegative sign
+\[
+ t_i=2^{-n}\sum_{X\in\D}W(X)(2X_i-1),\qquad X_i=\one_{\{i\in X\}} .
+\]
+We use the same notation on other cubes with the dimension and
+weights understood.
+
+On a $d$-cube write $\mu$ for uniform measure, $y+i=y\cup\{i\}$
+and $y-i=y\setminus\{i\}$. For an edge
+$y\to y+i$ with $i\notin y$, let $\Delta_i v(y)=v(y+i)-v(y)$.
+Let $\bd_i v$ and $\up_i v$ be the sums of $|\Delta_i v|$ and
+$(\Delta_i v)_+$, respectively, over these edges, divided by $2^d$.
+Sum over directions for $\bd v,\up v$, and use an indicator for a set.
+An increasing function has $\up v=\bd v$. A nonnegative function
+satisfies $\bd v=\int_0^\infty\bd\{v>s\}\,ds$ by summing on edges.
+
+Let $f(j)=\sum_{b=0}^{j-1}\operatorname{popcount}(b)$, where
+$\operatorname{popcount}$ counts ones in binary. The cube edge
+isoperimetric theorem \cite{harper} gives at most $f(j)$ internal edges
+among $j$ vertices. In particular the least boundary at density
+$z=j/2^d$ is
+\[
+ \phi(z)=2^{-d}(dj-2f(j)).
+\]
+We use the same $\phi$ at every dyadic argument, since adding unused
+bits preserves this formula. Binary initial segments attain the
+minimum. Splitting them in half and using complementation gives
+\begin{equation}\label{harper}
+ \phi(1-z)=\phi(z),\qquad
+ \phi(z)=z+\tfrac12\phi(2z)\quad(0\le z\le1/2).
+\end{equation}
+We recall two consequences from \cite[Lemmas~4--5]{ag}.
+\begin{equation}\label{small}
+ \phi(z)\ge z\quad(z\le2/3),\qquad
+ \phi(z)\ge 2z\quad(z\le1/3).
+\end{equation}
+Indeed, induct on dimension for the two assertions together.
+The first holds immediately up to $1/2$. For $1/2<z\le2/3$
+apply the recurrence at $1-z$ and the second assertion at $2z-1$.
+For $z\le1/3$ use the first assertion at $2z$. Dimension zero is
+immediate.
+
+For $0\le b\le1/3$ let $c(b)$ be the largest $c\in[0,1]$ such that
+$\phi(z)\ge cz$ at every dyadic $z\le1-b$. This is nondecreasing
+and $c(1/3)=1$. We can use any smaller nonnegative constant as well.
+
+\begin{lemma}[Aguilera's compression {\cite[Lemma~8]{ag}}]\label{compression}
+If $h\ge0$ vanishes off an increasing event $F$ of measure at most
+$1-b$, then $\up h\ge c(b)\E_\mu h$.
+If $b=1/3$, $h$ is positive throughout $F$, and equality holds,
+then $\bd F=\mu(F)$.
+\end{lemma}
+\begin{proof}
+For each direction in turn, average each decreasing pair of values,
+leaving all other pairs alone. This preserves mass and the positive
+variation in that direction. The pair map $U$ is coordinatewise
+monotone and preserves sums. Hence for two pairs $a,b'$ the sum of
+the positive parts of $U(a)-U(b')$ is at most the sum of
+$U(a\vee b')-U(b')$, equal to the sum of the positive parts of
+$a-b'$. Apply this on squares. No other positive variation increases,
+and directions already increasing remain increasing.
+The final function is increasing and still supported on $F$.
+Integration over superlevel sets proves the inequality. With full
+support on $F$ initially, the support stays exactly $F$. If nonempty,
+it is a superlevel set for an interval of positive length, so equality
+requires $\bd F=\mu(F)$ in the stated case.
+\end{proof}
+
+\section{A transfer inequality with truncation}
+Let $E$ be a nonempty intersection-closed family on $d$ bits. It may
+be a section, with no assumption on its bottom or top. Its shadow
+is $K=\downarrow E$. For $y\in K$ let $x(y)$ be the intersection of
+the rows containing $y$. Each $y$ with $x(y)=X$ is a generator of
+$X$. Denote the number of these generators by $J_X$.
+For $X\subseteq Z$ in $E$, adjoining $Z\setminus X$ maps generators
+of $X$ injectively to generators of $Z$. In particular $J_X\le J_Z$.
+
+Give $E$ any positive nonincreasing weights $W$. On $K$ define
+\[
+ v(y)=W(X)/J_X,\quad O(y)=X\setminus y,\quad X=x(y).
+\]
+Set $v=0$ and $O=\varnothing$ outside $K$. This $v$ is decreasing.
+Each generator class has total weight $W(X)$, so
+\begin{equation}\label{sign}
+ t_i=2\E_\mu[v(y)\one_{\{i\in O(y)\}}]-\bd_i v.
+\end{equation}
+In fact the generator sign is $-\bd_i v$, and changing the generator
+to its closure adds two for each omitted bit.
+
+For $\lambda\ge0$ define
+\begin{align*}
+ v_\lambda(y)&=W(X)(1/J_X-\lambda)_+,\\
+ w_\lambda(y)&=v(y)\min\{1,(2-\lambda J_X)_+\},
+\end{align*}
+again extended by zero. Both are decreasing. For a deletion of $i$
+from $y$ count each $j\in O(y)$ lost from the closure, and put
+\[
+ B_{ij}(\lambda)=\E_\mu\!\left[w_\lambda(y)
+ \one_{\{i\in y,\ j\in O(y),\ j\notin x(y-i)\}}\right].
+\]
+Only $y\in K$ with $i\in y$ enter this definition.
+
+\begin{lemma}\label{transfer}
+For every direction $i$ and every $\lambda\ge0$,
+\begin{equation}\label{trunc}
+ \bd_i v_\lambda\ \ge\ 2\sum_j B_{ij}(\lambda).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We adapt the grouping by destination in \cite[Lemma~7]{ag}. Ignore
+exits from $K$ and edges internal to a class. Each other edge in
+direction $i$ starts at a generator of a row $X$ omitting $i$ and
+ends at a generator of $Z=x(X+i)$. Every generator of $X$ gives
+such an edge since every row containing it also contains $X$.
+Call this an arrow $X\to Z$. Write $j=J_X$, $k=J_Z$,
+$h=|Z\setminus(X+i)|$, $u=j/k$ and $r=\lambda k$.
+Exactly $h$ omitted bits are lost upon deletion at the upper end.
+In units of $2^{-d}W(Z)$ the arrow contributes at least
+\[
+ (1-ru)_+-u(1-r)_+
+\]
+to the left of \eqref{trunc}, by $W(X)\ge W(Z)$. Its required
+contribution on the right is $2hu\min(1,(2-r)_+)$.
+
+One has $2^h j\le k$ since any subset of the $h$ bits can also be
+adjoined after $i$. If $Z-i\notin E$, adjoining all $h$ bits without
+$i$ also gives a generator of $Z$ for each generator of $X$. Its
+closure contains $Z-i$ and is contained in $Z$. Thus
+$1/u\ge 2^h+1\ge 2h+1$. The comparison follows for $r\le1$ from
+$1-u\ge2hu$ and on $[1,2]$ by linearity of $1-ru$ against
+$2hu(2-r)$, using $u\le1/2$. For $r\ge2$ the claim is automatic.
+
+If $Z-i\in E$, every generator of $Z$ contains $i$. Deleting it
+partitions the generators by their lower rows, so the $u$'s of the
+incoming arrows sum to one. Exactly one arrow has $h=0$, from $Z-i$.
+Write $q$ for the number of others. Each has $2hu\le1$.
+For $r\le1$ the total contribution is at least $q$. For
+$1\le r\le2$ and $q\ge1$ it is at least
+$q+1-r\ge q(2-r)$. If $q=0$ or $r\ge2$ there is nothing to pay.
+Summing over destinations proves the lemma.
+\end{proof}
+
+Suppose that for some $j$ and all $y\in K$ omitting $j$, membership
+of $j$ in $O(y)$ is equivalent to $y\in F_j$ for an increasing event
+on the other bits. Then
+\begin{equation}\label{column}
+ \sum_i B_{ij}(\lambda)\ \ge\
+ c(b)\E_\mu[w_\lambda(y)\one_{\{j\in O(y)\}}]
+ \qquad\text{if }\mu_{-j}(F_j)\le1-b .
+\end{equation}
+Indeed apply Lemma~\ref{compression} to $w_\lambda(y)\one_{F_j}(y)$
+on $y_j=0$. A positive jump occurs precisely on entry to $F_j$
+at an upper endpoint of positive weight, and equals that weight.
+Both sides on this face acquire the same factor $1/2$ in the full
+cube. The same reasoning works after fixing other bits and counting
+jumps only in the unfixed directions, provided the measure condition
+holds on each such face.
+
+\section{Which shadows control a section?}\label{ordering}
+Return to $\D$. For a prefix $A\subset I$ and $j\notin A$ set
+\[
+ K_j^A=\{y\subseteq I\setminus(A\cup\{j\}):
+       A\cup y\subseteq X\text{ for some }X\in\D\text{ omitting }j\},
+ \qquad k_j^A=\mu(K_j^A).
+\]
+At each step choose a minimizer $t$ of $k_j^A$ among the remaining
+points if the minimum is less than $1/3$. Label points by order of
+choice, so $A=[t-1]$. Define the section and its shadow density by
+\[
+ E_t=\{x\subseteq\{t+1,\dots,n\}:[t-1]\cup x\in\D\},
+ \qquad \ks_t=\mu(\downarrow E_t)=k_t^A .
+\]
+The first missing point of every row other than $I$ identifies its
+section if the order is completed.
+
+\begin{lemma}\label{order}
+Suppose all signs of $\D$ are nonnegative.
+\begin{enumerate}
+\item If the process stops with $S=I\setminus A$ nonempty, then
+$t_i=0$ for $i\in S$ and $B_{ij}(0)=0$ whenever $i\in S$, $j\in A$,
+using $\D$ for the generator law. In particular, strictly positive
+signs give a complete order.
+\item In a chosen section $E_t$, the events in \eqref{column} can be
+taken with
+\[
+ b=\ks_t,\qquad\text{or with } b=\max(\ks_t,\ks_{t+1})
+ \text{ if the next point is chosen.}
+\]
+The same choice works for every order ideal of $E_t$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion we use the proof of \cite[Lemma~9]{ag}.
+For any $j\in S$, the forcing event on the full face $y_j=0$
+is the complement of $K_j^\varnothing$ on the shadow. Fixing a
+trace $a\subseteq A$ gives an event on $S-j$ of measure at most
+$1-k_j^A$, because using the full trace $A$ can only enlarge it.
+At a stop, \eqref{column} with $b=1/3$ therefore holds with the sum
+over $i\in S$. Sum \eqref{sign} for $i\in S$ and apply
+\eqref{trunc} at zero. The columns in $S$ already account for the
+whole positive term, so
+\[
+ 0\le\sum_{i\in S}t_i\le-2\sum_{i\in S,\ j\in A}B_{ij}(0).
+\]
+This proves the assertions at a stop.
+
+For the second assertion fix $j>t$. For $y\in\downarrow E_t$
+omitting $j$, the point $j$ is absent from the closure in $E_t$
+exactly when $y\in K_j^A$ with bit $t$ fixed to zero. In the reverse
+direction intersect a witnessing row omitting $j$ with a row
+witnessing $y\in\downarrow E_t$ to ensure that $t$ is absent too.
+The zero face of the downset $K_j^A$ has density at least $k_j^A$
+and at least the density $k_j^{A\cup\{t\}}$ of its one face.
+The minimizing rule gives the two claimed bounds. If an ideal
+retains a row, it retains the closure of every subset of the row,
+so the same events work on the smaller shadow.
+\end{proof}
+
+For a complete order the last two sections are empty, since a nonempty
+shadow on at most one bit has density at least $1/2$. Also every
+nonempty $E_t$ contains $\varnothing$. Indeed, $\ks_t>0$ implies that
+each $j>t$ is omitted by some row containing $A$. Intersect these
+rows with a row giving the first zero $t$.
+
+\section{Bounding the score of a section}\label{scores}
+For a section with $d$ remaining coordinates, let $m_E$ be its total
+weight divided by $2^d$ and define
+\[
+ S_E(a)=a m_E+\sum_{i=1}^d t_i .
+\]
+Use the inherited weights on the section. It suffices to bound the
+score for uniform weights on every ideal obtained by retaining rows of
+weight at least $s$, $0<s\le1$, then integrate in $s$. The empty ideal
+has score zero. For now let $E$ denote a nonempty such ideal.
+
+Let $x_j$ be the fraction of the whole $d$-cube consisting of generators
+whose class has size $j$. Write
+\[
+ z_j=\sum_{s\le j}x_s,\qquad H_j=\{v\ge1/j\},\qquad
+ r_j=2f(j)/j,\qquad p_j=1/(j(j+1)).
+\]
+Thus $\mu(H_j)=z_j\le\ks_t$. In any class each omitted bit gives an
+internal edge by adding it, and every internal edge occurs exactly
+once in this count. The average of twice the number of omissions in
+a size $j$ class is at most $r_j$.
+
+\begin{proposition}\label{score}
+For every positive integer $\ell$, take $c\in[0,c(b)]$ with $b$ as
+in Lemma~\ref{order}, and let $\tau_{\ell j}=\min(1,(2-j/\ell)_+)$.
+Then
+\begin{align}
+ S_E(a)&\le \sum_{j\ge1} x_j A_{\ell j}
+          -\sum_{j\ge\ell}p_j(\phi(z_j)-2z_j),\label{cut}\\
+ A_{\ell j}&=\frac{a+(1-c\tau_{\ell j})r_j}{j}
+                       -\frac{2}{\max(j,\ell)}.\nonumber
+\end{align}
+\end{proposition}
+\begin{proof}
+At $\lambda=1/\ell$ subtract the boundary paid by
+\eqref{trunc} and \eqref{column} from the positive term of
+\eqref{sign}, summed over all directions. This leaves at most
+$(1-c\tau_{\ell j})r_j x_j/j$ for size $j$.
+The remaining boundary is $\bd\min(v,1/\ell)$ by additivity
+of the drops on decreasing edges. Its layer expansion is
+$\sum_{j\ge\ell}p_j\bd H_j$. Apply edge isoperimetry and use
+$\sum_{j\ge\ell}p_j z_j=\sum_j x_j/\max(j,\ell)$. Finally,
+$m_E=\sum_j x_j/j$.
+\end{proof}
+
+When $a\ge3$, taking $\ell=1$ and using $r_j\le j-1$ and
+\eqref{small} gives
+\begin{equation}\label{late}
+ S_{E_t}(a)\le (a-2)\ks_t .
+\end{equation}
+For the first four sections we use the following bounds.
+
+\begin{lemma}\label{six}
+Each line gives an upper bound on $S_{E_t}(a)$ under the indicated
+conditions. A blank entry imposes no further condition beyond the
+complete order.
+\[
+\begin{array}{ccccc}
+\toprule
+ & a & \text{upper bound on }\ks_t\text{ required}
+      & \text{lower bound on }\ks_{t+1}\text{ required}
+      & \text{score bound}\\
+\midrule
+ A&4/3&&&67/2000\\
+ B&1/3&&&1/100\\
+ C&7/3&&&139/1000\\
+ D&1/3&&7/24&7/1000\\
+ E&7/3&3/10&&63/500\\
+ G&4/3&7/24&3/10&11/400\\
+\bottomrule
+\end{array}
+\]
+\end{lemma}
+
+\begin{proof}
+Section~\ref{certificate} gives the finite verification of
+\eqref{cut} used here. Each bound applies to all the indicated
+ideals with the same ambient values of $\ks_t,\ks_{t+1}$.
+Integration proves the weighted statement.
+\end{proof}
+
+\section{Summing the sections}\label{sum}
+Suppose now that a complete order exists and all signs are
+nonnegative. Put $B_*=\sum_{i>1}t_i$. A row in $E_t$ contributes
+to $B_*+L\alpha$ with coefficient
+\[
+ 2|x|-(n-t)+a_t,\qquad a_1=L,\qquad a_t=L+t-3\quad(t\ge2)
+\]
+before normalization and weighting. The top row has coefficient
+$n-1+L$.
+
+For $n\ge9$ use the letters of Lemma~\ref{six} for the upper bounds.
+Use $A$ for the first section. For sections two through four take
+$(D,A,C)$ if $\ks_3\ge7/24$, $(B,A,E)$ if $\ks_3<7/24$ and
+$\ks_4\le3/10$, and $(B,G,C)$ otherwise. In order, the values
+of
+\[
+ \frac1L\left(\frac A2+\frac{U_2}4+\frac{U_3}8+
+                 \frac{U_4}{16}+\frac{L+1}{48}\right)
+\]
+are $5759/96000$, $11509/192000$, $5759/96000$.
+The last summand inside the parentheses is
+$\sum_{t\ge5}2^{-t}(L+t-5)/3$ by a geometric series.
+The terms with $t\ge n-1$ in this series sum to
+$2^{-n}4(n+L-5)/3$. Remove them since the last two sections are
+empty. For $5\le t\le n-2$, the bound
+$2^{n-t}\ks_t\le\lfloor 2^{n-t}/3\rfloor$ in \eqref{late}
+saves a further $2^{-n}R_n/3$. Adding the top row gives
+\begin{equation}\label{total}
+ 2^n(B_*+L\alpha)\le LP2^n+(17-n-L-R_n)/3 .
+\end{equation}
+Here $R_9=28/3$ and $R_n$ is increasing, as seen by indexing by
+$n-t$. Thus $\alpha<P$.
+
+For a strict counterexample to the unweighted conjecture first
+adjoin $\varnothing$ to $\F$ if necessary. Every sign of the dual
+is positive, so the order is complete by Lemma~\ref{order}, and
+$2^n B_*\ge\epsilon(n-1)$ by parity. Substitution in \eqref{total}
+proves Theorem~\ref{margin}.
+
+\subsection{Seven and eight points}
+We work before division by $2^n$. A nonempty ideal in a section
+contains the empty tail. A shadow of size at most ten has at most
+one triple, since two use at least twelve subsets. It has at most
+five pairs, since six pairs need at least four points. With a triple
+it has at most four pairs, since each pair beyond the three internal
+ones uses at least one outside point. A shadow of size at most five
+has at most one pair and no triple.
+
+For $n=8$ the caps on the first six shadow sizes are
+$42,21,10,5,2,1$. For the third section the coefficient is
+$2|x|-11/3$. The empty tail pays for all positive terms by the
+counts just given. In the fourth section the coefficient is
+$2|x|-5/3$, so the score before normalization is at most $5/3$,
+allowing one pair and three singletons. Thus the total including
+the top is at most
+\[
+ 7+L+128A+64B+0+5/3+2L+(1+L)<LP2^8.
+\]
+For $n=7$ the caps are $21,10,5,2,1$. The second and third sections
+contribute at most zero, since the empty tail covers the only possible
+positive term in each. The fourth and fifth contribute at most $2/3$
+and $4/3$, using the caps directly. The first contributes at most
+$2/3$ by the small check in Section~\ref{certificate}. The total
+is at most $6+L+2/3+2/3+4/3=10<LP2^7$. These comparisons apply on
+every weight level, so again $\alpha<P$.
+
+\section{When the order stops}\label{rigidity}
+We prove the weighted assertion of Theorem~\ref{main} by induction
+on the number of coordinates, using the stronger threshold $P$.
+Assume $\alpha\ge P$ and $t_i\ge0$ for every $i$. The zero-dimensional
+case is immediate. The row $I$ must be present. Otherwise add it
+with positive weight at most the smallest weight, making all signs
+positive. This forces a complete order, impossible in dimensions at
+least seven by Section~\ref{sum}. In smaller dimensions, a row
+$I-i$ prevents a positive sign at $i$ by intersecting rows containing
+$i$ with $I-i$. A row $I-\{i,j\}$ similarly pairs rows containing both
+with rows containing neither, preventing $t_i+t_j>0$. With these rows
+excluded, every proper nonempty row has size at most $n-3\le n/2$,
+and $\varnothing$ offsets $I$ in the total sign.
+
+If two points have identical columns on $\D$, remove one, keeping
+all weights. The density doubles, the other signs stay nonnegative,
+and inclusion is reflected by this projection. The induction
+conclusion lifts by putting the removed point into its twin's block.
+We may therefore assume there are no such twins, and must prove that
+$\D$ is the full cube with constant weight.
+
+If $I-i$ is present, pairing as above forces the two faces at $i$ to
+coincide with equal weights. Project away $i$ and use induction.
+If $I-\{i,j\}$ is present, let $D_{ab}$ be the sections according
+to the two bits. We have $D_{11}\subseteq D_{00}$ and the weights
+on corresponding $00$ rows are at least those on $11$ rows.
+Since $t_i+t_j\ge0$, equality holds for the sections and the weights.
+The remaining two sections are ideals of $D_{00}$. Indeed they lie
+in $D_{00}$ by intersection, and one can intersect with any smaller
+trace in $D_{11}$. Average the four weights at each trace, counting
+absent rows as zero. This gives a decreasing weight on $D_{00}$.
+Rescale at its empty row to obtain density at least $\alpha$ and
+retain nonnegative signs. The remaining columns have no twins, so
+induction gives a full cube and constant average. All four summands
+are decreasing and hence constant separately. Either a full
+single-one section gives a row missing just one point, already
+handled, or the two columns are twins.
+
+In dimensions at most six this finishes the argument. Indeed, in the
+absence of the rows just treated, equality in the total sign requires
+all proper nonempty rows to have size $n/2$ with $n=6$, if there
+are any. Distinct such rows are disjoint by intersection closure.
+This forces twins for $n\ge2$, and $n=1$ already has a row missing
+one point.
+
+For $n\ge7$ the order stops, by Section~\ref{sum}. Use the notation
+$A,S$ of Lemma~\ref{order}. If $A\ne\varnothing$, the vanishing
+of $B_{ij}(0)$ for $i\in S,j\in A$ implies
+\[
+ x(y\cup S)\cap A=x(y)\cap A\qquad(y\subseteq I).
+\]
+Indeed, $v$ is strictly positive everywhere since $I$ is present.
+If adding one bit of $S$ introduced any point of $A$ into the
+closure, that edge would give a positive term. For each trace $a$
+of $\D$ on $A$ we have $x(a)\cap A=a$, so $a\cup S$ is a row.
+Consequently the fibers on $S$ are nested under inclusion of the
+traces, with the smaller trace having the larger fiber, by
+intersection with $a\cup S$. Average over $S$, counting missing
+rows as zero, and normalize at the empty trace. The projected family
+is intersection-closed with decreasing weights, nonnegative signs,
+density at least $\alpha$ and no twins. Induction gives every trace
+on $A$. In particular $I-i$ is present for $i\in A$, a contradiction.
+
+Finally suppose $A=\varnothing$. Then all signs are zero, and every
+inequality \eqref{column} at $\lambda=0$, $b=1/3$ is an equality by
+the proof of Lemma~\ref{order}. For each $j$ the increasing event
+$F_j$ complementary to $K_j^\varnothing$ is nonempty because $I-j$
+is absent. Lemma~\ref{compression} gives $\bd F_j=\mu(F_j)$.
+By \eqref{harper} the minimum boundary strictly exceeds $z$ for
+$0<z<1/2$. Hence $K_j^\varnothing$ is an optimal downset of density
+at most $1/2$.
+
+Every such downset in positive dimension misses a point of its
+ground set. To see this, suppose it has full support, and split its
+$d$-cube into faces of sizes $a\ge b'>0$ in the downset. For $d=1$
+this is impossible. For $d\ge2$ the lower face has full support on
+$d-1$ bits. If $a\le2^{d-2}$, it fails to be optimal by induction.
+Otherwise write $a=2^{d-2}+s$ with $s>0$. Since $s+b'\le2^{d-2}$,
+binary counting gives
+\[
+ f(a+b')-f(a)-f(b')-b'=f(s+b')-f(s)-f(b')>0.
+\]
+Here $f(u+v)\ge f(u)+f(v)+\min(u,v)$ follows by putting nested
+binary initial segments on parallel faces. In either case even the
+maximum $b'$ crossing edges cannot yield optimality.
+A point $i$ missing from $K_j^\varnothing$ occurs only in rows
+containing $j$. Both columns have frequency $1/2$, so positivity of
+the weights gives twins. This contradiction completes the induction.
+
+In the uniform assertion of Theorem~\ref{main}, adding a missing
+empty set would make all signs strictly positive if no strict
+majority existed. This proves that assertion too.
+
+\begin{corollary}\label{padding}
+If $\F$ is a strict counterexample of size $s$ and maximum degree
+$d$, then $2(s-d)<P2^n$.
+\end{corollary}
+\begin{proof}
+Add $s-2d$ missing sets in reverse inclusion order. There are enough
+because $s-d\le 2^{n-1}$. Union closure is preserved and no degree
+can exceed half the enlarged size. At least one degree is strictly
+below half since each added set is proper. The weighted assertion
+just proved at threshold $P$, with constant weights, gives the claim.
+\end{proof}
+
+\section{The rational certificate}\label{certificate}
+We describe the entire numerical proof. The files \texttt{check.py}
+and \texttt{certificate.json.gz} suffice. The command
+\texttt{python3 -IBS check.py} uses only the standard library of
+Python 3.10 or later. No floating point decisions or optimization
+software are required for verification.
+
+\paragraph{Boundary profile.}
+Set $\psi_0(z)=\min(2x,1-x)$ with $x=\min(z,1-z)$ and iterate
+$\psi_{q+1}(z)=x+\psi_q(2x)/2$. By \eqref{small} and \eqref{harper}
+these are lower bounds on $\phi$, using unused coordinates as needed.
+Each is piecewise linear, with knots among
+\[
+ \{2^{-q}(i+t): 0\le i<2^q,\quad
+             t\in\{0,1/3,1/2,2/3,1\}\}.
+\]
+For an upper bound $h\le1/3$ on $\ks_t$, include $h$ as the final
+knot and restrict the grid to $[0,h]$. Put $D(z)=\psi_q(z)-2z$.
+The checker verifies $D\ge0$ on this interval. For a lower bound $b$
+on the inherited shadow densities from Lemma~\ref{order}, use
+\[
+ c=\min\left(1,\inf_{0<z\le1-b}\psi_q(z)/z\right).
+\]
+It suffices to test the positive knots and the endpoint $1-b$,
+since a ratio of affine functions is monotone on each open piece.
+
+\paragraph{Averaging cuts.}
+A leaf of the certificate gives nonnegative weights on cut indices
+$1\le\ell\le512$, normalized to probabilities $\lambda_\ell$.
+Write $a_j=\sum_\ell\lambda_\ell A_{\ell j}$ and
+$e_j=p_j\sum_{\ell\le j}\lambda_\ell$. Retain boundary corrections
+only up to an integer $H<512$. Set
+\[
+ M=\max\left(0,\frac{a+9-2}{512},
+                   \max_{H<j\le512}a_j\right).
+\]
+This bounds every coefficient beyond $H$. Indeed $2f(j)/j\le\log_2 j$
+by the cube edge bound or by splitting into two faces and using
+$-x\log_2 x-(1-x)\log_2(1-x)\ge2\min(x,1-x)$ in the induction.
+For $j>512$ use $a_j\le(a+\log_2 j-2)/j$, decreasing there.
+Replace $a_{H+1}$ by $M$. The weighted average of \eqref{cut} gives
+\begin{equation}\label{dp}
+ S_E(a)\le Mh+
+ \sum_{j=1}^{H}\big((a_j-a_{j+1})z_j-e_jD(z_j)\big),
+ \qquad 0\le z_1\le\cdots\le z_H\le h .
+\end{equation}
+This uses only $\sum_{j>H}x_j\le h-z_H$. In particular no assumption
+on the number of generators is made in the finite calculation.
+
+\paragraph{Range and tree format.}
+In the order of Lemma~\ref{six}, each table is a list of records
+$(h,q,H,\text{tree})$ of increasing right endpoints $h$. On the
+first range take $b$ from the lower bound on $\ks_{t+1}$, or zero
+if blank. Thereafter use the preceding $h$ as $b$, by the bound
+from $\ks_t$. The final endpoint is the required upper bound on
+$\ks_t$, or $1/3$. In particular the last table uses $b=3/10$
+with $h=7/24$.
+
+The tree partitions the ordered region in \eqref{dp}. A branch
+$(j,s,\text{left},\text{right})$ splits at $z_j$ equal to knot $s$,
+numbering knots from zero. Both children include the split point.
+The left child imposes the new upper bound through index $j$,
+the right child the new lower bound from $j$ on. A leaf starts
+with zero, followed by pairs of cut indices and positive integers
+giving their relative weights.
+
+It suffices to maximize \eqref{dp} over knot values. On each product
+of knot intervals intersected with the order constraints, the
+objective is affine. At a vertex any block of equal variables not
+at a knot could be moved slightly in either direction, which is
+impossible. The checker takes prefix maxima on the ordered list of
+knots. For each $j$, add the $j$th summand at every allowed knot
+to the previous maximum ending at or below that knot, then take
+prefix maxima again. This calculates the exact maximum on the leaf.
+The numbers of leaves in table order are
+$671,1653,52,48,12,137$. All $2573$ upper bounds pass.
+
+\paragraph{Six-bit section.}
+For the first section at $n=7$ a nonempty weight ideal contains
+$\varnothing$, whose class has size one. List all class sizes as
+$1=j_1\le\cdots\le j_s$ with $k=\sum_u j_u\le21$. There are
+$2714$ such lists. Put $Z_u=\sum_{v\le u}j_v$, $Z_0=0$ and
+$Q(m)=6m-2f(m)$. Use
+$c=\min(1,\min_{1\le m\le64-k}Q(m)/m)$ since the first shadow
+has density at least $k/64$. The unnormalized sign sum is at most
+\[
+ \sum_{u=1}^s\left[(1-c\tau_{\ell j_u})r_{j_u}-
+ \frac{Q(Z_u)-Q(Z_{u-1})}{\max(j_u,\ell)}\right].
+\]
+This is the same truncation with the exact boundary, telescoped
+across the successive classes. Equal sizes have equal denominators.
+Round down to an even integer, since each row has an even sign sum.
+For each list some $\ell\in\{1,\dots,5\}$ gives at most $2/3$
+after adding $Ls$. This finishes the numerical proof.
+
+\paragraph{Finding the certificate.}
+One can search for the weights independently on each leaf.
+In \eqref{cut}, replace $D$ on the current range of each $z_j$ by
+its lower convex envelope. Maximizing a common lower bound for
+the resulting right sides subject to the order and range constraints
+is a linear program. Dual weights on the cut constraints suggest
+a convex combination. If the bound is too high, split a range where
+the convex envelope loses much of the boundary correction.
+We used floating point linear programming for this search. The
+certificate stores only the subdivision and integer weights. The
+verification in \eqref{dp} uses the original piecewise linear lower
+profile and exact arithmetic throughout.
+
+\paragraph{Additional checks.}
+For a separate test of Lemma~\ref{transfer}, we enumerated the
+$5096$ nonempty labelled intersection-closed families on one through
+four bits. We computed closures directly, tested the inequality in
+each direction with weights $1$ and $2^{d-|X|}$, and used zero
+and all breakpoints $1/J_X,2/J_X$ for $\lambda$. All $214246$
+comparisons passed. This check is independent of the proof above.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text
+is primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{ag} A. Aguilera,
+\href{https://hexagonmath.org/2612.08211v1}{Frankl's conjecture at cube
+density $5/48$ and with bounded numbers of generators},
+Hexagon 2612.08211v1, 2026.
+\bibitem{harper} L. H. Harper,
+\href{https://doi.org/10.1137/0112012}{Optimal assignments of numbers
+to vertices}, J. Soc. Indust. Appl. Math. \textbf{12} (1964), 131--135.
+\end{thebibliography}
+\end{document}

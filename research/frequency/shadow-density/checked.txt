@@ -1,0 +1,12 @@
+4/3  67/2000  16 ranges  671 leaves  <= 33499024/10^9
+1/3  1/100  19 ranges  1653 leaves  <= 9998638/10^9
+7/3  139/1000  15 ranges  52 leaves  <= 138988625/10^9
+1/3  7/1000  2 ranges  48 leaves  <= 6997764/10^9
+7/3  63/500  5 ranges  12 leaves  <= 124283275/10^9
+4/3  11/400  1 ranges  137 leaves  <= 27483909/10^9
+Density <= 5759/96000
+Density <= 11509/192000
+Density <= 5759/96000
+First section on six bits: 2714 partitions, score <= 2/3
+n=16, parity 1 maximum allowed 3897
+n=16, parity 0 maximum allowed 3886
