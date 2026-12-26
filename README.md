@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** A counterexample must have at least **601 sets** and **16 distinct nonzero incidence columns**. The [combined paper](research/fifteen/manuscript/README.md) proves the size bound on every finite ground and uses it to settle the conjecture on at most fifteen points. The computer-assisted proofs await independent mathematical review.
+**The unrestricted conjecture remains open.** A counterexample must have at least **609 sets** and **16 distinct nonzero incidence columns**. The [combined paper](research/fifteen/manuscript/README.md) proves the 601-set bound and uses it to settle the conjecture on at most fifteen points. The [609-set follow-up](research/finite609/README.md) uses both results to exclude the four remaining odd sizes below 609. The computer-assisted proofs await independent mathematical review.
 
-[Paper (PDF)](research/fifteen/manuscript/frankl601-16.pdf) · [LaTeX](research/fifteen/manuscript/main.tex) · [Fifteen-point proof and replay](research/fifteen/README.md) · [601-set proof and verification guide](research/finite601/README.md) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
+[609-set proof and replay](research/finite609/README.md) · [Combined paper (PDF)](research/fifteen/manuscript/frankl601-16.pdf) · [LaTeX](research/fifteen/manuscript/main.tex) · [Fifteen-point proof and replay](research/fifteen/README.md) · [601-set proof and verification guide](research/finite601/README.md) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
 
 **Guaranteed frequency at every size.** Every finite union-closed family with nonempty union has an element in strictly more than **0.40168055558** of its members. The published proof combines coupled resampling with an entropy inequality for consecutive coordinates. A later [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) raises the bound to **0.40177235379** and awaits independent review.
 
@@ -34,10 +34,10 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | Scope | Result | Details |
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
-| Any ground size | A counterexample has at least **601 sets** | [Paper](https://hexagonmath.org/2612.01184v9) · [Proof and inputs](research/finite601/README.md) · [Final replay](research/finite601/replay.txt) |
+| Any ground size | A counterexample has at least **609 sets** and third-largest degree at least **304** | [Follow-up proof](research/finite609/README.md) · [Replay](research/finite609/replay.txt) · [601-set proof](research/finite601/README.md) |
 | $n\le15$ | Frankl’s conjecture holds at every size | [Theorem 2](research/fifteen/manuscript/frankl601-16.pdf) · [Proof and dependencies](research/fifteen/README.md) · [Combined replay](research/fifteen/replay.txt) |
 | $n\le14$ | Earlier theorem used in both finite bounds | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
-| Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
+| Cube density | Frankl holds when $\lvert\mathcal F\cup\{\varnothing\}\rvert\ge(3/50)2^n$ (draft) | [3/50 proof and replay](https://github.com/long-mathematics/frankl-union-closed-sets/tree/d2b7c4192d7050600113b145f6ea02c6858a1245/research/frequency/shadow-density) · [Earlier 17/48 manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
 | Height seven with a triple | At most 11,017 sets and 162 distinct nonzero columns in a counterexample (draft) | [Proof and checks](research/restrictions/height_triple.md) |
 | Large restrictions | A restriction retaining at least half of a counterexample has $a<(59/100)2^g$ rows for $g$ generators. A comparable pair or maximum point degree two among generators gives $a<2^{g-1}$ (drafts) | [Bounds and checks](research/restrictions/README.md) · [Antichains](research/restrictions/antichains/frankl-antichains.pdf) · [Comparable generators](research/restrictions/comparable/frankl-strict-half.pdf) · [Degree two](research/restrictions/degree-two/README.md) |
