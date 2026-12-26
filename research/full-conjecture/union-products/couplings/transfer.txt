@@ -1,0 +1,3 @@
+Independent pairs, projection and block inequalities 7056
+Strict entropy gains off admissible laws 52
+Mixed cutoff tests 6084

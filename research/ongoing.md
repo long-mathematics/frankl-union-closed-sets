@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — Half frequency with dependence inside pairs
+
+The [two-point coupling theorem](full-conjecture/union-products/couplings/) gives an entropy inequality for all increasing probability laws on union-closed supports on two points. A [transfer argument](full-conjecture/union-products/couplings/blocks.md) gives asymptotic half frequency if a low-information signal leaves $o(\log m)$ total correlation between blocks of one or two columns on a projection preserving almost all entropy. The pairing must be common across classes. This covers products of three-member chains. The [exact checks](full-conjecture/union-products/couplings/checked.txt) cover 53,824 ordered pairs of input laws. The proofs await independent review. The unrestricted frequency bound is unchanged.
+
 ## 25 December 2026 — Conditional half frequency and product mixtures
 
 The [two coupling arguments](../tensor/amplification/descent/blocks/signals.md) give asymptotic half frequency when a signal carrying $o(\ln m)$ information leaves $o(\ln m)$ total correlation on a projection retaining almost all entropy. A weaker sufficient condition allows dependencies among rare bits. At maximum frequency at most $.425$ the draft gives an explicit [necessary lower bound on approximation by product mixtures](../tensor/amplification/descent/blocks/signals.md#4-a-necessary-condition-in-terms-of-mixtures). Products of three-member chains show that the signal hypothesis can fail in general. The [arithmetic and coupling checks](../tensor/amplification/descent/blocks/signals.txt) passed. Independent review is pending. The global bound is unchanged.
