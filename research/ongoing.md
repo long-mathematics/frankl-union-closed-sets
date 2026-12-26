@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — The cost of exact family size near half frequency
+
+The [integer multiplicity paper](frequency/window/main.pdf) gives a conditional logarithmic correction for [Ganz’s exact-size question](https://hexagonmath.org/pdf/2612.07043v1#page=12). Write $s=2\delta^2\ln(m)/\ln 2$ for a cap of $1/2-\delta$. Assuming Frankl, the minimum residual entropy is $s+\ln s+1+o(1)$ when $s\to\infty$ and $\delta s\to0$. The upper constructions are unconditional. The paper also proves eventual zero cost near half if Frankl fails. The [checks](frequency/window/) passed. Independent review and the full fixed-$s$ limit remain open.
+
 ## 26 December 2026 UTC — When a uniform union forces Boolean structure
 
 The [meet matrix paper](full-conjecture/union-roots/main.pdf) proves that with incomparable irreducible generators, a uniform union of three independent identically distributed members forces every generator to have a private point. The paper gives the sharp exponent, explains the two-draw exceptions and proves an abundance criterion on restrictions retaining at least half the family. The [exact checks](full-conjecture/union-roots/) passed. Independent review is pending. The general conjecture remains open.

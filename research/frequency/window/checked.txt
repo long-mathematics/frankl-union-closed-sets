@@ -1,0 +1,7 @@
+Three-bit union-closed alphabets of size at least two: 113
+Positive integer weight vectors in {1,2,3,4}: 211952
+Cases below half passing mixture, kernel and secant tests: 7422
+Union pairs in the block constructions: 151524
+Exact boundary identities: 292
+Kernel expansion tests: 16
+Unbiased binomial boundary checks: 4

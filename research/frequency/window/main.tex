@@ -1,0 +1,459 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\bs}{B_m(1/2-\delta)}
+\title{The cost of integer multiplicities in union-closed\\families near half frequency}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={The cost of integer multiplicities in union-closed families near half frequency},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+In a union-closed family of $m$ sets, reveal all points of frequency
+at most $1/2-\delta$ in a uniform member. Put $s=2\delta^2\ln m/\ln 2$.
+Assuming Frankl's conjecture, the minimum entropy left in nats is
+$s+\ln s+1+o(1)$ if $s\to\infty$ and $\delta s\to0$. The same correction
+holds for the upper and lower limits taken first at fixed $s$ and then
+as $s\to\infty$. We also determine their leading term as $s\downarrow0$.
+The lower bound uses the uniform component contributed by the first
+copy of every distinct trace. For the upper bound we construct
+union-closed subsets of cubes with prescribed approximate density
+and uniformly small changes in their point frequencies. If Frankl's
+conjecture fails, the minimum is eventually zero at every cap tending
+to one half.
+\end{abstract}
+
+\section{An exact-size question}
+
+Let $\F$ consist of $m\ge2$ distinct subsets of a finite set and
+be closed under union. For $X$ uniform on $\F$, reveal the incidences
+of all points $i$ with $\Pr(i\in X)\le u$. Let $B_m(u)$ be the minimum,
+over $\F$, of the remaining conditional entropy of $X$ in nats.
+This is $(\ln m)R_m(u)$ in the notation of Ganz \cite{ganz}.
+Write
+\[
+ a=\ln 2,\qquad L=\ln m,\qquad s=2\delta^2 L/a,\qquad
+ F_\pm(s)=\lim_{m\to\infty}^{\pm}
+ B_m\left(\frac12-\sqrt{\frac{as}{2L}}\right)
+\]
+where $+$ denotes the upper limit and $-$ the lower limit.
+For $w=\delta^2 L$ fixed, Ganz \cite[Corollary~7.3 and Section~9]{ganz}
+gives $s\le F_-(s)\le F_+(s)\le s+O(\ln(2+w))$ assuming Frankl's
+conjecture, and asks for the optimal error and possible dependence
+on the size sequence.
+
+\begin{theorem}\label{main}
+Assume that in every finite union-closed family with nonempty union
+some point occurs in at least half the members. Then for $\delta>0$,
+\begin{equation}\label{large}
+ \bs=s+\ln s+1+o(1)
+ \qquad(s\to\infty,\ \delta s\to0).
+\end{equation}
+For every fixed $s>0$ we have $s<F_-(s)\le F_+(s)<\infty$, and
+\begin{align}
+ F_\pm(s)&=s+\ln s+1+o(1) &&(s\to\infty),\label{largefixed}\\
+ F_\pm(s)&\sim 2a\sqrt{\frac{2s}{\ln(1/s)}} &&(s\downarrow0).
+ \label{smallfixed}
+\end{align}
+If the assumption fails, $B_m(u_m)=0$ for all sufficiently large $m$
+whenever $u_m\to1/2$.
+\end{theorem}
+
+The upper bounds hold unconditionally. These results determine the
+logarithmic correction, including the constant term, in the stated
+range. They leave open whether $F_-(s)=F_+(s)$ for each fixed $s>0$
+under the assumption.
+
+\subsection{The first copy of a trace}
+We use the exact reduction of Ganz \cite[Theorem~2.1]{ganz}.
+For a nonempty union-closed family $\mathcal S$ of $N$ rows, take
+positive integers $b_X$ with sum $m$ and put $P(X)=b_X/m$.
+Require $p_i(P):=\Pr_P(i\in X)\le u$ for all $i$. Then
+\begin{equation}\label{integer}
+ B_m(u)=\min_{\mathcal S,b}\left(L-\ent(P)\right)
+       =\min_{\mathcal S,b}\frac1m\sum_{X\in\mathcal S} b_X\ln b_X .
+\end{equation}
+Indeed the revealed traces with their multiplicities give one direction.
+For the other, attach a private block of $b_X-1$ fresh points to
+each $X$. Extend $X$ by every initial segment of its block in a fixed
+order and all points of every other block. The union of rows over
+different traces contains all fresh points. The old points are
+revealed and any additional observations can only reduce the entropy.
+
+Write $U$ for the uniform law on $\mathcal S$ and set
+\[
+ \ell=\ln N,\quad \lambda=N/m,\quad \beta=1-\lambda,\quad
+ b=-\ln\lambda=L-\ell .
+\]
+When $\lambda<1$ we have $P=\lambda U+\beta Q$ for the law $Q$
+of the extra copies. With $D$ denoting relative entropy and
+$h(x)=-x\ln x-(1-x)\ln(1-x)$, with $0\ln0=0$, we have
+\begin{equation}\label{mix}
+ \beta D(Q\Vert U)-h(\lambda)\le
+ D(P\Vert U)=L-\ent(P)-b\le\beta D(Q\Vert U).
+\end{equation}
+The difference $\beta D(Q\Vert U)-D(P\Vert U)$ is the information
+the row gives about the component chosen. We will also use
+\begin{equation}\label{secant}
+ L-\ent(P)\ge 2a\beta ,
+\end{equation}
+since $k\ln k\ge 2a(k-1)$ for integers $k\ge1$.
+
+\section{A differential inequality with a uniform component}
+
+Let $0<d\le1/2$ be any universal lower bound on the maximum frequency
+in union-closed families with at least two rows. Set $q=1-d$ and
+$f(t)=t\ln(1/t)$. For $q<z<1$ and $0<\beta\le1$ define
+\[
+ J_\beta(q,z)=
+ \int_q^z\frac{q}{r^2}
+       \left(1-\left(\frac{\ln z}{\ln r}\right)^{1/\beta}\right)\,dr .
+\]
+
+\begin{theorem}\label{uniform}
+Suppose $N\ge2$, $0<\beta\le1$ and $P=(1-\beta)U+\beta Q$ has
+$p_i(P)\le1-z$ for every $i$. Then
+\begin{equation}\label{J}
+                  \beta D(Q\Vert U)\ge\ell J_\beta(q,z).
+\end{equation}
+In particular the cost in \eqref{integer} for $u=1-z$ and $N\ge2$
+is at least
+\begin{equation}\label{cost}
+ b+\max\{\ell J_1(q,z),\ \ell J_{1-\lambda}(q,z)-h(\lambda)\}.
+\end{equation}
+\end{theorem}
+
+For $\beta=1$ the comparison and marking argument is that of
+Long \cite{long}, with the integration of Ganz \cite[Sections~5--6]{ganz}.
+We give the refinement for the constrained mixture. The comparison
+used below, due to Nistal in its original trace form, is
+\cite[Lemma~2]{long}, also \cite[Lemma~5.1]{ganz}. If one first
+selects a nonempty union-closed subfamily $\A\subseteq\mathcal S$
+at random and then a uniform member of $\A$, and the resulting point
+frequencies are at most $1-t$, then
+\begin{equation}\label{comparison}
+                     t\,\E\ln|\A|\le q\ell .
+\end{equation}
+Indeed those lemmas use the infimum of the maximum frequency in
+place of $d$, so they apply to every such lower bound.
+
+\begin{proof}[Proof of Theorem~\ref{uniform}]
+For $q<t<z$, minimize $\beta D(V\Vert U)/\ell$ over laws $V$ for which
+$(1-\beta)U+\beta V$ has frequencies at most $1-t$. Call the minimum
+$\Phi(t)$. This is a finite nonnegative convex function, by mixing.
+Write $c_i=1-t-(1-\beta)p_i(U)$. Minimize over $w_i\ge0$ the expression
+\[
+ \beta\ln Z+\sum_i c_i w_i,\qquad
+ Z=\sum_{X\in\mathcal S}e^{-W(X)},\qquad W(X)=\sum_{i\in X}w_i.
+\]
+A minimum exists since $\ln Z\ge-\E_Q W$ makes the expression
+at least $(z-t)\sum_i w_i$. At a minimum the law $V(X)=e^{-W(X)}/Z$
+has $\beta p_i(V)\le c_i$ with equality when $w_i>0$. Relative
+entropy against $V$ bounds the entropy times $\beta$ of any feasible
+law by the displayed expression, and $V$ attains that bound.
+Keeping the same prices at nearby $t$ therefore gives a supporting
+line to $\ell\Phi$, so at differentiability points
+\[
+                       \ell\Phi'(t)=\sum_i w_i=:T.
+\]
+
+For $Y$ of law $V$, mark each absent point independently given $Y$
+with probability $1-e^{-w_i}$. Given the set $K$ of marks, $Y$ is
+uniform on the subfamily avoiding $K$. Indeed for $X\cap K=\varnothing$
+the joint probability is $Z^{-1}e^{-T}\prod_{i\in K}(e^{w_i}-1)$.
+Use this random subfamily with probability $\beta$ and $\mathcal S$
+itself with the remaining probability. By \eqref{comparison},
+\begin{equation}\label{combined}
+ t\big((1-\beta)\ell+\beta\ent(Y\mid K)\big)\le q\ell .
+\end{equation}
+
+Let $r_i=1-p_i(V)$. Conditional independence and subadditivity give
+\[
+ I(Y;K)\le \sum_i
+ \big[h(r_i(1-e^{-w_i}))-r_i h(1-e^{-w_i})\big]
+ \le\sum_i w_i f(r_i).
+\]
+For the last bound the derivative of the bracket in $w$ is
+$r_i e^{-w}\ln(1+(1-r_i)e^w/r_i)\le f(r_i)$ by concavity of
+$x\mapsto\ln(1+x)$, with endpoint cases by continuity.
+The omissions $r_i$ need not agree on positive prices. But the tilt
+$e^{-W}$ gives $\E_V W\le\E_U W$, since $W$ and $e^{-W}$ have
+nonpositive covariance under $U$. Thus
+\[
+          \E_V W\le(1-\beta)\E_U W+\beta\E_V W=(1-t)T .
+\]
+For $T>0$ the price-weighted average of $r_i$ is at least $t$.
+By concavity of $f$ and its decrease on $[1/2,1]$, we obtain
+$I(Y;K)\le T f(t)$, also true for $T=0$. Substitution in
+\eqref{combined} gives, almost everywhere,
+\begin{equation}\label{ode}
+                  \Phi(t)+\beta f(t)\Phi'(t)\ge 1-q/t .
+\end{equation}
+
+The solution with equality and initial value zero at $q$ is
+$J_\beta(q,t)$, by differentiation. Multiplying the difference
+inequality by the integrating factor $(\ln(1/t))^{-1/\beta}$ after
+division by $\beta f(t)$ gives $\Phi(t)\ge J_\beta(q,t)$.
+Here convexity gives local absolute continuity and the right limit
+at $q$ is nonnegative. Since $Q$ is feasible for all $t<z$, letting
+$t$ increase to $z$ proves \eqref{J}. For \eqref{cost} use \eqref{J}
+both on $P$ itself with $\beta=1$ and on its extra copies with
+\eqref{mix}. A uniform $P$ is infeasible since $u<d$.
+\end{proof}
+
+For $\delta=z-q\downarrow0$ we will use
+\begin{align}
+ J_\beta(q,z)&\ge
+ \frac{q\delta^2}{2z^2(\beta f(q)+\delta)}
+                    &&(0<\beta\le1),\label{crude}\\
+ J_\beta(q,z)&=\frac{\delta^2}{2q f(q)\beta}+O_q(\delta^3)
+                    &&(1/2\le\beta\le1).\label{taylor}
+\end{align}
+Indeed the power in the integrand is
+$\exp(-\beta^{-1}\int_r^z dt/f(t))$. Use $f(t)\le f(q)$ and
+$1-e^{-x}\ge x/(1+x)$ for \eqref{crude}. For \eqref{taylor}, expand
+the exponential uniformly, replacing $f(t)$ by $f(q)$ and $r$ by
+$q$ in the prefactor at total cost $O_q(\delta^3)$.
+
+\section{Lower bounds in the window}\label{lower}
+
+Assume Frankl's conjecture, so take $q=1/2$ and $z=1/2+\delta$.
+For fixed $s>0$ define
+\[
+ G(s)=\inf_{0<\beta<1}
+  \max\left\{2a\beta,\ -\ln(1-\beta)+s,\
+                  -\ln(1-\beta)+s/\beta-h(\beta)\right\}.
+\]
+We claim $F_-(s)\ge G(s)>s$. Along a sequence with bounded cost,
+$b$ is bounded, $\ell/L\to1$, and $N\ge2$ eventually. By
+\eqref{crude} and \eqref{cost}, $\beta$ stays away from zero as well.
+Pass to a subsequence where it converges. The expansion
+\eqref{taylor} applies with the same proof on any interval
+$[\epsilon,1]$, giving the claim by \eqref{secant} and \eqref{cost}.
+The infimum is attained in the interior because the objective
+diverges at both ends. Its second entry exceeds $s$ there.
+
+For $s\downarrow0$ put $\rho=\sqrt{2s/\ln(1/s)}$. Then
+$\rho^2\ln(1/\rho)\sim s$. For any fixed $0<\epsilon<1$ the range
+$\beta\ge(1-\epsilon)\rho$ gives a lower bound $2a(1-\epsilon)\rho$.
+For smaller $\beta$, the third entry is at least
+\[
+ \frac{s}{(1-\epsilon)\rho}-h((1-\epsilon)\rho)
+ \sim \left(\frac1{1-\epsilon}-(1-\epsilon)\right)\rho\ln(1/\rho).
+\]
+This proves the lower half of \eqref{smallfixed}.
+
+Now take $s\to\infty$ with $\delta s\to0$. It suffices for the lower
+bound to consider costs at most $s+\ln s+2$. Hence $b=O(s)$,
+$\ell/L\to1$ and $\beta\to1$, the last by \eqref{crude} and
+\eqref{cost} after division by $s$. In particular $h(\lambda)=o(1)$.
+Since $L\delta^3=o(1)$ and $b\delta^2=o(1)$, \eqref{taylor} yields
+\[
+ L-\ent(P)\ge b+s/\beta-o(1)
+  \ge s+b+se^{-b}-o(1)\ge s+\ln s+1-o(1).
+\]
+The last inequality follows by minimizing in $b$. Also, any sequence
+of costs $s+\ln s+1+o(1)$ must have $sN/m\to1$, by the unique
+minimum of $x-\ln x$ at $x=1$. This identifies the required number
+of distinct traces up to a factor tending to one.
+
+\section{Choosing the number of rows}
+
+We construct a union-closed family $\mathcal S$ with close to a
+prescribed number $N_*$ of rows, where $N_*\to\infty$ can be real.
+Let
+\[
+ n=\lceil\log_2 N_*\rceil,\qquad \theta=N_*/2^n,\qquad
+ k=\lceil(5/6)\log_2 n\rceil,\qquad \eta=2^{-k}.
+\]
+Choose the least integer $j$ for which $1-(1-\eta)^j\ge
+\min\{\theta,1-1/n\}$. Then $j=O(n^{5/6}\ln n)$ and $r=jk=o(n)$.
+On $n$ bits fix $j$ disjoint blocks of $k$ bits each. Use as rows
+all words in the increasing event $A$ that at least one block is
+all ones. This is union-closed. Under independent bits of bias $v$
+let
+\[
+                  \theta_v=\Pr_v(A)=1-(1-v^k)^j .
+\]
+Then $N=2^n\theta_{1/2}\sim N_*$ since
+$|\theta_{1/2}-\theta|\le\eta+1/n$ and $\theta>1/2$.
+
+If $v\le1/2$ and $1/2-v=o(n^{-1/3})$, then $\theta_v=\theta_{1/2}+o(1)$.
+Indeed the difference is at most
+$j(\eta-v^k)\le 2j\eta k(1/2-v)=o(1)$. The point frequencies
+after conditioning on $A$ satisfy, for large $n$,
+\begin{equation}\label{bias}
+ v\le \Pr_v(X_i=1\mid A)\le v+4\eta .
+\end{equation}
+Conditioning increases the frequency by
+$v(1-v)(\Pr_v(A\mid X_i=1)-\Pr_v(A\mid X_i=0))/\theta_v$.
+The difference in parentheses is at most $v^{k-1}\le2\eta$
+and $\theta_v\ge1/3$. This also applies at $v=1/2$.
+
+\subsection{Many extra copies}
+
+For the regime of \eqref{large} take $N_*=m/s$. Thus $n\sim L/a$,
+$\lambda\sim1/s$ and $\beta\to1$. Use for $Q$ the law of independent
+bits of bias
+\[
+                 v=\frac12-\frac{\delta+6\eta}{\beta}
+\]
+conditioned on $A$. Here $\delta=o(n^{-1/3})$ by $\delta s\to0$.
+By \eqref{bias} the law $\lambda U+\beta Q$ has point frequencies at
+most $1/2-\delta-2\eta$. Its extra component satisfies
+\begin{equation}\label{KL}
+ D(Q\Vert U)\le n(a-h(v))+\ln(\theta_{1/2}/\theta_v)
+             = n(a-h(v))+o(1).
+\end{equation}
+Indeed the log likelihood ratio on $A$ before adding the conditioning
+constant is $n\ln(2(1-v))+|X|\ln(v/(1-v))$, and $\E_Q|X|\ge nv$.
+
+For integer weights draw $M=m-N$ independent samples of $Q$ and
+use their empirical law $\widehat Q$ for the extra copies. Then
+\[
+ \E D(\widehat Q\Vert U)=D(Q\Vert U)+\E D(\widehat Q\Vert Q)
+ \le D(Q\Vert U)+(N-1)/M.
+\]
+The bound follows from $\ln x\le x-1$ and the variances of the
+empirical frequencies. By Chebyshev's inequality the probability of
+any point frequency error greater than $\eta$ is $O(n/(M\eta^2))$.
+This times $\ell$ tends to zero. Conditioning on success therefore
+adds at most $o(1)$ to the expectation, since
+$0\le D(\widehat Q\Vert U)\le\ell$. Some successful choice has cost
+at most
+\begin{align*}
+ b+\beta n(a-h(v))+\lambda+o(1)
+ &=b+\frac{2n\delta^2}{\beta}+o(1)\\
+ &=\ln s+\frac{s}{1-\lambda}+o(1)
+  =s+\ln s+1+o(1).
+\end{align*}
+Here we used \eqref{mix}, \eqref{KL}, $n(\delta\eta+\eta^2+\delta^4)=o(1)$
+and $na=L-\ln s+O(1)$. This proves \eqref{large}. It implies
+\eqref{largefixed} by a diagonal choice. Indeed along any sequence
+$s_j\to\infty$ one can approximate either limit at $s_j$ to within
+$1/j$ by taking $m_j$ so large that $\delta_j s_j<1/j$.
+
+For fixed $s>0$ choose instead $N_*=(1-\gamma)m$ with fixed
+$0<\gamma<1$. The same argument, now with $\beta\to\gamma$, gives
+\begin{equation}\label{fixedupper}
+ F_+(s)\le -\ln(1-\gamma)+s/\gamma+1-\gamma.
+\end{equation}
+In particular both limits in the diagonal argument are finite.
+
+\subsection{Few extra copies}
+
+Write $\phi$ for the standard normal density and
+$\overline\Phi(x)=\int_x^\infty\phi(y)\,dy$. For fixed $x>0$ let
+$C$ consist of the words with at most
+$d_n=\lfloor(n-x\sqrt n)/2\rfloor$ ones. Under unbiased independent
+bits, as $n\to\infty$,
+\begin{equation}\label{tail}
+ \Pr(C\mid A)=\overline\Phi(x)+o(1),\qquad
+ \Pr(X_i=1\mid A\cap C)=
+ \frac12-\frac{\phi(x)}{2\overline\Phi(x)\sqrt n}
+ +o(n^{-1/2})
+\end{equation}
+uniformly in $i$.
+
+For the first assertion, the sum on the $r=o(n)$ block bits is
+$r/2+o_{\Pr}(\sqrt n)$, even given $A$, since $\Pr(A)$ is bounded
+below. Apply the central limit theorem on the free bits. For the
+second, write $D_i$ for the event that some entire block avoiding
+$i$ is full. It depends only on the other bits and
+$\Pr(A\setminus D_i)\le\eta=o(n^{-1/2})$. If $S_i$ counts ones
+outside $i$, then
+\[
+ \Pr(D_i\cap C\mid X_i=0)-\Pr(D_i\cap C\mid X_i=1)
+                 =\Pr(D_i,\ S_i=d_n).
+\]
+The right side equals
+$\Pr(D_i)(2\phi(x)+o(1))/\sqrt n$ uniformly in $i$.
+To see this, condition on the other block bits. Their centered sum
+divided by $\sqrt n$ tends to zero in probability given $D_i$.
+The remaining sum has the unbiased binomial law on $n-r$ or $n-r-1$
+bits. By Stirling's formula its probabilities times $\sqrt n$ are
+uniformly bounded and tend to $2\phi(x)$ at the required standardized
+offset $-x+o(1)$. Taking the conditional expectation proves the
+estimate. Replacing $D_i$ by $A$ changes the difference by at most
+$2\eta$. Divide the difference by $4\Pr(A\cap C)$ to obtain the deficit
+from half in \eqref{tail}.
+
+Fix $0<\gamma<1/3$, put $p=\gamma/(1-\gamma)$, and suppose that
+\begin{equation}\label{suf}
+          \sqrt{2s}<(1-\gamma)\phi(\overline\Phi^{-1}(p)).
+\end{equation}
+Choose $x>0$ with $\overline\Phi(x)>p$ so close to $p$ that
+$\gamma\phi(x)/\overline\Phi(x)>\sqrt{2s}$. Take $N_*=(1-\gamma)m$
+and give a second copy to exactly $m-N$ different rows drawn
+uniformly without replacement from $A\cap C$. This is possible
+by \eqref{tail}. The expected point frequencies of the resulting
+law are
+\[
+ \frac12-\frac{\gamma\phi(x)}{2\overline\Phi(x)\sqrt n}
+       +o(n^{-1/2}),
+\]
+by \eqref{bias} and \eqref{tail}. As $2\sqrt n\,\delta\to\sqrt{2s}$
+there is slack of order $n^{-1/2}$. Each frequency has variance
+$O(1/m)$ by sampling without replacement, so all caps hold
+simultaneously with probability tending to one. Every choice costs
+$2a\beta$ exactly. We obtain $F_+(s)\le2a\gamma$ under \eqref{suf}.
+
+Finally take $\gamma=(1+\epsilon)\rho$ with $\rho$ as in
+Section~\ref{lower}. As $s\downarrow0$, the right side of
+\eqref{suf} is asymptotic to $\gamma\sqrt{2\ln(1/\gamma)}
+\sim(1+\epsilon)\sqrt{2s}$. This follows from
+$\overline\Phi(x)\sim\phi(x)/x$ by integration by parts.
+Letting $\epsilon\downarrow0$ gives the upper half of
+\eqref{smallfixed}.
+
+\section{The alternative if Frankl's conjecture fails}
+
+Suppose a family of size $b_0$ has maximum frequency $p<1/2$.
+Fix a cap $p<v<1/2$. For large fixed $k$ its disjoint $k$-fold
+product has size $B=b_0^k$ and the same maximum frequency.
+Adjoining one new row containing all old points and one new point
+gives a family of size $B+1$ with maximum frequency at most
+$(pB+1)/(B+1)<v$. Thus all sizes $B^i(B+1)^j$ with nonnegative
+integers $i,j$ and $i+j>0$ admit maximum frequency at most $v$.
+
+Fix $\epsilon>0$ with $v+\epsilon<1/2$. For every sufficiently
+large $m$ there is such a size $M$ in $[(1-\epsilon)m,m]$.
+Indeed $\ln(B+1)/\ln B$ is irrational by coprimality. A finite
+initial segment of its nonnegative multiples modulo one has all
+circular gaps less than $-\ln(1-\epsilon)/\ln B$ by density.
+Choose the multiple immediately preceding $\ln m/\ln B$ modulo one
+and take the integer part of the difference for $i$, which is
+nonnegative for large $m$. Now extend the top row by a chain of
+$m-M$ successive new points, adding one row for each. Union closure
+is preserved and every frequency is at most $v+\epsilon$.
+For $u_m\to1/2$ all points are eventually revealed.
+This completes the proof of Theorem~\ref{main}.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ganz} D. Ganz,
+\href{https://hexagonmath.org/2612.07043v1}{The residual entropy curve of union-closed families},
+Hexagon 2612.07043v1, 2026.
+\bibitem{long} C. D. Long,
+\href{https://hexagonmath.org/2612.06955v1}{The conditional entropy threshold for frequent elements in union-closed families},
+Hexagon 2612.06955v1, 2026.
+\end{thebibliography}
+\end{document}
