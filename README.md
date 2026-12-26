@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** A counterexample must have at least **601 sets** and **16 distinct nonzero incidence columns**. The [601-set paper](https://hexagonmath.org/2612.01184v9) covers arbitrary finite grounds. The [fifteen-point proof](research/fifteen/README.md) is a computer-assisted draft for independent mathematical review.
+**The unrestricted conjecture remains open.** A counterexample must have at least **601 sets** and **16 distinct nonzero incidence columns**. The [combined paper](research/fifteen/manuscript/README.md) proves the size bound on every finite ground and uses it to settle the conjecture on at most fifteen points. The computer-assisted proofs await independent mathematical review.
 
-[Fifteen-point proof and replay](research/fifteen/README.md) · [601-set proof and verification guide](research/finite601/README.md) · [601-set paper (PDF)](research/finite601/manuscript/frankl601.pdf) · [LaTeX](research/finite601/manuscript/main.tex) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
+[Paper (PDF)](research/fifteen/manuscript/frankl601-16.pdf) · [LaTeX](research/fifteen/manuscript/main.tex) · [Fifteen-point proof and replay](research/fifteen/README.md) · [601-set proof and verification guide](research/finite601/README.md) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
 
 **Guaranteed frequency at every size.** Every finite union-closed family with nonempty union has an element in strictly more than **0.40168055558** of its members. The published proof combines coupled resampling with an entropy inequality for consecutive coordinates. A later [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) raises the bound to **0.40177235379** and awaits independent review.
 
@@ -35,7 +35,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
 | Any ground size | A counterexample has at least **601 sets** | [Paper](https://hexagonmath.org/2612.01184v9) · [Proof and inputs](research/finite601/README.md) · [Final replay](research/finite601/replay.txt) |
-| $n\le15$ | Frankl’s conjecture holds at every size (draft) | [Proof and dependencies](research/fifteen/README.md) · [Combined replay](research/fifteen/replay.txt) |
+| $n\le15$ | Frankl’s conjecture holds at every size | [Theorem 2](research/fifteen/manuscript/frankl601-16.pdf) · [Proof and dependencies](research/fifteen/README.md) · [Combined replay](research/fifteen/replay.txt) |
 | $n\le14$ | Earlier theorem used in both finite bounds | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
@@ -47,6 +47,7 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
+- Any counterexample to Frankl's conjecture has at least 601 sets and 16 elements · [2612.01184v10, submitted 26 December 2026](research/fifteen/manuscript/README.md)
 - Frankl's conjecture and the equality case for union-closed families · [2612.06645v1](https://hexagonmath.org/2612.06645v1)
 - Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](https://hexagonmath.org/2612.06648v1)
 - Sharp leading constants for Frankl-complete uniform families · [2612.04927v1](https://hexagonmath.org/2612.04927v1)
