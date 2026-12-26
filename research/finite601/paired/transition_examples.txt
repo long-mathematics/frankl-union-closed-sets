@@ -1,0 +1,2 @@
+Scalar profiles covered 231767256
+Endpoint and vertex tests 3243146

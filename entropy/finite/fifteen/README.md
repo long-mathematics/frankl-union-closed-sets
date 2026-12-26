@@ -1,6 +1,6 @@
 # The fifteen-point problem
 
-A counterexample would be a finite union-closed family with nonempty union in which every point occurs in strictly fewer than half the members. Identify points with identical nonzero incidence columns before measuring set sizes. This operation preserves the number of members, all point frequencies and union closure. Frankl’s conjecture has been checked through fourteen points. The fifteen-point case remains open. [Fourteen-point replay and mathematical audit](../fourteen/README.md)
+A counterexample would be a finite union-closed family with nonempty union in which every point occurs in strictly fewer than half the members. Identify points with identical nonzero incidence columns before measuring set sizes. This operation preserves the number of members, all point frequencies and union closure. The [fifteen-point proof](../../../research/fifteen/README.md) now excludes this case, subject to independent mathematical review. It uses the [fourteen-point theorem](../fourteen/README.md) and the [601-set result](../../../research/finite601/README.md). The table below records earlier intermediate bounds.
 
 | Necessary condition on fifteen points | Scope and evidence |
 | --- | --- |

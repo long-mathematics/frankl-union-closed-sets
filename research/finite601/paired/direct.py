@@ -38,7 +38,7 @@ def check(fam,idx):
                 fibres[key]=fibres.get(key,0)|a
             result+=sum((mask&~fibres[a&~mask]).bit_count() for a in fam)
         return Fraction(result,t*comb(15,t))
-    for t in range(1,10):
+    for t in range(1,16):
         assert val(loss(t))==forced(t),t
     edges={i:[a for a in fam if not a&i and (a|i) in fam] for i in points}
     target=sum(len(E)*sum(not a&i and (a|i) not in fam for a in fam) for i,E in edges.items())

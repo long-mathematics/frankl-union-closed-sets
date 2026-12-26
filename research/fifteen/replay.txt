@@ -10,10 +10,22 @@ examples PASS
 status_examples PASS
 overlap_examples PASS
 joint_examples PASS
+check_values PASS
+product_examples PASS
+star_examples PASS
+entropy_examples PASS
+threshold_examples PASS
+representation_examples PASS
+extension_examples PASS
+transition_examples PASS
+profiles PASS 88699 profiles
+rank6 PASS 11981 profiles
 verify_upper PASS 243 odd sizes excluded, 165 left
 verify PASS 45 odd sizes excluded, 120 left
 verify_sections PASS 29 odd sizes excluded, 91 left
 verify_status PASS 26 odd sizes excluded, 65 left
 verify_overlap PASS 24 odd sizes excluded, 41 left
 verify_joint PASS 24 odd sizes excluded, 17 left
-All odd sizes above 633 through 1415 excluded
+verify_final PASS 17 odd sizes excluded, 0 left
+All 408 odd sizes from 601 through 1415 excluded
+verify_strengthened PASS on the same 17 odd sizes

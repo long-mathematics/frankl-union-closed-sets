@@ -2,9 +2,9 @@
 
 A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in\mathcal F$. Frankl’s conjecture asks whether every finite union-closed family with nonempty union has an element in at least half its members.
 
-**The unrestricted conjecture remains open.** The [601-set paper](https://hexagonmath.org/2612.01184v9) excludes counterexamples through **600 distinct sets** on any finite ground. A counterexample needs at least three distinct nonzero incidence columns of degree at least 300. The [fifteen-point reduction](research/fifteen/README.md) leaves 17 odd sizes for a minimum on at most fifteen points.
+**The unrestricted conjecture remains open.** A counterexample must have at least **601 sets** and **16 distinct nonzero incidence columns**. The [601-set paper](https://hexagonmath.org/2612.01184v9) covers arbitrary finite grounds. The [fifteen-point proof](research/fifteen/README.md) is a computer-assisted draft for independent mathematical review.
 
-[601-set proof and verification guide](research/finite601/README.md) · [601-set paper (PDF)](research/finite601/manuscript/frankl601.pdf) · [LaTeX](research/finite601/manuscript/main.tex) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
+[Fifteen-point proof and replay](research/fifteen/README.md) · [601-set proof and verification guide](research/finite601/README.md) · [601-set paper (PDF)](research/finite601/manuscript/frankl601.pdf) · [LaTeX](research/finite601/manuscript/main.tex) · [Submission record](research/hexagon-submissions.json) · [Detailed results](RESULTS.md)
 
 **Guaranteed frequency at every size.** Every finite union-closed family with nonempty union has an element in strictly more than **0.40168055558** of its members. The published proof combines coupled resampling with an entropy inequality for consecutive coordinates. A later [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) raises the bound to **0.40177235379** and awaits independent review.
 
@@ -35,8 +35,8 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
 | Any ground size | A counterexample has at least **601 sets** | [Paper](https://hexagonmath.org/2612.01184v9) · [Proof and inputs](research/finite601/README.md) · [Final replay](research/finite601/replay.txt) |
-| $n\le15$ | A minimum in this class must have odd size from 601 through 633 (draft) | [Reduction](research/fifteen/README.md) · [Replay](research/fifteen/replay.txt) |
-| $n\le14$ | No counterexample at any size | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
+| $n\le15$ | Frankl’s conjecture holds at every size (draft) | [Proof and dependencies](research/fifteen/README.md) · [Combined replay](research/fifteen/replay.txt) |
+| $n\le14$ | Earlier theorem used in both finite bounds | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
 | Bounded height | Frankl holds if every strict inclusion chain contains at most six nonempty members | [Six-level proof](research/height/frankl-height-six.tex) |
 | Height seven with a triple | At most 11,017 sets and 162 distinct nonzero columns in a counterexample (draft) | [Proof and checks](research/restrictions/height_triple.md) |

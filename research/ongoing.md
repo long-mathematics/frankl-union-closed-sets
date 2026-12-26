@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — Frankl’s conjecture on fifteen points
+
+The [fifteen-point draft](fifteen/README.md) proves that a counterexample needs at least 16 distinct nonzero incidence columns. The 601-set result and the reduction to six triple patterns restrict a minimum on at most fifteen points to odd sizes from 601 through 1,415. Counting pairs of members that can be enlarged in the same direction relates the entropy of a union to the cost of forced omissions. The [final calculation](finite601/paired/README.md#closing-the-last-interval) keeps the degrees of individual points in that comparison and excludes all 17 remaining sizes together. The [combined replay](fifteen/replay.txt) passed. Independent mathematical review is still needed.
+
 ## 26 December 2026 UTC — When a uniform union forces Boolean structure
 
 The [meet matrix paper](full-conjecture/union-roots/main.pdf) proves that with incomparable irreducible generators, a uniform union of three independent identically distributed members forces every generator to have a private point. The paper gives the sharp exponent, explains the two-draw exceptions and proves an abundance criterion on restrictions retaining at least half the family. The [exact checks](full-conjecture/union-roots/) passed. Independent review is pending. The general conjecture remains open.

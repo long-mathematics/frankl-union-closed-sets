@@ -1,14 +1,14 @@
 # Paired inputs and the entropy of their union on fifteen points
 
-Computer-assisted research draft for independent review, 25 December 2026.
+Computer-assisted research draft for independent review, 26 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the [six-pattern hypotheses](../../fifteen/reductions/six-patterns/README.md) this minimum has **at most 633 members**. The [601-set lower bound](../README.md) then leaves 17 odd sizes. Six calculations reduce the ceiling from 1,415 to 929, 839, 781, 729, 681 and 633. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Result.** A strict counterexample on at most fifteen points is impossible. We give the interval certificates for the [fifteen-point proof](../../fifteen/README.md). Assuming such a family exists, normalize a minimum in that class. The [601-set lower bound](../README.md) and [six-pattern hypotheses](../../fifteen/reductions/six-patterns/README.md) give $601\le m\le1415$ with $m$ odd. Six certificates reduce the ceiling to 929, 839, 781, 729, 681 and 633. The [final calculation](#the-interval-from-601-through-633) excludes all 17 remaining odd sizes together. The starting ceiling applies only to the minimum on at most fifteen points.
 
-We retain the [earlier reductions](../../fifteen/reductions/README.md) through step 9, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The certificates start at those reductions. Use the [upper interval](#one-calculation-above-929) first to obtain 929. For the first of the remaining five calculations take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
+We retain the [earlier reductions](../../fifteen/reductions/README.md) through step 9, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The certificates start at those reductions. Use the [upper interval](#one-calculation-above-929) first to obtain 929. For the first calculation below 930 take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
 
 The [star description](../../finite203/companions/Frankl-centers.md#1-why-six-pairs-suffice) includes every proper containment of columns. If a leaf were below two points, stability would make their columns identical. Thus the full order has at most three centers with at most two leaves each and all other points isolated. The largest member avoiding a point omits precisely that point and all its leaves. In particular each first deletion leaves a maximum of size at least twelve.
 
-The [second-leaf estimate](stars.md) gives a further necessary condition on these stars. A center with two leaves costs at least 20 units of total degree deficit. The six interval certificates above do not use this strengthening.
+The [second-leaf estimate](stars.md) gives a further necessary condition on these stars. A center with two leaves costs at least 20 units of total degree deficit. All seven intervals can be checked with only one chosen leaf per center. A second certificate for the last interval uses the second-leaf estimate as well.
 
 ## The entropy budget
 
@@ -23,7 +23,11 @@ $$
  \qquad \phi=(1+\sqrt5)/2. \tag{1}
 $$
 
-Indeed let $b,b'$ be the conditional entropies of the current bit of $X,W$ given their respective pasts. Put $q=(m+1)/(2m)$. For two independent copies $a,c$ of the conditional omission probability for $X$, we have $\mathbb E a\ge q$ by strict failure and oddness. Conditioning on both input pasts gives $b'\ge\mathbb E H_2(ac)$. The events where either input forces absence contribute $2db$ in total. Elsewhere use the [Chase–Lovett scalar inequality](https://arxiv.org/abs/2211.11689) as in the [601 proof](../manuscript/main.tex), giving at least $\phi(\mathbb E a-d)b$ more. Thus
+Indeed let $b,b'$ be the conditional entropies of the current bit of $X,W$ given their respective pasts. Put $q=(m+1)/(2m)$. For two independent copies $a,c$ of the conditional omission probability for $X$, we have $\mathbb E a\ge q$ by strict failure and oddness. Conditioning on both input pasts gives $b'\ge\mathbb E H_2(ac)$. The events where either input forces absence contribute $2db$ in total. On the event $a,c<1$ use [Chase and Lovett, Corollary 3.2](https://arxiv.org/pdf/2211.11689), as in the [601 proof](../manuscript/main.tex),
+$$
+ H_2(ac)\ge\tfrac{\phi}{2}\bigl(aH_2(c)+cH_2(a)\bigr).
+$$
+Independence gives a contribution of at least $\phi(\mathbb E a-d)b$ from this event because $H_2(1)=0$. Thus
 $$
  b'-\phi q b\ge(2-\phi)db\ge0.
 $$
@@ -84,7 +88,7 @@ The chord of $-\ln x$ on $[1/h,1/l]$ majorizes $\ln m$ at $x=1/m$. Use upper end
 
 The [integer replay](verify.py) checks nonnegative multipliers on 684,648 inequalities and integer directions on 7,874 Gram blocks. Subtract $10^{40}m$ from the resulting nonpositive form. The constant plus the sum of negative nonconstant coefficients bounds it from below because each variable is in $[0,1]$. The [recorded result](replay.txt) gives $m<840.265$, hence $m\le839$ by oddness. Discovery used Gurobi 14 with five threads. Replay uses Python 3.11 or newer and C++20.
 
-The [direct test](direct.py) compares the combinatorial counts on six explicit union-closed families, including direct enumeration of forced omissions at each of the nine positions. These families are smaller than the size interval. It substitutes their actual size for the two endpoints in the refined cell bounds and omits the fourteen final entropy comparisons that assume strict failure and the size interval.
+The [direct test](direct.py) compares the combinatorial counts on six explicit union-closed families, including direct enumeration of forced omissions at each of the fifteen positions. These families are smaller than the size interval. It substitutes their actual size for the two endpoints in the refined cell bounds and omits the fourteen final entropy comparisons that assume strict failure and the size interval.
 
 
 ## A second calculation with three sections
@@ -197,6 +201,186 @@ For the higher interval the checker increases the scale for counts of ordered pa
 
 The [integer certificate](upper/replay.txt) has 717,291 inequalities and 7,874 inherited Gram blocks. Its bound for $m$ is negative, a contradiction on the entire interval. Thus $m\le929$ by oddness. Discovery used Gurobi 14 with five threads. This one check replaces the earlier size exclusions from 1,415 down to 929. It still needs the proofs of the common constraints and the independently verified input bounds.
 
+## The interval from 601 through 633
+
+The [last calculation](verify_final.py) starts after the joint-count certificate has given $m\le633$. It uses all six triple patterns together. We keep the counts, bounds and Gram matrices from that calculation and use [690 directions](sixth/directions.json) in the three-section matrices. The new comparisons use the input degrees and the number of edges in each direction of the family.
+
+Take $l=601$ and $h=633$. The [short certificate](#closing-the-last-interval) uses only the next two sections in addition to the preceding calculations. We include a [second certificate](#a-second-certificate-for-the-last-interval) to show how further information about the inputs, their union and the column order affects the bound.
+
+## Products within a section
+
+At each point $i$ take the three families $F_0,F_1,F_2$ on the other fourteen points as above. Write $L=|F_1|$, $U=|F_2|$, $r=|F_0|$, $H=L-U-1=2\delta_i$ with $\delta_i=(m-1)/2-\deg(i)$. Write $D_*=\sum_i\delta_i$ and let $c_i$ be the indicator that $i$ is a center. The constant one is the rank-zero count of $F_1$. Write $c=\sum_i c_i=15-N_{14}$, where $N_a$ is the number of rank-$a$ members.
+
+The [products](products.py) are computed by multiplying linear forms in the section rank counts, then summing over $i$. This is a linear combination of the section pair counts, since every product of two counts includes all ordered pairs with every possible intersection. The generator takes selected products from the following list. For example, $(r_i-5)(m-1-2\deg(i))\ge0$ uses both the minimum number of edges and the degree cap. For each $i$ the following forms are nonnegative.
+
+* The two indicators $c_i,1-c_i$, $m-l$, $h-m$, $H$, $r-5$, $2D_*$, $2D_*-H$ and $2D_*-10c$.
+* Counts in the three disjoint states of each rank, $3-N_3$, $68-N_4$, $15-N_{14}$ and $N_{14}-12$.
+* In $F_1$ the local caps on ranks 3 through 13 use a host of size 14 if its top is present and 13 otherwise. In $F_1,F_2,F_0$ and $F_1\cup F_2$ use the immediate-predecessor inequality on the 14-point ground. Each family is union-closed.
+
+Here $2D_*=\sum_{A\in F}(15-2|A|)-15$ and $N_a$ is the sum of the rank-$a$ count in $F_1$ and the rank-$(a-1)$ count in $F_2$. This expresses the global counts in each pair of sections. The coatom missing $i$ belongs to $F_1$ exactly when $i$ is not a center. Thus $c_i$ is the rank-zero count minus the rank-fourteen count of $F_1$. To see that $D_*\ge5c$, choose a leaf $y$ for each center $x$. The strict containments of the stable column order form disjoint stars. Every row containing $x$ and missing $y$ is a lower endpoint in direction $y$, by stability. No other row is such an endpoint. Each upper endpoint in direction $x$ is among these rows because its lower endpoint misses $x$ and hence misses $y$. Thus
+$$
+ \delta_y-\delta_x=r_y\ge r_x\ge5,\qquad
+ \sum_{x\ {\rm center}}(r_x+2\delta_x)\le D_*.
+$$
+Indeed $\delta_x+\delta_y=2\delta_x+r_y$ and the chosen pairs are disjoint. The checker adds the last inequality. At each rank $a$ it also equates the total number of paired bases at centers to the number of marks that are centers. This is $3\binom{15}a\sum_{d=1}^{15-a}x_{309,a,d}$ in the [marked-interval notation](../../fifteen/reductions/marked-intervals/README.md#2-charging-the-loss-of-a-mark).
+
+Finally, in the derivation of (1) the omission probability is actually $q+\delta_i/m$. This supplies a further term $\phi m\sum_i\delta_i b_i$ on the left, averaged over orders, where $b_i$ is the conditional bit entropy. Since $m b_i\ge2r_i\ln2$ and $\phi\ln2>28/25$, we may add
+$$
+ \frac{28}{25}\sum_i 2\delta_i r_i.
+$$
+The [example check](product_examples.py) compares all 1,444 products of section rank counts with direct counts on each of six families. It tests the count identities on these families without assuming strict failure.
+
+## Retaining information about the order
+
+The [additional comparisons](gains.py) keep three further terms in the proof of (1). Here $H_2$ is binary entropy in nats. Put $q_i=s_i/m$, where $s_i$ counts members missing $i$, and $U_i=m-s_i$.
+
+**Loss when a point moves earlier.** For a particular order with $t$ bits left set $w=u_i-md$. Here $md$ counts the rows that force absence at the current bit. Thus $0\le w\le u_i=s_i-r_i$, and $\mathbb E w=L_1-L_t$ in the notation of (1). For any real $a$,
+$$
+ 2r_i w\le2(s_i-w)w\le 2aw+\tfrac12(s_i-a)^2.
+$$
+The last gap is $2(w-(s_i-a)/2)^2$. In (1) we can therefore replace each $h(L_1-L_t)$ by
+$$
+ 2a_t(L_1-L_t)+\frac1{30}\sum_i(s_i-a_t)^2.
+$$
+Use either the old penalty or this one with $a_t=b-2v_t$, where $b=300,308,316$ and $(v_2,\ldots,v_9)=(8,16,25,36,48,62,78,96)$. All squares are products of section counts with a constant term.
+
+**The first bit.** The first point is uniform. At this position $b_i=H_2(q_i)\ge 2U_i\ln2/m$ by concavity. Thus, in addition to the deficit term above, add $(28/375)\sum_i 2\delta_i(U_i-r_i)$. This correction uses only the event that $i$ is first, of probability $1/15$. The first bit has $d=0$ since some member contains $i$. The first union bit also gives an exact scalar surplus
+$$
+ f(q_i)=H_2(q_i^2)-\phi q_i H_2(q_i).
+$$
+On $[1/2,1]$ we have
+$$
+ f(x)\ge \frac{3}{2000}-\frac3{125}(x-1/2).
+$$
+Indeed $f(1/2)>3/2000$, $f'(1/2)=\ln3-\phi\ln2>-3/125$ and $f''(1/2)=2\ln3-16/3+2\phi>0$. On $[1/2,3/5]$,
+$$
+ x(1-x)^2(1+x)^2 f'''(x)
+  = \phi(2-x)(1+x)^2-4(1+x^2).
+$$
+The right side is concave and positive at both endpoints, so the tangent bound follows. Above $3/5$ the proposed lower bound is negative and the scalar inequality of Chase and Lovett gives $f\ge0$. The [rational check](check_values.py) verifies the endpoint estimates. Multiply the lower bound by $m^2$ and average over the first point. This gives $(27/2000)m^2-(3/1875)m\sum_i s_i$, another linear combination of section products.
+
+**Early leaves.** For each center $x$ choose one leaf $y$ as above. When both are among the first $15-k$ points and $x$ precedes $y$, the conditional probability of forcing the absence of $y$ is at least $s_x/m$, because $y$ implies $x$. Here $d$ denotes the forced-omission probability at the position of $y$. The corresponding contribution $2r_y md$ is at least $(m+1)r_x\ge602r_x$. The chosen leaves are distinct. They lie outside the last $k$ positions and none is first on its event. Thus add
+$$
+ 602\frac{(15-k)(14-k)}{2\cdot15\cdot14}
+ \sum_{x\ {\rm center}}r_x
+$$
+inside the parenthesis on the left of (1). This bonus and the modified last-position bound share the earlier factor $(2-\phi)\ln2$. The exact sum before replacing either contribution by a lower bound is nonnegative. This justifies the same downward rounding when their combined lower bound is negative.
+
+## Closing the last interval
+
+Relative to the fifth calculation, the [last checker](verify_final.py) adds 135 section directions, 1,415 inequalities from section products and their consequences, and 56 comparisons using the position of a bit. The total is 718,897 linear inequalities and 7,874 Gram blocks.
+
+Let $C(x)\le0$ be the sum of the linear forms with nonnegative integer multipliers and the negatives of the Gram forms evaluated on the supplied integer directions. Write
+$$
+ C(x)-10^{40}m=z_0+\sum_j z_jx_j .
+$$
+Every coordinate, including each scaled count, lies in $[0,1]$. It follows that
+$$
+ 10^{40}m\le -z_0-\sum_j\min(z_j,0).
+$$
+The [integer replay](sixth/replay.txt) gives
+$$
+ 10^{40}m\le 5019672650076743876521053608385014134768535 < 601\cdot10^{40}.
+$$
+This contradicts $m\ge601$ and completes the proof. The [combined replay](../../fifteen/replay.txt) checks that the seven intervals together exclude every possible odd size.
+
+Both certificates for this interval use candidate multipliers from Gurobi 14 with six threads. We stopped the numerical searches before an optimum was established. The conclusions use only the integer comparisons. The supplied multipliers are nonnegative integers, while the components of vectors in the Gram forms may have either sign.
+
+## A second certificate for the last interval
+
+The [strengthened checker](verify_strengthened.py) uses the same interval and the same section directions. In addition it uses the 166 [star inequalities](stars.py) proved in the [second-leaf argument](stars.md) and the further counts and inequalities below. The short certificate is independent of these additions.
+
+## Common directions at fixed intersection size
+
+The [threshold inequalities](thresholds.py) keep both the input ranks and the size of their intersection. Take ordered pairs of distinct members $A,B$ of ranks $a,b$ with $|A\cap B|=h$. For a point $i$ put $u=1_{i\in A}$ and $v=1_{i\in B}$. The four regions $00,01,10,11$ have sizes $15-a-b+h,b-h,a-h,h$ respectively. In a fixed region of size $s$, count points that can be toggled at both inputs. Deleting $i$ wherever present gives the exact total
+$$
+ R_{a-u,b-v,h-uv}.
+$$
+Conversely adding $i$ back at the prescribed positions reconstructs the original pair. Simultaneous deletion leaves distinct bases when $u=v$ and $A\ne B$. When $u\ne v$ even identical bases reconstruct distinct inputs.
+
+For each pair of members let $x,y$ be the numbers of directions in the region active at the first and second member, respectively. The common count is at most
+$$
+ \min(x,y)=\sum_{k=1}^s 1_{x\ge k}1_{y\ge k}.
+$$
+At each $k$ the sum of these products is at most the smaller of the two tail counts. For $u=0$ use the exact tail for $|D_A\setminus B|$ or $|D_A\cap B|$ according as $v=0$ or $1$. Both come from Yentry. For $u=1$ use the upper bound $|T_A|$. Exchange the two members for the second tail. Nonnegative auxiliary counts for the joint tails are bounded by each of the two resulting counts. We use the regions of size at least two for which both base ranks are at least three.
+
+## Counting representations using the two inputs
+
+Write $C=A\cup B$, $j=|C|$, $t=|T_C|$, and $d=|D_C|$. The [predecessor calculation](representations.py) groups outputs of rank $7\le j\le14$ by $t$, and the [extension calculation](extensions.py) groups outputs of rank $3\le j\le14$ by $d$. In either grouping let $M_a$ count incidences of an output $C$ in the group and a member $A\subseteq C$ of rank $a$. These are the predecessor histograms or Yentry counts already present. Let $P_{ab}$ count ordered representations of the outputs by input ranks $a,b$. Then $P_{ab}=P_{ba}$, $P_{aj}=M_a$ and $P_{ab}=0$ when $a+b<j$. The sum over $a,b$ is the output count in the group. Summing over groups instead gives the pair count with intersection $h=a+b-j$.
+
+For every incidence $(A,C)$, the possible partners are members in $[C\setminus A,C]$. Their traces on $A$ form a union-closed family, with rank $r=a+b-j$ for a partner of size $b$. Thus for $3\le a,b<j$ and $r\ge0$ we have
+$$
+ P_{ab}\le\min\left\{\binom a{j-b},\operatorname{cap}(b,j)\right\} M_a,
+ \qquad
+ (a-r)P_{ab}\le rP_{a,b+1}+\binom a{r+1}M_a.
+$$
+The second estimate counts immediate predecessors and is used for $0<r<a-1$. The first uses the inherited cap on the number of rank-$b$ members in a host of size $j$.
+
+For the grouping by $t$ write $P_{ab}(t)$ for the count. The possible partners of size $j-1$ correspond to $T_C\cap A$, so
+$$
+ (t+a-j)_+M_a\le P_{a,j-1}\le\min(t,a) M_a,
+ \qquad P_{j-1,j-1}=t(t-1)M_j .
+$$
+In the last equality two immediate predecessors have union $C$ exactly when they differ. Also
+$$
+ \sum_t t P_{ab}(t)\ge K_{a-1,b,h}+K_{b-1,a,h}+R_{a-1,b-1,h-1},
+$$
+taking impossible terms to be zero. These three counts mark removable points of the union lying in $A\setminus B$, $B\setminus A$ and $A\cap B$ respectively. For example, removing the marked point of $A\setminus B$ from the first input gives a paired base of size $a-1$ and the unchanged second input of size $b$. In the intersection we require that both inputs allow deletion.
+
+For the grouping by $d$ write $P_{ab}(d)$ for the count. The same marking of a point that cannot be adjoined to $C$ as in the original output grouping gives
+$$
+ \sum_d(15-j-d)P_{ab}(d)
+ = (15-j)\binom{15}{a}\binom ah\binom{15-a}{b-h} Z(j,1,a,b,h).
+$$
+For each $k$ the sum over $d\ge k$ is at least the number of these input pairs with $|D_A\setminus B|\ge k$. The same holds with $A,B$ exchanged. Both follow from closure.
+
+All new auxiliary counts are bounded by $m^2<10^6$ on the interval. On six explicit families the [threshold test](threshold_examples.py) computes actual restricted tails, and the tests for [predecessors](representation_examples.py) and [extensions](extension_examples.py) enumerate all ordered representations.
+
+## Coupling successive positions
+
+Here we charge the forced omissions in all fifteen positions. We use $\mathbb E_i$ for a uniform point. The notation $v_t$ below is local to this argument. Fix a point $i$. To define $v_t$, take a random order of the other fourteen points and expose the first $15-t$ of them. Let $v_t$ be the expected number of members on which the exposed bits force the absence of $i$. Then $v_1=u_i$, $v_{15}=0$ and $v_t$ is nonincreasing in $t$. Indeed exposing fewer points preserves every completion previously available. Averaging over $i$ gives $L_t$. Write
+$$
+ p_j=(v_j-v_{j+1})/u_i,\qquad 1\le j\le14.
+$$
+Here $u_i=s_i-r_i\ge1$ by strict failure. The $p_j$ form a probability distribution. The exact term inside the factor $(2-\phi)\ln2$ is bounded below by
+$$
+ B=\mathbb E_i 2r_i\sum_t v_t=\mathbb E_i\sum_j2jr_i u_i p_j .
+$$
+
+Choose an integer $k$ with $3\le k\le9$ and put $c=(h+1)/2$, so $s_i\le c+\delta_i$. Start with $2kQ/15$. For $j<k$ put $d=k-j$. For $b$ equal to $25(k-2)$, $32(k-2)$ or $40(k-2)$, take $a_d=\lfloor b/\sqrt d\rfloor$, $M=\max_d d a_d$ over $1\le d<k$. The adjustment for this position, before multiplying by $p_j$, satisfies
+$$
+ -2d r_i u_i\ge -2cd u_i+4d a_d u_i-2b^2-2M\delta_i-(k-1)\delta_i^2/2 .
+$$
+This follows from $r_i=s_i-u_i$, the square $(u_i-a_d-\delta_i/2)^2\ge0$ and $d a_d^2\le b^2$. Now $v_k=u_i\sum_{j\ge k}p_j$ and $u_i\le c-5+\delta_i$, so
+$$
+ \sum_{j<k}p_j\le 1-(v_k-\delta_i)/(c-5).
+$$
+Use this bound for the $-2b^2$ term and the bound one for the two remaining nonpositive terms. For $t>k$ use $2r_i v_t\ge10v_t$. For the early-leaf estimate, apply the earlier reasoning to $2(r_y-5)$ and use $r_y-5\ge r_x-5$.
+
+Thus the [transition inequalities](transitions.py) replace the parenthesis in (1) by
+$$
+\begin{aligned}
+ &\frac{2k}{15}Q+\sum_{j=1}^{k-1} (4d a_d-2cd)(L_j-L_{j+1})+10\sum_{t=k+1}^{14} L_t \\
+ &\quad -2b^2\left(1-\frac{L_k-\mathbb E_i\delta_i}{c-5}\right)
+ -2M\mathbb E_i\delta_i-\tfrac{k-1}2\mathbb E_i\delta_i^2 \\
+ &\quad +602\frac{(15-k)(14-k)}{2\cdot15\cdot14}
+       \sum_{x\ {\rm center}} (r_x-5).
+\end{aligned}
+$$
+Here $d=k-j$ within the sum. The deficit and first-bit corrections outside the parenthesis are unchanged. As before a negative lower bound for $B$ is harmless because $B$ is nonnegative.
+
+As an arithmetic cross-check, [transition_examples.py](transition_examples.py) takes each possible transition index $j$, choice of $k,b$, odd $m$ in the interval and integer deficit $\delta_i$ compatible with at least five edges. The difference between $2jr_i u_i$ and the proposed lower bound for this single transition is quadratic in $u_i=s_i-r_i$. After multiplication by $2(c-5)$ its leading coefficient is $4(c-5)(k-j)$. It suffices to test the two endpoints of $1+2\delta_i\le u_i\le s_i-5$ and, in the convex case, the two integers adjacent to the vertex if they are in range. The [record](transition_examples.txt) covers all 231,767,256 scalar choices in 3,243,146 evaluations. The early-leaf term is justified separately by the order argument.
+
+## From the formulas to the integer rows
+
+The [entropy test](entropy_examples.py) compares the generated rows to separate evaluations using counts on six explicit families. It computes degrees, edges and deficits directly, interpolates the logarithm at $1/m$, then compares each side after accounting for the scale of the divergence variables. The [output](entropy_examples.txt) covers 126 identities per family. These are exact identities even when the family is outside the interval and some deficits are negative. The hypotheses of the inequalities enter the proof above.
+
+The strengthened calculation adds 10,052 threshold rows, 9,498 rows grouping representations by predecessors, 5,412 grouping them by extensions, 42 transition comparisons and 166 star inequalities. It uses 744,067 linear inequalities and the same 7,874 Gram blocks. The numerical search allowed a slack of $2\cdot10^{-8}$ in scaled one-sided inequalities. The [exact replay](strengthened/replay.txt) uses the original inequalities with zero slack and gives
+$$
+ 10^{40}m\le 4172826511627053893585244104401597181113654 < 601\cdot10^{40}.
+$$
+Both contradictions depend on the assumed interval $601\le m\le633$. Neither numerical right side bounds the size of a counterexample on other grounds.
+
 ## Reproduction
 
 ~~~bash
@@ -209,6 +393,13 @@ python3 -IB status_examples.py | diff -u status_examples.txt -
 python3 -IB overlap_examples.py | diff -u overlap_examples.txt -
 python3 -IB joint_examples.py | diff -u joint_examples.txt -
 python3 -IB star_examples.py | diff -u star_examples.txt -
+python3 -IB product_examples.py | diff -u product_examples.txt -
+python3 -IB entropy_examples.py | diff -u entropy_examples.txt -
+python3 -IB check_values.py | diff -u check_values.txt -
+python3 -IB threshold_examples.py | diff -u threshold_examples.txt -
+python3 -IB representation_examples.py | diff -u representation_examples.txt -
+python3 -IB extension_examples.py | diff -u extension_examples.txt -
+python3 -IB transition_examples.py | diff -u transition_examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
@@ -220,4 +411,6 @@ python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
 python3 -IB verify_status.py "$tmp/p" "$tmp/r" | diff -u third/replay.txt -
 python3 -IB verify_overlap.py "$tmp/p" "$tmp/r" | diff -u fourth/replay.txt -
 python3 -IB verify_joint.py "$tmp/p" "$tmp/r" | diff -u fifth/replay.txt -
+python3 -IB verify_final.py "$tmp/p" "$tmp/r" | diff -u sixth/replay.txt -
+python3 -IB verify_strengthened.py "$tmp/p" "$tmp/r" | diff -u strengthened/replay.txt -
 ~~~

@@ -1,0 +1,12 @@
+0 100 1589 3669
+10052 intersection and threshold inequalities checked
+1 109 881 2996
+10052 intersection and threshold inequalities checked
+2 196 2852 13284
+10052 intersection and threshold inequalities checked
+3 210 2105 13525
+10052 intersection and threshold inequalities checked
+4 205 1534 12748
+10052 intersection and threshold inequalities checked
+5 286 3591 27693
+10052 intersection and threshold inequalities checked

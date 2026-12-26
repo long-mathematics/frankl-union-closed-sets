@@ -1,0 +1,2 @@
+First-coordinate constants PASS
+Loss comparisons 73568
