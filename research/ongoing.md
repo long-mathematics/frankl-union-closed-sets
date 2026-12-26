@@ -8,7 +8,7 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 ## 26 December 2026 UTC — The small-frequency question of Ganz
 
-The [residual entropy argument](frequency/residual/) gives $E(u)=h(u)/\ln 2$ for $0<u\le 1/400$ and separately at all $u=1-2^{-1/k}$, $k\ge2$. It answers the small-frequency limit question in [Ganz, §9](https://hexagonmath.org/pdf/2612.07043v1#page=12) and characterizes the finite equality cases. The proof adjusts two of the inputs in a many-fold union. The [rational checks](frequency/residual/checked.txt) passed. The argument awaits independent review and leaves the full interval below half open.
+The [residual entropy paper](frequency/residual/main.pdf) proves $E(u)=h(u)/\ln 2$ up to the root of $10h(u)=\ln(1/u)$, between $0.07310$ and $0.07311$, and at all $u=1-2^{-1/k}$ for integers $k\ge2$. It answers the small-frequency limit question in [Ganz, §9](https://hexagonmath.org/pdf/2612.07043v1#page=12) and characterizes finite equality. The [two numerical checks](frequency/residual/#verification) passed. The paper explains why a ten-input local estimate fails above the root. Independent review and the full formula below half remain open.
 
 ## 26 December 2026 UTC — Half frequency with dependence inside pairs
 

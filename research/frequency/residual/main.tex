@@ -1,0 +1,495 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\logit}{\operatorname{logit}}
+\title{Sharp entropy bounds for union-closed families\\at small frequencies}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={Sharp entropy bounds for union-closed families at small frequencies},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $P$ be a probability law on a union-closed family of $m\ge2$ sets,
+with each point present with probability at most $u$. We prove
+$\ent(P)\le h(u)\log_2 m$ for $0<u\le U$, where $h$ is binary entropy
+in nats and $10h(U)=\ln(1/U)$, so $U=0.07310\ldots$. The bound also
+holds at $u=1-2^{-1/k}$ for every integer $k\ge2$. We characterize
+equality and answer a question of Ganz about the small-frequency
+limit of the residual entropy curve. Independent copies suffice for
+the limit and the discrete values. To obtain the interval we couple
+the last two inputs of a many-fold union. This step uses a finite
+collection of rational inequalities, with a short verification program.
+\end{abstract}
+
+\section{The curve and the result}
+Let $\F$ be a family of $m\ge2$ distinct subsets of a finite ground set,
+closed under union. We allow the empty set. For a random member $X$
+of law $P$ we count all $m$ rows, including those with probability zero.
+Write $a=\ln 2$ and $h(x)=-x\ln x-(1-x)\ln(1-x)$, with $0\ln 0=0$.
+Following Ganz \cite{ganz}, put
+\[
+ E(u)=\sup_{\F,P}\frac{\ent(P)}{\ln m},
+ \qquad \Pr(i\in X)\le u\quad\text{for every point }i.
+\]
+One Bernoulli bit gives $E(u)\ge h(u)/a$. Ganz \cite[Section~9]{ganz}
+asks whether this is sharp throughout $0<u<1/2$ and, in particular,
+for the limit of $E(u)/(u\ln(1/u))$ at zero. The full formula would
+imply Frankl's conjecture by taking $P$ uniform.
+
+\begin{theorem}\label{main}
+Let $U$ be the unique root of $10h(U)=\ln(1/U)$ in $(0,1/2)$.
+For $0<u\le U$ and for $u=1-2^{-1/k}$ with $k\ge2$ an integer,
+\begin{equation}\label{answer}
+                         E(u)=h(u)/a .
+\end{equation}
+Equality for a finite pair $\F,P$ holds exactly when, after deleting
+unused points and merging points with identical incidence columns,
+$\F$ is a power set and $P$ consists of independent bits of bias $u$.
+In particular,
+\[
+                \lim_{u\downarrow0}\frac{E(u)}{u\ln(1/u)}=\frac1a.
+\]
+\end{theorem}
+
+For a uniform random row $Y$, reveal the bits of all points of frequency
+at most $u$. Let $R_m(u)$ be the minimum conditional entropy left,
+divided by $\ln m$, over families of size $m$.
+\begin{corollary}\label{resid}
+At the caps in Theorem~\ref{main}, for every $m\ge2$,
+\[
+ R_m(u)>1-h(u)/a,\qquad \lim_{m\to\infty}R_m(u)=1-h(u)/a.
+\]
+\end{corollary}
+\begin{proof}
+The revealed projection is union-closed and has at most $m$ rows.
+If it has fewer, the upper bound on revealed entropy is strict
+relative to $(h(u)/a)\ln m$, including for a constant projection.
+If it has $m$ rows its law is uniform, excluded by the equality
+statement. The minimum is attained since duplicate columns can be
+merged. The limit follows from Ganz \cite[Theorem~1.1]{ganz}.
+\end{proof}
+
+We use Gilmer's chain rule comparison \cite{gilmer}. Sawin
+\cite[Theorem~2]{sawin} gives a sharp two-input estimate in the
+independent case. For more inputs we use the fixed-entropy argument
+of Pebody \cite[Lemma~8]{pebody} and the power ratio in Ho's proof
+\cite{ho} of Yuster's conjecture \cite{yuster}. Ganz
+\cite[Section~4]{ganz} used the uniform power inequality
+at the small-frequency endpoint. Retaining the dependence on the
+argument will allow us to take a union of nearly the right number of
+independent rows. Coupling just two of the rows then removes the
+rounding loss. The key requirement is that the estimate work for
+arbitrary dependence between their conditional probabilities.
+
+\section{Independent inputs}
+Write $q=1-u$, $T=-\ln q$, $\ell_v=-\ln(1-v)$ and
+\[
+ g(t)=e^t h(e^{-t}),\qquad
+ g'(t)=-e^t\ln(1-e^{-t})=\sum_{j=0}^\infty \frac{e^{-jt}}{j+1}
+ \quad(t>0).
+\]
+Thus $g$ increases from zero to infinity, $g$ is concave and $g'$ is
+log-convex by H\"older's inequality. At a fixed step in revealing a row,
+the conditional probability of omission given the previous bits is a
+random variable in $[0,1]$. We call it the forecast.
+
+\begin{lemma}\label{tilt}
+Let $Z$ have values in $[0,1]$, with $\E Z=q$ and $\eta=\E h(Z)$.
+Define $t$ by $qg(t)=\eta$, so $0\le t\le T$ by Jensen's inequality,
+and put $z=e^{-t}$. For $j\ge1$, independent copies $Z_i$ of $Z$ and $0\le b\le1$,
+\begin{equation}\label{tilted}
+     \E h(bZ_1\cdots Z_j)\ \ge\ (q/z)^j h(bz^j).
+\end{equation}
+If $j\ge2$ and $q^j\ge1-q$, then
+\begin{equation}\label{mult}
+              \E h(Z_1\cdots Z_j)\ge \frac{h(q^j)}{h(q)}\eta,
+\end{equation}
+strictly when $0<\eta<h(q)$.
+\end{lemma}
+\begin{proof}
+For $b>0$ tilt each law by the density $Z/q$. Under this law $Z>0$
+almost surely and $g(-\ln Z)$ has mean $g(t)$. Dividing the left
+side of \eqref{tilted} by $bq^j$ gives the tilted expectation of
+$g(-\ln b-\sum_i\ln Z_i)$. Apply Jensen successively to the independent
+variables $g(-\ln Z_i)$. Indeed $v\mapsto g(g^{-1}(v)+s)$ is convex
+for $s\ge0$, since its derivative at $g(t)$ is $g'(t+s)/g'(t)$,
+nondecreasing by log-convexity. Continuity covers zero arguments.
+This proves \eqref{tilted}, which is immediate if $b=0$.
+
+For $j>1$, $g(jt)/g(t)$ is strictly decreasing as long as
+$e^{-jt}\ge1-e^{-t}$. To see this, put $x=e^{-t}$ and
+\[
+ W(x)=\frac{\ln x\ln(1-x)}{h(x)},\qquad
+ Q(x)=\frac{g(t)}{g(jt)}=\frac{x^{j-1}h(x)}{h(x^j)} .
+\]
+The reciprocal of $W$ is $\int_0^1[x^s+(1-x)^s]\,ds$, strictly
+concave and symmetric. Differentiation gives
+$xQ'(x)/Q(x)=(W(x)-W(x^j))/\ln x<0$ when $x^j>1-x$.
+Now \eqref{tilted} at $b=1$ gives $q^j g(jt)$ as a lower bound.
+Compare the ratio at $t$ and $T$ to obtain \eqref{mult} for $\eta>0$.
+\end{proof}
+
+For later use, a lower bound of the form $C \eta$ for a product of
+$j$ forecasts also holds if their common mean is $q'\ge q$.
+Independently multiply each forecast by a fresh Bernoulli variable
+of mean $q/q'$. This multiplies the input entropy by $q/q'$ and
+the expected output entropy by $(q/q')^j$. Thus the original
+bound gains the factor $(q'/q)^{j-1}$. This reasoning applies also
+when the last two factors are combined by a fixed function that
+vanishes if either argument is zero. In that case one chooses the
+function for the adjusted law and uses it on the original forecasts.
+
+In any fixed order, reveal $j$ independent copies of $X$ and let $Y$
+be their union. The union past is determined by the individual pasts,
+so the entropy increment of $Y$ is at least that obtained by conditioning
+on all those pasts. Summing \eqref{mult} gives
+\begin{equation}\label{ind}
+ \ent(Y)\ge \frac{h(q^j)}{h(q)}\ent(X)
+       \qquad (j\ge2,\ q^j\ge1-q).
+\end{equation}
+Each point of $Y$ has frequency at most $1-q^j$. We only need closure
+to bound $\ent(Y)\le\ln m$. This proves the upper bound in
+\eqref{answer} at the discrete caps. Taking $j$ nearest to $a/T$
+as $u\downarrow0$ gives $q^j\to 1/2$, proving the asserted limit
+without any finite checks.
+
+\section{Two coupled inputs}
+We work first on the band
+\begin{equation}\label{band}
+     a/20\le T\le-\ln(1-U),\qquad
+     k=\lceil a/T\rceil,\quad n=k-2,\quad Z_* =1-\frac{1}{18(n+2)} .
+\end{equation}
+Here $8\le n\le18$ and $q^{n+2}\le1/2\le q^{n+1}$.
+We use lower bounds on the entropy of a union of $k$ rows. The first
+$n$ are independent. For the last two, let $x,y$ denote their forecasts,
+given their own respective pasts. A coupling can assign any common
+omission probability in $[\max(0,x+y-1),\min(x,y)]$.
+For $q\le z\le1$ as in Lemma~\ref{tilt}, put $s=z^n$ and choose
+\begin{equation}\label{B}
+ b=\frac1{2s},\qquad B_s(x,y)=\max\{x+y-1,\min(b,x,y)\}.
+\end{equation}
+This choice makes $sB_s$ as close as possible to $1/2$. Define
+\[
+ d=(1+b)/2,\qquad f_s(v)=h\big(\max\{1/2,s(2v-1)\}\big).
+\]
+When $x,y\ge b$ the output entropy $h(sB_s(x,y))$ is $f_s((x+y)/2)$.
+When $x\le y$ and $x\le b$ it is $h(sx)$.
+
+\begin{lemma}\label{pair}
+Suppose \eqref{band} holds and $q\le z\le Z_*$. For any pair
+$V,W$ with the same law as $Z$ in Lemma~\ref{tilt},
+\begin{equation}\label{pairbound}
+    \E h(sB_s(V,W))\ \ge\ \frac{q}{z}\big(a+f_s(z)\big)-a .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Abbreviate $f=f_s$. Fit a function
+$A(x)=\alpha x+\beta h(x)$ to $a+f$ in value and derivative at $z$.
+Since $h(z)-zh'(z)=\ell_z$, the coefficients are
+\begin{equation}\label{coeff}
+  \beta=\frac{a+f(z)-zf'(z)}{\ell_z},\qquad
+  \alpha=\frac{a+f(z)-\beta h(z)}{z}.
+\end{equation}
+We will prove
+\begin{equation}\label{dom}
+ h(sB_s(x,y))\ \ge\ \tfrac12(A(x)+A(y))-a .
+\end{equation}
+Averaging yields \eqref{pairbound} since $\E A(V)=(q/z)A(z)$.
+
+Write $w$ for the maximum point of $A$, so
+$\logit(w)=\ln(w/(1-w))=\alpha/\beta$, and $M=A(w)$.
+For $d\le v<1$ use the right curvature at $d$ and put
+\begin{equation}\label{curv}
+ R(v)=\frac{f''(v)}{h''(v)}
+     =\frac{s(1-r^2)}{r(1-sr)},\qquad r=2v-1.
+\end{equation}
+It decreases, since the sign of the derivative is that of $2sr-1-r^2$.
+Sufficient conditions for \eqref{dom} are
+\begin{equation}\label{four}
+    0<\beta\le2s,\quad w\ge b,\quad M\le2a,\quad
+    \beta\ge R(\max(z,d)).
+\end{equation}
+
+Indeed, suppose $x\le y$. On $[0,b]$ the sign of the second derivative
+of $2h(sx)-A(x)$ is that of
+$\beta-2s(1-x)/(1-sx)$, increasing in $x$. The first derivative
+at $b$ is $-A'(b)\le0$. Hence the minimum is at an endpoint,
+and both endpoint values are nonnegative. This proves \eqref{dom}
+for $x\le b$ using $A(y)\le2a$.
+
+For $x\ge b$ concavity of $A$ reduces \eqref{dom} to
+$D(v)=a+f(v)-A(v)\ge0$ at $v=(x+y)/2$. This holds up to $d$ by the
+bound on $M$. On $[d,1)$ the second derivative of $D$ has the sign
+of $\beta-R(v)$. If $z\le d$ then $w=z$, so $D'(d)\ge0$ and $D$
+is convex on $[d,1]$. If $z>d$, we have $D(z)=D'(z)=0$ and $D$ is
+convex from $z$ onwards. On $[d,z]$ it is first concave and then
+convex, allowing an empty first part. Its minimum there is at $d$
+or $z$. This proves sufficiency.
+
+We verify \eqref{four}. First suppose $s\le5/8$. At $v=d$ the
+curvature is $4s^2-1$, and
+\begin{equation}\label{dtest}
+       (4s^2-1)\ell_d\le (9/16)\ln 10 < 2a .
+\end{equation}
+For the first inequality set $y=2s-1$. The function
+$y(y+2)\ln(2(1+y)/y)$ increases for $0<y\le1/4$ since its derivative
+is $2(1+y)\ln(2(1+y)/y)-(y+2)/(1+y)>0$.
+For $z\le d$, $w=z\ge b$ by $z^{n+1}\ge1/2$,
+$M=2a$, and $2s\ge1\ge 2a/\ell_z\ge2a/\ell_d\ge R(d)$,
+using $z\ge q>3/4$. Thus \eqref{four} holds in this case.
+
+For $z\ge d$, vary the contact point $v$ in \eqref{coeff}, keeping
+$s$ fixed. Starting at any $v_0\ge d$ satisfying \eqref{four}
+with $v_0$ in place of $z$, the conditions persist to the right.
+In fact, writing $\alpha,\beta,w,M$ as functions of $v$, we have
+\[
+    (\beta\ell_v)'=R(v)\ell_v',\qquad
+    \alpha'=-\beta'h(v)/v,\qquad
+    M'=\beta'\big(h(w)-wh(v)/v\big).
+\]
+Since $R$ decreases, $\beta\ge R$ persists and $\beta'\le0$.
+Thus $\alpha$ is nondecreasing and stays nonnegative, and $w$
+is nondecreasing. Also $w\le v$ since $A'(v)=f'(v)\le0$.
+As $h(v)/v$ decreases, $M'\le0$. This proves the assertion.
+For $s\le5/8$ start at $d$, using \eqref{dtest}.
+
+For $s\ge5/8$ start instead at $v_0=s^{1/8}$. Here
+$d\le9/10<0.942<v_0\le z$, since $n\ge8$, and $v_0<0.995$
+by \eqref{band} and $z\le Z_*$. The four inequalities at $v_0$
+are verified on the single interval $0.942\le v_0\le0.995$ in
+Section~\ref{cert}. This completes the proof.
+\end{proof}
+
+\begin{lemma}\label{scalars}
+Under \eqref{band} we have
+\begin{align}
+  1+f_{z^n}(z)/a &\ \ge\ z/q+(z/q)^n h(z)/h(q)
+                          &&(q\le z\le Z_*),\label{near}\\
+  (2q-1)q^{n-1}h(q)h(Z_*^n)&\ >\ a Z_*^{n-1}h(Z_*).\label{far}
+\end{align}
+The inequality in \eqref{near} is strict for $z>q$.
+\end{lemma}
+\begin{proof}
+Let $L,H$ be the outward bounds on $q$ in Section~\ref{cert}.
+They satisfy $H^n(2H-1)<1/2$.
+For every actual $q$ we have $(n+2)h(q)\le\ell_q$,
+by the choice of $U$ when $n=8$ and the check at $L$ otherwise.
+Put $J(q,z)=z/q+(z/q)^n h(z)/h(q)$. Then
+\begin{equation}\label{derivative}
+ q\partial_z J=1+(z/q)^{n-1}\frac{(n+1)h(z)-\ell_z}{h(q)}.
+\end{equation}
+This is nonpositive at $z=q$ and negative thereafter. For $q\le z\le H$
+the left side of \eqref{near} equals two, proving the claim there.
+
+For fixed $z$ the function $J$ is convex in $q$, since $q^{-n}/h(q)$
+is log-convex. On $[H,Z_*]$ we check \eqref{near} at both $q=L,H$
+by subdivision, using \eqref{derivative} even for the rounded endpoints.
+For \eqref{far} the factor $(2q-1)q^{n-1}h(q)$ is log-concave,
+so it also suffices to check the endpoints. The comparisons are given
+in Section~\ref{cert}.
+\end{proof}
+
+\section{From forecasts to sets}
+\begin{proposition}\label{coupled}
+Assume \eqref{band}. Let $Z_1,\ldots,Z_n$ be independent copies of $Z$
+in Lemma~\ref{tilt}. Independently of this list take a pair $V,W$
+with arbitrary joint law and both marginals equal to the law of $Z$.
+With $s=z^n$ as above,
+\begin{equation}\label{bit}
+     \E h\big(Z_1\cdots Z_n B_s(V,W)\big)\ \ge\ a\,\eta/h(q).
+\end{equation}
+The estimate is strict for $0<\eta<h(q)$.
+\end{proposition}
+\begin{proof}
+We may take $\eta>0$, so $z<1$. Apply \eqref{tilted} conditional on
+the last pair. For $z\le Z_*$ use \eqref{pairbound} to get
+\[
+ \E h\big(Z_1\cdots Z_n B_s(V,W)\big)
+ \ \ge\ (q/z)^n\left[\frac{q}{z}\big(a+f_s(z)\big)-a\right].
+\]
+As $\eta=(q/z)h(z)$, the result is \eqref{near}.
+
+For $z\ge Z_*$, concavity gives $h(sB_s)\ge B_s h(s)$, and
+$\E B_s\ge2q-1$. Hence the lower bound is now
+\[
+        (q/z)^n(2q-1)h(z^n)=q^n(2q-1)g(nt).
+\]
+Divide by $\eta=qg(t)$. The ratio is smallest at $z=Z_*$ by the
+monotonicity in Lemma~\ref{tilt}, since $z^n\ge1/2$.
+There the strict estimate is exactly \eqref{far}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For \eqref{band}, start with $n$ independent copies of $X$. Generate
+the last pair separately in the same point order. Given the two
+individual pasts, use their respective forecasts $x,y$ and assign
+common omission probability $B_s(x,y)$. The parameter $s$ is computed
+at this point from the law of the single-row forecast, using the mean
+adjustment after Lemma~\ref{tilt} if necessary. Thus $s$ is fixed
+before the step. The transition has the correct marginal probabilities,
+so both rows have law $P$ by induction. In particular, the two
+forecasts have the right marginals, regardless of their dependence.
+
+The union of all $k$ rows has conditional omission probability
+$Z_1\cdots Z_n B_s(V,W)$ given the individual pasts, in the notation
+of Proposition~\ref{coupled} with the actual forecasts. As for
+\eqref{ind}, conditioning on all pasts gives a lower bound on each
+union entropy increment. Summing \eqref{bit}, with the mean adjustment,
+proves $\ln m\ge a\ent(P)/h(q)$ on the band.
+
+For $0<T<a/20$ take $j=\lceil a/(20T)\rceil$. Then
+$a/20\le jT<a/10$, in the band. The law of the union of $j$
+independent copies has cap $1-q^j$. Apply the band bound to this law
+on $\F$, then \eqref{ind}, to obtain
+\[
+        \ln m\ \ge\ \frac{a}{h(q^j)}\ent(Y)
+             \ \ge\ \frac{a}{h(q)}\ent(X).
+\]
+This completes the proof of \eqref{answer}.
+
+In every case, equality forces every input bit of positive conditional
+entropy to have frequency $u$ and conditional entropy $h(u)$.
+This follows from strictness of the mean adjustment and of
+\eqref{mult} or \eqref{bit} at the first union. Such a bit is independent
+of its past. If there are $r$ such bits, they are mutually independent,
+and every remaining bit is a function of them on the support of $P$.
+Hence $\ent(P)=r h(u)$ and $m=2^r$. All $2^r$ patterns occur, so
+projection to these bits is a bijection on $\F$. Its inverse preserves
+unions. Thus each remaining bit is constant or the Boolean OR of
+some of the $r$ bits, as is seen by writing a nonempty set as a union
+of singletons. Constant one and an OR of two or more bits have
+frequency greater than $u$. This proves necessity, and the stated
+examples give equality directly.
+\end{proof}
+
+\section{Rational verification}\label{cert}
+This section specifies all the finite checks. The accompanying
+\texttt{band.py} uses integers and rational arithmetic alone.
+To subdivide an interval, test it as a whole, bisecting only if the
+bounds are inconclusive. No branch requires more than 20 bisections
+in depth.
+
+\paragraph{Contact points.}
+Write $v=v_0$, $s=v^8$ and $p=s(2v-1)$ for
+$0.942\le v\le0.995$. Here $p>1/2$. Equations \eqref{coeff} and
+\eqref{curv} reduce the test to
+\[
+ \beta=\frac{a-\ln(1-p)+s\logit(p)}{\ell_v},\qquad
+ \alpha=\frac{a+h(p)}{v}-\beta\frac{h(v)}{v},
+ \qquad R=\frac{s(1-(2v-1)^2)}{(2v-1)(1-p)} .
+\]
+On a subinterval $[l,r]$, use endpoint bounds for the positive factors
+and their reciprocals. In particular $s,p,\ell_v,\logit(p)$ increase
+and $h(p),h(v)/v$ decrease. Taking the least and greatest possible
+values of the terms separately, check
+\begin{align*}
+ R_+ &<\beta_-\le\beta_+<2l^8,\qquad
+ \beta_+\ln(1/(2l^8-1))<\alpha_-\le\alpha_+<2a,\\
+ &\exp((\alpha_+-2a)/\beta_+)+\exp(-2a/\beta_+)<1 .
+\end{align*}
+Here $-$ and $+$ indicate lower and upper bounds.
+The last check uses $M=\beta\ln(1+\exp(\alpha/\beta))$.
+This verifies \eqref{four} on 70 subintervals.
+
+\paragraph{Band endpoints.}
+For $8\le n\le18$, take $10^6L=c_{n-8}$ and $10^6H=c_{n-7}+1$,
+where $(c_0,\ldots,c_{11})$ is given by
+\[
+\begin{gathered}
+926890,\ 933032,\ 938930,\ 943874,\ 948077,\ 951695,\\
+954841,\ 957603,\ 960046,\ 962223,\ 964175,\ 965936 .
+\end{gathered}
+\]
+For $n=8$ we check $0.07310<U<0.07311$ by opposite signs and
+$L^{10}<1/2<L^9$. For $n\ge9$ we check
+$2L^{n+1}<1$ and $(n+2)h(L)<\ell_L$. For all $n$ we check
+\[
+ 2H^{n+2}>1>2H^n(2H-1),\quad
+ H<Z_*<1,\quad Z_*^n<0.995^8,\quad
+ (n+1)h(H)+h(L)<\ell_H .
+\]
+These give $L\le q\le H$ and justify the use of \eqref{derivative} at
+both endpoints for $z\ge H$. Check \eqref{far} at $L,H$ directly.
+For \eqref{near}, subdivide $[H,Z_*]$. On a subinterval $[l,r]$
+put $p=r^n(2r-1)$. If $p\le1/2$, the case of a constant left side
+applies to the actual $q$. Otherwise check
+\[
+                    1+h(p)/a>\max\{J(L,l),J(H,l)\}.
+\]
+The left side bounds the required left side from below. The right
+side bounds the required right side from above by convexity in $q$
+and monotonicity in $z$. The interval counts in order of increasing
+$n$ are $59,39,34,30,29,29,27,27,27,27,28$.
+
+\paragraph{Elementary functions.}
+For $2^{-12}\le x\le 2^{12}$ write $x=2^j y$, $1\le y<2$.
+Use $w=(y-1)/(y+1)$ and $2\sum_{i=0}^{20}w^{2i+1}/(2i+1)$
+for $\ln y$, also using $y=2$ for $\ln 2$. The omitted tail is at
+most $2(1/3)^{43}/(43(1-1/9))$. With downward rounding in units of
+$10^{-24}$, first of $w$, then its square, then successive odd
+powers by multiplication by that square, the error at power $2i+1$
+is at most $1+3i$ units by induction. Including rounding of the
+quotients costs less than 5000 units in total per logarithm series.
+Thus an enclosure of radius $10^{-17}$ suffices even after combining
+both series. For $e^{-x}$ with $x>0$, use the reciprocal of the
+degree-20 Taylor sum of $e^x$ rounded down termwise by the recurrence
+$t_i=t_{i-1}x/i$ as an upper bound. These comparisons can be replayed
+with \texttt{python3 -IBS band.py}.
+
+\section{An obstruction at larger caps}\label{obstacle}
+The cutoff equation in Theorem~\ref{main} reflects a limitation
+of the local argument. Suppose a step with $k$ inputs must give
+an entropy gain of at least $a/h(q)$ even when the forecasts are
+independent and identically distributed. Allow any coupling of the
+current bits preserving their conditional marginals. For $z>q$ let
+each forecast equal $z$ with probability $q/z$ and zero otherwise.
+A zero forecast forces presence in the union. Thus even the best
+possible estimate from conditioning on all pasts would require
+\[
+            a(q/z)^k\ge \frac{a}{h(q)}(q/z)h(z).
+\]
+The sides agree at $z=q$. Right differentiation there gives the
+necessary condition $k h(q)\le\ell_q$. For $k=10$ this fails
+immediately above $U$. This restriction is on the local comparison.
+It leaves open whether \eqref{answer} holds throughout $(0,1/2)$.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{ganz} D. Ganz,
+\href{https://hexagonmath.org/2612.07043v1}{The residual entropy curve of union-closed families},
+Hexagon 2612.07043v1, 2026.
+\bibitem{gilmer} J. Gilmer,
+\href{https://arxiv.org/abs/2211.09055}{A constant lower bound for the union-closed sets conjecture},
+arXiv:2211.09055, 2022.
+\bibitem{ho} B. S. Ho,
+\href{https://arxiv.org/abs/2601.19327v1}{A generalization of Boppana's entropy inequality},
+arXiv:2601.19327v1, 2026.
+\bibitem{pebody} L. Pebody,
+\href{https://arxiv.org/abs/2211.13139v1}{Extension of a method of Gilmer},
+arXiv:2211.13139v1, 2022.
+\bibitem{sawin} W. Sawin,
+\href{https://arxiv.org/abs/2211.11504v3}{An improved lower bound for the union-closed sets conjecture},
+arXiv:2211.11504v3, 2023.
+\bibitem{yuster} R. Yuster,
+\href{https://arxiv.org/abs/2302.12276v1}{Almost $k$-union closed set systems},
+arXiv:2302.12276v1, 2023.
+\end{thebibliography}
+\end{document}
