@@ -1,6 +1,8 @@
 # Boolean cube density, determinants and union roots
 
-The [8/25 research draft](../research/frequency/cube-density/) gives a strict majority down to density 8/25, except for the whole cube and the family defined by equality of a single pair of bits. The proof uses two fixed-dimensional interval checks and is awaiting independent review.
+The [3/50 preprint](https://hexagonmath.org/2612.08301v1) proves a strict majority at this density except for the family of all unions of blocks of a partition. The result extends to increasing weights. [Paper and exact verification](../research/frequency/shadow-density/)
+
+The earlier [8/25 research draft](../research/frequency/cube-density/) gives a strict majority down to density 8/25, except for the whole cube and the family defined by equality of a single pair of bits. The proof uses two fixed-dimensional interval checks and is awaiting independent review.
 
 The earlier [density manuscript](frankl_density.pdf) proves Frankl’s conjecture for a union-closed family $\mathcal F$ with nonempty union of size $n$ whenever
 

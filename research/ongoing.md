@@ -8,7 +8,7 @@ Frankl’s conjecture remains open. This page tracks the latest research drafts,
 
 ## 26 December 2026 UTC — Frankl at cube density 3/50
 
-The [3/50 manuscript](frequency/shadow-density/main.pdf) strengthens [Aguilera’s 5/48 threshold](https://hexagonmath.org/2612.08211v1) by truncating the transfer inequality and coupling consecutive sections. It gives a strict majority except for all unions of blocks of a partition. The [proof and exact replay](frequency/shadow-density/) include increasing weights and an upper limit of 3,897 sets for a counterexample on 16 elements, counting the empty set.
+The [3/50 preprint](https://hexagonmath.org/2612.08301v1) strengthens [Aguilera’s 5/48 threshold](https://hexagonmath.org/2612.08211v1) by truncating the transfer inequality and coupling consecutive sections. It gives a strict majority except for all unions of blocks of a partition. The [proof and exact replay](frequency/shadow-density/) include increasing weights and an upper limit of 3,897 sets for a counterexample on 16 elements, counting the empty set.
 
 ## 26 December 2026 UTC — Frankl at cube density 8/25
 

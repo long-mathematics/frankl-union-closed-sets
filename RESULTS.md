@@ -18,6 +18,7 @@ Christopher D. Long submitted these preprints under CC BY 4.0. All declare prima
 
 | Manuscript | Manuscript files | Hexagon version | Verification |
 | --- | --- | --- | --- |
+| Frankl's conjecture at cube density 3/50 | [PDF](research/frequency/shadow-density/main.pdf) · [TeX](research/frequency/shadow-density/main.tex) · [ZIP](research/frequency/shadow-density/source.zip) | [2612.08301v1](https://hexagonmath.org/2612.08301v1) | [Proof and exact checker](research/frequency/shadow-density/) |
 | Frankl's conjecture and the equality case for union-closed families | [PDF](research/equality/main.pdf) · [TeX](research/equality/main.tex) · [ZIP](research/equality/source.zip) | [2612.06645v1](https://hexagonmath.org/2612.06645v1) | [Proof and context](research/equality/README.md) |
 | Frankl-complete triple systems and sharp marked frequencies | [PDF](research/triple-systems/main.pdf) · [TeX](research/triple-systems/main.tex) · [ZIP](research/triple-systems/source.zip) | [2612.06648v1](https://hexagonmath.org/2612.06648v1) | [Certificates and replay](research/triple-systems/README.md) |
 | Sharp leading constants for Frankl-complete uniform families | [PDF](research/fc-leading/fc-leading.pdf) · [TeX](research/fc-leading/main.tex) · [ZIP](research/fc-leading/fc-leading-hexagon.zip) | [2612.04927v1](https://hexagonmath.org/2612.04927v1) | [Audit and replay](research/fc-leading/README.md) |
@@ -49,7 +50,7 @@ When a triple is present, the [projection argument](research/restrictions/height
 | How many distinct elements? | **At least 15** after merging equal columns. Excluding fifteen columns at all sizes remains open. | [Fourteen-point proof](entropy/finite/fourteen/README.md) · [Fifteen-column calculations](research/finite203/companions/README.md) |
 | What frequency is guaranteed? | The [fixed-parent resampling draft](research/frequency/resampling/mixture/anchor/) gives **$p>0.40177235379$ at every size**. The [521-set manuscript](research/finite521/manuscript/README.md) gives **$p\ge 1/2$ through 520 sets**. The [finite frequency draft](research/finite203/companions/Frankl-shifted-frequency.md) gives $p>0.4777$ through 1,000. Larger ranges include $p>0.450$ through $e^{15}$, $p>0.403$ through $e^{90}$ | [Updated degree caps](research/finite159/README.md#consequences-for-degree-caps) · [Frequency table](entropy/README.md) · [Extended cutoffs](entropy/frequency/strict_cutoffs.md) · [Second-highest frequency and cube density](entropy/frequency/runner-up.md) |
 | How sparse can the family be? | $`m>5.26931742202774\ldots\,n`$ using the Bhattacharjee–Bhattacharya scalar certificate. A separate transfer argument gives $m>5.351290596n+1$ under the external estimates described below. | [Endpoint proof](sparse/Slim.md) · [Transfer assumptions](entropy/transfer/README.md) |
-| How dense can it be? | $m<(8/25)2^n$ and $25(m-d)<4\cdot2^n$ for maximum degree $d$ | [8/25 draft and exact checker](research/frequency/cube-density/) · [17/48 manuscript](density/frankl_density.pdf) · [Sharpness of the final scalar inequality](density/scalar-sharpness.md) |
+| How dense can it be? | $m\le 2(m-d)<(5759/96000)2^n$ for maximum degree $d$. On 16 points at most 3,897 sets, counting the empty set. | [3/50 preprint and exact checker](research/frequency/shadow-density/) · [8/25 draft and exact checker](research/frequency/cube-density/) · [17/48 manuscript](density/frankl_density.pdf) · [Sharpness of the final scalar inequality](density/scalar-sharpness.md) |
 | What happens on fifteen elements? | A separating counterexample has at least **27** members of sizes 3–5 and **39** of sizes 3–6. With the fourteen-element theorem the bounds are **33** and **59**, respectively. | [Principal-filter inequalities and 62 exact certificates](research/feedback/ranks/README.md) · [Fifteen-point results and open cases](entropy/finite/fifteen/README.md) · [Earlier rank and entropy manuscript](entropy/finite/rank-entropy/README.md) |
 
 ### Fifteen points and the number of sets
@@ -190,6 +191,7 @@ python3 generators/completeness/verify.py --all-pairs
 bash entropy/check.sh
 bash sparse/check.sh
 python3 density/verify_density.py
+python3 -IBS research/frequency/shadow-density/anc/check.py
 python3 entropy/face-compression/verify.py
 python3 entropy/finite/rank-entropy/replay.py
 python3 -B research/feedback/replay.py
