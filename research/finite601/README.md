@@ -6,7 +6,7 @@ Computer-assisted research draft for independent review, 23 December 2026.
 
 Suppose a failure exists through 600. Minimize the number of members and then the ground size. By the [591-member bound](../finite551/multiple/README.md) and the [exclusion of larger grounds](../finite551/boundary/README.md), the normalized minimum has exactly fifteen distinct nonzero columns and odd size $591\le m\le599$. This note uses both proofs and their prerequisites. It excludes all five remaining sizes in a single interval. It makes no inference from excluding size 599 alone.
 
-This leaves the sixteen-element question open. For a minimum taken **within families on at most fifteen points**, the [paired-input calculation](paired/README.md) lowers the [previous ceiling](../finite551/residual/README.md) from 929 to 781. This leaves 91 odd sizes from 601 through 781 under the inherited reductions. That ceiling does not hold by this argument for an unrestricted minimum.
+This leaves the sixteen-element question open. For a minimum taken **within families on at most fifteen points**, the [paired-input calculation](paired/README.md) lowers the [previous ceiling](../finite551/residual/README.md) from 929 to 729. This leaves 65 odd sizes from 601 through 729 under the inherited reductions. That ceiling does not hold by this argument for an unrestricted minimum.
 
 ## What the comparison needs
 

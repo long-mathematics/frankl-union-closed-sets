@@ -2,7 +2,7 @@
 
 Computer-assisted research draft for independent review, 25 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 781 members**. The [601-set lower bound](../README.md) then leaves 91 odd sizes. Two calculations reduce the ceiling from 929 to 839 and then to 781. Both treat all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 729 members**. The [601-set lower bound](../README.md) then leaves 65 odd sizes. Three calculations reduce the ceiling from 929 to 839, 781 and 729. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
 
 We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
 
@@ -108,6 +108,36 @@ The sum of the outer products is $2^k$ times the matrix. A contributing pair of 
 
 The [second replay](verify_sections.py) gives $m<782.708$ from 684,996 inequalities and 7,874 inherited Gram blocks. By oddness $m\le781$. The [exact numerator](second/replay.txt) uses the same denominator as before. Discovery used Gurobi 14 with nine threads. The [section tests](examples.py) compare every section pair count with direct enumeration, check the comparable-base identities and compare signs of the weighted degree residuals on the six examples.
 
+## Conditioning on exact membership
+
+Keep the same lower endpoint and allow the slightly wider upper endpoint 783 after the preceding 781 bound. The [third calculation](verify_status.py) retains the earlier three-section directions and includes additional [integer directions](third/directions.json). It also uses [exact membership](status.py) in the two sections. For each base there are three occupied possibilities, encoded by bits 1, 2 and 4 respectively.
+
+| Bit | Members present |
+|---|---|
+| 1 | Only the base |
+| 2 | Only its enlargement by the distinguished point |
+| 4 | Both |
+
+The indicator for bit 1 is the difference of those for $F_1$ and $F_0$, and similarly bit 2 uses $F_2-F_0$. Bit 4 uses $F_0$. A mask represents the sum of the indicated disjoint events. In particular masks 5, 6 and 7 represent $F_1,F_2$ and their union. Use zero for impossible ranks. For each of the three occupied states of the anchor $A$ impose nonnegativity of pair counts and the exact diagonal identities. With the anchor fixed, sum $2\deg(j)\le m-1$ separately over points inside $A$ and points outside $A$ other than the distinguished point. Obtain the two contributions to each degree by using masks 5 and 6 on the second base. The empty base in state 1 counts the anchor once.
+
+If $B$ has mask $y$, union closure forces $A\cup B$ into mask $z$ for the following pairs $(y,z)$.
+
+| Anchor state | Pairs of masks |
+|---|---|
+| 1 | $(1,5),(2,6),(4,4),(5,5),(6,6),(7,7)$ |
+| 2 | $(7,6)$ |
+| 4 | $(5,4),(7,6)$ |
+
+At fixed exterior size $e=|B\setminus A|$ and intersection size $u=|A\cap B|$, each resulting union permits at most $\binom{|A|}u$ choices of $B$. This proves the corresponding inequalities.
+
+Finally masks 4, 5, 6 and 7 each give union-closed families. The last one is a projection. At each fixed exterior trace let $n_u$ be the number of occupied $u$-subsets inside the $a$-point anchor for one of these masks. A missing $(u+1)$-set has at most one occupied immediate predecessor. Counting upward incidences gives
+$$
+ (a-u)n_u\le u n_{u+1}+\binom a{u+1}.
+$$
+Sum over $\binom{14-a}e$ exterior traces and the selected anchors. The [example test](status_examples.py) checks the 14,468 new rows independent of the degree cap.
+
+Using 699,588 linear inequalities and the 7,874 inherited Gram blocks, the [integer replay](third/replay.txt) gives $m<729.826$. Discovery used Gurobi 14 with nine threads. This leaves **65 odd sizes**, from 601 to 729, for independent investigation.
+
 ## Reproduction
 
 ~~~bash
@@ -115,6 +145,7 @@ set -eo pipefail
 sha256sum -c SHA256SUMS
 python3 -IB direct.py | diff -u direct.txt -
 python3 -IB examples.py | diff -u examples.txt -
+python3 -IB status_examples.py | diff -u status_examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
@@ -122,4 +153,5 @@ g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ran
 "$tmp/ranks" > "$tmp/r"
 python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
 python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
+python3 -IB verify_status.py "$tmp/p" "$tmp/r" | diff -u third/replay.txt -
 ~~~
