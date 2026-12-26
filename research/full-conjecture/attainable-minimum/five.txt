@@ -1,0 +1,3 @@
+Five labelled points, families containing empty: 1385552
+{'eligible': 18466, 'profiles': 183, 'tie': 1882, 'proper AB': 5100, 'AB strictly inside ABC': 18, 'limit': 2900, 'pair': 13684}
+Orders 2..16 OK

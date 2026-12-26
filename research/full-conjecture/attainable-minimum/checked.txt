@@ -1,0 +1,7 @@
+Worst balanced slope: 786951/10485760 at order 12
+Positive tables with counts 1..13: 4563
+Four bits with fixed marks: {'closed': 2480, 'eligible': 130, 'tie': 46, 'proper AB': 12, 'pair': 84}
+Persistent sign of J2 minus Jinf at N = 4,6,8,10,12: [-1, -1, -1, -1, -1]
+Transient sign of J2 minus Jinf at N = 4,6,8,10,12: [-1, 1, 1, 1, 1]
+Third construction verified for N = 1..64
+OK

@@ -1,0 +1,372 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Union-closed families}\rhead{\small Research note \quad 26 December 2026}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Attainable unions over two coordinates}\\[4pt]
+{\large Exact worst order and a bound for a smallest counterexample}
+\end{center}
+\noindent
+We study the loss in mean log cardinality when several random fibres are
+joined. A mixed product may miss almost the entire target fibre at order
+two and fill it again at later orders. For a negatively correlated pair
+below half the worst drop occurs at two draws or in the limit. For a pair
+selected by minimality the drop at every order is at least one eighth
+of the limiting drop. This fraction is best possible from the local
+conditions. A second estimate retains over $95\%$ of the two-draw drop
+in a frequency inequality. Neither estimate resolves Frankl's conjecture.
+
+\section{The two endpoints}
+Let $\F$ be a finite union-closed family of $m$ distinct sets containing
+$\varnothing$. Mark two points. Denote the four fibres, retaining all
+coordinates, by $U,A,B,C$ in order $00,10,01,11$, and their proportions
+by $u,a,b,c$. Throughout assume
+\[
+ u,a,b,c>0,\qquad x=a+c\le\tfrac12,\quad y=b+c\le\tfrac12,
+ \qquad z=xy\ge c.
+\]
+Thus $c\le\min(u,a,b)$. Draw $H$ equal to the fibre of a uniform row.
+Write $E\vee F$ for the set of distinct unions of one member of each
+family. With independent copies, define
+\[
+ L=\E\log|H|=\log m-\mathcal H,\qquad
+ J_s=L-\E\log|H_1\vee\cdots\vee H_s|,\qquad J_*=\inf_{s\ge2}J_s,
+\]
+where $\mathcal H$ is the entropy of $(u,a,b,c)$ in nats. Put
+\[
+ R=A\vee B,\qquad K_A=A\vee C,\quad K_B=B\vee C,\qquad T=A\vee B\vee C.
+\]
+Here $U$ acts as identity on all four fibres. Each fibre is idempotent.
+The inclusions $R\subseteq T=K_A\cap K_B\subseteq C$ follow by repeating
+an output row of $R$ as the $C$ input, by absorption into $C$, and by
+joining two representations of the same row in the intersection.
+
+\begin{theorem}\label{end}
+We have
+\[
+ \boxed{J_*=\min(J_2,J_\infty)},\qquad J_\infty=L-\log|T|.
+\]
+Moreover $J_s\ge (1-(s-2)/13)J_2$ for every integer $s\ge2$.
+If $a\ge b\ge u$, then $J_*\ge J_\infty/8$.
+\end{theorem}
+The limit follows since every type eventually appears. The proofs
+occupy the next three sections. The last hypothesis will follow by
+choosing a most frequent point and applying minimality on its avoiding side.
+
+\newpage
+\section{Proof of the endpoint identity}
+Write $D_s$ for the drop using the full fibre of the union trace.
+It is nondecreasing from $D_1=0$. Indeed $\log\pi$ on the four traces
+is submodular since $ab\ge uc$, where $\pi$ is the trace law. On
+inserting a new draw, insert its new bits one by one. If the first bit
+is new, its log drop is at least the drop for inserting it into the
+first trace alone. Conditional on being new, the first trace is conditioned
+only on omitting that bit. The expected lower bound is
+$\log((1-x)/x)+\KL(P_0\Vert P_1)\ge0$, with $P_i$ the other bit's
+law given first bit $i$. The other insertion works the same way
+\cite{descent}. In particular $D_2\ge g(x)+g(y)$ for
+$g(v)=v(1-v)\log((1-v)/v)$.
+
+For each of $R,K_A,K_B,T$ write the log ratio of $|C|$ to its size as
+$\rho,\kappa_A,\kappa_B,\tau$, respectively. Let $G_s$ be zero if
+fewer than two distinct types among $A,B,C$ occur, $\kappa_A$ or
+$\kappa_B$ for exactly $AC$ or $BC$, and $\tau$ whenever both $A,B$
+occur. This is nondecreasing on each sample path. With $h=1-c$ put
+\[
+ W_s=h^s-(u+a)^s-(u+b)^s+u^s.
+\]
+This is the probability of seeing $A,B$ but no $C$. Thus
+\[
+ J_s=D_s+\E G_s+(\rho-\tau)W_s
+     =J_\infty-N_s+(\rho-\tau)W_s,\qquad
+ N_s=D_\infty-D_s+\tau-\E G_s.
+\]
+Here $N_s$ decreases weakly to zero. We show that $N_s/W_s$ also
+decreases weakly for $s\ge2$.
+
+The full-fibre tail is a sum with coefficients $\log(u/c),\log(a/c),
+\log(b/c)$ multiplying $u^s,(u+a)^s-u^s,(u+b)^s-u^s$. For the remaining
+tail, integrate $\Prob(G_s<t)$ over $0<t\le\tau$. No $A,B$ together
+are possible in that event. Seeing neither contributes $(u+c)^s$.
+For $A$ present, $B$ absent, the contribution is $v^s-(v-a)^s$,
+where $v=u+a$ or $u+a+c$ according as $C$ is excluded or allowed.
+The $B$ term is symmetric. All these bases are at most $h$.
+
+Now $W_s/h^s$ increases weakly by conditioning all draws to avoid $C$.
+Also $W_s/[h^s-(h-a)^s]$ increases weakly. Its complement is
+$[(u+a)^s-u^s]/[h^s-(h-a)^s]$. To see the latter decreases, the growth
+factor $(v^{s+1}-w^{s+1})/(v^s-w^s)$ increases in both endpoints
+$0<w<v$, since it equals
+$w+1/\sum_{i=0}^{s-1}w^i/v^{i+1}$ for variation in $v$, and
+$v+1/\sum_{i=0}^{s-1}v^i/w^{i+1}$ for variation in $w$.
+The same comparison allows $h$ to be replaced in the denominator
+by any $a<v\le h$. Exchange $a,b$ to finish the ratio claim.
+Consequently $(J_\infty-J_s)_+=N_s(1-(\rho-\tau)W_s/N_s)_+$
+decreases, with value zero when $N_s=0$. This proves the identity.
+
+\newpage
+\section{Comparison with the limiting order}
+At order two we have exactly
+\[
+ J_2=D_2+2ab\rho+2ac\kappa_A+2bc\kappa_B,\qquad
+ J_\infty=D_\infty+\tau,\quad D_\infty=-\log c-\mathcal H.
+\]
+We give the curvature calculation since a bound linear in the covariance
+alone misses the divergence as $c$ tends to zero. Hold $x,y$ fixed
+and increase $t=z-c$ from zero. Then $\pi'=(-1,1,1,-1)$.
+Put $K=\log(ab/(uc))$, $M=1/u+1/a+1/b+1/c$.
+The two-draw union law is
+$\nu=(u^2,a(2u+a),b(2u+b),2c-c^2+2ab)$ with $\nu'=2u\pi'$.
+Differentiating $D_2=\sum(\pi_i-\nu_i)\log\pi_i$ as in \cite{traces} gives
+\begin{align*}
+ D_2''&=2K+(1-4u)M+\sum_i\nu_i/\pi_i^2\\
+ &=2K+1/u-2+(1-2u)(1/a+1/b)+(3-2u)/c+2t/c^2,\\
+ D_\infty'&=K+1/c,\qquad D_\infty''=M+1/c^2 .
+\end{align*}
+At zero $D_2=g(x)+g(y)$ and $D_2'=1$. For the derivative the only
+surviving term is $-\sum \nu_i\pi_i'/\pi_i$, and the ratios factor
+into single-bit ratios $1-x,2-x$ and $1-y,2-y$.
+Also $D_\infty(0)=g(x)/x+g(y)/y$.
+
+For reference $D_2''>1/z$. For $u\le1/2$ retain $(3-2u)/c$.
+For $u>1/2$ use $1/a+1/b\le(1-u-c)/(uc)$ in the negative term,
+giving at least $1/(uc)$. Thus
+\begin{equation}\label{gain}
+ D_2\ge g(x)+g(y)+t+t^2/(2z).
+\end{equation}
+
+Now suppose $x\ge y$ and either $y\ge(1-x)/2$ or $x\ge2/5$, $y\ge6/25$.
+In the first case $x\ge1/3$, $z\ge1/9$, $u\le(1-x^2)/2\le4/9$.
+In either case $z\ge12/125$, $u\le57/125$ and $M\le4/c$. Set $k=1/8$.
+For $B(t)=D_2-kD_\infty$ we get
+\[
+ c B''\ge 3-2u-4k+(2t-k)/c
+ \ \ge\ 3-114/125-4k-k/z>0,
+\]
+since $2z>k$ and $c\le z$. Now $B'(0)=1-k/z$.
+The maximum possible loss along the tangent is $(k-z)_+$. If $y\ge(1-x)/2$ this is at most
+$(1/2-x)^2/2$ by $z\ge x(1-x)/2$. Already
+\[
+ B(0)\ge(x-k)(1-x)\log((1-x)/x)\ge(5/12)(1/2-x)
+\]
+by the derivative of the log odds and $y\ge6/25$. Otherwise $y<3/10$ and the $y$ term of $B(0)$ alone is at least $(6/25-k)(7/10)(4/5)>k-12/125$. Thus $D_2\ge D_\infty/8$.
+Under $a\ge b\ge u$ we have $x\ge y\ge b\ge(1-x)/2\ge1/4$,
+so $2ab\ge1/8$. Since $\rho\ge\tau$, this proves the last assertion.
+
+\newpage
+\section{How much of the two-draw drop persists?}
+The endpoint identity alone can lose almost all of $J_2$. For an
+average over small orders there is a stronger comparison. In formal
+power series the normalized probability of the exceptional event satisfies
+\[
+ \sum_{s\ge2}\frac{W_s}{2ab}v^{s-2}
+ =\frac{1}{(1-hv)(1-uv)}
+ \left(\frac{1/2}{1-(u+a)v}+\frac{1/2}{1-(u+b)v}\right).
+\]
+This follows by summing the four geometric series. The bracket dominates
+$(1-v/2)^{-1}$ coefficientwise. The first factor dominates the one
+with $(h,u)=(3/4,1/4)$ since $h\ge3/4$ and $h+u\ge1$.
+Indeed the coefficient of degree $j$ equals
+$(j+1)\int_0^1(th+(1-t)u)^j\,dt$. Lower $u$ to $1-h$ and pair $t$
+with $1-t$ to use convexity. Consequently
+\[
+ \frac{W_s}{W_2}\ge w_s=8\big((3/4)^s-2(1/2)^s+(1/4)^s\big)
+ \ge 1-\sigma(s-2),\quad \sigma=\frac{786951}{10485760}<\frac1{13}.
+\]
+For the last bound the maximum of $(1-w_s)/(s-2)$ over $3\le s\le15$
+occurs at 12 by integer comparison, and $1/14$ suffices thereafter.
+Since $D_s+\E G_s$ increases weakly from zero,
+\begin{equation}\label{slope}
+ J_s\ge J_2-\sigma(s-2)\,2ab\log(|T|/|R|)\ge(1-(s-2)/13)J_2 .
+\end{equation}
+This finishes Theorem~\ref{end}.
+
+\begin{corollary}\label{transfer}
+Let $\gamma$ be the infimum of maximum point frequency over finite
+union-closed families with nonempty union. If the entire family has
+maximum frequency $p\le1/2$, then
+\[
+ (p/\gamma-1)L\ \ge\
+ J_2-\frac{p(1-2\gamma)}{\gamma^2}\sigma\,2ab\log(|T|/|R|)
+ \ \ge\ \frac{99}{104}J_2 .
+\]
+\end{corollary}
+\begin{proof}
+Use the order comparison of \cite{orders}, recalled on the next page.
+It gives a distribution $\beta$ on $s\ge2$ with
+$\E_\beta J_s\le(p/\gamma-1)L$ and
+$\E_\beta(s-2)\le p(1-2\gamma)/\gamma^2\le5/8$ by $\gamma>2/5$
+\cite{freq}. Average \eqref{slope} and use $1-5/(8\cdot13)=99/104$.
+\end{proof}
+Only the part of the two-draw saving due to rows restored by the
+$C$ input is discounted. This distinction will matter in the examples.
+
+\newpage
+\section{The order comparison}
+Here are details of the reduction in \cite{orders}. For a finite random
+nonempty union-closed family with maximum averaged frequency at most
+$\gamma$, its profile $s\mapsto J_s$ cannot be strictly positive
+everywhere on $\{2,3,\ldots,\infty\}$. Indeed it is continuous there by
+idempotence. For a uniform gap $D>0$, replacing draws by
+$\{\varnothing\}$ with small probability $v$ keeps a positive gap.
+Indeed the loss from dilution is at most $v L$ while orders with the
+first two draws retained contribute at least $(1-v)^2D$ \cite{descent}. The permutation construction \cite{Long,descent} would
+give a family below $\gamma$.
+
+For clarity, approximate the diluted law by a list of length $l$ with
+converging proportions on its support. Sampling without replacement
+converges at fixed orders, and the probability of missing any type at
+large orders is uniformly small by a geometric bound. Thus the log mean
+at one position exceeds that at any $2$ through $l$ distinct positions.
+Form a product for each position over all permutations of the list,
+using disjoint copies of the ground. The log size of each join of $s$
+positions is $l!$ times the corresponding mean. Take large equal
+Cartesian powers and close the ordinary union of these families under
+unions. All mixed joins, including the pairwise intersections they
+contain, are exponentially negligible, so each point frequency approaches
+its list average. This proves the required contradiction.
+
+Independent products add profiles. If no common probability law $\alpha$
+gave $\E_\alpha J_s\le0$ for every such draw, compactness would give a
+finite infeasible list. Separating the convex hull of their joint values
+from the nonpositive orthant yields a nonnegative combination uniformly
+positive. Rational approximation and scaling contradict product additivity.
+To bound its mean, take families of maximum frequency $p'\to\gamma$,
+and draw one with probability $r'=(\gamma-d)/p'$, the top singleton
+with probability $0<d<\gamma$, and the empty-row singleton otherwise.
+Dividing by the log size gives $r'\le\E_\alpha(1-d)^s$.
+Let $p'\to\gamma$ and then $d\downarrow0$. Monotone convergence of
+$[1-(1-d)^s]/d$ gives $\E_\alpha s\le1/\gamma$.
+
+For the original fibres retain each draw with probability $r=\gamma/p$,
+otherwise using the empty-row singleton. At order $s\sim\alpha$ let $K$
+count retained draws and let $\beta$ be its law given $K\ge2$.
+With $v=1-r$ and $B=\Prob(K\ge2)$ we have
+\[
+ B\E_\beta J_K\le(v-\E_\alpha v^s)L,\qquad
+ B\ge r\E_\alpha(1-v^{s-1})\ge r^2.
+\]
+The lower bound asks that the first and at least one further draw survive.
+Also $(K-2)_+$ is at most the number retained after the first two,
+proving both estimates used in Corollary~\ref{transfer}.
+
+\newpage
+\section{What minimality gives}
+Suppose first that $\F$ is a strict counterexample of minimum size
+among those containing the empty row. We may work with this convention
+since adjoining the empty row preserves a strict counterexample.
+Then $m=2l+1$ and $p=l/m$. Otherwise deleting a minimal nonempty row
+would give a smaller counterexample by integrality. Such deletion
+preserves closure and leaves a nonempty union since a counterexample
+has more than two rows.
+
+Choose a most frequent point, so $x=p$, then an abundant point in the
+smaller family avoiding it. This family contains the empty row and has
+more than one member. Thus $a\ge b\ge u$, and $y<1/2$ forces
+$t=b-(1-x)y\ge(1-x)(1/2-y)>0$. All traces occur by the empty
+row, the full union and $ab>uc$. Theorem~\ref{end} and \eqref{gain} give
+\[
+ \boxed{\quad
+ \frac{J_*}{L}\ge\max\left\{\frac18\left(1-\frac{\log|T|}{L}\right),
+ \ \frac{g(x)+g(y)+t+t^2/(2z)+2ab\tau}{L}\right\}.\quad}
+\]
+Indeed $G_s$ contributes at least $2ab\tau$ by the first two draws.
+Here $L>0$ since $J_2>0$. With $d=1/2-p=1/(2m)$ we have
+$g(y)\ge g(x)$ by concavity on $[1/4,1/2]$ and
+$g(1/4)>g(1/3)$, since $1/3\le x$. Since $c>0$, $m=3$ is impossible
+(the marks would both occur only in the full row). Thus $d\le1/10$.
+Using $g(x)\ge4x(1-x)d$ gives
+$J_*\ge(5/2+d-8d^2)d\ge5d/2$. For $0<\delta\le d$,
+\[
+ \boxed{\qquad J_*/L\ \ge\ \frac{5\delta}{2\log(1/(2\delta))}.\qquad}
+\]
+This uses $m\le1/(2\delta)$, which fails for general frequency caps.
+
+\paragraph{Minimum size at a prescribed cap.}
+If $\gamma<1/2$, take $\gamma<q<1/2$ and minimize $m$ subject to
+$p\le q$ and $\varnothing\in\F$. Again set $x=p$. The avoiding family
+now gives a point with $b>(1-x)q$, so $x\ge y\ge x(1-x)$ and
+$t=b-(1-x)y>0$, whereas $b\ge u$ is unavailable.
+Since $x>2/5$ we have $a\ge b>6/25$ and
+$2ab>72/625$.
+The second range of Section 3 gives $D_2\ge D_\infty/8$. Therefore
+\[
+ \frac{72}{625}\log\frac{m}{4|R|}\le
+ \frac{72}{625}(D_\infty+\rho)\le J_2\le
+ \frac{104}{99}(p/\gamma-1)L .
+\]
+Thus as $q\downarrow\gamma$, every such choice has $|R|=m^{1-o(1)}$.
+Indeed $m$ diverges by the strict positive gain and Corollary~\ref{transfer}
+(or by nonattainment \cite{descent}). A power saving for even one
+such $R$ along a sequence would suffice for Frankl. We do not prove it.
+
+\newpage
+\section{Three tests of the constants}
+Let $N\ge4$ be even. On disjoint $N$-sets use chains $P_i,Q_i,W_i$
+of initial segments of size $i$. Write $P=P_N$, $Q=Q_N$. We specify
+the exterior parts of rows, always adjoining the two indicated trace
+bits. Take
+\[
+ U=\{P_i:0\le i<N\},\quad A=\{P\cup Q_i:0\le i\le N\},
+ \quad B=\{Q\cup P_i:0\le i\le N\}.
+\]
+For both examples $R$ consists only of $P\cup Q$ with both marks.
+
+\paragraph{A small limiting product.}
+Take for $C$ the two arms $P\cup Q_i$ and $Q\cup P_i$ with
+$N/2<i\le N$. Unions within an arm take maxima, opposite arms give
+$P\cup Q$, and $U$ acts by extending $P$-segments. Thus the family
+is closed, $|K_A|=|K_B|=N/2$ and $|T|=1$. The four counts are
+$(N,N+1,N+1,N-1)$, so both marks have frequency $2N/(4N+1)$
+and $a\ge b\ge u$. Since $D_2=o(1)$, the only term of order $\log N$
+in $J_2$ is $2ab\log(N-1)$. Hence $J_*/J_\infty\to1/8$.
+
+\paragraph{A small two-draw product only.}
+Instead take $C=\{P\cup Q\cup W_i:0\le i\le N-2\}$.
+The counts are unchanged. Every $C$ row absorbs every other type and
+the chain is closed. Thus $T=C$ and $J_\infty=D_\infty\to0$, although
+$J_2/L\to1/8$. 
+\paragraph{Sharp leading constant for the local data.}
+Now take $U$ to be all $N+1$ segments of $P$, and two fresh points
+$r,s$. Let $C$ consist of $P\cup\{r,s\}\cup W_i$ for $0\le i<N$.
+Use the same exterior parts in $A,B$, adding $P\cup\{r\}$ in $A$ and
+$P\cup\{s\}$ in $B$. All products fill their target fibres by nesting
+and the two extra rows. Here $m=4N+3$, $a=b=u$, $c=N/m$,
+$x=y=1/2-d$ with $d=1/(2m)$. Thus $J_*=D_2$ and
+$D_2=2g(x)+(1-x)d+O(d^2)$ by the expansion in Section 3 around
+independence, with bounded curvature near the uniform table.
+Consequently $(J_*/L)\log(1/(2d))/d\to5/2$.
+The first point of $P$ is abundant in all three examples.
+
+\paragraph{Context.}
+Ganz \cite{Ganz} studies residual entropy after a frequency cutoff.
+Here the extra information comes from the support of products inside
+the target fibre. Earlier steps are identified below. This draft was
+developed and written by OpenAI ChatGPT at Christopher D. Long's
+direction. It has not received external peer review.
+\begin{thebibliography}{9}\small\setlength{\itemsep}{0pt}
+\bibitem{Ganz} D. Ganz, The residual entropy curve of union-closed families,
+\href{https://hexagonmath.org/2612.07043v1}{Hexagon 2612.07043v1}.
+\bibitem{Long} C. D. Long, Frankl's conjecture and the equality case for union-closed families,
+\href{https://hexagonmath.org/2612.06645v1}{Hexagon 2612.06645v1}.
+\bibitem{freq} C. D. Long, Beyond two fifths in Frankl's union-closed sets conjecture via
+coupled resampling and ordered entropy projections,
+\href{https://hexagonmath.org/2612.01607v1}{Hexagon 2612.01607v1}.
+\newcommand{\repo}[2]{\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/4b102f3138663e86aca98047644adf138361cfac/#1}{#2}}
+\bibitem{traces} Long Mathematics, \repo{research/full-conjecture/union-products/traces.md}{Eliminating two coordinates and the limit of a trace test}, 12 Dec.\ 2026.
+\bibitem{descent} Long Mathematics, \repo{tensor/amplification/descent}{A strict decrease of maximum frequency and the exact half case}, 13 Dec.\ 2026.
+\bibitem{orders} Long Mathematics, \repo{tensor/amplification/descent/orders}{One distribution on union orders for every family}, 13 Dec.\ 2026.
+\end{thebibliography}
+\end{document}
