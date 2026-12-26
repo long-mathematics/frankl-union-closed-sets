@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 25 December 2026 — Multiplicity of all traces near the infimum
+
+Suppose the true infimum satisfies $.4\le c<1/2$ and a sequence of families has maximum frequency $p\to c$ with $m\to\infty$ rows. The [new trace argument](../tensor/amplification/descent/blocks/fibres.md) selects $k\to\infty$, $k=o(\ln m)$ named points of frequency at least $c-O_c(p-c+k/\ln m)$ on which every pattern has at least $m\exp(-O_c(k))$ witnesses. For $k=o(\sqrt{\ln m})$ a second selection admits a conditional product approximation after revealing $o(\ln m)$ other bits. The [exact checks](../tensor/amplification/descent/blocks/fibres.txt) test finite counting and entropy identities. Independent review is pending. The argument leaves the value of $c$ open.
+
 ## 24 December 2026 UTC — Hexagon submissions
 
 * [Conditional entropy](frequency/conditional/) — Under review at Hexagon

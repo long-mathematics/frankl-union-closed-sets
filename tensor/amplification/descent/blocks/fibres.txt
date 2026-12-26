@@ -1,0 +1,3 @@
+548 labelled samples checked for heavy traces on all projections
+1696 terminal deletion paths with the parity signal
+1576 exact conditional product identities over all orders
