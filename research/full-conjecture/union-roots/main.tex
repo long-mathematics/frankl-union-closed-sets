@@ -1,0 +1,421 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\F}{\mathcal F}
+\newcommand{\D}{\mathcal D}
+\newcommand{\E}{\mathbb E}
+\newcommand{\mat}{K}
+\newcommand{\pow}[1]{\mat^{\circ #1}}
+\newcommand{\ent}{\mathrm H}
+\title{Entrywise powers of meet matrices\\and roots of uniform unions}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={Entrywise powers of meet matrices and roots of uniform unions},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a finite atomistic lattice let $K(x,y)$ count the common lower
+bounds of $x$ and $y$. We determine the largest interval of positive
+exponents, starting at zero, on which positive semidefiniteness of
+any one entrywise power forces the lattice to be Boolean. The interval
+is open at the root $\tau\in(1/3,7/20)$ of
+$2\cdot 4^\tau-2^\tau=7^\tau$. At the entrywise square root every
+minimal non-Boolean principal ideal has six or seven elements.
+In particular, if a uniform element is the join of three independent
+identically distributed elements then the lattice is Boolean.
+We give consequences for frequent points in union-closed families,
+including a criterion requiring the hypothesis only on a restriction
+retaining half the family.
+\end{abstract}
+
+\section{Joins of random elements}
+Let $P$ be a finite lattice with least element $0$. Write
+$N(x)=|\{y:y\le x\}|$ and
+\[
+           \mat(x,y)=N(x\wedge y),\qquad
+           \pow{t}(x,y)=\mat(x,y)^t\quad(t>0).
+\]
+An atom covers $0$. The lattice is atomistic if every element is a join
+of atoms, including the empty join. We call the lattice Boolean if it
+is isomorphic to the subsets of a finite set ordered by inclusion.
+
+\begin{theorem}\label{main}
+Let $\tau$ be the unique positive solution of
+\begin{equation}\label{tau}
+                        2\cdot4^\tau-2^\tau=7^\tau .
+\end{equation}
+Then $1/3<\tau<7/20$. For an atomistic $P$ the following hold.
+\begin{enumerate}
+\item If $\pow{t}$ is positive semidefinite for some $0<t<\tau$,
+then $P$ is Boolean. A seven-element non-Boolean lattice has
+$\pow{t}$ positive semidefinite for every $t\ge\tau$.
+\item If $\pow{1/2}$ is positive semidefinite, every inclusion-minimal
+non-Boolean principal ideal consists of $0$, three atoms, one or two
+distinct two-atom joins strictly below the top, and the top.
+Both possibilities occur. At $t=\tau$ only the seven-element
+possibility occurs.
+\end{enumerate}
+\end{theorem}
+
+A law has a \emph{join root of order $k$} if it is the law of the
+join of $k$ independent elements with a common distribution.
+A uniform law gives the same probability to every lattice element.
+
+\begin{corollary}\label{boolean}
+On a finite atomistic lattice the uniform law has a join root of some
+integer order $k\ge3$ if and only if the lattice is Boolean.
+In that case it has roots of every order. Two inputs do not suffice
+to force Boolean structure.
+\end{corollary}
+
+For a union-closed family containing the empty set, the join is union.
+The meet is the union of all common lower bounds. The atoms are the
+minimal nonempty members. The atomistic condition is equivalent to
+pairwise incomparability of the nonempty union-irreducible generators.
+Indeed each member is a union of irreducibles by descent, and any
+irreducible contains a minimal nonempty member.
+
+When the order is Boolean, every atom has a private point, belonging
+to no other atom. Otherwise that atom would be contained in the join
+of the others. Conversely, private points distinguish all selections
+of atoms and witness their order. If a point occurs in $j$ atoms,
+its frequency in this family is $1-2^{-j}$. Thus Corollary~\ref{boolean}
+gives Frankl's conclusion whenever the union is nonempty and the
+hypotheses apply. Section~\ref{large} treats larger ambient families.
+
+\section{Positive powers and the first non-Boolean ideal}
+For $t>0$ define numbers $c_t(y)$ by triangular inversion,
+\begin{equation}\label{mob}
+                         \sum_{y\le x} c_t(y)=N(x)^t.
+\end{equation}
+The positive semidefinite criterion below is the finite meet matrix
+factorization, as in Kaarnioja, Haukkanen, Ilmonen and Mattila
+\cite[Theorem~2.5]{meet}. We include it to connect the matrix and
+probability statements.
+
+\begin{lemma}\label{criterion}
+For any finite lattice, $\pow{t}$ is positive semidefinite if and only
+if all $c_t(y)$ are nonnegative. At $t=1/k$ this is equivalent to the
+existence of a join root of order $k$ for the uniform law.
+\end{lemma}
+\begin{proof}
+The matrix $Z(x,y)={\bf1}_{y\le x}$ is unit triangular in a linear
+extension. By \eqref{mob},
+$\pow{t}=Z\operatorname{diag}(c_t) Z^{\mathsf T}$, so the first
+claim follows by congruence. For the second, a join is below $x$
+precisely when all inputs are below $x$. The required cumulative
+probabilities for one input are therefore $(N(x)/|P|)^{1/k}$.
+Their unique masses $c_{1/k}(y)/|P|^{1/k}$ sum to one.
+\end{proof}
+
+In a Boolean lattice $c_t(y)=(2^t-1)^j$ when $y$ contains $j$ atoms.
+Together with Theorem~\ref{main} and Lemma~\ref{criterion} this proves
+Corollary~\ref{boolean}. We now prove the theorem.
+
+Suppose that $x$ is minimal with $[0,x]$ non-Boolean.
+Label its atoms by $[d]=\{1,\ldots,d\}$. Let $\D$ consist of the subsets
+of $[d]$ whose join is strictly below $x$. This is a downset, meaning
+it contains every subset of each of its members. It contains all
+singletons. Every proper principal ideal of $[0,x]$ is Boolean, so a
+set $S\in\D$ is exactly the set of atoms below its join.
+Conversely every element below $x$ other than $x$ arises this way,
+by atomic generation. Thus $N(x)=|\D|+1$ and at least two subsets
+are missing from $\D$, since missing only $[d]$ would give a Boolean
+lattice. In particular $d\ge3$.
+
+For $0<t<1$ set $r=2^t-1$ and $B_t(\D)=\sum_{S\in\D}r^{|S|}$.
+The Boolean formula applies to every proper element and gives
+\begin{equation}\label{top}
+      c_t(x)=(|\D|+1)^t-B_t(\D).
+\end{equation}
+We need a little more than the lower bound $B_t(\D)\ge|\D|^t$.
+The extra unit inside the power in \eqref{top} matters.
+
+\section{A gap for downsets}
+For $a\ge b\ge0$ define
+\[
+      F_t(a,b)=(a^t+r b^t)^{1/t},\qquad
+      G_t(b,s)=F_t(b+s,b)-2b-s .
+\]
+
+\begin{lemma}\label{gap}
+For $0<t<1$, $F_t(a,b)\ge a+b$, with equality exactly when
+$b=0$ or $a=b$. For $b,s>0$, $G_t(b,s)$ increases strictly in
+each of $b,s$ and decreases strictly in $t$.
+If a coordinate splits a downset into sections of sizes $a$ without
+and $b$ with the coordinate, then $a\ge b$ and
+\begin{equation}\label{split}
+              B_t(\D)^{1/t}\ge F_t(a,b)\ge|\D| .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The function $x\mapsto(1+r x^t)^{1/t}$ is strictly concave on
+$[0,1]$ by differentiation. The chord between its endpoints is
+$1+x$, proving the first assertion. Its homogeneous extension $F_t$
+is superadditive by concavity, strictly on nonproportional positive
+pairs. Adding $(h,h)$ adds at least $2h$, strictly more when $s>0$
+and $h>0$. Increasing $s$ at fixed $b>0$ has the required effect
+since $\partial_a F_t=(F_t/a)^{1-t}>1$.
+
+To compare exponents write
+$F_t(a,b)/b=((a/b)^t+2^t-1)^{1/t}$ for $b>0$. Use
+$(x+y-1)^v>x^v+y^v-1$ for $v>1$ and $x,y>1$,
+which follows by increasing increments. Take $x=(a/b)^t$, $y=2^t$
+and $v$ the ratio of the larger exponent to $t$.
+Finally the two sections, with the splitting coordinate deleted, are
+downsets. Induct on dimension, starting with the empty ground.
+Their weighted sums contribute at least $a^t$ and $r b^t$ respectively,
+giving \eqref{split}.
+\end{proof}
+
+For each coordinate $i$ write $s_i=a_i-b_i$ for the section
+difference. It counts the edges in direction $i$ leaving the downset
+in the $d$-cube. If the smaller side of its edge boundary has $j$
+vertices, meaning $j=\min(|\D|,2^d-|\D|)$, then
+\begin{equation}\label{boundary}
+                     \sum_i s_i\ge j(d-\log_2 j).
+\end{equation}
+Indeed a set of $j$ vertices spans at most $j\log_2 j/2$ edges.
+Split on a coordinate and induct, with at most the smaller section
+size in crossing edges. The induction step is
+$h_2(p)\ge2\min(p,1-p)$ for binary entropy in bits, by concavity.
+Subtract twice the internal edge bound from $dj$.
+
+Here $2\le j\le2^{d-1}$. Concavity in $j$ and the two endpoint values
+$2(d-1),2^{d-1}$ imply that some $s_i\ge2$. If $d\ge5$ and
+$j\ge3$, some $s_i\ge3$, since $3(d-\log_2 3)>2d$ and
+$2^{d-1}>2d$.
+
+\section{Proof of the threshold}
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $a=4,b=2$ the equation $G_t(2,2)=1$ is \eqref{tau}.
+The comparison by increasing increments in Lemma~\ref{gap} holds
+for all $t>0$, so there is at most one positive root. At $1/3$
+and $7/20$ the left side of \eqref{tau} minus the right side has
+signs $+$ and $-$, respectively. Also
+\[
+            4^{7/20}+2^{7/20}-1>6^{7/20},
+            \qquad G_{7/20}(1,3)>1.
+\]
+For example, bounds of width $10^{-4}$ for the powers of $2,4,7$
+at $1/3$ start at $1.2599,1.5874,1.9129$. At $7/20$ bounds of that
+width for the powers of $2,4,6,7$ start at $1.2745,1.6245,1.8722,1.9759$.
+They follow by raising the endpoints to integer powers.
+
+Suppose $[0,x]$ is a first non-Boolean ideal as above and $c_t(x)\ge0$.
+Take a coordinate with $s=s_i\ge2$. Its upper section size $b$ is at
+least one. By \eqref{top} and \eqref{split}, $G_t(b,s)\le1$.
+If $t\le\tau$ we must have $s=2$. When $b=1$ this gives $|\D|=4$,
+so $d=3$ and $\D$ consists of the empty set and three singletons.
+But
+\begin{equation}\label{five}
+                       1+3r>5^t\qquad(0<t\le1/2).
+\end{equation}
+Indeed this holds at $1/2$ by squaring, and
+$(1+3(2^t-1))^{1/t}$ decreases in $t$ by the same increasing
+increments argument. When $b\ge2$ the only remaining possibility is
+$t=\tau$, $b=2$ with equality in the first
+inequality of \eqref{split}. Each section must attain its own bound $B_t\ge|\D|^t$.
+A nonempty downset attaining this bound is a cube on the coordinates
+it uses. In every used direction its two nested sections must have
+equal size by Lemma~\ref{gap}, so that direction is free. The lower
+section of size four uses all other $d-1$ coordinates, hence $d=3$.
+Here $N(x)=7$.
+
+\paragraph{The square root.}
+Now $t=1/2$ and $r=\sqrt2-1$. If $d\ge5$ and $j\ge3$, take $s\ge3$
+as in \eqref{boundary}. We have
+\[
+        \sqrt5+r>\sqrt7,\qquad \sqrt6+r\sqrt3>\sqrt{10}.
+\]
+These are $G_{1/2}(1,4)>1$ and $G_{1/2}(3,3)>1$.
+Thus $s=3$ and $b\le2$, so $|\D|=2b+s$ is five or seven.
+Since $|\D|\ge d+1$, this leaves size seven on five or six
+coordinates. There is at most one pair, so a coordinate in no pair
+has section difference five, a contradiction.
+
+If $j=2$ there are just two missing subsets, $[d]$ and a set of
+size $d-1$. For $d\ge4$ we get
+\[
+ B_{1/2}(\D)=2^{d/2}-\sqrt2\,r^{d-1}>\sqrt{2^d-1}.
+\]
+Indeed $2\cdot2^{d/2}\sqrt2\,r^{d-1}=4(2-\sqrt2)^{d-1}<1$,
+whereas $2^{d/2}-\sqrt{2^d-1}>1/(2\cdot2^{d/2})$.
+
+For $d=4$ let $e,v$ count the pairs and triples in $\D$.
+There are at most three triples, and their pairs must be present.
+For $v=0,1,2,3$ this gives lower bounds $0,3,5,6$ on $e$, respectively.
+In all fourteen integer cases up to $e=6$ we have
+\[
+           (1+4r+e r^2+v r^3)^2>6+e+v=N(x).
+\]
+One can substitute $4142/10000$ for $r$ on the left and still obtain
+a difference exceeding $1/5$ in each case. Finally for $d=3$,
+\eqref{five} excludes zero pairs. The downset can have only one or
+two pairs, as asserted.
+
+\paragraph{Attainment.}
+Take the families of distinct unions of the following triples of
+sets, including the empty union.
+\[
+ \bigl(\{1,2\},\{2,3\},\{1,3,4\}\bigr),\qquad
+ \bigl(\{1,3\},\{2,4\},\{3,4\}\bigr).
+\]
+Their orders have six and seven elements respectively. In the
+first case the top coefficient is
+$\sqrt6-(1+3r+r^2)>0$ at $t=1/2$. In the second case the top
+coefficient is $7^t-(2\cdot4^t-2^t)$, nonnegative exactly for
+$t\ge\tau$ among positive exponents. All proper coefficients are
+positive. Lemma~\ref{criterion} proves both sharpness claims.
+\end{proof}
+
+\section{A large restriction}\label{large}
+We give an application to Frankl's conjecture. For a finite union-closed
+family $\F$ containing $\varnothing$, a restriction to $V$ consists of
+all members contained in $V$. We write $p_i$ for the fraction of members
+containing point $i$, and $q_i=1-p_i$. A point is abundant if $p_i\ge1/2$.
+Adjoining the empty set, if needed, can only decrease the frequencies.
+
+\begin{theorem}\label{ambient}
+Suppose $\bigcup\F\ne\varnothing$. Let $H$ be a restriction with
+$m=|H|\ge|\F|/2$. If the uniform law on $H$ has join roots of
+unbounded orders, then $\F$ has an abundant point.
+The same conclusion holds if $H$ is atomistic and its matrix
+$\pow{t}$ is positive semidefinite for one $0<t<\tau$.
+\end{theorem}
+
+We use the following finite version of the relation between roots
+and unions of Poisson processes. For the general setting see
+Forsstr\"om, Gantert and Steif \cite[Lemma~2.12]{poisson}.
+
+\begin{lemma}\label{log}
+In a finite lattice let $w$ be defined by
+$\sum_{y\le x}w(y)=\ln N(x)$. The following conditions are equivalent.
+\begin{enumerate}
+\item The uniform law has join roots of unbounded orders.
+\item $w(y)\ge0$ for all $y$.
+\item $\pow{t}$ is positive semidefinite for all $t>0$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Extend \eqref{mob} to $t=0$. We have $c_0(0)=1$ and $c_0(y)=0$
+elsewhere, and $c'_0(y)=w(y)$ by differentiating. Nonnegativity of
+$c_t$ along a positive sequence tending to zero therefore gives the
+second condition, since $w(0)=0$. Conversely use independent Poisson
+counts of means $t w(y)$, taking the join of all elements with positive
+counts. The probability that this join lies below $x$ is
+$\exp(-t\sum_{y\nleq x}w(y))=(N(x)/|P|)^t$. Its masses are nonnegative,
+giving the third condition by Lemma~\ref{criterion}. That lemma gives
+the first condition as well.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{ambient}]
+The second hypothesis implies the first by Theorem~\ref{main} and
+Corollary~\ref{boolean}. We use a fractional packing of members
+as in \cite{transfer,ideals}. The case $m=1$ has at most two
+members in $\F$ and is immediate. Otherwise for each $i\in\bigcup H$
+put $u_i=-\ln q_i(H)>0$. The largest row of $H$ avoiding $i$ has
+$m q_i(H)$ rows below it. Thus Lemma~\ref{log} gives
+\[
+     \sum_{Y\in H}w(Y)=\ln m,\qquad \sum_{Y\ni i}w(Y)=u_i.
+\]
+In particular each point of any atom $A$ of $H$ is abundant in
+$H$ since $w(A)=\ln2$. We need a conclusion in $\F$.
+For each nonempty $Y\in H$ put $u(Y)=\max_{i\in Y}u_i$ and
+$\gamma_Y=w(Y)/u(Y)$. Then
+\begin{equation}\label{packing}
+        \sum_{Y\ni i}\gamma_Y\le1,\qquad
+        \sum_Y\gamma_Y u(Y)=\ln m.
+\end{equation}
+
+Write $B=\F\setminus H$, $b=|B|\le m$. Let the random family $W$
+equal $H$ or $B$ with probabilities $(m-b)/(m+b)$ and $2b/(m+b)$,
+respectively. Conditional on $W$ draw $Z$ uniformly from it.
+If no point is abundant in $\F$, for each $i\in\bigcup H$ we get
+\begin{equation}\label{omission}
+                 \Pr(i\in Z)=2p_i(\F)-p_i(H)<q_i(H).
+\end{equation}
+Both possible families are stable under adjoining members of $H$,
+since a row outside the restriction remains outside. Fix $Y$ as above.
+Given $W$ and $Z\setminus Y$ there are $n$ equally likely rows and
+one contains all of $Y$. Thus $\E(1/n)\le\Pr(i\in Z)$ for each $i\in Y$.
+By Jensen and \eqref{omission}, entropy in nats satisfies
+\[
+     \ent(Z\cap Y\mid W,Z\setminus Y)
+         =\E\ln n\ge-\ln\E(1/n)>u(Y).
+\]
+Read the points in a fixed order. In this conditional entropy each
+point in $Y$ is conditioned on at least $W$ and all preceding points.
+The chain rule and the load bound in \eqref{packing} give
+\[
+ \ln m\ \ge\ \ent(Z\mid W)\
+ \ge\ \sum_Y\gamma_Y\ent(Z\cap Y\mid W,Z\setminus Y)\
+ >\ \ln m,
+\]
+a contradiction.
+\end{proof}
+
+The unbounded-order test includes lattices with complicated upper
+intervals. In fact let $R$ be any fixed finite lattice with bottom $z$.
+Insert a chain of $s-1$ new elements below $z$, giving a lattice $P_s$.
+Then for all sufficiently large $s$ the uniform law on $P_s$ has join
+roots of every order. To see this, the log coefficients on the chain
+through $z$ are nonnegative by successive differences. At $x\in R$
+subtract the contribution $\ln s$ of that chain and multiply by $s$.
+This gives
+\[
+  \sum_{z<y\le x}s w(y)
+     =s\ln\left(1+\frac{N_R(x)-1}{s}\right)
+        \longrightarrow N_R(x)-1.
+\]
+Triangular inversion gives $s w(y)\to1$ for each $y>z$.
+Apply Lemma~\ref{log}. These examples allow arbitrary nondistributive
+upper intervals, and products retain the root property by taking
+independent inputs in the factors.
+
+\section{Finite checks and scope}
+The inequalities used above involve only small integer powers and
+roots. The accompanying \texttt{check.py} encloses roots by 48
+rational bisections. It also constructs all downsets with full support
+and at least two missing sets on three and four coordinates. Of the
+seven on three coordinates, six have positive top coefficient at
+$t=1/2$. All 112 on four coordinates have negative top coefficient.
+The program inverts \eqref{mob} directly on both examples.
+Run \texttt{python3 -IBS check.py} to reproduce these checks.
+
+Theorem~\ref{main} uses atomic generation essentially. A chain of three
+elements has positive coefficients at every positive exponent by
+successive differences and is not Boolean. It remains to understand
+which finite root conditions suffice for abundance in general
+union-closed families.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{poisson} M. P. Forsstr\"om, N. Gantert and J. E. Steif,
+\href{https://arxiv.org/abs/2401.13412v2}{Poisson representable processes},
+arXiv:2401.13412v2.
+\bibitem{meet} V. Kaarnioja, P. Haukkanen, P. Ilmonen and M. Mattila,
+\href{https://arxiv.org/abs/1804.03047v2}{Positive definite functions on semilattices},
+arXiv:1804.03047v2.
+\bibitem{transfer} C. D. Long,
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/0a753539cc65ae20e09ff3ee944f673496c40d43/research/full-conjecture/union-products/transfer.md}{Comparing a large restriction with the rest of the family},
+research notes, 2026.
+\bibitem{ideals} C. D. Long,
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/0a753539cc65ae20e09ff3ee944f673496c40d43/research/full-conjecture/union-products/ideals.md}{Distributive restrictions and conditional omission probabilities},
+research notes, 2026.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,5 @@
+Threshold bracket 1/3 to 7/20 and split inequalities passed
+Atoms 3 lower families 7 positive square cases 6 sizes [6, 7]
+Atoms 4 lower families 112 positive square cases 0 sizes []
+Example (3, 6, 13) unions [0, 3, 6, 7, 13, 15] square yes, cube no
+Example (5, 10, 12) unions [0, 5, 10, 12, 13, 14, 15] square yes, cube no

@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — When a uniform union forces Boolean structure
+
+The [meet matrix paper](full-conjecture/union-roots/main.pdf) proves that with incomparable irreducible generators, a uniform union of three independent identically distributed members forces every generator to have a private point. The paper gives the sharp exponent, explains the two-draw exceptions and proves an abundance criterion on restrictions retaining at least half the family. The [exact checks](full-conjecture/union-roots/) passed. Independent review is pending. The general conjecture remains open.
+
 ## 26 December 2026 UTC — The small-frequency question of Ganz
 
 The [residual entropy paper](frequency/residual/main.pdf) proves $E(u)=h(u)/\ln 2$ up to the root of $10h(u)=\ln(1/u)$, between $0.07310$ and $0.07311$, and at all $u=1-2^{-1/k}$ for integers $k\ge2$. It answers the small-frequency limit question in [Ganz, §9](https://hexagonmath.org/pdf/2612.07043v1#page=12) and characterizes finite equality. The [two numerical checks](frequency/residual/#verification) passed. The paper explains why a ten-input local estimate fails above the root. Independent review and the full formula below half remain open.
