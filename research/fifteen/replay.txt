@@ -1,0 +1,19 @@
+Triple classification PASS
+four-certificates PASS
+ten-orders PASS
+deletion PASS
+normalized-upper PASS
+Eleven structural reductions PASS
+check_subfaces PASS
+direct PASS
+examples PASS
+status_examples PASS
+overlap_examples PASS
+joint_examples PASS
+verify_upper PASS 243 odd sizes excluded, 165 left
+verify PASS 45 odd sizes excluded, 120 left
+verify_sections PASS 29 odd sizes excluded, 91 left
+verify_status PASS 26 odd sizes excluded, 65 left
+verify_overlap PASS 24 odd sizes excluded, 41 left
+verify_joint PASS 24 odd sizes excluded, 17 left
+All odd sizes above 633 through 1415 excluded
