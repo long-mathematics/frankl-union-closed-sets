@@ -1,0 +1,547 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\E}{\mathbb E}
+\title{How many principal ideals must fail union closure\\when every point is rare?}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={How many principal ideals must fail union closure when every point is rare?},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We consider families of $m$ sets in which each row is the greatest
+row avoiding a specified set of points, and the specified sets form
+a downset. Every union-closed family containing the empty set admits
+such witnesses. Suppose no point occurs in more than a fraction $p$
+of the rows. We determine to first order as $p\downarrow0$ the least
+possible exponent of the number of rows whose principal ideals fail
+union closure. It is $1-p+o(p)$. If the number of points is
+$m^{o(1)}$, we obtain the exact exponent $1-p$ throughout
+$0<p\le 3/11$. The upper construction has equal
+point frequencies and contains the complement of every set of at
+most $c\log m$ points for a positive constant $c$. In the complementary order, every atom lies
+below almost all elements for small $p$, even though almost every
+element has a join with every partner. This gives a limitation on
+approaches to Frankl's conjecture based on products of absence
+indicators.
+\end{abstract}
+
+\section{Local closure and omission witnesses}
+
+Let $\varnothing\in\F\subseteq 2^V$ with $m=|\F|\ge2$ and $V$ finite.
+Write $p(\F)=\max_{i\in V}\Pr(i\in X)$ for $X$ uniform in $\F$.
+Call a row $Z$ \emph{bad} if its principal ideal
+$\F_{\le Z}=\{X\in\F:X\subseteq Z\}$ fails to be union-closed.
+Let $b=b(\F)$ count the bad rows. If $V\in\F$, then $b=0$ exactly
+when $\F$ is union-closed. Frankl's conjecture predicts
+$p(\F)\ge1/2$ in that case.
+
+We require a downset $\K\subseteq2^V$ and a bijection
+$R\mapsto X_R$ from $\K$ to $\F$ such that
+\begin{equation}\label{wit}
+         T\cap R=\varnothing\quad\Longleftrightarrow\quad
+         T\subseteq X_R \qquad(T\in\F,\ R\in\K).
+\end{equation}
+Thus $R$ witnesses that $X_R$ is the greatest row avoiding $R$.
+Being a downset means that $\K$ contains all subsets of each of its
+members. In particular $X_\varnothing$ is the top row. Delete any
+unused points so that it equals $V$. In the results below the ground
+is always the union of the rows.
+
+Every union-closed family with the empty row has witnesses as in
+\eqref{wit}. Order point sets by their binary integer codes. For any
+$S\subseteq V$ the product of the absence indicators of its points
+is the indicator of the principal ideal of the union of all rows
+avoiding $S$. Choose the first code giving each distinct product.
+All rows occur, by taking complements. The chosen sets form a
+downset since replacing a nonchosen subset by its earlier
+representative and adjoining the remaining letters preserves the
+product and strictly lowers the code.
+
+All logarithms and entropies are in bits. For $0<p<(3-\sqrt5)/2$ put
+\[
+ \beta(p)=\lim_{M\to\infty}
+   \inf_{\substack{\F\text{ satisfying }\eqref{wit}\\
+                   |\F|\ge M,\ p(\F)\le p}}
+     \frac{\log b(\F)}{\log|\F|},
+ \qquad
+ g(p)=\frac{h(2p-p^2)}{h(p)},
+\]
+where $h$ is binary entropy and $0\log 0=0$. In this range
+$g(p)>1$, so $b\ge1$ by the independent-union inequality of
+Sawin \cite[Theorem~2]{sawin}. The construction below makes the
+class nonempty for arbitrarily large $M$.
+
+\begin{theorem}\label{main}
+For $0<p<(3-\sqrt5)/2$ one has
+\begin{equation}\label{sandwich}
+       1-\frac{p}{g(p)-1}\le\beta(p)\le 1-p .
+\end{equation}
+In particular $\beta(p)=1-p+O(p/\log(1/p))$ as $p\downarrow0$.
+For any $0<\alpha<p$ there are arbitrarily large examples with
+$p(\F)\le p$ and $b\le m^{1-\alpha}$ having equal point frequencies,
+distinct incidence columns, and all complements of sets of size at
+most $c\log m$, for some $c=c(p,\alpha)>0$.
+\end{theorem}
+
+\begin{theorem}\label{sparse}
+Fix $0<p\le 3/11$. Along any sequence satisfying \eqref{wit} with
+$m\to\infty$, $p(\F)\le p$ and $\log |V|=o(\log m)$,
+\[
+                  b(\F)\ge m^{1-p-o(1)}.
+\]
+The exponent is sharp even for equal frequencies and
+$|V|=O(\log m)$.
+\end{theorem}
+
+The lower bound in Theorem~\ref{main} uses only the pairs whose
+union is missing. For Theorem~\ref{sparse} we charge the other
+pairs as well. We sample a short list of partners and record which
+unions succeed. This permits a choice of reading orders for both
+rows and witnesses. An information bound for the union then applies
+even after conditioning on success.
+
+This tests a different approximation from requiring that most pairs
+of rows have their union in the family, as studied by Chase and
+Lovett \cite{cl} and Yuster \cite{yuster}. In our examples the
+proportion of bad ideals tends to zero at any fixed positive cap,
+while the proportion of missing row unions necessarily tends to
+one as the cap tends to zero and $m$ tends to infinity.
+
+\section{Projecting the witnesses}
+
+\begin{proposition}\label{lower}
+Suppose \eqref{wit} holds and $p(\F)\le p<(3-\sqrt5)/2$.
+For independent uniform $X,Y\in\F$ put
+$\delta=\Pr(X\cup Y\notin\F)$ and $L=\log m$. Then
+\begin{align}
+ \delta L+h(\delta)&\ge (g(p)-1)L,\label{first}\\
+ \delta\log(m/b)&\le p L+1.\label{second}
+\end{align}
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~2]{sawin}, $\ent(X\cup Y)\ge g(p)L$. Conditional
+on being in the family the union takes at most $m$ values, and on the
+other event at most $m^2$. This gives \eqref{first} and ensures a
+missing union.
+
+Write $X=X_R$ with $R$ uniform on $\K$, independent of $Y$. The
+downset condition gives $D=R\setminus Y\in\K$. Both $X$ and $Y$
+avoid $D$, hence $X_D$ contains both. In particular
+\begin{equation}\label{critical}
+              X\cup Y\notin\F\quad\Longrightarrow\quad X_D
+              \text{ is bad}.
+\end{equation}
+On the other hand, revealing $R$ outside $Y$ retains at least
+$(1-p)L$ bits in expectation. Indeed read the points in a fixed order.
+For fixed $Y$ each retained bit of $R$ has at least its usual entropy
+increment since it is conditioned on fewer earlier bits. Each is
+retained with probability at least $1-p$. Consequently
+\[
+ (1-p)L\le\ent(D\mid Y)
+         \le h(\delta)+\delta\log b+(1-\delta)L ,
+\]
+where the last step reveals the event in \eqref{critical} first.
+This proves \eqref{second}.
+\end{proof}
+
+Letting $m\to\infty$ gives the lower bound of \eqref{sandwich}.
+The expansion follows once we prove the upper bound, since
+$h(p)=p\log(1/p)+O(p)$ gives $g(p)=2+O(1/\log(1/p))$.
+
+\section{A regular construction}\label{construction}
+
+Fix $0<\alpha<p<(3-\sqrt5)/2$. Take integers $r\ge3$ and
+$1\le l<r-1$ such that
+\begin{equation}\label{params}
+            \frac{l+1/2}{r}<p,\qquad \lambda=\frac{l}{r-1}>\alpha.
+\end{equation}
+For example take $l$ nearest to $(r-1)(p+\alpha)/2$ for large $r$.
+Choose $0<\sigma<1/2$ so small that $r h(\sigma/r)<1-\lambda$.
+Take $g$ a large multiple of $r-1$ and put $d=\lfloor\sigma g\rfloor$.
+We may suppose $d\ge r$.
+
+Partition $V$ into $r$ blocks $A_1,\ldots,A_r$ of $g$ points each.
+In each block $A_j$ split the points into $r-1$ equal parts indexed
+in a cyclic order by the $i\ne j$. For $i\ne j$ let $G_{ij}\subset A_j$
+be the union of the $l$ consecutive parts starting at $i$. Thus
+$|G_{ij}|=\lambda g$, and each point in $A_j$ belongs to exactly $l$
+of these sets. Write
+\[
+                D_i=\bigcup_{j\ne i} G_{ij}.
+\]
+Call $R\subseteq A_i$ active if $|R|>d$ and
+$R\cap G_{ji}\ne\varnothing$ for every $j\ne i$. The same number $M$
+of sets is active in each block, by symmetry. If $C_s=\sum_{k=0}^d
+\binom{s}{k}$, the union bound gives
+\begin{equation}\label{act}
+        2^g-M\le C_g+(r-1)2^{(1-\lambda)g}.
+\end{equation}
+
+Take a set $R_*$ of size $d+1$ meeting every $D_i$ and contained in
+no one block. For example choose one point from $G_{i,i+1}$ for
+each $i$ with indices taken cyclically, then fill out to size $d+1$.
+Use the downset
+\[
+ \K=\{R:|R|\le d\}\ \cup\ \bigcup_{i=1}^r 2^{A_i}
+                  \ \cup\ \{R_*\}.
+\]
+Define the rows by
+\begin{equation}\label{construct}
+ X_R=
+ \begin{cases}
+   \varnothing & R=R_*,\\
+   (A_i\setminus R)\cup D_i & R\subseteq A_i\text{ active},\\
+   V\setminus R &\text{otherwise}.
+ \end{cases}
+\end{equation}
+An active row can vary within its own block. Its fixed points in
+every other block ensure that it meets all active witnesses there.
+
+\begin{lemma}\label{valid}
+These rows are distinct, satisfy \eqref{wit}, and every active row
+has a union-closed principal ideal.
+\end{lemma}
+\begin{proof}
+Each $X_R$ avoids $R$. For an ordinary row $X_R=V\setminus R$ this
+already proves \eqref{wit} at $R$. Only the empty row avoids $R_*$,
+since active rows meet $R_*$ and no ordinary index contains $R_*$.
+For an active $R\subseteq A_i$, no ordinary index contains $R$,
+since any superset in $A_i$ is active. Every active row of another
+block meets $R$. Thus the rows avoiding $R$ are exactly
+\[
+        \{\varnothing\}\ \cup\
+        \{(A_i\setminus T)\cup D_i:R\subseteq T\subseteq A_i\}.
+\]
+This is a cube above $D_i$ together with the empty row. Its top is
+$X_R$, as required. The descriptions give distinct rows directly.
+\end{proof}
+
+By the binomial entropy bound
+$C_g\le C_{rg}\le 2^{rg h(\sigma/r)}$.
+For instance under bias $\sigma/r$ each word of weight at most $d$
+has probability at least $2^{-rg h(\sigma/r)}$. Thus
+\[
+ m=C_{rg}+r(2^g-C_g)+1\sim r2^g,\qquad
+ b\le m-rM=O_r(2^{(1-\lambda)g})\le m^{1-\alpha}
+\]
+for all sufficiently large $g$. The complements of all sets of size at
+most $d$ occur, ensuring distinct columns and the required logarithmic
+range.
+
+For a point in $A_j$, its count among small-index rows is $C_{rg-1}$.
+In its own block it occurs in $2^{g-1}-C_{g-1}$ further rows.
+In the other blocks it occurs in every ordinary row and in the active
+rows of exactly $l$ blocks. The common total is therefore
+\begin{equation}\label{degree}
+ C_{rg-1}+2^{g-1}-C_{g-1}+(r-1)(2^g-C_g-M)+lM .
+\end{equation}
+Dividing by $m$ gives a limit of $(l+1/2)/r<p$. This completes the
+proof of Theorem~\ref{main}.
+
+\section{Joins and multiplication of absence indicators}
+
+In any family as in \eqref{wit}, take $\C=\{V\setminus X:X\in\F\}$
+ordered by inclusion. A join is a least common upper bound in $\C$.
+For $S\subseteq V$ let $x_S$ denote the function on $\F$ indicating
+avoidance of $S$. The following statements explain why knowing almost
+all products can leave a large gap in frequency.
+
+\begin{corollary}\label{consequences}
+In the construction of Theorem~\ref{main} the following hold.
+\begin{enumerate}
+\item The atoms of $\C$ are the singletons. Every element is the join
+of its witness atoms. Each atom lies below at least $(1-p)m$
+elements. Every set of at most $c\log m$ atoms has its ordinary union
+as join.
+\item At least $m-m^{1-\alpha}$ elements have a join with every
+element. At most a fraction $m^{-2\alpha}$ of ordered pairs lack a
+join.
+\item The $m$ functions $x_R$ with $R\in\K$ form a basis over any
+field. Except for at most $m^{1-\alpha}$ choices of $R$, for
+\emph{every} $S\subseteq V$ the product $x_R x_S$ is again a basis
+element. Yet at least one product by a single point fails this test.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+By \eqref{wit}, $V\setminus X_R$ is the least element of $\C$
+containing $R$. The first part follows, since all singletons and
+all small sets occur. Moreover each $x_R$ indicates the principal
+ideal of $X_R$, giving a unit triangular matrix in a linear extension.
+If $X_R$ is good, the rows in its ideal avoiding $S$ have a greatest
+member by union closure and the empty row. Its principal ideal is
+exactly the support of $x_R x_S$. Taking $S$ to be another witness
+gives the join assertion by complementation. A pair without a join
+therefore has two bad endpoints.
+
+If every product by a single point stayed in the basis, then so would
+every $x_S$, starting at $x_\varnothing$. For any two rows the
+greatest row avoiding the complement of their union would then be
+their union. This contradicts \eqref{first} for large $m$.
+\end{proof}
+
+The pairs missing a join in $\C$ must be distinguished from pairs
+missing a meet. Since all singletons occur, a meet in $\C$ has to be
+the actual intersection. Missing meets correspond exactly to missing
+unions in $\F$. The two proportions can therefore be very different
+even under the same regularity and witness assumptions.
+
+\section{Information in one order}
+
+The next estimate allows the inputs to be dependent. It has no
+restriction on the ground size. We use $I$ for mutual information.
+The reading order below may depend on a finite label $B$.
+
+\begin{lemma}\label{gain}
+For random sets $X,Y$ put $Z=X\cup Y$, $J=I(X;Y\mid B)$ and
+\[
+ v_i=-\log\Pr(X_i\mid B,X_{<i}),\qquad
+ T=\E\sum_{i\notin Y}v_i ,
+\]
+where the probability is evaluated at the observed membership bit.
+Then $\ent(Z\mid Y,B)\ge T-J$ and
+\begin{equation}\label{mutual}
+ 2\ent(Z\mid B)-\ent(Z\mid X,B)-\ent(Z\mid Y,B)
+       \ge \tfrac34(T-J)-12\sqrt{JT}.
+\end{equation}
+\end{lemma}
+
+We first give a scalar estimate. In this paragraph use natural logs
+for all information quantities and put
+$f(u,v)=(u+v)\ln(u+v)-u\ln u-v\ln v$.
+For a table of four nonnegative masses $a,b,c,d$ in column order let
+$I_0$ be its total mass times the mutual information of its normalized
+table, with value zero at total mass zero. We claim
+\begin{equation}\label{scalar}
+ f(a,b+2c+2d)-f(a,c)
+       \ge\tfrac34 f(a,b)-12\sqrt{I_0 f(a,b)} .
+\end{equation}
+It suffices to treat positive masses by continuity.
+
+\paragraph{The independent table.}
+First use $d_0=bc/a$ in place of $d$. Put $x=a/(a+b)$.
+For $0<z<1$ we have
+\[
+  f(a,c)\le -a\ln(1-z^{2/x})-(2c/x)\ln z
+\]
+by binary cross entropy. Since $b+2c+2d_0=b+2c/x$, take $z$
+minimizing $-a\ln(1-z)-(b+2c/x)\ln z$. The left side of
+\eqref{scalar} with $d_0$ is at least
+\[
+          -b\ln z+a\ln\frac{1-z^{2/x}}{1-z}
+     \ \ge\ -b\ln z-a\ln(1-(1-x/2)z)
+     \ \ge\ f(a,b)+b\ln(1-x/2).
+\]
+The first inequality uses $z^{1-u}\ge1+(u-1)(1-z)$ with $u=2/x$.
+The second uses binary cross entropy with probability $(1-x/2)z$
+for the outcome of mass $b$. Now $\ln(1-x/2)\ge-x\ln2$ and
+$f(a,b)\ge4(\ln2)ab/(a+b)$. For the latter, expand the difference
+between $\ln2$ and the binary entropy in nats at $(1-u)/2$.
+The coefficients of $u^{2j}$ for $j\ge1$ are
+$1/(2j(2j-1))$, positive with sum $\ln2$. This proves the claim
+in the independent case.
+
+\paragraph{The loss for other tables.}
+By monotonicity only $d<d_0$ needs a bound. By homogeneity set
+$a=1$ and put $V=bc$, $N=1+b+c+d$, $s=b+2c+2d$. Then
+\[
+                   (\sqrt V-\sqrt d)^2\le N I_0 .
+\]
+Indeed the matrix of square roots of the four masses is within
+squared Frobenius distance $I_0$ of the rank-one matrix obtained
+from the product of the normalized marginals, scaled back to
+total mass $N$. This follows from
+$\sum(\sqrt P-\sqrt Q)^2\le D(P\Vert Q)$ by $-\ln u\ge1-u$
+at $u=\sqrt{Q/P}$. Its smaller singular value is therefore at most
+$\sqrt{I_0}$, by testing a unit vector killed by that rank-one matrix.
+The larger one is at most $\sqrt N$. Take their product.
+
+The loss in $f(1,s)$ compared with $d_0$ is the integral of
+$\ln(1+1/t)$ from $s$ to $s+2(V-d)$. It is at most
+\[
+             4\sqrt{V N I_0}\,\ln(1+1/s).
+\]
+If $s\le1$, use $N\le2$, $V\le bs/2$, $\ln(1+1/s)\le1/\sqrt s$
+and $f(1,b)\ge b$. If $s\ge1$, use $N\le2s$ and
+$\ln(1+1/s)\le1/s$. The resulting bound suffices when $b\le1$
+since $V/s\le b/2$, and when $b\ge1$, $d\ge V/4$ since
+$V/s\le2$ and $f(1,b)\ge1$. In the remaining case
+$I_0\ge V/(8s)$, so the integral is at most
+$\ln(1+2V/s)\le\sqrt{2V/s}\le4\sqrt{I_0}$.
+Here $\ln(1+u)\le\sqrt u$ follows by differentiation.
+This proves \eqref{scalar}, which is homogeneous also in the
+choice of information unit.
+
+\begin{proof}[Proof of Lemma~\ref{gain}]
+The first assertion follows by reading the projection of $X$ outside
+$Y$ given $Y,B$. Conditioning also on the earlier hidden bits gives
+a lower bound. Replacing the resulting bit lengths by $v_i$ adds
+at most $J$, since the extra costs are conditional relative
+entropies whose sum over all bits is $J$.
+
+For \eqref{mutual} use bits again. At step $i$ let
+$C=(B,Z_{<i},X_{<i})$. Use $a,b,c,d$ for the conditional probabilities
+given $C$ of $(X_i,Y_i)=(0,0),(1,0),(0,1),(1,1)$, respectively.
+Let $w=\Pr(Z_i=0\mid B,Z_{<i})$. Upper bound the charge for
+$\ent(Z_i\mid X,B,Z_{<i})$ by revealing $X$ only through bit $i$,
+giving $\E f(a,c)$. For the charge given $Y$, predict $Z_i=0$ with
+probability $w$ when $Y_i=0$ and predict $Z_i=1$ otherwise.
+Its cross entropy is $\E[-a\log w-b\log(1-w)]$.
+Consequently twice the union entropy increment less these two charges
+is at least
+\[
+ \E[-a\log w-(b+2c+2d)\log(1-w)-f(a,c)]
+       \ \ge\ \E[f(a,b+2c+2d)-f(a,c)].
+\]
+Endpoint terms are taken by continuity. Apply \eqref{scalar}.
+The mean table information at this step is $I(X_i;Y_i\mid C)$,
+at most $I(X_i;Y\mid B,X_{<i})$ since the union past is determined
+by the two pasts. Thus these means sum to at most $J$.
+Also $\sum_i\E f(a,b)$ is the sum of the expected lengths of
+$X_i$ given $C,Y_i$, counted only when $Y_i=0$. It lies between
+$T-J$ and $T$ by the same relative entropy comparison as above,
+now using just the union past and the current $Y$ bit as extra
+information. Sum over the steps, using Cauchy--Schwarz for the
+square root terms.
+\end{proof}
+
+\section{Charging successful unions}\label{charging}
+
+\begin{proof}[Proof of Theorem~\ref{sparse}]
+Keep the notation of Proposition~\ref{lower}. Let $E$ be the
+indicator of $Z=X\cup Y\in\F$ and $s=\Pr(E=1)=1-\delta$.
+We can pass to a subsequence on which $s$ has a limit.
+If $s\to0$, \eqref{second} gives the desired conclusion. Assume
+henceforth that $s$ is bounded below by a positive constant.
+
+\paragraph{Reading orders.}
+Put $n=|V|$. Choose an integer $k=o(L)$ with
+$\log(n+1)=o(k)$. Draw $k$ independent uniform partners $Y^j$,
+independent of $X,Y$. Let $B$ record the partners and the $k$ bits
+$E^j=\mathbf1_{X\cup Y^j\in\F}$. Then $I(X,Y;B)\le k$, and $Y$
+remains uniform and independent of $(X,B)$. For $i\in V$ set
+\[
+ z_i(X)=\Pr(E=1,\ i\in Y\mid X),\qquad
+ w_i(B)=\frac1k\sum_{j=1}^k E^j\mathbf1_{i\in Y^j}.
+\]
+The expected maximum error $\E\max_i|z_i(X)-w_i(B)|$ tends to zero.
+Indeed, conditional on $X$, each average is over independent bits.
+For every fixed $\epsilon>0$ the probability of maximum error greater
+than $\epsilon$ is at most $2n\exp(-2k\epsilon^2)$ by Hoeffding's
+inequality.
+
+Read the bits of $R$ in decreasing order of $w_i$ with fixed tie
+breaking, and the bits of $X$ in the reverse order. Write $u_i,v_i$
+for their respective lengths, the negative log probabilities of the
+observed bits given $B$ and the preceding bits in the respective
+orders. Both sums equal $-\log\Pr(X\mid B)$ and are at most $L$
+pointwise, since given $B$ the row is uniform in a nonempty cell.
+
+For every prefix $A$ of the order on $R$, the pair
+$(R\cap A,X\setminus A)$ determines $X$. Indeed if two rows agree
+on these data each avoids the other's witness, so \eqref{wit}
+makes them equal. The entropy of the pair given $B$ is thus the
+full conditional entropy. Subadditivity and the reverse order give,
+at each value of $B$,
+\[
+               \E\left[\sum_{i\in A}u_i\ \middle|\ B\right]
+         \ge   \E\left[\sum_{i\in A}v_i\ \middle|\ B\right].
+\]
+Sum with the nonnegative successive differences of the sorted $w_i$.
+The resulting inequality with weights $w_i$ incurs error $o(L)$
+when both sets of weights are replaced by $z_i(X)$, by the maximum
+error bound. Conditioning on $X,B$ therefore gives
+\begin{equation}\label{swap}
+   \E\left[E\sum_{i\in Y}u_i\right]\ge
+   \E\left[E\sum_{i\in Y}v_i\right]-o(L).
+\end{equation}
+
+\paragraph{Missing unions.}
+Given $Y,B$ we can describe $R$ by first specifying $E$ in one bit.
+On success spend $L$ bits. On failure give $R\setminus Y$ using
+$\log b$ bits by \eqref{critical}, then fill in the remaining bits
+in the order on $R$ using their probabilities from $u_i$. These are
+entropy costs, justified by the chain rule and the upper bound by
+cross entropy. In particular the earlier bits are known when a
+missing bit is filled in. Hence
+\[
+ L-k\le\ent(R\mid Y,B)\le 1+sL+\delta\log b+
+              \E\left[(1-E)\sum_{i\in Y}u_i\right].
+\]
+The mean of $\sum_{i\in Y}u_i$ is at most $pL$ by independence.
+By \eqref{swap},
+\begin{equation}\label{budget}
+       \delta\log(m/b)+\E\left[E\sum_{i\in Y}v_i\right]\le pL+o(L).
+\end{equation}
+
+\paragraph{Successful unions.}
+Use a subscript $+$ for the law conditional on $E=1$ and set
+$T_+=\E_+\sum_{i\notin Y}v_i$. In Lemma~\ref{gain} for that law,
+the bit lengths are also conditioned on success. Substituting $v_i$
+as defined above changes $T_+$ by at most $1/s$. Indeed the changes
+in expected lengths given $Y$, $B$, success and earlier bits can be
+bounded in total by the two cross entropy losses against the true
+conditional bit laws. For clarity, the sum of the losses using the
+original $v_i$, averaged over both outcomes of $E$, is
+$I(X;Y,E\mid B)\le1$ by independence. The losses with the lengths
+conditioned also on $E$ are nonnegative and the sum over all bits
+averages to $I(X;Y\mid B,E)\le1$. Restricting each nonnegative sum
+to the bits outside $Y$ and taking their difference gives the claim.
+In particular $I_+(X;Y\mid B)\le 1/s$.
+
+It follows that $\ent_+(Z\mid Y,B)\ge T_+-O(1)$. We also have
+\[
+  \ent_+(Z\mid X,B)\ge \ent_+(Z\mid X)-k/s
+                  =\ent_+(Z\mid Y)-k/s\ge T_+-o(L).
+\]
+Here conditioning on success preserves symmetry in $X,Y$ before
+$B$ is revealed, and $I_+(X,Y;B)\le k/s$ since $E$ is a function
+of the two rows. Lemma~\ref{gain} now yields
+\[
+            2L\ge2\ent_+(Z\mid B)\ge(2+3/4)T_+-o(L).
+\]
+Thus $T_+\le(8/11)L+o(L)$. Since the total length $\sum_i v_i$
+is at most $L$ and has mean at least $L-k$,
+\[
+             \E\left[E\sum_{i\in Y}v_i\right]
+                    \ge (3/11)sL-o(L).
+\]
+Insert this in \eqref{budget}. Since $p\le 3/11$, we get
+$\delta\log(m/b)\le p\delta L+o(L)$. Inequality \eqref{first}
+bounds $\delta$ away from zero. This proves the lower bound.
+The construction in Section~\ref{construction} has $|V|=O(\log m)$ for each fixed
+$\alpha<p$, giving sharpness.
+\end{proof}
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{cl} Z. Chase and S. Lovett,
+\href{https://arxiv.org/abs/2211.11689}{Approximate union closed conjecture},
+arXiv:2211.11689, 2022.
+\bibitem{sawin} W. Sawin,
+\href{https://arxiv.org/abs/2211.11504v3}{An improved lower bound for the union-closed sets conjecture},
+arXiv:2211.11504v3, 2023.
+\bibitem{yuster} R. Yuster,
+\href{https://arxiv.org/abs/2302.12276v1}{Almost $k$-union closed set systems},
+arXiv:2302.12276v1, 2023.
+\end{thebibliography}
+\end{document}

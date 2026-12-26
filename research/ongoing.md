@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — How far can almost all principal ideals take us?
+
+The [partial joins paper](full-conjecture/partial-joins/main.pdf) studies families where each row is the greatest row avoiding its witness and the witnesses form a downset. With frequencies capped at $p$ and $m^{o(1)}$ points, the least asymptotic exponent of the number of principal ideals failing union closure is $1-p$ for $0<p\le3/11$. For unrestricted ground size the paper gets the first-order term as $p\downarrow0$. The [checks](full-conjecture/partial-joins/) passed. Independent review is pending. The result concerns a relaxation of the conjecture.
+
 ## 26 December 2026 UTC — The cost of exact family size near half frequency
 
 The [integer multiplicity paper](frequency/window/main.pdf) gives a conditional logarithmic correction for [Ganz’s exact-size question](https://hexagonmath.org/pdf/2612.07043v1#page=12). Write $s=2\delta^2\ln(m)/\ln 2$ for a cap of $1/2-\delta$. Assuming Frankl, the minimum residual entropy is $s+\ln s+1+o(1)$ when $s\to\infty$ and $\delta s\to0$. The upper constructions are unconditional. The paper also proves eventual zero cost near half if Frankl fails. The [checks](frequency/window/) passed. Independent review and the full fixed-$s$ limit remain open.

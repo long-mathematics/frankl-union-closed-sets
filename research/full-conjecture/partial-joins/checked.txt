@@ -1,0 +1,12 @@
+(blocks, block size, window, cutoff) rows degree active bad point-errors pair-errors
+(3, 4, 1, 2) 95 73 15 79 432 2664
+Conditioned prefix checks 3276
+(3, 6, 1, 2) 299 214 120 178 1692 14082
+(5, 4, 2, 2) 237 202 25 211 2580 22980
+(3, 8, 1, 2) 959 605 627 331 4512 50136
+Large examples by inclusion-exclusion
+(5, 80, 1, 4) m = 6044629098073146926602877 p < 1/3 b < m^ 4/5
+(8, 210, 1, 7) m = 13164036458569648337239753460458804039861886932500814019866084446 p < 1/5 b < m^ 7/8
+(9, 160, 2, 8) m = 13153514735978126263833163494898767032898399715577 p < 3/10 b < m^ 4/5
+Scalar tests on integer tables 28561
+Joint law and order tests 2394
