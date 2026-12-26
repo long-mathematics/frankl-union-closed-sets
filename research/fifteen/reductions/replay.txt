@@ -1,0 +1,11 @@
+marked-deletion PASS
+marked-intervals PASS
+extension-partners PASS
+paths PASS
+disjoint-triples PASS
+intersecting-triples PASS
+nine-patterns PASS
+eight-patterns PASS
+six-patterns PASS
+host-deletion PASS
+interior PASS

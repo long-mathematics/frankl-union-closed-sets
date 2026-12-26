@@ -1,0 +1,30 @@
+Path score verified on 128 traces with 848 expanded inequalities
+Impure fibres, scaled lower bounds with denominator 10000000 [4659999996, 4659999992, 4659999992, 4719999993]
+169472 inequalities, 10270 keys including constant, 168868 multipliers
+Contradiction margin 99999916545058
+Double overlap 1 0 222 0 scaled residuals with denominator 10000000 [0, -5]
+Double overlap 39 56 8322 -2576 scaled residuals with denominator 10000000 [10080000000, -2]
+Double overlap 3 16 114 -736 scaled residuals with denominator 10000000 [0]
+248740 inequalities, 11985 keys including constant, 247152 multipliers
+Contradiction margin 99999932761291
+{'all': 49, 'double': 9, 'left': 17, 'mixed': 5, 'path': 9, 'seven': 5, 'two doubles plus one': 4}
+Audit P3 24 members, 169289 local inequalities
+Audit P3 55 members, 169289 local inequalities
+Audit P3 91 members, 169289 local inequalities
+Audit D3 23 members, 248506 local inequalities
+Audit D3 47 members, 248506 local inequalities
+Audit D3 76 members, 248506 local inequalities
+P1 24 profiles
+P2 15913 profiles
+P1 P2 P2 17 global tests, 210 local tests, integer margin 233665152
+D2 450 profiles
+D2 P1 P2 26 global tests, 443 local tests, integer margin 1159543106
+par3 rows 306972 blocks 7850 raw upper 3088584286250592087692750164239/2000000000000000000000000000
+minimum endpoint margin 54823160423773625776102091507/70000000000000000000000000000
+exclude 1543 through 1553 odd ceiling 1541
+bri3 rows 312758 blocks 7850 raw upper 3842025859303729724398320848191/2500000000000000000000000000
+minimum endpoint margin 1566157751779992215818855561213/1137500000000000000000000000000
+exclude 1537 through 1541 odd ceiling 1535
+Triple case 5 rows 20753 blocks 8 upper 201061357962365282825579392166377714049593075478235488776/132348898008484427979425390731194056570529937744140625 floor 1519
+Two double overlaps and a disjoint triple: 263 local tests, integer margin 21367680698
+All five seven-triple patterns contain the forbidden configuration.

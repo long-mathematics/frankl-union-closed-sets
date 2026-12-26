@@ -1,0 +1,17 @@
+Minimum 4 rows 153816 blocks 4010 upper 14308326149172681513860879051109/10000000000000000000000000000 floor 1430
+   Endpoint 1409 positive margin 507536413699754952833135780329/350000000000000000000000000000
+   Endpoint 1495 positive margin 641673850827318486139120948891/10000000000000000000000000000
+   Excluded interval 1409 1495 odd upper 1407
+Minimum 3 rows 288310 blocks 7850 upper 15706875626505659381027296696897/10000000000000000000000000000 floor 1570
+   Endpoint 1555 positive margin 15048138052844063944486702661/70000000000000000000000000000
+   Endpoint 1633 positive margin 623124373494340618972703303103/10000000000000000000000000000
+   Excluded interval 1555 1633 odd upper 1553
+Product identities checked 334
+Minimum allowed 5 actual rows 24 reachable histories 77 PASS
+Product identities checked 382
+Minimum allowed 4 actual rows 45 reachable histories 857 PASS
+Product identities checked 433
+Minimum allowed 3 actual rows 129 reachable histories 2565 PASS
+Rank simplex 4 vertices 20 base in thousandths 1430833 both endpoints and concavity PASS
+Rank simplex 3 vertices 40 base in thousandths 1570688 both endpoints and concavity PASS
+At 245, canonical total at most 886 and distinct wins at least 959

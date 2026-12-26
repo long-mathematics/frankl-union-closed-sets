@@ -1,0 +1,7 @@
+Rows 4416
+Sample 0 members 100 passed
+Sample 1 members 109 passed
+Sample 2 members 196 passed
+Sample 3 members 210 passed
+Sample 4 members 205 passed
+Sample 5 members 286 passed

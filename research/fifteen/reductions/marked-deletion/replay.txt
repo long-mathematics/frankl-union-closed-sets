@@ -1,0 +1,13 @@
+Minimum 4 rows 136027 blocks 4010 upper 15161291502351681795769221536320/10000000000000000000000000000 floor 1516
+   Endpoint 1497 positive margin 15747945153189673523831160029/26250000000000000000000000000
+   Endpoint 1615 positive margin 3089714055150994388221182699/31250000000000000000000000
+   Excluded interval 1497 1615 odd upper 1495
+Minimum 3 rows 265916 blocks 7850 upper 16482280347134885911760816220901/10000000000000000000000000000 floor 1648
+   Endpoint 1635 positive margin 5771795877810498816808434942717/4550000000000000000000000000000
+   Endpoint 1811 positive margin 1627719652865114088239183779099/10000000000000000000000000000
+   Excluded interval 1635 1811 odd upper 1633
+Minimum allowed 5 actual rows 311 reachable histories 625 PASS
+Minimum allowed 4 actual rows 177 reachable histories 2251 PASS
+Minimum allowed 3 actual rows 29 reachable histories 151 PASS
+Rank simplex 4 vertices 11 base in thousandths 1516130 both endpoints and concavity PASS
+Rank simplex 3 vertices 12 base in thousandths 1648229 both endpoints and concavity PASS

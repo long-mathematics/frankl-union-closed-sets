@@ -1,0 +1,9 @@
+Verified five local inequalities on 90 occupied fibres
+5 triples, ceiling 1519 anchors [15, 75, 585, 27, 31, 79, 587, 4681]
+78479 of 81249 rows, 4831 nonconstant variables
+Constant 99999999999999634 correction -3132840 margin 99999999996866794
+4 triples, ceiling 465 anchors [15, 75, 585, 27, 31, 79, 587, 4103, 4169, 4171, 12297, 12291, 16377, 28673, 28675, 28681, 12295, 12299, 4111, 4123, 4681]
+300127 of 309051 rows, 20697 nonconstant variables
+Constant 100000000000466966 correction -1503703 margin 99999999998963263
+5 triples, checked 81173 local rows on families of sizes [62, 121, 157]
+4 triples, checked 308759 local rows on families of sizes [17, 49, 85]

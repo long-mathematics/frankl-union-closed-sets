@@ -1,0 +1,162 @@
+
+--- verify.py
+FC M1 support 4 rows 6 permutations 6 denominator 1
+FC M2 support 5 rows 5 permutations 12 denominator 1
+FC M3 support 5 rows 17 permutations 2 denominator 4
+FC M4 support 6 rows 29 permutations 4 denominator 1
+FC M5 support 7 rows 12 permutations 48 denominator 1
+FC T1 support 5 rows 15 permutations 4 denominator 5
+FC T2 support 6 rows 14 permutations 6 denominator 2
+FC X support 9 rows 31 permutations 48 denominator 1
+FC D support 8 rows 37 permutations 16 denominator 1
+FC E support 7 rows 28 permutations 8 denominator 5
+FC 4 support 8 rows 40 permutations 8 denominator 3
+FC E1 support 7 rows 44 permutations 4 denominator 3
+FC E2 support 6 rows 11 permutations 16 denominator 1
+FC P support 11 rows 570 permutations 8 denominator 4739370249
+FC Z support 10 rows 546 permutations 4 denominator 1780832336
+FC Y support 9 rows 136 permutations 8 denominator 9
+FC C support 10 rows 123 permutations 10 denominator 2862
+total rows, coefficient identities (1664, 6320)
+non-FC P1 combined signed counts [-1, -1, -1] example size 40 maximum marked count 19
+non-FC P2 combined signed counts [-2, -2, -2, -2, -2] example size 288 maximum marked count 143
+non-FC P3 combined signed counts [-48, -48, -48, -48, -48, -48, -48] example size 20520 maximum marked count 10214
+non-FC P4 combined signed counts [-192, -192, -192, -192, -192, -192, -192, -192, -192] example size 372880 maximum marked count 186252
+non-FC D2 combined signed counts [-2, -2, -2, -2] example size 320 maximum marked count 159
+non-FC D3 combined signed counts [-48, -48, -48, -48, -48, -48] example size 27463 maximum marked count 13685
+non-FC D4 combined signed counts [-96, -96, -96, -96, -96, -96, -96, -96] example size 407950 maximum marked count 203882
+extensions P1 {'listed': 9}
+extensions P2 {'obstruction': 25, 'listed': 8}
+extensions P3 {'obstruction': 73, 'listed': 8}
+extensions P4 {'obstruction': 161}
+extensions D2 {'obstruction': 16, 'listed': 2}
+extensions D3 {'obstruction': 51, 'listed': 2}
+extensions D4 {'obstruction': 116}
+q=15 all 63 [1, 1, 3, 5, 10, 14, 20, 9]
+q=15 linear 23 [1, 1, 2, 3, 5, 6, 5]
+q=15 disjoint 6 [1, 1, 1, 1, 1, 1]
+PASS
+
+--- check_expanded.py
+PASS 4 triples 4 ground 8 labelled rows 320 denominator 3
+PASS C triples 5 ground 10 labelled rows 1230 denominator 2862
+PASS D triples 4 ground 8 labelled rows 592 denominator 1
+PASS E triples 4 ground 7 labelled rows 224 denominator 5
+PASS E1 triples 4 ground 7 labelled rows 176 denominator 3
+PASS E2 triples 4 ground 6 labelled rows 176 denominator 1
+PASS M1 triples 3 ground 4 labelled rows 36 denominator 1
+PASS M2 triples 3 ground 5 labelled rows 60 denominator 1
+PASS M3 triples 3 ground 5 labelled rows 34 denominator 4
+PASS M4 triples 3 ground 6 labelled rows 116 denominator 1
+PASS M5 triples 3 ground 7 labelled rows 576 denominator 1
+PASS P triples 5 ground 11 labelled rows 4560 denominator 4739370249
+PASS T1 triples 3 ground 5 labelled rows 60 denominator 5
+PASS T2 triples 3 ground 6 labelled rows 84 denominator 2
+PASS X triples 4 ground 9 labelled rows 1488 denominator 1
+PASS Y triples 5 ground 9 labelled rows 1088 denominator 9
+PASS Z triples 5 ground 10 labelled rows 2184 denominator 1780832336
+PASS 17 distinct configurations
+
+--- verify_sharp.py
+lower P1 4/9 rows 6 expanded 36 denominator 1 monomials checked 20
+lower P2 23/47 rows 16 expanded 128 denominator 1 monomials checked 50
+lower P3 233/469 rows 106 expanded 848 denominator 1 monomials checked 430
+lower P4 1093/2189 rows 663 expanded 5304 denominator 270965468 monomials checked 2729
+lower D2 27/55 rows 19 expanded 76 denominator 1 monomials checked 44
+lower D3 278/559 rows 66 expanded 264 denominator 1 monomials checked 171
+lower D4 2171/4345 rows 380 expanded 1520 denominator 75 monomials checked 747
+total rows and expanded rows (1256, 8176)
+P1 4/9 equal marked counts 4 of 9
+P2 23/47 equal marked counts 23 of 47
+P3 233/469 equal marked counts 3728 of 7504
+P4 1093/2189 equal marked counts 1608896 of 3222208
+D2 27/55 equal marked counts 27 of 55
+D3 278/559 equal marked counts 1112 of 2236
+D4 2171/4345 equal marked counts 2431520 of 4866400
+PASS
+
+--- check_sharp_expanded.py
+P1 4/9 strict bonus in integer objective 1 of 9 base tests 11 expanded rows 36 linear coefficients 8 quadratic cancellations 12
+P2 23/47 strict bonus in integer objective 4 of 141 base tests 41 expanded rows 128 linear coefficients 32 quadratic cancellations 18
+P3 233/469 strict bonus in integer objective 2 of 938 base tests 250 expanded rows 848 linear coefficients 128 quadratic cancellations 302
+P4 1093/2189 strict bonus in integer objective 157 of 2189 base tests 1735 expanded rows 5304 linear coefficients 512 quadratic cancellations 2217
+D2 27/55 strict bonus in integer objective 45 of 110 base tests 39 expanded rows 76 linear coefficients 16 quadratic cancellations 28
+D3 278/559 strict bonus in integer objective 214 of 559 base tests 175 expanded rows 264 linear coefficients 64 quadratic cancellations 107
+D4 2171/4345 strict bonus in integer objective 112 of 4345 base tests 1046 expanded rows 1520 linear coefficients 256 quadratic cancellations 491
+PASS
+
+--- sharp_upper.py
+P1 4/9 equal marked counts 4 of 9
+P2 23/47 equal marked counts 23 of 47
+P3 233/469 equal marked counts 3728 of 7504
+P4 1093/2189 equal marked counts 1608896 of 3222208
+D2 27/55 equal marked counts 27 of 55
+D3 278/559 equal marked counts 1112 of 2236
+D4 2171/4345 equal marked counts 2431520 of 4866400
+PASS
+
+--- alternative/verify_local.py
+PASS P1 4/9 cases 2 rows 3 minimum lower bound 0 weights [3, 3, 3] threshold 4
+PASS P2 23/47 cases 4 rows 76 minimum lower bound -1/100000000000 weights [25, 25, 41, 25, 25] threshold 69
+PASS P3 233/469 cases 9 rows 974 minimum lower bound -51/50000000000 weights [102, 102, 195, 140, 195, 102, 102] threshold 466
+PASS P4 1093/2189 cases 36 rows 17122 minimum lower bound -3747/50000000000 weights [164, 164, 328, 244, 389, 244, 328, 164, 164] threshold 1093
+PASS D2 27/55 cases 2 rows 19 minimum lower bound 0 weights [31, 31, 24, 24] threshold 54
+PASS D3 278/559 cases 2 rows 96 minimum lower bound -3/100000000000 weights [111, 111, 127, 74, 68, 68] threshold 278
+PASS D4 2171/4345 cases 12 rows 2802 minimum lower bound -1581/100000000000 weights [630, 630, 819, 420, 502, 672, 336, 336] threshold 2171
+
+--- verify_base.py
+P1 cost 1 rows 0 odd 11 even 20
+P2 cost 47 rows 0 odd 79 even 126
+P3 cost 804 rows 10 odd 425 even 582
+P4 cost 4204 rows 89 odd 3533 even 4262
+D2 cost 66 rows 0 odd 121 even 176
+D3 cost 429 rows 4 odd 473 even 660
+D4 cost 7344 rows 65 odd 6345 even 7794
+ground 15 before 63 after 49 [1, 1, 3, 5, 8, 12, 14, 5]
+ground 16 before 78 after 59 [1, 1, 3, 5, 8, 12, 17, 10, 2]
+ground 17 before 95 after 70 [1, 1, 3, 5, 8, 12, 18, 16, 6]
+PASS
+
+--- layers/verify_p4_layers.py
+k 0 yes/no masks 0 0 lower 8024 / 1
+k 1 yes/no masks 0 0 lower 1102 / 1
+k 3 yes/no masks 40 0 lower -28368 / 1773
+k 3 yes/no masks 32 8 lower 253 / 1
+k 3 yes/no masks 0 32 lower 240 / 1
+PASS 2077 rows, minimum contradiction gap 485
+
+--- layers/verify_d4_layers.py
+base 2D - 24 times size >= 14328 / 1 rows 124
+1 2D - 21 times size >= 4320 / 1 rows 212
+0 2D - 18 times size >= 509 / 1 rows 251
+PASS minimum contradiction gap 241
+
+--- seventeen/verify_p4_17.py
+base yes/no masks 0 0 lower 8024 / 1
+low yes/no masks 0 0 lower 1102 / 1
+impure yes/no masks 40 0 lower -28368 / 1773
+impure yes/no masks 32 8 lower 253 / 1
+impure yes/no masks 0 32 lower 240 / 1
+four yes/no masks 0 0 lower 571 / 1
+high yes/no masks 0 0 lower 2170 / 1
+clip yes/no masks 16 0 lower -6639 / 3
+clip yes/no masks 0 16 lower -6649 / 3
+Threshold family support 7 high-rank lists 3
+Threshold family support 8 high-rank lists 60
+PASS 4027 rows, minimum contradiction gap 387
+
+--- seventeen/verify_d4_17.py
+base 2D - 30 times size >= 14238 / 1 rows 125
+1 2D - 24 times size >= 4324 / 1 rows 209
+0 2D - 18 times size >= 509 / 1 rows 251
+PASS minimum contradiction gap 151
+
+--- seventeen/verify_exterior9.py
+PASS for at most nine points, 1341 high families checked
+
+--- table6.py
+PASS 8 types, 7 distinct printed entries, J isomorphic to K, missing P4.
+
+--- classify.py --test
+PASS classifier examples
+PASS 14 triple-system checks

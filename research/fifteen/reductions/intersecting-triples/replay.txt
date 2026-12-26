@@ -1,0 +1,25 @@
+Support 4 stable nonempty fibres 2216 mask counts [(7, 1898), (13, 1864)]
+Support 5 stable nonempty fibres 808154 mask counts [(7, 652977), (11, 636847), (13, 652362)]
+D2 2216 occupied fibres, 26 linear tests, restricted counts []
+P2 808154 occupied fibres, 21 linear tests, restricted counts [428627, 659157, 561464]
+certD2_5_0.gz 106236 of 106609 inequalities, 6 blocks, 101 squares
+Margin 99999999451815538552803469233824500088514624
+certP2_5_0.gz 109161 of 109546 inequalities, 5 blocks, 83 squares
+Margin 99999919823366077040157016936294000181537146
+apexD2_23_2_1_549.gz 131555 of 136562 inequalities, 113 blocks, 383 squares
+Margin 99999978478758489543536770185949353883617588
+apexP2_23_2_1_465.gz 129852 of 131458 inequalities, 83 blocks, 264 squares
+Margin 99999999841707871078621745814304867149948544
+Pair coefficients verified through 11 exterior points
+D2 marked 20 members, 106352 local inequalities
+D2 marked 34 members, 106352 local inequalities
+D2 marked 46 members, 106352 local inequalities
+D2 full 31 members, 129680 local inequalities
+D2 full 45 members, 129680 local inequalities
+D2 full 57 members, 129680 local inequalities
+P2 marked 20 members, 109316 local inequalities
+P2 marked 38 members, 109316 local inequalities
+P2 marked 51 members, 109316 local inequalities
+P2 full 46 members, 127737 local inequalities
+P2 full 64 members, 127737 local inequalities
+P2 full 77 members, 127737 local inequalities
