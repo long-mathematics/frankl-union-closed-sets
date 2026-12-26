@@ -36,7 +36,11 @@ def loss(t):
     return row
 
 
-def unmatched():
+def cell_scale(hi):
+    assert 601<=hi<=1415
+    return 10**6 if hi<=929 else 3*10**6
+
+def unmatched(hi=929):
     """A lower bound on the number of unpaired second inputs in each cell."""
     for a in range(3,15):
         for d in range(1,16-a):
@@ -51,7 +55,7 @@ def unmatched():
                         z=plus((c*(d-t),left),(-c*(t+1),right))
                         # No individual count exceeds 15 m^2.
                         if not z or max(z.values())<=0:continue
-                        s=min(15*10**6,max(z.values()))
+                        s=min(15*cell_scale(hi),max(z.values()))
                         yield (a,i+t+h,h),key,s,integer(plus((1,z),(-s,{key:1})))
 
 def counts(a,b,h,upper):
@@ -66,7 +70,7 @@ def counts(a,b,h,upper):
 
 def both(lo,hi):
     witness=defaultdict(Counter)
-    for cell,key,s,row in unmatched():
+    for cell,key,s,row in unmatched(hi):
         yield row
         witness[cell][key]=s
     Qtotal=Counter()
@@ -98,7 +102,7 @@ def both(lo,hi):
     yield from final(lo,hi,Qtotal)
 
 def final(lo,hi,witness,steps=range(3,10)):
-    assert 601<=lo<hi<=929
+    assert 601<=lo<hi<=1415
     T=sizes(15)
     U={a:Counter() for a in T}
     C={a:Counter() for a in T}
@@ -117,13 +121,13 @@ def final(lo,hi,witness,steps=range(3,10)):
     for j in T:
         if j in (0,15):
             D=(710,j)
-            price[D]=10*scale*10**6
+            price[D]=10*scale*cell_scale(hi)
             for v in range(-100,70):
                 y=Q(10+v%10,10)*Q(2)**(v//10)
                 yield integer(plus((loglower(y),U[j]),((1-y)*scale,C[j]),(-price[D],{D:1})))
             continue
         n=15-j
-        M=(10**6)
+        M=cell_scale(hi)
         def probability(d):return {(713,j,d):M}
         def massd(d):return {(714,j,d):M}
         def equal(g):
@@ -186,7 +190,7 @@ def additions(hi):
         yield r,total
 def improve(lo,hi,original=both):
     scale=10**8
-    M=10**6
+    M=cell_scale(hi)
     extra=Counter()
     def eqn(row):
         r=integer(row)

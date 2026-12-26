@@ -1,0 +1,3 @@
+Face size 3 profiles 17 cuts 3
+Face size 4 profiles 88 cuts 7
+Face size 5 profiles 769 cuts 20

@@ -5,9 +5,10 @@ root=Path(__file__).resolve().parent
 sys.path.insert(0,str(root))
 import inherited
 from replay import *
+sixranks=folder
 from paired import improve
 
-def verify(directory=root,upper_limit=929,target=839,extra_rows=(),count=684648):
+def verify(directory=root,upper_limit=929,target=839,extra_rows=(),count=684648,lower_limit=601):
     check_six(sys.argv[2])
     extra=json.loads((sixranks/"extra.json").read_text())
     assert len(extra)==9830 and len(set(map(tuple,extra)))==9830
@@ -23,7 +24,7 @@ def verify(directory=root,upper_limit=929,target=839,extra_rows=(),count=684648)
     with gzip.open(directory/"prices.json.gz","rt") as f:
         lo,hi,unit,lam,ds=json.load(f)
     assert all(type(t)==int for t in (lo,hi,unit))
-    assert (lo,hi,unit)==(601,upper_limit,10**40)
+    assert (lo,hi,unit)==(lower_limit,upper_limit,10**40)
     assert len(lam)==count and len(ds)==7874
     assert all(type(w)==int and w>=0 for w in lam)
     for filename,n in (("edges.json",6),("carry.json",8)):
@@ -53,7 +54,11 @@ def verify(directory=root,upper_limit=929,target=839,extra_rows=(),count=684648)
     upper=sum(-v for v in z.values() if v<0)-constant
     print("Upper numerator",upper,"denominator",unit)
     ceiling=2*((upper-unit)//(2*unit))+1
-    print("Odd ceiling",ceiling)
+    if target<lo:
+        assert upper<lo*unit
+        print("Contradiction throughout the interval")
+    else:
+        print("Odd ceiling",ceiling)
     assert ceiling<=target<hi
 
 if __name__=="__main__":

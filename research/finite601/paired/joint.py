@@ -2,6 +2,7 @@
 from sections import cell, comb, integer, intersects, plus, point
 from limits import cap
 from probe import Yentry
+from paired import cell_scale
 
 def shared(hi):
     ranks=range(3,15)
@@ -13,7 +14,7 @@ def shared(hi):
             yield integer(z)
             yield integer(plus((-1,z)))
     def tmax(a):return min(cap(a-1,a),a) if a>=4 else 0
-    def J(a,b,d,t):return {(718,a,b,d,t):10**6}
+    def J(a,b,d,t):return {(718,a,b,d,t):cell_scale(hi)}
     def M(a,b):
         return [(d,t,J(a,b,d,t)) for d in range(16-a) for t in range(tmax(a)+1)]
     for a in ranks:
@@ -31,7 +32,7 @@ def shared(hi):
                 H={(310,a,d,t):comb(15,a)}
                 mass=plus(*[(1,J(a,b,d,t)) for b in ranks],(2,H))
                 if a>=7:
-                    yield from eqn(plus((1,mass),(-10**6,{(715,a,d,t):1})))
+                    yield from eqn(plus((1,mass),(-cell_scale(hi),{(715,a,d,t):1})))
                 else:
                     yield plus((601,H),(-1,mass))
                     yield plus((-hi,H),(1,mass))
@@ -49,7 +50,7 @@ def shared(hi):
                         p=tail(a,b,X,k)
                         q=tail(b,a,Y,k)
                         if not p or not q:break
-                        w={(719,a,b,*tag,k):10**6}
+                        w={(719,a,b,*tag,k):cell_scale(hi)}
                         yield integer(plus((1,w),(-1,p)))
                         yield integer(plus((1,w),(-1,q)))
                         coeff.append((-1,w))

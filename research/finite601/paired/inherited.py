@@ -4,10 +4,10 @@ import sys
 from pathlib import Path
 if not __debug__:
     raise RuntimeError("Enable assertions")
-prior=Path(__file__).resolve().parents[2]/"finite551"/"residual"
+prior=Path(__file__).resolve().parents[2]/"finite551"/"sixranks"
 manifest=(prior/"SHA256SUMS").read_bytes()
-if hashlib.sha256(manifest).hexdigest()!="b425d1515c286e627f3cbf8a0608f926f153c6717455c7a542b8a184c40e9380":
-    raise ValueError("wrong version of residual")
+if hashlib.sha256(manifest).hexdigest()!="bbfeaee12b1d483701d19c3cc80c82a48adff2cb7e577eb7564741a26d82a790":
+    raise ValueError("wrong version of sixranks")
 for line in manifest.decode().splitlines():
     digest,name=line.split()
     if hashlib.sha256((prior/name).read_bytes()).hexdigest()!=digest:

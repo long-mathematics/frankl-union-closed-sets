@@ -1,0 +1,11 @@
+Checked 87 inequalities on 11981 six-point rank profiles
+Extra rows 9830
+Anchored rows 2660
+Checked envelope at 360248 threshold and size pairs
+Checked 42 inequalities on 88699 profiles
+Trace size 3 profiles 12 tests 5
+Trace size 4 profiles 71 tests 9
+Trace size 5 profiles 681 tests 22
+Odd sizes 931 to 1415 linear rows 717291 Gram blocks 7874
+Upper numerator -14979999920990628655019167813132407056666895 denominator 10000000000000000000000000000000000000000
+Contradiction throughout the interval

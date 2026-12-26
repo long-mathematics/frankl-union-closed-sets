@@ -2,9 +2,11 @@
 
 Computer-assisted research draft for independent review, 25 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 633 members**. The [601-set lower bound](../README.md) then leaves 17 odd sizes. Five calculations reduce the ceiling from 929 to 839, 781, 729, 681 and 633. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the [six-pattern hypotheses](../../fifteen/reductions/six-patterns/README.md) this minimum has **at most 633 members**. The [601-set lower bound](../README.md) then leaves 17 odd sizes. Six calculations reduce the ceiling from 1,415 to 929, 839, 781, 729, 681 and 633. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
 
-We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
+We retain the [earlier reductions](../../fifteen/reductions/README.md) through step 9, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The certificates start at those reductions. Use the [upper interval](#one-calculation-above-929) first to obtain 929. For the first of the remaining five calculations take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
+
+The [star description](../../finite203/companions/Frankl-centers.md#1-why-six-pairs-suffice) includes every proper containment of columns. If a leaf were below two points, stability would make their columns identical. Thus the full order has at most three centers with at most two leaves each and all other points isolated. The largest member avoiding a point omits precisely that point and all its leaves. In particular each first deletion leaves a maximum of size at least twelve.
 
 ## The entropy budget
 
@@ -54,7 +56,7 @@ The lower pairs counted by $K+K'-R$ can all adjoin $i$ to their union. Subtract 
 
 ## Grouping the outputs
 
-Group members $C$ by rank $j$ and $d=|D_C|$. In a second calculation refine ranks 7 through 14 also by the number $t$ of immediate predecessors in $F$. In each cell write $N$ for its number of members, $M=mN$ and $P$ for the number of ordered pairs with union in that cell. Both $M,P$ are at most $10^6$. Their marginals are obtained as follows.
+Group members $C$ by rank $j$ and $d=|D_C|$. In a second calculation refine ranks 7 through 14 also by the number $t$ of immediate predecessors in $F$. In each cell write $N$ for its number of members, $M=mN$ and $P$ for the number of ordered pairs with union in that cell. Both $M,P$ are at most $10^6$ when $h\le929$. See the [upper interval](#one-calculation-above-929) for the larger scale. Their marginals are obtained as follows.
 
 * Grouping the first input of all pairs gives $M$ by rank and $d$ via Yentry, or by rank and $t$ via the predecessor counts. The refinement sums to each marginal and $lN\le M\le hN$.
 * Grouping all pairs by union size gives the rank marginal of $P$. At rank $j$, the sum of $(15-j-d)P$ counts ordered pairs with a marked outside point that cannot be adjoined to their union. Sum $(15-j)\binom{15}j\binom ja\binom ac Z(j,1,a,b,c)$ over $a+b-c=j$. Also, $D_A\setminus B\subseteq D_{A\cup B}$. This gives the lower bounds on the tails in $d$ from Yentry.
@@ -181,11 +183,24 @@ Indeed the number passing both tests is at most the smaller of their two counts.
 
 The [integer replay](fifth/replay.txt) for 717,291 inequalities and 7,874 inherited Gram blocks gives $m<634$. This leaves the odd sizes 601 through 633. Discovery used Gurobi 14 with nine threads.
 
+## One calculation above 929
+
+This calculation gives a shorter route to the starting ceiling. Assume the [first nine reductions](../../fifteen/reductions/README.md#dependency-order), ending with the [six-pattern result](../../fifteen/reductions/six-patterns/README.md). They give $m\le1415$ and all six allowed triple patterns. Use the common system and the added inequalities through the joint counts with $l=931$, $h=1415$. The lower comparison for $J$ retains the weaker 601 in place of 931. Use the same [555 section directions](fifth/directions.json) as for the fifth calculation. The common system still uses the local rank caps and all structural inputs explained below.
+
+* Use [recursive deletion](../../finite203/companions/Frankl-deletion.md) and [marked deletion](../../fifteen/reductions/marked-deletion/README.md) with the center, order and partner restrictions in the [dependency list](../../fifteen/reductions/README.md). Take the ambient-host and interior **inequalities** from [ambient deletion](../../fifteen/reductions/host-deletion/README.md) and [interior counts](../../fifteen/reductions/interior/README.md). Their proofs count members in a host and hold throughout the larger interval.
+* Use the [intermediate-set inequalities](../../finite551/middle/README.md) and the common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md). The size-dependent rows use the stated endpoints, including the minimum size after one deletion. A rank-count tangent at an integer $t$ uses $(N-t)(N-t-1)\ge0$ for every integer $N$, even outside the range of selected tangents. Any list of directions gives valid square inequalities.
+* For the [face inequalities](../../finite551/middle/fib.py), fix the part of the trace off a face of dimension $k\le5$. When the exterior of the anchor is occupied, its full anchor trace occurs by closure. The constant term of each inequality is multiplied by this indicator. If the exterior is absent all terms vanish. Otherwise the family on the face is union-closed and may have support $d<k$, including zero. The [face check](check_subfaces.py) enumerates the nonzero ranks on a full support of each size $d$, sets ranks above $d$ to zero and checks **all** entries of [facets.json](../../finite551/middle/facets.json). The empty trace has coefficient zero. For the remaining face cuts, $s$ occupied singleton extensions above a base force all $\binom{s}{2}$ double extensions. Use $\binom{s}{2}\ge ts-\binom{t+1}{2}$ and sum over bases. The averaging factor for a rank $j$ on the face, with $b$ fixed points present in an anchor of size $a$, is $\binom{k}{j}/\binom{a}{j+b}$.
+
+For the higher interval the checker increases the scale for counts of ordered pairs from $10^6$ to $3\cdot10^6$. This exceeds $1415^2$. In the positive-part test use the smaller of the coefficient bound and 15 times the new scale. For each divergence summand use ten times the new scale since $P\le m^2$, $M\le m^2$ and $P/M\le m$ when $M>0$. The old scales remain unchanged on the smaller intervals.
+
+The [integer certificate](upper/replay.txt) has 717,291 inequalities and 7,874 inherited Gram blocks. Its bound for $m$ is negative, a contradiction on the entire interval. Thus $m\le929$ by oddness. Discovery used Gurobi 14 with five threads. This one check replaces the earlier size exclusions from 1,415 down to 929. It still needs the proofs of the common constraints and the independently verified input bounds.
+
 ## Reproduction
 
 ~~~bash
 set -eo pipefail
 sha256sum -c SHA256SUMS
+python3 -IB check_subfaces.py | diff -u subfaces.txt -
 python3 -IB direct.py | diff -u direct.txt -
 python3 -IB examples.py | diff -u examples.txt -
 python3 -IB status_examples.py | diff -u status_examples.txt -
@@ -196,6 +211,7 @@ g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/p
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
 "$tmp/profiles" > "$tmp/p"
 "$tmp/ranks" > "$tmp/r"
+python3 -IB verify_upper.py "$tmp/p" "$tmp/r" | diff -u upper/replay.txt -
 python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
 python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
 python3 -IB verify_status.py "$tmp/p" "$tmp/r" | diff -u third/replay.txt -
