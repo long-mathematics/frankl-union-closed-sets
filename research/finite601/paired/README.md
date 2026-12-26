@@ -2,7 +2,7 @@
 
 Computer-assisted research draft for independent review, 25 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 729 members**. The [601-set lower bound](../README.md) then leaves 65 odd sizes. Three calculations reduce the ceiling from 929 to 839, 781 and 729. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 681 members**. The [601-set lower bound](../README.md) then leaves 41 odd sizes. Four calculations reduce the ceiling from 929 to 839, 781, 729 and 681. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
 
 We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
 
@@ -136,7 +136,24 @@ $$
 $$
 Sum over $\binom{14-a}e$ exterior traces and the selected anchors. The [example test](status_examples.py) checks the 14,468 new rows independent of the degree cap.
 
-Using 699,588 linear inequalities and the 7,874 inherited Gram blocks, the [integer replay](third/replay.txt) gives $m<729.826$. Discovery used Gurobi 14 with nine threads. This leaves **65 odd sizes**, from 601 to 729, for independent investigation.
+Using 699,588 linear inequalities and the 7,874 inherited Gram blocks, the [integer replay](third/replay.txt) gives $m<729.826$. Discovery used Gurobi 14 with nine threads.
+
+## Counting a common edge from above
+
+For a member $B$ write $T_B=\{i\in B:B-i\in F\}$. The [fourth calculation](verify_overlap.py) takes $601\le m\le733$, which includes the entire remaining interval. It keeps the preceding rows and adds 303 [directions](fourth/directions.json) for the three sections and 4,131 [overlap inequalities](overlap.py).
+
+Fix the ranks $a,b$ and intersection size $c$ of two members $A,B$. Write $R_{a,b,c}$ for the count of bases paired in a common distinguished direction, as above. There are two additional descriptions of this count.
+
+* For $3\le a\le14$ and $4\le b\le14$, summing $|D_A\cap T_B|$ over the specified ordered pairs gives $R_{a,b-1,c}$. Delete the distinguished point from $B$ to obtain the bases. The intersection size stays fixed because the distinguished point lies outside $A$.
+* For $4\le a\le b\le14$, summing $|T_A\cap T_B|$ gives $R_{a-1,b-1,c-1}$ when $c\ge1$. Here delete the distinguished point from both members.
+
+In the first description set $x=|D_A\cap B|$, $y=\min(|T_B|,b-c)$. In the second take $x=|T_A|$, $y=\min(|T_B|,c)$ or interchange the two members. The count for each ordered pair is at most
+$$
+ \min(x,y)\le \min(x,k)+(y-k)_+
+$$
+for any nonnegative integer $k$. For the first description the generator tests integers strictly between zero and $b-c$, and for the second those strictly between zero and $c$. Sum the right side using Yentry for $|D_A\cap B|$ and the predecessor histograms for $|T_A|,|T_B|$, keeping the diagonal $A=B$. The [example check](overlap_examples.py) includes the predecessor histograms at ranks four through six in addition to those in the first test.
+
+The [integer replay](fourth/replay.txt) for 704,022 linear inequalities and 7,874 inherited Gram blocks gives $m<682.508$. The odd ceiling is therefore 681. Discovery used Gurobi 14 with nine threads.
 
 ## Reproduction
 
@@ -146,6 +163,7 @@ sha256sum -c SHA256SUMS
 python3 -IB direct.py | diff -u direct.txt -
 python3 -IB examples.py | diff -u examples.txt -
 python3 -IB status_examples.py | diff -u status_examples.txt -
+python3 -IB overlap_examples.py | diff -u overlap_examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
@@ -154,4 +172,5 @@ g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ran
 python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
 python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
 python3 -IB verify_status.py "$tmp/p" "$tmp/r" | diff -u third/replay.txt -
+python3 -IB verify_overlap.py "$tmp/p" "$tmp/r" | diff -u fourth/replay.txt -
 ~~~

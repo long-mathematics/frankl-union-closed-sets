@@ -1,0 +1,12 @@
+0 100 1589 3669
+4131 common edge inequalities checked
+1 109 881 2996
+4131 common edge inequalities checked
+2 196 2852 13284
+4131 common edge inequalities checked
+3 210 2105 13525
+4131 common edge inequalities checked
+4 205 1534 12748
+4131 common edge inequalities checked
+5 286 3591 27693
+4131 common edge inequalities checked
