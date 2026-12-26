@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 25 December 2026 — Conditional half frequency and product mixtures
+
+The [two coupling arguments](../tensor/amplification/descent/blocks/signals.md) give asymptotic half frequency when a signal carrying $o(\ln m)$ information leaves $o(\ln m)$ total correlation on a projection retaining almost all entropy. A weaker sufficient condition allows dependencies among rare bits. At maximum frequency at most $.425$ the draft gives an explicit [necessary lower bound on approximation by product mixtures](../tensor/amplification/descent/blocks/signals.md#4-a-necessary-condition-in-terms-of-mixtures). Products of three-member chains show that the signal hypothesis can fail in general. The [arithmetic and coupling checks](../tensor/amplification/descent/blocks/signals.txt) passed. Independent review is pending. The global bound is unchanged.
+
 ## 25 December 2026 — Conditional bias and a sharp limit of the independent-union argument
 
 If a signal carrying $o(\ln m)$ nats makes every point either absent or at least half frequent, the [conditional frequency argument](../tensor/amplification/descent/blocks/bias.md) gives maximum original frequency at least $1/(4-\varphi)-o(1)=.41982127\ldots-o(1)$. Below that threshold, large trace cells contain nearly independent lists with conditional frequencies bounded away from zero and half on the low side. A scalar example explains why this argument allows conditional frequency $1/2$ at $.425$. The [rational checks](../tensor/amplification/descent/blocks/bias.txt) passed. Independent review is pending. The unrestricted frequency bound is unchanged.
