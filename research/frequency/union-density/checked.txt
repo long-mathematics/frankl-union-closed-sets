@@ -1,0 +1,10 @@
+Random or perturbed tables 7000 and equality tables 7
+Conditional chain checks on 3 points with k = 2 targets 494
+Conditional chain checks on 3 points with k = 3 targets 494
+Conditional chain checks on 3 points with k = 4 targets 494
+Explicit pair checks on 4 points, targets 131038
+Layer and tail 8 3 5 failure = 3.78361e-02 p = 0.57046980
+Layer and tail 512 204 317 failure = 2.73965e-02 p = 0.40807057
+Layer and tail 1000 482 619 failure = 1.51501e-48 p = 0.48200000
+Layer and tail 1728 805 1068 failure = 1.06523e-60 p = 0.46585648
+Layer and tail 4096 1821 2532 failure = 4.85733e-82 p = 0.44458008

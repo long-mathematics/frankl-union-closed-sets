@@ -6,6 +6,10 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — A frequency bound at every union density
+
+For any family of $m$ sets let $s$ be the fraction of ordered pairs whose union lies in a target of at most $m$ sets. The [density paper](frequency/union-density/main.pdf) proves maximum frequency at least $((3-\sqrt5)/2)s-O(1/\sqrt{\ln m})$. Equality at a positive limiting density is possible exactly at reciprocals of integers. The paper characterizes the resulting partitions up to $o(m^2)$ pairs and gives a bound and equality criterion for $k$ inputs. The [checks](frequency/union-density/) passed. Independent review and the exact minimum at other densities remain open.
+
 ## 26 December 2026 UTC — How far can almost all principal ideals take us?
 
 The [partial joins paper](full-conjecture/partial-joins/main.pdf) studies families where each row is the greatest row avoiding its witness and the witnesses form a downset. With frequencies capped at $p$ and $m^{o(1)}$ points, the least asymptotic exponent of the number of principal ideals failing union closure is $1-p$ for $0<p\le3/11$. For unrestricted ground size the paper gets the first-order term as $p\downarrow0$. The [checks](full-conjecture/partial-joins/) passed. Independent review is pending. The result concerns a relaxation of the conjecture.

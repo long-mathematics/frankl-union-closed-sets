@@ -1,0 +1,500 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ent}{\mathrm H}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\KL}{\mathrm D}
+\newcommand{\eps}{\varepsilon}
+\title{Point frequencies at a prescribed density\\of successful unions}
+\author{Christopher D. Long}
+\date{26 December 2026}
+\hypersetup{pdftitle={Point frequencies at a prescribed density of successful unions},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $s$ be the probability that the union of two independent uniform
+members of an $m$-set family belongs to the family. Some point has
+frequency at least $((3-\sqrt5)/2)s-o(1)$ as $m\to\infty$, without
+a restriction on the ground size. For positive limiting $s$, equality
+in the limit is possible exactly at reciprocals of integers. In that
+case the successful pairs differ in $o(m^2)$ places from the pairs
+within equal parts of a partition. We prove an analogous bound for
+unions of $k$ sets. For $k\ge3$ equality is impossible at every
+fixed density strictly between zero and one. All these results allow
+a separate target family of at most $m$ sets. We condition on a
+successful union and control the resulting dependence by relative
+entropy.
+\end{abstract}
+
+\section{The density question}
+
+Fix an integer $k\ge2$. Let $\F$ be any family of $m\ge2$ distinct
+subsets of a finite ground set. Write $X^1,\ldots,X^k$ for independent
+uniform members, $Z$ for their union, and set
+\[
+ p=\max_i\Pr(i\in X^1),\qquad s=\Pr(Z\in\G)
+\]
+for a target family $\G$ of at most $m$ sets. Call such a tuple
+successful. We allow repetitions. Define $q=q_k$ and $\alpha=\alpha_k$
+by
+\[
+                q^k=1-q,\quad 0<q<1,\qquad
+                \alpha=q^{k-1}.
+\]
+Use natural logarithms and put $L=\ln m$. The binary entropy function
+is $h(t)=-t\ln t-(1-t)\ln(1-t)$ with $0\ln0=0$.
+
+\begin{theorem}\label{density}
+For all such families,
+\begin{equation}\label{main}
+ 1-(1-p)^{k-1}\ge (1-\alpha)s
+      -O_k\left(s\sqrt{\frac{\ln(1/s)}L}
+                    +\frac{s\ln(1/s)}L\right).
+\end{equation}
+At $s=0$ take the error to be zero. In particular for pairs,
+\begin{equation}\label{pair}
+                  p\ge (1-q_2)s-s\left(2q_2\sqrt{\frac{2\ln(1/s)}{L}}+\frac{\ln(1/s)}L\right).
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{structure}
+Suppose $m\to\infty$, $s\to\sigma>0$ and
+$1-(1-p)^{k-1}-(1-\alpha)s\to0$.
+\begin{enumerate}
+\item For $k=2$ one has $\sigma=1/r$ for a positive integer $r$.
+There is a partition into $r$ classes of sizes differing by at most
+one for which all but $o(m^2)$ ordered pairs are successful exactly
+when both members lie in the same class.
+\item For $k\ge3$ one has $\sigma=1$.
+\end{enumerate}
+All the permitted limits occur already with $\G=\F$.
+\end{theorem}
+
+Thus at each excluded positive density there is a strict asymptotic
+gap in \eqref{main}. This follows by taking a sequence if the gap
+can tend to zero. We do not determine the optimal size of that gap.
+
+For $\G=\F$, the case $s=1$ is ordinary union closure. Frankl's
+conjecture asks for $p\ge1/2$ there. Following the entropy method
+of Gilmer \cite{gilmer}, Chase and Lovett \cite[Theorem~1.3 and
+Example~1.4]{cl} established the sharp limiting constant
+$(3-\sqrt5)/2$ when $k=2$ and $s\to1$. Yuster \cite{yuster}
+proposed the corresponding $k$-fold bound and gave matching limiting
+examples. Ho \cite[Theorem~1 and Corollary~1]{ho} proved the
+general entropy inequality and its consequence for approximate union
+closure. For $s=1-\eps$ the bound in that corollary subtracts
+$(k\eps+2\eps\ln(1/\eps)/L)^{1/(k-1)}$ from $1-q$ for
+$\eps<1/2$. We study in particular fixed densities $0<s<1$,
+where \eqref{main} gives a positive lower bound throughout.
+At $k=2$ the coefficient $1-q_2=(3-\sqrt5)/2$ in
+\eqref{pair} has a uniform additive error $O(1/\sqrt L)$.
+For pairs at $s\to 1$ and very small $1-s$, the finite error in the
+Chase--Lovett estimate can be smaller.
+
+A direct bound on $\ent(Z)$ can charge each failure as much as
+$k L$. Instead, we condition on success. This can change the law of
+the individual inputs and make them dependent, but the entire change
+costs $\ln(1/s)$ in relative entropy. The useful part of the input
+information comes from the membership bits that no other input covers.
+On failures we can discard their contribution only up to the original
+cost of describing the inputs. Near equality, which bits carry
+information will also determine the successful tuples.
+
+\section{A local estimate with a change of law}
+
+Write $f(a,b)=(a+b)\ln(a+b)-a\ln a-b\ln b$.
+Given a law $P$ on $k$ bits write $a=P(0)$ for the probability of the
+zero word and $b_j=P(e_j)$ for that of a word with a single one in
+position $j$. Set
+\[
+                H=h(a),\qquad B=\sum_{j=1}^k f(a,b_j).
+\]
+Here $H$ is the entropy of the OR. Each summand in $B$ is the entropy
+cost of the indicated bit, given that the others are zero, multiplied
+by the probability of this condition. Let $Q$ be a product law on
+the same bits, with omission probabilities $x_1,\ldots,x_k$.
+Write $D=\KL(P\Vert Q)$ for the relative entropy. We only need finite $D$.
+
+\begin{lemma}\label{local}
+There is a constant $C_k$ such that
+\begin{equation}\label{localbound}
+                B\le k\alpha H+C_k(\sqrt{D H}+D).
+\end{equation}
+For each $\eta>0$ the coefficient $k\alpha$ can be reduced by
+some $\delta_{k,\eta}>0$, with a possibly larger constant in the
+error, whenever $\max_j|x_j-q|\ge\eta$.
+\end{lemma}
+
+\begin{proof}
+Put $g(t)=e^t h(e^{-t})=f(1,e^t-1)$ for $t\ge0$. This function is
+strictly concave and increasing, since
+\[
+ g'(t)=-e^t\ln(1-e^{-t})=\sum_{\ell\ge0}\frac{e^{-\ell t}}{\ell+1}
+                   \qquad(t>0).
+\]
+Ho's generalization \cite[Theorem~1]{ho} of Boppana's inequality
+\cite{boppana} gives
+\begin{equation}\label{ho}
+                  g(t/k)\le\alpha g(t)
+\end{equation}
+by using $e^{-t/k}$ as argument and $\alpha(1+\alpha)^{k-1}=1$.
+For $0<t<\infty$ equality requires $e^{-t/k}=q$.
+As $t$ tends to either zero or infinity the ratio tends to $1/k$,
+using $g(t)\sim t\ln(1/t)$ and $g(t)\sim t$, respectively.
+Also $k\alpha>1$ since $k(1-q)>q$, or equivalently
+$(k/(k+1))^k>1/(k+1)$. The latter follows from the strict tangent
+bound $(1-u)^k>1-ku$ at $u=1/(k+1)$.
+
+If $a=0$ or $1$, then $B=H=0$. Otherwise write
+\[
+ N=1/a,\quad r_j=b_j/a,\quad t=\ln N,\quad I=D/a .
+\]
+Thus $H/a=g(t)$ and $B/a=\sum_j g(\ln(1+r_j))$.
+For small $t$, concavity of $f(1,\cdot)$ gives
+\[
+               \frac Ba\le k f(1,(e^t-1)/k).
+\]
+The ratio of this upper bound to $g(t)$ tends to one as $t\downarrow0$.
+Hence there is a fixed $t_0>0$ below which even a strictly smaller
+coefficient than $k\alpha$ suffices, with no error term.
+
+Suppose $t\ge t_0$. Scale $Q$ also by $1/a$, writing
+$z=Q(0)/a>0$ and $u_j=Q(e_j)/a$. Since $Q$ is a product,
+\[
+          \sum_j\ln(1+u_j/z)=\ln(N/z).
+\]
+We compare the two sets of logarithms. Summing the nonnegative
+terms $v\ln(v/w)-v+w$ over corresponding masses $v,w$ of $P/a,Q/a$
+gives $I$. Each term dominates $(\sqrt v-\sqrt w)^2$, by
+$-\ln x\ge1-x$. Hence
+\[
+ (\sqrt z-1)^2+\sum_j(\sqrt{r_j}-\sqrt{u_j})^2\le I,\qquad
+                     -\ln z-1+z\le I .
+\]
+The function $\ln(1+y^2)$ is 1-Lipschitz for $y\ge0$. Consequently
+\begin{align}
+ \sum_j\ln(1+r_j)
+ &\le \sqrt{kI}+\sum_j\ln(1+u_j)\notag\\
+ &\le \sqrt{kI}+t-\ln z+k\max(0,\ln z)\notag\\
+ &\le t+I+3k\sqrt I .\label{logs}
+\end{align}
+For $z\le1$ we used $1-z\le2\sqrt I$. For $z\ge1$ we used
+$\ln z\le2(\sqrt z-1)$. Jensen's inequality and the tangent at
+$t/k$ now give
+\begin{equation}\label{after}
+     B/a \le k g(t/k)+g'(t_0/k)(I+3k\sqrt I).
+\end{equation}
+By \eqref{ho} and $g(t)\ge g(t_0)>0$, this gives \eqref{localbound}.
+It also gives the strict improvement for all sufficiently large $t$.
+
+It remains to verify the strict improvement when $t$ lies in a
+compact subinterval of $(0,\infty)$. When $D=0$ we have $P=Q$,
+$1+r_j=1/x_j$, and equality in Jensen and \eqref{ho} would require
+all $x_j=q$. By compactness, when $\max_j|x_j-q|\ge\eta$ the ratio
+$B/H$ stays strictly below $k\alpha$ by a fixed amount for all
+sufficiently small $D$. Indeed any sequence to the contrary with
+$D\to0$ has a subsequence on which $P,Q$ converge to the same law,
+by the square root estimate. For the remaining $D$ bounded away
+from zero increase the error constant, since $B\le k\ln2$.
+\end{proof}
+
+\subsection{An explicit error for pairs}
+
+For $k=2$ we can take
+\begin{equation}\label{two}
+              B\le 2q_2\big(H+\sqrt{8D H}\big).
+\end{equation}
+Here is a direct estimate. Write the four table entries in the order
+$00,10,01,11$ as $a,b,c,d$, respectively. Assume $a>0$ and divide
+all masses by $a$, using $1,b,c,d$ for the rescaled entries and
+$I=D/a$. All terms of \eqref{two} scale in the same way. Put
+$V=bc$, $S=b+c+d$, $N=1+S$. Replacing $d$ by $V$ gives an
+independent table. By \eqref{localbound} for that table and
+homogeneity,
+\[
+           f(1,b)+f(1,c)\le 2q_2 f(1,b+c+V).
+\]
+Only $d<V$ needs a loss estimate. The matrix of square roots of the
+rescaled masses is within squared Frobenius distance $I$ of the
+rank-one matrix for $Q/a$, by the square root bound in the proof of
+Lemma~\ref{local}. Its smaller singular value is thus at most
+$\sqrt I$, by testing a unit vector in the kernel of that rank-one
+matrix. The larger is at most $\sqrt N$. Taking their product gives
+$\sqrt V-\sqrt d\le\sqrt{NI}$.
+
+The loss in replacing $f(1,b+c+V)$ by $f(1,S)$ is the integral of
+$\ln(1+1/u)$ from $S$ to $S+V-d$. For $S\le1$, use
+$V\le S^2/4$, $\ln(1+1/S)\le1/\sqrt S$ by differentiation, and
+$f(1,S)\ge S$ by concavity. The integral is at most
+$2\sqrt{VNI/S}\le\sqrt{2 I f(1,S)}$.
+For $S\ge1$ use $f(1,S)\ge1$ and
+$V\le(\sqrt d+\sqrt{NI})^2$. The integral is at most
+\[
+        \ln(1+(V-d)/S)\le2\ln(1+\sqrt{NI/S})
+                        \le\sqrt{8 I f(1,S)}.
+\]
+This proves \eqref{two}, including the trivial case of a zero
+initial entry.
+
+\section{What a successful tuple must reveal}
+
+Read the ground points in any fixed order. For $X$ uniform on $\F$,
+let $x_i(X)$ be the probability of omitting $i$ given its previous
+bits, and let $v_i(X)$ be the negative log probability of the observed
+bit under that forecast. For every row,
+\[
+                         \sum_i v_i(X)=L .
+\]
+Write $U$ for the joint law of the independent inputs. Define
+\begin{equation}\label{R}
+ R=\sum_{j=1}^k\sum_i v_i(X^j)
+                 \ind_{\{i\notin X^\ell\text{ for all }\ell\ne j\}} .
+\end{equation}
+Thus $kL-R$ is the sum of the costs on the bits covered by at least one
+other input. For $s>0$ let $P_+$ denote the law of the tuple under $U$
+conditioned on success. Put $\ell=\ln(1/s)$.
+
+\begin{proof}[Proof of Theorem~\ref{density}]
+Assume $s>0$. Independence under $U$ gives
+\begin{equation}\label{baseline}
+ k(1-p)^{k-1}L\le \E_U R\le s\E_+ R+(1-s)kL.
+\end{equation}
+We shall bound $\E_+ R$. Given all the input pasts, use $P_i,Q_i$
+for the conditional laws of the current $k$ bits under $P_+,U$,
+respectively. Form $H_i,B_i,D_i$ as in Lemma~\ref{local}.
+The $Q_i$ are product laws, with omission probabilities $x_i(X^j)$.
+By the chain rule for relative entropy,
+\begin{equation}\label{chain}
+  \sum_i\E_+ D_i=\KL(P_+\Vert U)=\ell,\qquad
+  \sum_i\E_+ H_i\le\ent_+(Z)\le L.
+\end{equation}
+In fact the individual pasts determine the union past, and on success
+the union has at most $m$ possible values.
+
+At step $i$ the conditional expected contribution to $R$ lies between
+$B_i$ and $B_i+kD_i$. To see this, for each $j$ predict the bit using
+its law under $Q_i$, scoring it only when the other bits are zero.
+The score under $P_i$ exceeds the entropy cost $f(a,b_j)$ by a
+conditional relative entropy times the probability of that event.
+This is at most $D_i$, by revealing the other $k-1$ bits before bit
+$j$ and using the product property of $Q_i$.
+Thus Lemma~\ref{local}, Cauchy--Schwarz and \eqref{chain} give
+\begin{equation}\label{upper}
+ \E_+ R\le\sum_i\E_+ B_i+k\ell
+          \le k\alpha L+O_k\big(\sqrt{\ell L}+\ell\big).
+\end{equation}
+Now \eqref{baseline} proves \eqref{main}. For $k=2$ use
+\eqref{two} in the same argument, giving
+$\E_+ R\le2q_2(L+\sqrt{8\ell L})+2\ell$. This yields \eqref{pair}.
+\end{proof}
+
+More generally one may condition on any event of probability $s$
+under which the entropy of the union is at most $L$. In particular
+the target need not consist of possible inputs. If the target has
+size $M$ larger or smaller than $m$, one may replace $L$ throughout
+the rightmost side of \eqref{upper} by $\ln M$.
+The pointwise description length in \eqref{baseline} still uses
+$L=\ln m$.
+
+\section{Where the input information lies}
+
+Assume the hypotheses of Theorem~\ref{structure}. Then
+$\ell=O(1)$, and \eqref{baseline} and \eqref{upper} force
+\begin{align}
+ \sum_i\E_+ B_i&=k\alpha L+o(L),&
+ \sum_i\E_+ H_i&=L+o(L),\label{eqcost}\\
+ \E_U\big[\ind_{\{Z\notin\G\}}(kL-R)\big]&=o(L).\label{fail}
+\end{align}
+Here the second assertion in \eqref{eqcost} uses the first and the
+local bound. The last assertion is the slack in the right inequality
+of \eqref{baseline}.
+
+We claim that for some $\eta=\eta_m\downarrow0$ the sets of points
+\[
+           A(X)=\{i:|x_i(X)-q|<\eta\},\qquad d=L/h(q)
+\]
+have the following properties for independent inputs. We use
+convergence in probability and write $S$ for the indicator of success.
+\begin{align}
+ & |A(X^1)|\le d+o_{\Pr}(L),\label{size}\\
+ & \left|\bigcap_{j=1}^k A(X^j)\right|=d+o_{\Pr}(L)
+                                 \quad\text{given success},\label{inter}\\
+ & (1-S)|A(X^1)\cap A(X^2)|=o_{\Pr}(L).\label{none}
+\end{align}
+Moreover $|A(X)|=O_k(L)$ for every row, since each of the indicated
+bits costs at least a fixed positive constant for all large $m$.
+
+For fixed small $\eta>0$ call a step regular if it belongs to all $k$
+of the indicated sets. By the strict part of Lemma~\ref{local},
+\eqref{chain} and \eqref{eqcost},
+\[
+               \sum_i\E_+[\ind_{\{i\ {\rm irregular}\}} H_i]=o(L).
+\]
+Choose $\eta_m$ tending to zero sufficiently slowly for this to hold
+by applying the statement successively at $\eta=1/j$. At regular steps
+the zero-word probability of $Q_i$ is $q^k+o(1)$ uniformly.
+The expected number of steps at which the zero-word probabilities
+of $P_i$ and $Q_i$ differ by more than a fixed positive constant
+is bounded, by \eqref{chain} and the square root estimate.
+Since $h(q^k)=h(q)$, uniform continuity and the deterministic
+$O_k(L)$ bound on regular steps give
+\begin{equation}\label{mean}
+             \E_+\left|\bigcap_j A(X^j)\right|=d+o(L).
+\end{equation}
+
+To see \eqref{size}, under the uniform row law consider
+\[
+           \sum_{i\in A(X)}\big(v_i(X)-h(x_i(X))\big).
+\]
+This has mean zero and second moment $O_k(L)$. Indeed membership
+in $A(X)$ is determined before reading bit $i$, the increments have
+conditional mean zero, and there are $O_k(L)$ selected increments,
+all bounded. Since $\sum_{i\in A(X)}v_i(X)\le L$ and the selected
+entropies are $h(q)+o(1)$, this proves \eqref{size}. It holds also
+given success, since $s$ stays positive. Together with \eqref{mean}
+and the deterministic bound this proves \eqref{inter} by first
+bounding the expected positive part of the excess over $d$ and then
+the expected negative part.
+
+For \eqref{none} use the independent law. Set $C=A(X^1)\cap A(X^2)$.
+The same conditional mean and second moment argument, now revealing
+the two pasts, gives
+\begin{equation}\label{hits}
+                   |C\cap X^2|=(1-q)|C|+o_{\Pr}(L).
+\end{equation}
+Each hit costs at least a fixed positive amount in $kL-R$ from the
+first input. Thus \eqref{fail} gives \eqref{none}. This argument
+does not require a bound on the number of points outside the
+selected sets.
+
+\section{The possible densities}
+
+\begin{proof}[Proof of Theorem~\ref{structure}, necessity]
+Define a symmetric relation on two rows by
+\[
+          W(X,Y)=\ind_{\{|A(X)\cap A(Y)|>d/2\}} .
+\]
+For every two different input positions, \eqref{inter} and
+\eqref{none} imply $W(X^j,X^\ell)=S$ with probability $1-o(1)$.
+Write $D(X)=\E_Y W(X,Y)$ for an independent uniform $Y$.
+In particular $\E D(X)\to\sigma$.
+
+If $k\ge3$, the variables $W(X^1,X^2)$ and $W(X^1,X^3)$ agree
+with probability tending to one. Conditional independence given
+$X^1$ gives $\E[D(1-D)]\to0$. But
+\[
+       \E\big(W(X,Y)-D(X)\big)^2=\E[D(1-D)]
+\]
+and the same holds with $D(Y)$. Thus $\E(D(X)-D(Y))^2\to0$,
+so $\operatorname{Var}(D)\to0$. It follows that
+$\sigma(1-\sigma)=0$, proving the claim for $k\ge3$.
+
+Now let $k=2$. We first show
+\begin{equation}\label{regular}
+                \E|D(X)-\sigma|\longrightarrow0 .
+\end{equation}
+On success, \eqref{inter} and \eqref{hits} imply that
+$|A(X)\cap Y|$ is at least $(1-q)d-o_{\Pr}(L)$ for $X=X^1,Y=X^2$.
+The negative deviations from $(1-q)d$ on successful pairs
+therefore have mean $o(L)$ by boundedness after division by $L$.
+For every row $X$ we have
+$\E_Y |A(X)\cap Y|\le p|A(X)|$. Hence
+\[
+           (1-q)d\,D(X)\le p|A(X)|+e(X),\qquad
+                              \E|e(X)|=o(L),
+\]
+where the error also accounts for pairs where $W$ and $S$ differ.
+Since $p\to(1-q)\sigma$, \eqref{size} gives
+$\E(D-\sigma)_+\to0$. This proves \eqref{regular}.
+
+For three independent rows $X,Y,T$ we have
+\begin{equation}\label{transitive}
+   \Pr\big(W(X,Y)=W(X,T)=1,\ W(Y,T)=0\big)=o(1).
+\end{equation}
+Indeed with probability $1-o(1)$ both intersections with $A(X)$,
+when the corresponding edges occur, have size at least $0.9d$, and
+$|A(X)|\le1.1d$. The intersection of $A(Y)$ and $A(T)$ then has
+size at least $0.7d$.
+
+For completeness we extract the partition. Write
+$N(X)=\{Y:W(X,Y)=1\}$. For all but $o(m)$ rows $X$ we have
+$|N(X)|=(\sigma+o(1))m$, only $o(m^2)$ ordered nonedges inside
+$N(X)$, and only $o(m^2)$ edges from $N(X)$ to its complement.
+The first statement follows from \eqref{regular}, the other two by
+averaging \eqref{transitive} and its permutation, with thresholds
+tending to zero sufficiently slowly.
+Select any such row and take its neighborhood as the first class.
+As long as a positive limiting fraction remains, select another such
+row among the remaining rows with $o(m)$ neighbors in the classes
+already taken. This is possible by the small number of crossing
+edges and the bounded number of steps. Take its remaining
+neighborhood as the next class. Each class has size
+$(\sigma+o(1))m$ and inherits the two error bounds.
+After $\lfloor1/\sigma\rfloor$ steps a positive limiting remainder
+would allow one more class of that size, which is impossible.
+Thus $\sigma=1/r$ for an integer $r$. Assign the $o(m)$ leftover
+rows and adjust class sizes to differ by at most one by moving
+$o(m)$ rows, changing only $o(m^2)$ pairs. The successful pairs
+differ from $W$ in $o(m^2)$ places, so the same conclusion holds
+for them.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{structure}, examples]
+We give the construction of Chase and Lovett \cite[Example~1.4]{cl}
+and Yuster \cite[Proposition~1.4]{yuster}, including the estimates
+needed here. On $n$ points take the layer of size
+$w=\lceil(1-q)n+n^{2/3}\rceil$ together with all sets of size at
+least $\lceil qn\rceil$. Since $q>1/2$, the upper tail has size
+at most $(n+1)\exp(nh(q))$, while the layer has size
+at least $\exp(nh(w/n))/(n+1)$ by the binomial mode bound.
+The latter dominates since $h'(1-q)>0$ and $h(1-q)=h(q)$.
+By symmetry $p\to1-q$. For $k$ independent layer sets the expected
+number of uncovered points is $n(1-w/n)^k$, below $(1-q)n$
+by order $n^{2/3}$. The variance is at most $n$ since uncovered
+indicators on distinct points are negatively correlated. Indeed
+the probability a single layer set misses both is at most
+$(1-w/n)^2$, and we can take $k$th powers. With probability tending
+to one the union therefore lies in the tail. This gives $\sigma=1$.
+
+For $k=2$ take $r$ disjoint copies on separate grounds and use the
+union of the lists of rows. The classes have equal size, no cross
+pair succeeds, and the within-class success probability tends to one.
+Thus $s\to 1/r$ and $p\to(1-q)/r$.
+\end{proof}
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex
+assisted with the mathematics, verification and writing. The text is
+primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{boppana} R. B. Boppana,
+\href{https://arxiv.org/abs/2301.09664v1}{A useful inequality for the binary entropy function},
+arXiv:2301.09664v1, 2023.
+\bibitem{cl} Z. Chase and S. Lovett,
+\href{https://arxiv.org/abs/2211.11689v1}{Approximate union closed conjecture},
+arXiv:2211.11689v1, 2022.
+\bibitem{gilmer} J. Gilmer,
+\href{https://arxiv.org/abs/2211.09055}{A constant lower bound for the union-closed sets conjecture},
+arXiv:2211.09055, 2022.
+\bibitem{ho} B. S. Ho,
+\href{https://arxiv.org/abs/2601.19327v1}{A generalization of Boppana's entropy inequality},
+arXiv:2601.19327v1, 2026.
+\bibitem{yuster} R. Yuster,
+\href{https://arxiv.org/abs/2302.12276v1}{Almost $k$-union closed set systems},
+arXiv:2302.12276v1, 2023.
+\end{thebibliography}
+\end{document}
