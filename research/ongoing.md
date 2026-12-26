@@ -12,7 +12,7 @@ For any family of $m$ sets let $s$ be the fraction of ordered pairs whose union 
 
 ## 26 December 2026 UTC — How far can almost all principal ideals take us?
 
-The [partial joins paper](full-conjecture/partial-joins/main.pdf) studies families where each row is the greatest row avoiding its witness and the witnesses form a downset. With frequencies capped at $p$ and $m^{o(1)}$ points, the least asymptotic exponent of the number of principal ideals failing union closure is $1-p$ for $0<p\le3/11$. For unrestricted ground size the paper gets the first-order term as $p\downarrow0$. The [checks](full-conjecture/partial-joins/) passed. Independent review is pending. The result concerns a relaxation of the conjecture.
+The [partial joins paper](full-conjecture/partial-joins/main.pdf) studies families where each row is the greatest row avoiding its witness and the witnesses form a downset. With frequencies capped at $p$ and $m^{o(1)}$ points, the least asymptotic exponent of the number of principal ideals failing union closure is $1-p$ for $0<p<(3-\sqrt5)/2$. A condition on the covering numbers of the incidence columns suffices more generally. With unrestricted ground size the exponent is $1-p+O(p^2)$ as $p\downarrow0$. The [checks](full-conjecture/partial-joins/) passed. Independent review is pending. The result concerns a relaxation of the conjecture.
 
 ## 26 December 2026 UTC — The cost of exact family size near half frequency
 

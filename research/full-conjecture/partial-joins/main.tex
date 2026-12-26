@@ -29,9 +29,9 @@ a downset. Every union-closed family containing the empty set admits
 such witnesses. Suppose no point occurs in more than a fraction $p$
 of the rows. We determine to first order as $p\downarrow0$ the least
 possible exponent of the number of rows whose principal ideals fail
-union closure. It is $1-p+o(p)$. If the number of points is
+union closure. It is $1-p+O(p^2)$. If the number of points is
 $m^{o(1)}$, we obtain the exact exponent $1-p$ throughout
-$0<p\le 3/11$. The upper construction has equal
+$0<p<(3-\sqrt5)/2$. The upper construction has equal
 point frequencies and contains the complement of every set of at
 most $c\log m$ points for a positive constant $c$. In the complementary order, every atom lies
 below almost all elements for small $p$, even though almost every
@@ -72,7 +72,8 @@ downset since replacing a nonchosen subset by its earlier
 representative and adjoining the remaining letters preserves the
 product and strictly lowers the code.
 
-All logarithms and entropies are in bits. For $0<p<(3-\sqrt5)/2$ put
+All logarithms and entropies are in bits. Write
+$\psi=(3-\sqrt5)/2$. For $0<p<\psi$ put
 \[
  \beta(p)=\lim_{M\to\infty}
    \inf_{\substack{\F\text{ satisfying }\eqref{wit}\\
@@ -89,9 +90,9 @@ class nonempty for arbitrarily large $M$.
 \begin{theorem}\label{main}
 For $0<p<(3-\sqrt5)/2$ one has
 \begin{equation}\label{sandwich}
-       1-\frac{p}{g(p)-1}\le\beta(p)\le 1-p .
+       1-\frac{p}{1-p/\psi}\le\beta(p)\le 1-p .
 \end{equation}
-In particular $\beta(p)=1-p+O(p/\log(1/p))$ as $p\downarrow0$.
+In particular $\beta(p)=1-p+O(p^2)$ as $p\downarrow0$.
 For any $0<\alpha<p$ there are arbitrarily large examples with
 $p(\F)\le p$ and $b\le m^{1-\alpha}$ having equal point frequencies,
 distinct incidence columns, and all complements of sets of size at
@@ -99,13 +100,22 @@ most $c\log m$, for some $c=c(p,\alpha)>0$.
 \end{theorem}
 
 \begin{theorem}\label{sparse}
-Fix $0<p\le 3/11$. Along any sequence satisfying \eqref{wit} with
+Fix $0<p<(3-\sqrt5)/2$. Along any sequence satisfying \eqref{wit} with
 $m\to\infty$, $p(\F)\le p$ and $\log |V|=o(\log m)$,
 \[
                   b(\F)\ge m^{1-p-o(1)}.
 \]
 The exponent is sharp even for equal frequencies and
-$|V|=O(\log m)$.
+$|V|=O(\log m)$. More generally, the lower bound holds if there
+are $U\subseteq V$ with
+\begin{equation}\label{cover}
+ \ent(R\setminus U)=o(\log m),\qquad
+ \log N_\epsilon(U)=o(\log m)\quad\text{for every fixed }\epsilon>0,
+\end{equation}
+where $R$ is a uniform witness and $N_\epsilon(U)$ is the number
+of balls needed to cover the incidence columns in $U$ in normalized
+Hamming distance, with radius $\epsilon$ and centers in $U$.
+Take the covering number of the empty set to be one.
 \end{theorem}
 
 The lower bound in Theorem~\ref{main} uses only the pairs whose
@@ -159,9 +169,14 @@ where the last step reveals the event in \eqref{critical} first.
 This proves \eqref{second}.
 \end{proof}
 
-Letting $m\to\infty$ gives the lower bound of \eqref{sandwich}.
-The expansion follows once we prove the upper bound, since
-$h(p)=p\log(1/p)+O(p)$ gives $g(p)=2+O(1/\log(1/p))$.
+In Section~\ref{charging} we shall also prove
+\begin{equation}\label{density}
+                  \delta\ge 1-p/\psi-o(1)
+\end{equation}
+without any condition on the ground size. This bound concerns all
+families, even without witnesses. A more general version and the
+equality cases are in \cite{density}. Combining \eqref{density} with
+\eqref{second} proves the lower bound in \eqref{sandwich}.
 
 \section{A regular construction}\label{construction}
 
@@ -250,7 +265,7 @@ rows of exactly $l$ blocks. The common total is therefore
 \begin{equation}\label{degree}
  C_{rg-1}+2^{g-1}-C_{g-1}+(r-1)(2^g-C_g-M)+lM .
 \end{equation}
-Dividing by $m$ gives a limit of $(l+1/2)/r<p$. This completes the
+Dividing by $m$ gives a limit of $(l+1/2)/r<p$. This completes the upper-bound part of the
 proof of Theorem~\ref{main}.
 
 \section{Joins and multiplication of absence indicators}
@@ -306,6 +321,8 @@ even under the same regularity and witness assumptions.
 The next estimate allows the inputs to be dependent. It has no
 restriction on the ground size. We use $I$ for mutual information.
 The reading order below may depend on a finite label $B$.
+Write $\varphi=(1+\sqrt5)/2$. We combine the binary entropy inequality
+of Boppana \cite{boppana} with a bound for the loss from dependence.
 
 \begin{lemma}\label{gain}
 For random sets $X,Y$ put $Z=X\cup Y$, $J=I(X;Y\mid B)$ and
@@ -316,49 +333,40 @@ For random sets $X,Y$ put $Z=X\cup Y$, $J=I(X;Y\mid B)$ and
 where the probability is evaluated at the observed membership bit.
 Then $\ent(Z\mid Y,B)\ge T-J$ and
 \begin{equation}\label{mutual}
- 2\ent(Z\mid B)-\ent(Z\mid X,B)-\ent(Z\mid Y,B)
-       \ge \tfrac34(T-J)-12\sqrt{JT}.
+ \ent(Z\mid B)\ge
+ \tfrac{\varphi}{2}\big(\ent(Z\mid X,B)+T-J\big)-\sqrt{8JT}.
 \end{equation}
+The coefficient $\varphi/2$ is sharp for $J=0$, even on one point.
 \end{lemma}
 
-We first give a scalar estimate. In this paragraph use natural logs
+We first give a scalar estimate. In this argument use natural logs
 for all information quantities and put
 $f(u,v)=(u+v)\ln(u+v)-u\ln u-v\ln v$.
 For a table of four nonnegative masses $a,b,c,d$ in column order let
 $I_0$ be its total mass times the mutual information of its normalized
 table, with value zero at total mass zero. We claim
 \begin{equation}\label{scalar}
- f(a,b+2c+2d)-f(a,c)
-       \ge\tfrac34 f(a,b)-12\sqrt{I_0 f(a,b)} .
+ f(a,b+c+d)\ge\tfrac{\varphi}{2}\big(f(a,b)+f(a,c)\big)
+                   -\sqrt{8I_0 f(a,b)} .
 \end{equation}
 It suffices to treat positive masses by continuity.
 
 \paragraph{The independent table.}
-First use $d_0=bc/a$ in place of $d$. Put $x=a/(a+b)$.
-For $0<z<1$ we have
+First use $d_0=bc/a$ in place of $d$. After normalization write $x,y$
+for the two probabilities of a zero. The claim becomes
 \[
-  f(a,c)\le -a\ln(1-z^{2/x})-(2c/x)\ln z
+         h(xy)\ge\tfrac{\varphi}{2}\big(yh(x)+xh(y)\big).
 \]
-by binary cross entropy. Since $b+2c+2d_0=b+2c/x$, take $z$
-minimizing $-a\ln(1-z)-(b+2c/x)\ln z$. The left side of
-\eqref{scalar} with $d_0$ is at least
-\[
-          -b\ln z+a\ln\frac{1-z^{2/x}}{1-z}
-     \ \ge\ -b\ln z-a\ln(1-(1-x/2)z)
-     \ \ge\ f(a,b)+b\ln(1-x/2).
-\]
-The first inequality uses $z^{1-u}\ge1+(u-1)(1-z)$ with $u=2/x$.
-The second uses binary cross entropy with probability $(1-x/2)z$
-for the outcome of mass $b$. Now $\ln(1-x/2)\ge-x\ln2$ and
-$f(a,b)\ge4(\ln2)ab/(a+b)$. For the latter, expand the difference
-between $\ln2$ and the binary entropy in nats at $(1-u)/2$.
-The coefficients of $u^{2j}$ for $j\ge1$ are
-$1/(2j(2j-1))$, positive with sum $\ln2$. This proves the claim
-in the independent case.
+Indeed, by Boppana's inequality at $\sqrt{xy}$,
+$h(xy)/(xy)\ge\varphi h(\sqrt{xy})/\sqrt{xy}$.
+The function $t\mapsto e^t h(e^{-t})$ is concave on $t>0$ since
+its derivative $-e^t\ln(1-e^{-t})=\sum_{j\ge0}e^{-jt}/(j+1)$
+is decreasing. Apply this at $-\ln x$ and $-\ln y$.
+Equality holds at $x=y=1/\varphi$.
 
 \paragraph{The loss for other tables.}
 By monotonicity only $d<d_0$ needs a bound. By homogeneity set
-$a=1$ and put $V=bc$, $N=1+b+c+d$, $s=b+2c+2d$. Then
+$a=1$ and put $V=bc$, $N=1+b+c+d$, $s=b+c+d$. Then
 \[
                    (\sqrt V-\sqrt d)^2\le N I_0 .
 \]
@@ -372,18 +380,18 @@ $\sqrt{I_0}$, by testing a unit vector killed by that rank-one matrix.
 The larger one is at most $\sqrt N$. Take their product.
 
 The loss in $f(1,s)$ compared with $d_0$ is the integral of
-$\ln(1+1/t)$ from $s$ to $s+2(V-d)$. It is at most
+$\ln(1+1/t)$ from $s$ to $s+V-d$. If $b\le1$, use $V\le bs$
+and the upper bound
 \[
-             4\sqrt{V N I_0}\,\ln(1+1/s).
+       2\sqrt{V N I_0}\,\ln(1+1/s)\le\sqrt{8b I_0}.
 \]
-If $s\le1$, use $N\le2$, $V\le bs/2$, $\ln(1+1/s)\le1/\sqrt s$
-and $f(1,b)\ge b$. If $s\ge1$, use $N\le2s$ and
-$\ln(1+1/s)\le1/s$. The resulting bound suffices when $b\le1$
-since $V/s\le b/2$, and when $b\ge1$, $d\ge V/4$ since
-$V/s\le2$ and $f(1,b)\ge1$. In the remaining case
-$I_0\ge V/(8s)$, so the integral is at most
-$\ln(1+2V/s)\le\sqrt{2V/s}\le4\sqrt{I_0}$.
-Here $\ln(1+u)\le\sqrt u$ follows by differentiation.
+Indeed $N=1+s$ and $\ln(1+1/s)\le\min(1/s,1/\sqrt s)$ by
+differentiation. Also $f(1,b)\ge b$ by concavity up to $b=1$.
+For $b\ge1$ one has $s\ge1$ and $f(1,b)\ge1$. Now $V\le
+(\sqrt d+\sqrt{N I_0})^2$ and $d\le s$, so the integral is at most
+\[
+       \ln(1+(V-d)/s)\le 2\ln(1+\sqrt{N I_0/s})\le\sqrt{8 I_0}.
+\]
 This proves \eqref{scalar}, which is homogeneous also in the
 choice of information unit.
 
@@ -397,18 +405,13 @@ entropies whose sum over all bits is $J$.
 For \eqref{mutual} use bits again. At step $i$ let
 $C=(B,Z_{<i},X_{<i})$. Use $a,b,c,d$ for the conditional probabilities
 given $C$ of $(X_i,Y_i)=(0,0),(1,0),(0,1),(1,1)$, respectively.
-Let $w=\Pr(Z_i=0\mid B,Z_{<i})$. Upper bound the charge for
-$\ent(Z_i\mid X,B,Z_{<i})$ by revealing $X$ only through bit $i$,
-giving $\E f(a,c)$. For the charge given $Y$, predict $Z_i=0$ with
-probability $w$ when $Y_i=0$ and predict $Z_i=1$ otherwise.
-Its cross entropy is $\E[-a\log w-b\log(1-w)]$.
-Consequently twice the union entropy increment less these two charges
-is at least
+Conditioning further on the past of $X$ gives
 \[
- \E[-a\log w-(b+2c+2d)\log(1-w)-f(a,c)]
-       \ \ge\ \E[f(a,b+2c+2d)-f(a,c)].
+    \ent(Z_i\mid B,Z_{<i})\ge\E f(a,b+c+d).
 \]
-Endpoint terms are taken by continuity. Apply \eqref{scalar}.
+On the other hand,
+$\ent(Z_i\mid B,X,Z_{<i})\le\ent(Z_i\mid C,X_i)=\E f(a,c)$.
+Apply \eqref{scalar} to the first bound.
 The mean table information at this step is $I(X_i;Y_i\mid C)$,
 at most $I(X_i;Y\mid B,X_{<i})$ since the union past is determined
 by the two pasts. Thus these means sum to at most $J$.
@@ -422,35 +425,83 @@ square root terms.
 
 \section{Charging successful unions}\label{charging}
 
-\begin{proof}[Proof of Theorem~\ref{sparse}]
-Keep the notation of Proposition~\ref{lower}. Let $E$ be the
-indicator of $Z=X\cup Y\in\F$ and $s=\Pr(E=1)=1-\delta$.
+\begin{proof}[Proof of \eqref{density} and Theorem~\ref{sparse}]
+Let $X,Y$ be independent uniform rows, $E$ the indicator of
+$Z=X\cup Y\in\F$, $s=\Pr(E=1)=1-\delta$ and $L=\log m$.
 We can pass to a subsequence on which $s$ has a limit.
-If $s\to0$, \eqref{second} gives the desired conclusion. Assume
-henceforth that $s$ is bounded below by a positive constant.
+If $s\to0$, \eqref{density} holds and \eqref{second} gives
+the theorem. Assume henceforth that $s$ is bounded below by a
+positive constant.
 
-\paragraph{Reading orders.}
-Put $n=|V|$. Choose an integer $k=o(L)$ with
-$\log(n+1)=o(k)$. Draw $k$ independent uniform partners $Y^j$,
-independent of $X,Y$. Let $B$ record the partners and the $k$ bits
-$E^j=\mathbf1_{X\cup Y^j\in\F}$. Then $I(X,Y;B)\le k$, and $Y$
-remains uniform and independent of $(X,B)$. For $i\in V$ set
+\paragraph{A cost on success.}
+Let $B$ be a deterministic function of $X$ with $\ent(B)\le k=o(L)$.
+Read the bits of $X$ in any order determined by $B$. Define $v_i$
+as in Lemma~\ref{gain}. The sum of these lengths equals
+$-\log\Pr(X\mid B)$, at most $L$ pointwise and at least $L-k$
+in expectation, since given $B$ the row is uniform in a nonempty cell.
+Use a subscript $+$ for the law conditional on $E=1$ and set
+$T_+=\E_+\sum_{i\notin Y}v_i$. In Lemma~\ref{gain} for that law,
+the bit lengths are also conditioned on success. Substituting $v_i$
+as defined above changes $T_+$ by at most $1/s$. Indeed compare both
+codes with the true bit laws given $Y$, $B$, success and the earlier
+bits. For the original lengths the expected cross entropy losses,
+summed over the bits and averaged over both outcomes of $E$, total
+$I(X;Y,E\mid B)\le1$ by independence. For lengths conditioned
+also on $E$ the corresponding total is $I(X;Y\mid B,E)\le1$.
+Restricting each nonnegative sum to the bits outside $Y$ and taking
+their difference gives the claim.
+In particular $I_+(X;Y\mid B)\le 1/s$.
+
+It follows that $\ent_+(Z\mid Y,B)\ge T_+-O(1)$. Also
+\[
+  \ent_+(Z\mid X,B)=\ent_+(Z\mid X)
+                  =\ent_+(Z\mid Y)\ge T_+-O(1),
+\]
+since $B$ is a function of $X$ and conditioning on success
+preserves symmetry. Lemma~\ref{gain} now yields
+\[
+            L\ge\ent_+(Z\mid B)\ge\varphi T_+-o(L).
+\]
+Since $1-1/\varphi=\psi$, subtracting the retained lengths from
+the total gives
+\begin{equation}\label{charge}
+             \E\left[E\sum_{i\in Y}v_i\right]
+                    \ge \psi sL-o(L).
+\end{equation}
+With $B$ constant, the left side is at most $pL$ by independence.
+This proves \eqref{density} and finishes Theorem~\ref{main}.
+
+\paragraph{Choosing the orders.}
+For Theorem~\ref{sparse}, the small ground case of \eqref{cover}
+follows by taking $U=V$. Under \eqref{cover}, choose
+$\epsilon=\epsilon_m\downarrow0$ sufficiently slowly so that
+$\log N_\epsilon(U)=o(L)$, using successively $\epsilon=1/j$.
+Then choose an integer $k=o(L)$ with $\log(N_\epsilon(U)+1)=o(k)$.
+Fix a cover by $N_\epsilon(U)$ centers, and assign each $i\in U$ a
+center $c(i)$ at distance at most $\epsilon$.
+
+Draw $k$ independent uniform partners $Y^j$ independent of $X,Y$.
+Set
 \[
  z_i(X)=\Pr(E=1,\ i\in Y\mid X),\qquad
- w_i(B)=\frac1k\sum_{j=1}^k E^j\mathbf1_{i\in Y^j}.
+ w_i=\frac1k\sum_{j=1}^k
+       \mathbf1_{X\cup Y^j\in\F}\mathbf1_{c(i)\in Y^j}
+                       \qquad(i\in U).
 \]
-The expected maximum error $\E\max_i|z_i(X)-w_i(B)|$ tends to zero.
-Indeed, conditional on $X$, each average is over independent bits.
-For every fixed $\epsilon>0$ the probability of maximum error greater
-than $\epsilon$ is at most $2n\exp(-2k\epsilon^2)$ by Hoeffding's
-inequality.
+For fixed $X$ the mean of this average is $z_{c(i)}(X)$, within
+$\epsilon$ of $z_i(X)$. For each fixed $a>0$ the chance that
+any average differs from its mean by more than $a$ is at most
+$2 N_\epsilon(U)\exp(-2ka^2)$ by Hoeffding's inequality. Hence
+the expected maximum error on $U$ tends to zero. Fix a list of
+partners with $\E_X\max_{i\in U}|z_i(X)-w_i|=o(1)$.
+Take $B$ to consist of the $k$ success bits for this list.
+Thus $w_i=w_i(B)$, and we set $w_i=2$ for $i\notin U$.
 
 Read the bits of $R$ in decreasing order of $w_i$ with fixed tie
 breaking, and the bits of $X$ in the reverse order. Write $u_i,v_i$
 for their respective lengths, the negative log probabilities of the
 observed bits given $B$ and the preceding bits in the respective
-orders. Both sums equal $-\log\Pr(X\mid B)$ and are at most $L$
-pointwise, since given $B$ the row is uniform in a nonempty cell.
+orders. Again both sums are at most $L$ pointwise.
 
 For every prefix $A$ of the order on $R$, the pair
 $(R\cap A,X\setminus A)$ determines $X$. Indeed if two rows agree
@@ -463,9 +514,11 @@ at each value of $B$,
          \ge   \E\left[\sum_{i\in A}v_i\ \middle|\ B\right].
 \]
 Sum with the nonnegative successive differences of the sorted $w_i$.
-The resulting inequality with weights $w_i$ incurs error $o(L)$
-when both sets of weights are replaced by $z_i(X)$, by the maximum
-error bound. Conditioning on $X,B$ therefore gives
+On $U$, replacing the $w_i$ by $z_i(X)$ costs $o(L)$ in expectation
+by the maximum error bound. Outside $U$ it can only decrease the
+right side. On the left the cost there is at most
+$\E\sum_{i\notin U} u_i=\ent(R\setminus U\mid B)=o(L)$,
+since these bits are read first. Conditioning on $X$ therefore gives
 \begin{equation}\label{swap}
    \E\left[E\sum_{i\in Y}u_i\right]\ge
    \E\left[E\sum_{i\in Y}v_i\right]-o(L).
@@ -489,39 +542,7 @@ By \eqref{swap},
        \delta\log(m/b)+\E\left[E\sum_{i\in Y}v_i\right]\le pL+o(L).
 \end{equation}
 
-\paragraph{Successful unions.}
-Use a subscript $+$ for the law conditional on $E=1$ and set
-$T_+=\E_+\sum_{i\notin Y}v_i$. In Lemma~\ref{gain} for that law,
-the bit lengths are also conditioned on success. Substituting $v_i$
-as defined above changes $T_+$ by at most $1/s$. Indeed the changes
-in expected lengths given $Y$, $B$, success and earlier bits can be
-bounded in total by the two cross entropy losses against the true
-conditional bit laws. For clarity, the sum of the losses using the
-original $v_i$, averaged over both outcomes of $E$, is
-$I(X;Y,E\mid B)\le1$ by independence. The losses with the lengths
-conditioned also on $E$ are nonnegative and the sum over all bits
-averages to $I(X;Y\mid B,E)\le1$. Restricting each nonnegative sum
-to the bits outside $Y$ and taking their difference gives the claim.
-In particular $I_+(X;Y\mid B)\le 1/s$.
-
-It follows that $\ent_+(Z\mid Y,B)\ge T_+-O(1)$. We also have
-\[
-  \ent_+(Z\mid X,B)\ge \ent_+(Z\mid X)-k/s
-                  =\ent_+(Z\mid Y)-k/s\ge T_+-o(L).
-\]
-Here conditioning on success preserves symmetry in $X,Y$ before
-$B$ is revealed, and $I_+(X,Y;B)\le k/s$ since $E$ is a function
-of the two rows. Lemma~\ref{gain} now yields
-\[
-            2L\ge2\ent_+(Z\mid B)\ge(2+3/4)T_+-o(L).
-\]
-Thus $T_+\le(8/11)L+o(L)$. Since the total length $\sum_i v_i$
-is at most $L$ and has mean at least $L-k$,
-\[
-             \E\left[E\sum_{i\in Y}v_i\right]
-                    \ge (3/11)sL-o(L).
-\]
-Insert this in \eqref{budget}. Since $p\le 3/11$, we get
+Insert \eqref{charge} in \eqref{budget}. Since $p<1-1/\varphi$, we get
 $\delta\log(m/b)\le p\delta L+o(L)$. Inequality \eqref{first}
 bounds $\delta$ away from zero. This proves the lower bound.
 The construction in Section~\ref{construction} has $|V|=O(\log m)$ for each fixed
@@ -534,9 +555,15 @@ assisted with the mathematics, verification and writing. The text is
 primarily AI-generated.
 
 \begin{thebibliography}{9}\small\raggedright
+\bibitem{boppana} R. B. Boppana,
+\href{https://arxiv.org/abs/2301.09664v1}{A useful inequality for the binary entropy function},
+arXiv:2301.09664v1, 2023.
 \bibitem{cl} Z. Chase and S. Lovett,
 \href{https://arxiv.org/abs/2211.11689}{Approximate union closed conjecture},
 arXiv:2211.11689, 2022.
+\bibitem{density} C. D. Long,
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/7277a4a975aa5a3244b71ec6bbadeda8d8f2e0e5/research/frequency/union-density}{Point frequencies at a prescribed density of successful unions},
+research draft, 2026.
 \bibitem{sawin} W. Sawin,
 \href{https://arxiv.org/abs/2211.11504v3}{An improved lower bound for the union-closed sets conjecture},
 arXiv:2211.11504v3, 2023.

@@ -122,13 +122,16 @@ def f(a, b):
     return (a+b)*entropy((a, b)) if a+b else 0
 
 
+PHI = (1+sqrt(5))/2
+
+
 def tables():
     count = 0
     for a, b, c, d in product(range(13), repeat=4):
         info = f(a+c, b+d) - f(a, b) - f(c, d)
         assert info >= -1e-10
-        left = f(a, b+2*c+2*d) - f(a, c)
-        assert left + 1e-10 >= .75*f(a, b) - 12*sqrt(max(0, info)*f(a, b))
+        left = f(a, b+c+d)
+        assert left + 1e-10 >= PHI/2*(f(a, b)+f(a, c)) - sqrt(8*max(0, info)*f(a, b))
         count += 1
     print("Scalar tests on integer tables", count)
 
@@ -162,7 +165,7 @@ def joint_test(law, bits):
                     t += q * log2(before[x & past] / after[x & now]) / total
             past = now
         assert hzy + 1e-10 >= t-j
-        assert 2*hz-hzx-hzy + 1e-10 >= .75*(t-j) - 12*sqrt(t*j)
+        assert hz + 1e-10 >= PHI/2*(hzx+t-j) - sqrt(8*t*j)
 
 
 def information_tests():
