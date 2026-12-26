@@ -2,7 +2,6 @@
 from fractions import Fraction as Q
 from functools import cache
 from pathlib import Path
-import gzip
 import json
 
 N = 512
@@ -180,8 +179,8 @@ def six_bits():
 
 
 def main():
-    path = Path(__file__).with_name("certificate.json.gz")
-    rows = json.loads(gzip.decompress(path.read_bytes()))
+    path = Path(__file__).with_name("certificate.json")
+    rows = json.loads(path.read_bytes())
     A, B, C = Q(67, 2000), Q(1, 100), Q(139, 1000)
     D, E, G = Q(7, 1000), Q(63, 500), Q(11, 400)
     u, p, r = Q(1, 3), Q(7, 24), Q(3, 10)

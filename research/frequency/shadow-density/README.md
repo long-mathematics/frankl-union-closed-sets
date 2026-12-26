@@ -1,6 +1,6 @@
 # Frankl's conjecture at cube density 3/50
 
-[Manuscript](main.pdf) · [LaTeX](main.tex) · [Source bundle](source.zip) · [Exact checker](check.py) · [Certificate](certificate.json.gz) · [Expected output](checked.txt)
+[Manuscript](main.pdf) · [LaTeX](main.tex) · [Source bundle](source.zip) · [Exact checker](anc/check.py) · [Certificate](anc/certificate.json) · [Expected output](anc/checked.log)
 
 Research draft for independent review, 26 December 2026.
 
@@ -27,11 +27,11 @@ Let $m=|\mathcal F\cup\{\varnothing\}|$. Theorem 2 includes finite-size and pari
 Unpack the source bundle and run the following commands in its directory.
 
 ```sh
-python3 -IBS check.py | diff -u checked.txt -
-python3 -IBS test_transfer.py
+python3 -IBS anc/check.py | diff -u anc/checked.log -
+python3 -IBS anc/test_transfer.py
 latexmk -pdf -interaction=nonstopmode -halt-on-error main.tex
 ```
 
 The proof uses the first check. It needs Python 3.10 or newer with the standard library and the included certificate. The checker evaluates 2,573 leaves by rational arithmetic, bounds all larger generator counts analytically and checks 2,714 class-size lists on six bits. Section 8 describes the certificate and the search for its integer weights. A separate development calculation evaluated the cut coefficients directly with outward rounding and maximized in reverse order. It passed all six bounds.
 
-The optional [transfer test](test_transfer.py) separately checks 214,246 instances on all 5,096 nonempty labelled intersection-closed families in dimensions one through four. The checks support the accompanying mathematical argument. Independent review of that argument is welcome.
+The optional [transfer test](anc/test_transfer.py) separately checks 214,246 instances on all 5,096 nonempty labelled intersection-closed families in dimensions one through four. The checks support the accompanying mathematical argument. Independent review of that argument is welcome.

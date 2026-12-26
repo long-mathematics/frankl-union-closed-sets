@@ -64,10 +64,28 @@ meet the density threshold. For example, at $n-r=4$ the density is
 $1/16$. This explains the need to include these cases as soon as the
 threshold falls below $1/16$.
 
-Aguilera \cite[Theorem~1]{ag} proved the half-frequency conclusion at
-density $5/48$, also for increasing weights. We use his ordering by
-small shadows and his method of transferring a sign sum to the
-boundaries of generator classes. We keep track of how these boundaries
+For the half-frequency conclusion, sufficient cube densities include
+$2/3$ by Balla, Bollob\'as and Eccles \cite{bbe},
+$2/3-1/104$ by Eccles \cite{eccles} and $1/2-c$ for an absolute
+$c>0$ by Karpas \cite[Theorem~1.4]{karpas}. The bounds $17/48$ and
+$8/25$ in \cite{density,eight} use Fourier analysis. Aguilera
+\cite[Theorem~1]{ag} reached $5/48$, including for increasing
+weights. For a related result on product measures see Gendler
+\cite[Theorem~2.6]{gendler}.
+
+The unweighted strict conclusion gives Poonen's strengthening
+\cite{poonen} in this density range. For its separating formulation
+see Bruhn and Schaudt \cite[Conjecture~14]{survey}. Identifying
+points that occur in the same sets gives a separating family,
+which is a power set precisely when the original family is a
+partition algebra. The equivalence of the unrestricted
+strict and non-strict conjectures \cite[Theorem~1]{equality} uses a
+construction that can enlarge the ground set. Here we prove the
+strict conclusion directly at the stated density.
+
+We use Aguilera's ordering by small shadows and his method of
+transferring a sign sum to the boundaries of generator classes. We keep track of how these
+boundaries
 are distributed over the different class sizes. A truncation that
 fully counts classes of size at most $\ell$ also counts part of every
 class of size between $\ell$ and $2\ell$. The linear factor in
@@ -144,7 +162,7 @@ For $0\le b\le1/3$ let $c(b)$ be the largest $c\in[0,1]$ such that
 $\phi(z)\ge cz$ at every dyadic $z\le1-b$. This is nondecreasing
 and $c(1/3)=1$. We can use any smaller nonnegative constant as well.
 
-\begin{lemma}[Aguilera's compression {\cite[Lemma~8]{ag}}]\label{compression}
+\begin{lemma}[After Aguilera {\cite[Lemma~8]{ag}}]\label{compression}
 If $h\ge0$ vanishes off an increasing event $F$ of measure at most
 $1-b$, then $\up h\ge c(b)\E_\mu h$.
 If $b=1/3$, $h$ is positive throughout $F$, and equality holds,
@@ -575,10 +593,10 @@ just proved at threshold $P$, with constant weights, gives the claim.
 \end{proof}
 
 \section{The rational certificate}\label{certificate}
-We describe the entire numerical proof. The files \texttt{check.py}
-and \texttt{certificate.json.gz} suffice. The command
-\texttt{python3 -IBS check.py} uses only the standard library of
-Python 3.10 or later. No floating point decisions or optimization
+The ancillary directory \texttt{anc/} contains the checker
+\texttt{check.py} and its input \texttt{certificate.json}. From that
+directory, run \texttt{python3 -IBS check.py} with Python 3.10 or later.
+The checker uses only the standard library. No floating point decisions or optimization
 software are required for verification.
 
 \paragraph{Boundary profile.}
@@ -693,16 +711,43 @@ comparisons passed. This check is independent of the proof above.
 \paragraph{Provenance.}
 Christopher D. Long directed the research. OpenAI ChatGPT and Codex
 assisted with the mathematics, verification and writing. The text
-is primarily AI-generated.
+is primarily AI-generated. The author reports having checked and
+understood all parts.
 
-\begin{thebibliography}{9}\small\raggedright
+\begin{thebibliography}{99}\small\raggedright
 \setlength{\itemsep}{2pt}
 \bibitem{ag} A. Aguilera,
-\href{https://hexagonmath.org/2612.08211v1}{Frankl's conjecture at cube
-density $5/48$ and with bounded numbers of generators},
-Hexagon 2612.08211v1, 2026.
+\emph{Frankl's conjecture at cube density $5/48$ and with bounded numbers of generators},
+\href{https://hexagonmath.org/2612.08211v1}{Hexagon~2612.08211v1}~(2026).
+\bibitem{bbe} I. Balla, B. Bollob\'as and T. Eccles,
+\href{https://doi.org/10.1016/j.jcta.2012.10.005}{Union-closed families of sets},
+\emph{J. Combin. Theory Ser. A} \textbf{120} (2013), no.~3, 531--544.
+\bibitem{survey} H. Bruhn and O. Schaudt,
+\href{https://doi.org/10.1007/s00373-014-1515-0}{The journey of the union-closed sets conjecture},
+\emph{Graphs Combin.} \textbf{31} (2015), no.~6, 2043--2074.
+\bibitem{eccles} T. Eccles,
+\href{https://doi.org/10.1017/S0963548315000176}{A stability result for the union-closed size problem},
+\emph{Combin. Probab. Comput.} \textbf{25} (2016), no.~3, 399--418.
+\bibitem{gendler} G. Gendler,
+\emph{Partial results for union-closed conjectures on the weighted cube},
+\href{https://arxiv.org/abs/2504.13347v3}{arXiv:2504.13347v3} (2025).
 \bibitem{harper} L. H. Harper,
-\href{https://doi.org/10.1137/0112012}{Optimal assignments of numbers
-to vertices}, J. Soc. Indust. Appl. Math. \textbf{12} (1964), 131--135.
+\href{https://doi.org/10.1137/0112012}{Optimal assignments of numbers to vertices},
+\emph{J. Soc. Indust. Appl. Math.} \textbf{12} (1964), no.~1, 131--135.
+\bibitem{karpas} I. Karpas,
+\emph{Two results on union-closed families},
+\href{https://arxiv.org/abs/1708.01434v1}{arXiv:1708.01434v1} (2017).
+\bibitem{density} C. D. Long,
+\emph{Frankl's conjecture at cube density $17/48$},
+\href{https://hexagonmath.org/2612.01185v1}{Hexagon~2612.01185v1}~(2026).
+\bibitem{equality} C. D. Long,
+\emph{Frankl's conjecture and the equality case for union-closed families},
+\href{https://hexagonmath.org/2612.06645v1}{Hexagon~2612.06645v1}~(2026).
+\bibitem{eight} C. D. Long,
+\emph{Frankl's conjecture at cube density $8/25$},
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/c7c0fd5cde88fa5344b65926faa9c24243a8f77d/research/frequency/cube-density/main.pdf}{research manuscript, 26 December 2026}.
+\bibitem{poonen} B. Poonen,
+\href{https://doi.org/10.1016/0097-3165(92)90068-6}{Union-closed families},
+\emph{J. Combin. Theory Ser. A} \textbf{59} (1992), no.~2, 253--268.
 \end{thebibliography}
 \end{document}
