@@ -1,0 +1,10 @@
+8198 members, center edges 5 PASS
+3188 members, center edges 5 PASS
+17016 members, center edges 4098 PASS
+14511 members, center edges 1588 PASS
+12690 members, center edges 3074 3073 PASS
+10823 members, center edges 1202 2689 PASS
+9207 members, center edges 1072 1073 PASS
+9468 members, center edges 2306 2305 2305 PASS
+6866 members, center edges 1749 807 807 PASS
+5836 members, center edges 714 715 715 PASS

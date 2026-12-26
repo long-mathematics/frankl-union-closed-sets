@@ -8,6 +8,8 @@ We retain the [earlier reductions](../../fifteen/reductions/README.md) through s
 
 The [star description](../../finite203/companions/Frankl-centers.md#1-why-six-pairs-suffice) includes every proper containment of columns. If a leaf were below two points, stability would make their columns identical. Thus the full order has at most three centers with at most two leaves each and all other points isolated. The largest member avoiding a point omits precisely that point and all its leaves. In particular each first deletion leaves a maximum of size at least twelve.
 
+The [second-leaf estimate](stars.md) gives a further necessary condition on these stars. A center with two leaves costs at least 20 units of total degree deficit. The six interval certificates above do not use this strengthening.
+
 ## The entropy budget
 
 Let $X,Y$ be independent uniform members of the family $F$, and $W=X\cup Y$. Write $D$ for the relative entropy of the law of $W$ from uniform on $F$, in nats. For point $i$ let $r_i$ count pairs $A,A+i$ of members with $i\notin A$, and $u_i$ count members missing $i$ that have no such partner. Write $Q=\sum_i r_i u_i$.
@@ -206,6 +208,7 @@ python3 -IB examples.py | diff -u examples.txt -
 python3 -IB status_examples.py | diff -u status_examples.txt -
 python3 -IB overlap_examples.py | diff -u overlap_examples.txt -
 python3 -IB joint_examples.py | diff -u joint_examples.txt -
+python3 -IB star_examples.py | diff -u star_examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
