@@ -1,0 +1,95 @@
+# Paired inputs and the entropy of their union on fifteen points
+
+Computer-assisted research draft for independent review, 25 December 2026.
+
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 839 members**. The [601-set lower bound](../README.md) then leaves 120 odd sizes. The calculation treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+
+We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
+
+## The entropy budget
+
+Let $X,Y$ be independent uniform members of the family $F$, and $W=X\cup Y$. Write $D$ for the relative entropy of the law of $W$ from uniform on $F$, in nats. For point $i$ let $r_i$ count pairs $A,A+i$ of members with $i\notin A$, and $u_i$ count members missing $i$ that have no such partner. Write $Q=\sum_i r_i u_i$.
+
+Expose the points in uniform random order. When $t$ bits remain, including the current bit $i$, let $d$ be the probability that the preceding bits of $X$ force $i$ absent, for that fixed order. Put $L_t=m\,\mathbb E_{\rm order} d$. In particular $L_1=\sum_i u_i/15$.
+
+For every $1\le k\le15$,
+$$
+ m^2D+(2-\phi)\ln 2\left(\frac{2k}{15}Q-h\sum_{t=2}^k(L_1-L_t)\right)
+ \le (1-\phi/2)m^2\ln m-(\phi/2)m\ln m,
+ \qquad \phi=(1+\sqrt5)/2. \tag{1}
+$$
+
+Indeed let $b,b'$ be the conditional entropies of the current bit of $X,W$ given their respective pasts. Put $q=(m+1)/(2m)$. For two independent copies $a,c$ of the conditional omission probability for $X$, we have $\mathbb E a\ge q$ by strict failure and oddness. Conditioning on both input pasts gives $b'\ge\mathbb E H_2(ac)$. The events where either input forces absence contribute $2db$ in total. Elsewhere use the [Chase–Lovett scalar inequality](https://arxiv.org/abs/2211.11689) as in the [601 proof](../manuscript/main.tex), giving at least $\phi(\mathbb E a-d)b$ more. Thus
+$$
+ b'-\phi q b\ge(2-\phi)db\ge0.
+$$
+Conditioning on all other bits gives $b\ge 2r_i\ln 2/m$. Since $md\le u_i$ and $2r_i\le h$,
+$$
+ 2r_i md\ge 2r_i u_i-h(u_i-md).
+$$
+Average for each of the last $k$ positions and sum. The chain rule gives (1) since $H(W)=\ln m-D$. The same inequality holds with the parenthesis replaced by zero.
+
+## Computing forced omissions
+
+The [generator](paired.py) uses the inherited deletion probabilities $Z(j,s,a,b,c)$. For a specified host of size $j+s$, require that the union of all members inside it is a specified $j$-set $J$, and that two specified subsets of $J$ of sizes $a,b$ with intersection size $c$ are members. Probabilities refer to uniform relabelling. Omitted arguments are zero.
+
+For $A\in F$ let $T$ be the remaining $t$-set. Take the host $A\cup T$ and its maximum $J$. A point of $T$ is forced absent exactly when outside $J$. Indeed $J$ contains $A$ and agrees with it off $T$. If the host has size $n$ and $|A|=a$, it allows $\binom a{t-n+a}$ choices of $T$. Thus the contribution of nonempty maxima to $L_t$ is the sum of
+$$
+ \frac{\binom{15}n\binom nj\binom ja(n-j)\binom a{t-n+a}}
+ {t\binom{15}t}Z(j,n-j,0,a,0).
+$$
+The remaining contribution is $1-\sum_{j=3}^t\binom tj Z(j,t-j)$, since then $A$ is empty. The empty maximum has no nonempty deletion path.
+
+## Counting paired inputs
+
+Fix a distinguished point $i$ and two bases $A,B$ missing it. Group these choices by $a=|A|, b=|B|, c=|A\cap B|$. All counts below include the choice of $i$. A base is paired if both it and its enlargement by $i$ are present. Let $K$ count choices where $A$ is paired and $B$ present, $U$ those where $A$ is paired and $B+i$ present, and $R$ those where both are paired. Primes exchange the bases. Then $Q=\sum(K-R)$.
+
+For a member $A$ let $D_A$ be the set of points that can be adjoined separately, and put $d=|D_A|$. The inherited Yentry counts, multiplied by $\binom{15}a$, count ordered member pairs by $d$, the intersection $c$, the number $v$ of points of the second member outside $A\cup D_A$ and the number $s$ in $D_A$. Within that group, write $N_s$ for the count. For $b=c+v+s$, the contributions to $K,U$ are $(d-s)N_s,(s+1)N_{s+1}$ respectively. Matching the second members across the toggle gives
+$$
+ R\le U,\qquad R+\sum_{d,v,s}[(d-s)N_s-(s+1)N_{s+1}]_+\le K .
+$$
+The generator uses one auxiliary variable for each positive part. A cell is bounded by its positive coefficient times a probability, and also by $15m^2$. The paired count $R$ is at most the lesser of $15h^2$ and the number of choices of bases and point.
+
+The lower pairs counted by $K+K'-R$ can all adjoin $i$ to their union. Subtract the lower pairs for which the maximum in $(A\cup B)+i$ is $A\cup B$ from the total number of lower pairs to bound this sum. Similarly $U+U'-R$ is at most the number of pairs with both enlarged members present. The mixed sum $U+K'-R$ is bounded by the number with $A,B+i$ present.
+
+## Grouping the outputs
+
+Group members $C$ by rank $j$ and $d=|D_C|$. In a second calculation refine ranks 7 through 14 also by the number $t$ of immediate predecessors in $F$. In each cell write $N$ for its number of members, $M=mN$ and $P$ for the number of ordered pairs with union in that cell. Both $M,P$ are at most $10^6$. Their marginals are obtained as follows.
+
+* Grouping the first input of all pairs gives $M$ by rank and $d$ via Yentry, or by rank and $t$ via the predecessor counts. The refinement sums to each marginal and $lN\le M\le hN$.
+* Grouping all pairs by union size gives the rank marginal of $P$. At rank $j$, the sum of $(15-j-d)P$ counts ordered pairs with a marked outside point that cannot be adjoined to their union. Sum $(15-j)\binom{15}j\binom ja\binom ac Z(j,1,a,b,c)$ over $a+b-c=j$. Also, $D_A\setminus B\subseteq D_{A\cup B}$. This gives the lower bounds on the tails in $d$ from Yentry.
+* For the refined ranks, $(3+2t)N\le P\le 3^j N$. Each member has its two ordered representations with the empty member and one with itself, plus both orders with every immediate predecessor. Each point in a union has three possible input patterns.
+
+There is a further lower bound on the sum of $tP$ at rank $j$. Start with any ordered lower pair with union of size $j-1$. Enlarge the first input by a marked outside point $i$ if possible, or the second if possible. If both are possible there is a third choice, enlarging both. In each case the output has immediate predecessor obtained by deleting $i$. The new pair and the marked point recover both bases and which inputs were enlarged. Consequently
+$$
+ \sum_{d,t} tP_{jdt}\ \ge\ \sum_{a+b-c=j-1}(2K+R).
+$$
+
+By data processing and the tangent inequality, for either grouping
+$$
+ m^2D\ge\sum_{\rm cells}\big[P\ln(P/M)-P+M\big]
+ \ge\sum_{\rm cells}\big[P\ln y+(1-y)M\big]
+$$
+with a separate positive rational $y$ in each cell. Empty cells contribute zero. Each middle summand is nonnegative and at most $10^7$ since $P/M\le m$ when $M>0$. Use that scale for the divergence variables. The code imposes a finite list of tangents on each variable, then (1) with their scaled sum in place of $m^2D$ for $3\le k\le9$.
+
+## Rounding and replay
+
+The function loglower returns an integer $f(x)$ with $f(x)\le10^8\ln x\le f(x)+2$. Reduce by powers of two and use the series for $2\operatorname{arctanh} z$ through degree 33 with $0\le z\le1/3$. The absolute error after scaling is at most $33\cdot10^8\cdot2/(35\cdot3^{35}(1-1/9))<1$. The code checks by rational arithmetic that the interval obtained by adding and subtracting this error bound lies within the stated endpoints at every argument used.
+
+The chord of $-\ln x$ on $[1/h,1/l]$ majorizes $\ln m$ at $x=1/m$. Use upper endpoints there for the positive quadratic term, and a lower endpoint at $l$ for the subtracted linear term. Replace $\phi/2$ by $.80901699$ on the right of (1). On the left use $.38196 f(2)/10^8$ for $(2-\phi)\ln 2$. A negative parenthesis causes no problem by the zero version of (1).
+
+The [integer replay](verify.py) checks nonnegative multipliers on 684,648 inequalities and integer directions on 7,874 Gram blocks. Subtract $10^{40}m$ from the resulting nonpositive form. The constant plus the sum of negative nonconstant coefficients bounds it from below because each variable is in $[0,1]$. The [recorded result](replay.txt) gives $m<840.265$, hence $m\le839$ by oddness. Discovery used Gurobi 14 with five threads. Replay uses Python 3.11 or newer and C++20.
+
+The [direct test](direct.py) compares the combinatorial counts on six explicit union-closed families, including direct enumeration of forced omissions at each of the nine positions. These families are smaller than the size interval. It substitutes their actual size for the two endpoints in the refined cell bounds and omits the fourteen final entropy comparisons that assume strict failure and the size interval.
+
+~~~bash
+set -eo pipefail
+sha256sum -c SHA256SUMS
+python3 -IB direct.py | diff -u direct.txt -
+tmp=$(mktemp -d)
+g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
+g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
+"$tmp/profiles" > "$tmp/p"
+"$tmp/ranks" > "$tmp/r"
+python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
+~~~
