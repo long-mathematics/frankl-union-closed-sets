@@ -1,0 +1,6 @@
+Distinct squares 4944
+acyclic equal 0 strict 3540
+cyclic with chain equal 0 strict 1240
+reoriented equal 10 strict 154
+Length 6 additional cycles 6
+Length 8 additional cycles 6

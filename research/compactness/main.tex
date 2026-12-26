@@ -1,0 +1,127 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\title{Noncompact extremizers for union-closed families}
+\author{Christopher D. Long}
+\date{23 December 2026}
+\hypersetup{pdftitle={Noncompact extremizers for union-closed families},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bruhn and Schaudt asked whether every union-closed family minimizing
+maximum degree at fixed size is compact. Six sets give a negative answer.
+Even if deletion of any point must merge two sets, the sizes admitting
+a noncompact extremizer have lower density at least one half.
+The existence of a compact extremizer at infinitely many sizes is
+equivalent to Frankl's conjecture.
+\end{abstract}
+\section{Six sets}
+For $m\ge2$ let $\phi(m)$ be the minimum possible maximum point degree
+in a union-closed family $\F$ of $m$ distinct finite sets. A point's degree
+counts the sets containing it. Put $n=|\bigcup\F|$. Following Bruhn
+and Schaudt \cite[Question 39]{bs}, the family is compact if
+$n=\lceil\log_2 m\rceil$. Call a point essential if two members differ
+precisely in that point. An inessential point can be erased without
+changing the row count or increasing any remaining degree. Thus a
+minimum-ground extremizer has only essential points. Such a family is
+separating, meaning distinct points have distinct incidence columns.
+
+\begin{theorem}\label{six}
+The first size admitting a separating noncompact extremizer is six.
+There is such an example with every point essential.
+\end{theorem}
+\begin{proof}
+In a separating family order the points by nondecreasing degree.
+For each $i<n$ the union of rows missing $i$ contains every later
+point, since no later column is contained in column $i$. These $n-1$
+unions are distinct from one another and from the top. All contain
+point $n$, so the maximum degree is at least $n$.
+
+Identifying equal columns preserves the number of rows and the maximum degree. The known value $\phi(6)=4$ appears in \cite[Eq.~(15)]{bs}.
+For a direct lower bound assume separation.
+Only $n=3$ needs attention, as $2^n\ge6$. The two missing rows of the three-cube
+must cover all points to reduce every degree to at most three.
+The top is present, so at least one missing row is a pair. One of
+its singletons must also be missing by union closure, a contradiction.
+Now take
+\[
+          \{\varnothing,123,124,134,234,1234\},
+\]
+where digits denote points. Two distinct triples unite to the top,
+each degree is four, and the top and its four neighbours witness
+essentiality. Yet $6\le2^3$. At sizes two through five, maximum
+degrees $1,2,2,3$ are attainable by the one-cube, the two-cube
+without one singleton, the two-cube, and the empty set with all pairs
+and the top on three points. The separating bound excludes any smaller
+example.
+\end{proof}
+
+\newpage
+\section{How often does compactness fail?}
+Pulaj, Raymond and Theis \cite[Conjecture 2.3]{prt} ask in effect
+whether \emph{some} extremizer is compact at every size. Their
+question remains open. At size six, removing $1$ and $12$ from the
+three-cube gives a compact extremizer as well.
+
+\begin{theorem}\label{density}
+Let $E$ consist of sizes with a noncompact extremizer in which
+every point is essential. Then
+$\liminf_{M\to\infty}|E\cap[1,M]|/M\ge1/2$.
+If Frankl's conjecture fails, every sufficiently large size is in $E$
+and no sufficiently large extremizer is compact.
+\end{theorem}
+\begin{proof}
+Deleting a minimal row preserves union closure. Adding a new top with
+a fresh point increases the maximum degree by one. Hence for $m\ge3$,
+$\phi(m)-\phi(m-1)\in\{0,1\}$, as in \cite[Lemma 37]{bs}.
+At a jump, start from a minimum-ground optimizer for $m-1$ and add
+such a top. The result is optimal and every point stays essential,
+including the new point by comparison with the old top.
+The enlarged family uses at least $1+\lceil\log_2(m-1)\rceil$ points. Thus it is
+noncompact unless $m-1$ is a power of two. There are
+$\phi(M)-1$ jumps through $M$, giving the claimed lower density
+if Frankl's conjecture holds.
+
+Otherwise take a counterexample of size $b$ and maximum relative
+frequency $p<1/2$. Choose $a$ so large that $p+2b^{-a}<1/2$.
+Put $h=1+b^{-a}$. For large $m$ begin with a product of
+$j=\lfloor\log_b m\rfloor$ copies on disjoint grounds. On disjoint
+groups of $a$ factors replace the product of those factors by that
+product with a fresh top added. This multiplies size by $h$ per group,
+and the largest frequency stays at most $p+b^{-a}$. Since
+$j\ge a\lceil\log_h b\rceil$ eventually, we can reach size $s$
+with $s\le m<hs$. Append $m-s$ fresh tops successively to reach
+$m$ with maximum frequency at most $p+2b^{-a}$.
+
+By Reimer's theorem \cite{reimer}, an extremizer on $n$ points satisfies
+$\phi(m)/m\ge (\log_2 m)/(2n)$. Thus $n/\log_2 m\ge 1/(2p+4b^{-a})>1$ for all large $m$. Choose a minimum-ground
+extremizer to obtain essentiality.
+\end{proof}
+
+\begin{corollary}
+Frankl's conjecture holds if and only if infinitely many sizes admit
+a compact extremizer.
+\end{corollary}
+\begin{proof}
+Under Frankl every power set is extremal. Conversely use Theorem~\ref{density}.
+\end{proof}
+
+\paragraph{Disclosure.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification
+and writing. The text is primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{bs} H. Bruhn and O. Schaudt, \href{https://arxiv.org/abs/1309.3297v2}{The journey of the union-closed sets conjecture}, Graphs Combin. \textbf{31} (2015), 2043--2074.
+\bibitem{prt} J. Pulaj, A. Raymond and D. Theis, \href{https://arxiv.org/abs/1512.00083v2}{New conjectures for union-closed families}, arXiv:1512.00083v2, 2016.
+\bibitem{reimer} D. Reimer, \href{https://doi.org/10.1017/S0963548302005230}{An average set size theorem}, Combin. Probab. Comput. \textbf{12} (2003), 89--93.
+\end{thebibliography}
+\end{document}

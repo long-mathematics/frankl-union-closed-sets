@@ -1,0 +1,5 @@
+cap 17/40 beta 3/4 n >= 27
+cap 809/2000 beta 39/50 n >= 64
+entropy weights rows 12 nonempty upper sets 24
+successive tests rows 28 nonempty upper sets 3244
+negative correlation rows 7 nonempty upper sets 15

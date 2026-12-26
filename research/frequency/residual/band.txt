@@ -1,0 +1,12 @@
+Tangent intervals 70
+n 8 endpoints 92689/100000 933033/1000000 comparison intervals 59
+n 9 endpoints 116629/125000 938931/1000000 comparison intervals 39
+n 10 endpoints 93893/100000 7551/8000 comparison intervals 34
+n 11 endpoints 471937/500000 474039/500000 comparison intervals 30
+n 12 endpoints 948077/1000000 59481/62500 comparison intervals 29
+n 13 endpoints 190339/200000 477421/500000 comparison intervals 29
+n 14 endpoints 954841/1000000 239401/250000 comparison intervals 27
+n 15 endpoints 957603/1000000 960047/1000000 comparison intervals 27
+n 16 endpoints 480023/500000 60139/62500 comparison intervals 27
+n 17 endpoints 962223/1000000 60261/62500 comparison intervals 27
+n 18 endpoints 38567/40000 965937/1000000 comparison intervals 28

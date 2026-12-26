@@ -1,0 +1,4 @@
+4638 families on their full labelled unions of size 1 through 4
+15109 rank and 8014 conditional entropy tests with 1/2 substituted for c
+59813 nonempty conditional mark fibres with exact masses
+60 chain extensions with exact incidences, separation and fibre counts

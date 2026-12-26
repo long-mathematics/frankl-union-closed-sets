@@ -1,0 +1,13 @@
+pattern [1] exhaustive [('branches', 138880), ('error', 84144), ('families', 4960), ('margin', 59790), ('stable squares', 23808), ('upper', 34242)]
+pattern [1] sample [('branches', 78900), ('error', 193686), ('families', 150), ('margin', 79393), ('stable squares', 8972), ('upper', 67259)]
+pattern [3] exhaustive [('branches', 29760), ('error', 9281), ('families', 4960), ('margin', 20813), ('stable squares', 4543), ('upper', 3482)]
+pattern [3] sample [('branches', 78900), ('error', 238492), ('families', 150), ('margin', 142778), ('stable squares', 8601), ('upper', 73422)]
+pattern [1, 2] exhaustive [('branches', 29760), ('error', 26595), ('families', 4960), ('margin', 3499), ('stable squares', 2217), ('upper', 3482)]
+pattern [1, 2] sample [('branches', 78900), ('error', 381214), ('families', 150), ('margin', 17440), ('stable squares', 6391), ('upper', 77032)]
+type C 10 [('branches', 1464), ('error', 38276), ('families', 12), ('margin', 2325), ('stable squares', 150), ('upper', 5055)]
+type C 12 [('branches', 1464), ('error', 50638), ('families', 12), ('margin', 2634), ('stable squares', 147), ('upper', 6346)]
+type C 13 [('branches', 1464), ('error', 8630), ('families', 12), ('margin', 3419), ('stable squares', 169), ('upper', 753)]
+type C 14 [('branches', 1464), ('error', 15406), ('families', 12), ('margin', 3061), ('stable squares', 146), ('upper', 1531)]
+type C 15 [('branches', 1464), ('error', 31409), ('families', 12), ('margin', 2588), ('stable squares', 149), ('upper', 3785)]
+type C 16 [('branches', 1464), ('error', 18526), ('families', 12), ('margin', 2797), ('stable squares', 148), ('upper', 2591)]
+PASS

@@ -1,6 +1,6 @@
 # Entropy and coordinate deletion
 
-[Underlying paper](frankl_general.pdf) · [Markdown source](frankl_general.md) · [Extensions, Chapters 5–8](../frankl_entropy_extensions.pdf) · [Run the checks](check.sh)
+[Omission labels](omission/) · [All sizes](all-sizes/) · [Underlying paper](frankl_general.pdf) · [Markdown source](frankl_general.md) · [Extensions, Chapters 5–8](../frankl_entropy_extensions.pdf) · [Run the checks](check.sh)
 
 Let $m$ be the family size and $n$ the number of distinct nonzero incidence columns. Delete the full union and the $n$ maximal avoiding sets from a separating counterexample, and write $N=m-n-1$. The residual family need not be union-closed. Entropy bounds for the unions of residual inputs use the original family as the output space.
 

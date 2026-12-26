@@ -6,6 +6,143 @@
 
 Frankl’s conjecture remains open. This page tracks the latest research drafts, their computational checks and the cases still to be decided. The [submitted manuscripts](../RESULTS.md#hexagon-submissions) retain their original claims and version numbers.
 
+## 26 December 2026 UTC — When a uniform union forces Boolean structure
+
+The [meet matrix paper](full-conjecture/union-roots/main.pdf) proves that with incomparable irreducible generators, a uniform union of three independent identically distributed members forces every generator to have a private point. The paper gives the sharp exponent, explains the two-draw exceptions and proves an abundance criterion on restrictions retaining at least half the family. The [exact checks](full-conjecture/union-roots/) passed. Independent review is pending. The general conjecture remains open.
+
+## 26 December 2026 UTC — The small-frequency question of Ganz
+
+The [residual entropy paper](frequency/residual/main.pdf) proves $E(u)=h(u)/\ln 2$ up to the root of $10h(u)=\ln(1/u)$, between $0.07310$ and $0.07311$, and at all $u=1-2^{-1/k}$ for integers $k\ge2$. It answers the small-frequency limit question in [Ganz, §9](https://hexagonmath.org/pdf/2612.07043v1#page=12) and characterizes finite equality. The [two numerical checks](frequency/residual/#verification) passed. The paper explains why a ten-input local estimate fails above the root. Independent review and the full formula below half remain open.
+
+## 26 December 2026 UTC — Half frequency with dependence inside pairs
+
+The [two-point coupling theorem](full-conjecture/union-products/couplings/) gives an entropy inequality for all increasing probability laws on union-closed supports on two points. A [transfer argument](full-conjecture/union-products/couplings/blocks.md) gives asymptotic half frequency if a low-information signal leaves $o(\log m)$ total correlation between blocks of one or two columns on a projection preserving almost all entropy. A [further coupling on paths and cycles](full-conjecture/union-products/couplings/cycles.md) allows each class to choose its own pairing. The result includes products of three-member chains. The [cycle replay](full-conjecture/union-products/couplings/cycles.txt) includes 4,944 four-point examples. The [exact checks](full-conjecture/union-products/couplings/checked.txt) cover 53,824 ordered pairs of input laws. The proofs await independent review. The unrestricted frequency bound is unchanged.
+
+## 25 December 2026 — Conditional half frequency and product mixtures
+
+The [two coupling arguments](../tensor/amplification/descent/blocks/signals.md) give asymptotic half frequency when a signal carrying $o(\ln m)$ information leaves $o(\ln m)$ total correlation on a projection retaining almost all entropy. A weaker sufficient condition allows dependencies among rare bits. At maximum frequency at most $.425$ the draft gives an explicit [necessary lower bound on approximation by product mixtures](../tensor/amplification/descent/blocks/signals.md#4-a-necessary-condition-in-terms-of-mixtures). Products of three-member chains show that the signal hypothesis can fail in general. The [arithmetic and coupling checks](../tensor/amplification/descent/blocks/signals.txt) passed. Independent review is pending. The global bound is unchanged.
+
+## 25 December 2026 — Conditional bias and a sharp limit of the independent-union argument
+
+If a signal carrying $o(\ln m)$ nats makes every point either absent or at least half frequent, the [conditional frequency argument](../tensor/amplification/descent/blocks/bias.md) gives maximum original frequency at least $1/(4-\varphi)-o(1)=.41982127\ldots-o(1)$. Below that threshold, large trace cells contain nearly independent lists with conditional frequencies bounded away from zero and half on the low side. A scalar example explains why this argument allows conditional frequency $1/2$ at $.425$. The [rational checks](../tensor/amplification/descent/blocks/bias.txt) passed. Independent review is pending. The unrestricted frequency bound is unchanged.
+
+## 25 December 2026 — Multiplicity of all traces near the infimum
+
+Suppose the true infimum satisfies $.4\le c<1/2$ and a sequence of families has maximum frequency $p\to c$ with $m\to\infty$ rows. The [new trace argument](../tensor/amplification/descent/blocks/fibres.md) selects $k\to\infty$, $k=o(\ln m)$ named points of frequency at least $c-O_c(p-c+k/\ln m)$ on which every pattern has at least $m\exp(-O_c(k))$ witnesses. For $k=o(\sqrt{\ln m})$ a second selection admits a conditional product approximation after revealing $o(\ln m)$ other bits. The [exact checks](../tensor/amplification/descent/blocks/fibres.txt) test finite counting and entropy identities. Independent review is pending. The argument leaves the value of $c$ open.
+
+## 24 December 2026 UTC — Hexagon submissions
+
+* [Conditional entropy](frequency/conditional/) — Under review at Hexagon
+* [Noncompact extremizers](compactness/) — Under review at Hexagon
+* [Tight families](equality/tight/) — Under review at Hexagon
+
+Hexagon received the [uniform threshold revision](fc-leading/revision/) at 03:02 UTC. It is under moderator review. [Version 1](https://hexagonmath.org/2612.04927v1) remains public.
+
+## 23 December 2026 — Conditional entropy, compactness and two revisions
+
+* [Conditional entropy](frequency/conditional/) identifies the exact threshold for a positive proportion of entropy after all less frequent coordinates are revealed. The proportion can approach zero at the frequency infimum itself. The Das–Wu equivalence and the finite rank estimate are due to Jaime Nistal.
+* [Noncompact extremizers](compactness/) answers Question 39 of Bruhn and Schaudt as printed. The sizes with an essential noncompact optimizer have lower density at least one half. Existence of a compact optimizer at every size remains open.
+* [Tight families](equality/tight/) now includes the equivalence of Conjectures 2 and 3 of Kabela, Polák and Teska in Section 6. This uses all finite grounds. The van der Hout–Roos equivalence and the quantitative reduction are in the same manuscript.
+* [Proposed revision of the uniform threshold paper](fc-leading/revision/) proves an error of order $n^{k-3}$ for fixed $k\ge4$. The [original version](fc-leading/) remains available.
+
+## 23 December 2026 — Tight families and odd counterexamples
+
+[Van der Hout and Roos](https://doi.org/10.23952/jano.8.2026.1.02) asked whether Conjectures 6.1–6.3 are each equivalent to Frankl. The [equality theorem](equality/) supplies the missing implication. A [new draft and checks](equality/tight/) give a quantitative reduction from a separating tight family other than a power set, with $m$ rows and $n$ used points, to an odd strict counterexample on $O(nm\log^2 m)$ points. The equivalence leaves the conjectures open. The quantitative argument awaits independent review.
+
+## 23 December 2026 — Entropy with the point names visible
+
+Suppose the true frequency infimum is $.4\le c<1/2$. Along every sequence approaching $c$, the [named-column argument](../tensor/amplification/descent/blocks/visible.md) gives fixed lists of any growing length $k=o(\ln m)$ with frequencies tending uniformly to $c$, concentrated row density and a positive conditional entropy at every step. A common weighting also limits prediction from any signal of sublinear information. The [scalar checks](../tensor/amplification/descent/blocks/visible.txt) give a threshold of $.0007$ nats when $c<.405$. This conditional result awaits independent review and does not establish independence.
+
+## 23 December 2026 — Dense traces on distinct columns
+
+From any universal frequency bound $d$, the [block argument](../tensor/amplification/descent/blocks/) selects $k=\lfloor\epsilon\log_2 m\rfloor$ distinct points where all but at most $m\exp(-k\epsilon^2/2)$ rows have density at least $d-\epsilon$, for $0<\epsilon<d$ and sufficiently large $m$. A single weighting gives a lower tail at all scales and works for arbitrary row laws. The [finite tests](../tensor/amplification/descent/blocks/checked.txt) cover 16,485 mixed omission moments. Independent review is pending. Neither result raises the unrestricted constant.
+
+## 23 December 2026 — Global frequency above 0.40421396851
+
+[Using the same entropy and minimizing index at both early clock nodes](frequency/core-margin/joint/bands/blend/) raises the proposed guarantee to $935723/2314920$, a gain above $0.00000082940$. The [core](frequency/core-margin/joint/bands/blend/checked.txt), [posterior](frequency/core-margin/joint/bands/blend/posterior-checked.txt) and [tail](frequency/core-margin/joint/bands/blend/tail.txt) checks pass. The [deletion bound](../entropy/deletion/omission/) now gives $m>1+6.21996779969n$ for distinct nonzero columns, and the [asymptotic frequency correction](../entropy/deletion/omission/rate/) has coefficient above $0.28294977$. The proofs depend on Shao and Zhou and the labelled extension. Independent review is pending.
+
+## 23 December 2026 — Global frequency above 0.40421313910
+
+[Moving the entropy boundaries and averaging additive surpluses](frequency/core-margin/joint/bands/clock/) raises the proposed frequency bound to $3742892/9259699$, a gain above $0.00000125138$. The [core checks](frequency/core-margin/joint/bands/clock/checked.txt) and [tail checks](frequency/core-margin/joint/bands/clock/tail.txt) cover the new comparisons. The updated [omission argument](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7a6f382aa8965ace49602f00c1c6f83814d0fc83/entropy/deletion/omission/) gives $m>1+6.21992260057n$ at every size, and the [asymptotic correction](https://github.com/long-mathematics/frankl-union-closed-sets/tree/7a6f382aa8965ace49602f00c1c6f83814d0fc83/entropy/deletion/omission/rate/) has frequency coefficient above $0.28294919$. These drafts depend on the labelled extension of Shao and Zhou's argument. Independent review is pending.
+
+## 23 December 2026 — Frequency and deletion from two trace lengths
+
+With $b=11228676/27779183$, the [two-trace argument](https://github.com/long-mathematics/frankl-union-closed-sets/tree/2a6262bdb37569c5426ea886281a37278f4c3578/entropy/deletion/omission/rate/) gives $\liminf(p-b)\ln m/\ln\ln m\ge .70 b>.28294832$ for maximum frequency and the same correction after deletion in a counterexample. The corresponding coefficient for the ratio of sets to distinct columns exceeds $15.41891$. The [scalar checks](https://github.com/long-mathematics/frankl-union-closed-sets/blob/2a6262bdb37569c5426ea886281a37278f4c3578/entropy/deletion/omission/rate/checked.txt) cover both cases. This draft uses the labelled bound and awaits independent review. It gives no explicit cutoff or change in the global constant.
+
+## 23 December 2026 — More than 6.21985 sets per distinct column at every size
+
+[Revealing one omitted point](https://github.com/long-mathematics/frankl-union-closed-sets/tree/b06ea869ccdadc5bdbaeedc85c2aa8ce08f71e3c/entropy/deletion/omission/) gives $m>1+(33101014/5321831)n$ for any counterexample with $n$ distinct nonzero columns. The stronger size-dependent form permits at most 82 such columns at 521 sets. The [scalar checks](https://github.com/long-mathematics/frankl-union-closed-sets/blob/b06ea869ccdadc5bdbaeedc85c2aa8ce08f71e3c/entropy/deletion/omission/checked.txt) accompany the proof. This draft depends on the labelled frequency estimate and the earlier finite calculations and awaits independent review.
+
+## 23 December 2026 — Global frequency above 0.40421188772
+
+The [revised tail estimate](frequency/core-margin/joint/bands/tail/) raises the proposed global bound to $11228676/27779183$, a gain of more than $0.00000178853$. It keeps the reporting cost and the moment in the same calculation and gives the same entropy gain on the core and the tail. The [rational replay](frequency/core-margin/joint/bands/tail/checked.txt) covers all 637 moment bands. The argument uses Shao and Zhou's certificate and the earlier core calculation. Independent mathematical review is pending.
+
+## 23 December 2026 — A linear bound at every size
+
+For $n$ distinct nonzero incidence columns the [new deletion argument](../entropy/deletion/all-sizes/) gives $m>(93466/15341)n+1>6.0925624144n+1$ in any counterexample. A test function decreasing above twice the tilt parameter controls the deleted rows in both union experiments. The [new checks](../entropy/deletion/all-sizes/checked.txt) cover the changed short interval and large-size constants. The proof uses the 401-set, weighted-pairs and ordered entropy calculations and awaits independent review.
+
+## 23 December 2026 — Arbitrary row laws and the exact limiting ratio
+
+The [entropy argument](../tensor/amplification/descent/weights/masks/) allows arbitrary probability laws on the rows. It gives a [sharp relation](../tensor/amplification/descent/weights/masks/consequences.md) between maximum frequency and the limiting number of distinct columns per row. In particular the unrestricted $0.425$ goal is equivalent to a lower bound of $23/3$ on the limiting inferior of sets per distinct nonzero column in growing counterexamples. Near the true infimum, [a common high-entropy destination](../tensor/amplification/descent/weights/masks/transport.md) is reachable by moving rows upwards from either of two arbitrary dense groups. The [small checks](../tensor/amplification/descent/weights/masks/checked.txt) supplement the proof, which awaits independent review.
+
+## 23 December 2026 — Covariance and convergence to the infimum
+
+If the true frequency infimum $c$ is below half, the [covariance argument](../tensor/amplification/descent/orders/counts/covariance/) raises the lower bound for $\liminf (p-c)\ln m/\ln\ln m$ from $(4c/5+3/50)(1-2c)$ to $(4c/5+9/50)(1-2c)$. The same covariance matrix controls the variability of union counts and the entropy saved by predicting bits. The [rational replay](../tensor/amplification/descent/orders/counts/covariance/checked.txt) covers 160,000 parameter boxes. Independent proof review is pending. This gives no explicit finite cutoff or change to the unrestricted guarantee.
+
+## 23 December 2026 — Transport between the two sides of a split
+
+The [new necessary condition](../tensor/amplification/descent/orders/transport/) requires a high-entropy law on the rows hitting a set of points that can be reached by moving rows upwards from either side. It gives lower bounds on intersections with arbitrary upper events, including [finite tests](../tensor/amplification/descent/orders/transport/checked.txt) at 521 and 523 rows. The [simultaneous version](../tensor/amplification/descent/orders/transport/simultaneous.md) retains the conditional input laws after further observations. The proofs await independent review. The global frequency bound is unchanged.
+
+## 23 December 2026 — Global frequency above 0.40421009919
+
+The [new argument](frequency/core-margin/joint/bands/) chooses a comparison according to the uncertainty remaining after the tail shift. It also uses the greater conditional entropy of earlier coordinates in a random order. This raises the proposed unrestricted guarantee by more than $0.00000321131$ over the preceding fraction. The [supplementary replay](frequency/core-margin/joint/bands/checked.txt) covers 254,232 corners and the posterior bounds. The mathematical argument awaits independent review.
+
+## 23 December 2026 — Global frequency above 0.40420688787
+
+The [joint forecast comparison](frequency/core-margin/joint/) raises the proposed unrestricted bound by more than $0.00000172632$. It uses the same ordinary forecast law in the marked and unmarked experiments before minimizing. The [exact replay](frequency/core-margin/joint/checked.txt) checks 115,560 new corners and the other 75 middle strips. This draft builds on the Shao–Zhou certificate and the earlier labelled argument. Independent review is pending.
+
+## 23 December 2026 — Failed deletions and a frequency cap
+
+The [new entropy estimate](../tensor/decision-trees/stability/credits/) gives $2m\log_2m\le3s+e$ for total set size $s$ and $e$ pairs differing by one element. Under a frequency cap of $0.425$ it gives $\log_2 m<0.827903n$ on $n>0$ points, improving $0.829854n$. The [checks](../tensor/decision-trees/stability/credits/checked.txt) cover constants and small families. The proof awaits review and the unrestricted frequency bound is unchanged.
+
+## 23 December 2026 — Allocations that depend on the source row
+
+The [adaptive criterion](feedback/adaptive/) gives an exact FC threshold for all $k$-subsets of regular $(k+1)$-point blocks meeting pairwise in at most one point. The required block degree is at least $(2^k-k-1)/(k(k-1))$. The [integer verifier](feedback/adaptive/checked.txt) and [direct search](feedback/adaptive/direct.txt) also certify a six-point system beyond the previous allocation test. The proofs await independent review.
+
+## 23 December 2026 — A local criterion exact for triples
+
+The [restricted allocation test](feedback/links/) proves Frankl-completeness for arbitrary ranks when feasible. It is also necessary for triple systems, using the [path classification](triple-systems/). The [integer checks](feedback/links/checked.txt) cover all 17 positive systems including M3 and M4. The same argument supplies a second proof of the finite input for the uniform-family estimate below. Independent review is pending.
+
+## 23 December 2026 — A smaller error for uniform families
+
+The [common-extension argument](fc-tail/) gives a draft proof of $\mathrm{FC}(k,n)=\tfrac12\binom n{k-2}+O_k(n^{k-3})$ for every fixed $k\ge4$. In particular it gives the $O(n^2)$ error left open for five-sets in the [earlier paper](fc-leading/). The [replay](fc-tail/checked.txt) checks the transfer inequalities on small families and samples for the six relevant triple patterns. The general proof awaits independent review.
+
+## 23 December 2026 — Optional blocks and entropy weights
+
+The [new composition rule](full-conjecture/union-products/upper/blocks/) preserves one entropy inequality on every upper subfamily when a new block is available above an increasing condition. Under the stated correlation hypothesis an arbitrary $n$-row block may be used up to availability $1/(1+\sqrt n)$. The [checks](full-conjecture/union-products/upper/blocks/checked.txt) include a sequence of two conditions. The result awaits independent review and leaves the global frequency bound unchanged.
+
+## 23 December 2026 — Finite corrections for triple paths
+
+The [finite triple bounds](triple-offset/) force at least 3,533 members in a counterexample containing the four-triple path with single intersections and at least 6,345 for the path with a double intersection. The [integer replay](triple-offset/checked.txt) finds exact minimum contributions from rows contained in the marked support. The argument uses the sharp triple paper and awaits independent review.
+
+## 23 December 2026 — A dual test for local allocations
+
+The [ordered-pair inequalities](feedback/prices/) give a common system of prices that must exist for all members of a counterexample. In the other direction the local allocation bound gains an explicit positive term for minimal members. [Exact integer witnesses](feedback/prices/checked.txt) distinguish the 15 positive triple patterns covered by the local method from the two requiring stronger arguments. The general proof awaits independent review.
+
+## 23 December 2026 — Block predictions and recent literature
+
+The [block prediction argument](../tensor/decision-trees/prediction-moments/) gives a finite test for charging entropy to adaptive groups of coordinates. It can use the same stable families as the uniform threshold proof. The [reading notes](literature/2026-12-23.md) include a quantitative rounding argument for increasing laws and the scope of a recent obstruction to scalar entropy methods. These drafts leave the unrestricted frequency guarantee unchanged.
+
+## 23 December 2026 — Strict abundance for minimal triples
+
+In any of the seventeen minimal Frankl-complete triple systems, [one triple minimal among nonempty rows forces strict abundance](triple-equality/) on the support. The argument also covers increasing row probabilities. A smallest obstruction in this weighted version would have a strongly connected graph of minimal members through each point. The [equality checks](triple-equality/checked.txt) use the two new papers below and leave their submitted versions intact. The proof and replay await independent review.
+
+## 23 December 2026 — Equality and marked frequencies
+
+The [equality paper](equality/) proves the missing implication in Bouchard’s question by sampling fibres without replacement. The equivalence concerns all finite grounds. It leaves the unrestricted half-frequency bound open.
+
+The [triple-systems paper](triple-systems/) gives exact infima in the seven non-FC connected cases. The five programs in its source bundle verified the positive witnesses, 471 extensions, minimality, strict bounds and constructions. The separate [uniform threshold paper](fc-leading/) answers Liu’s question for fixed $k\ge5$.
+
 ## 23 December 2026 — Sharp stability near a power set
 
 The [distance estimate](../tensor/decision-trees/cube-distance/) gives the sharp leading term in the error when approximating families close to equality in Reimer's theorem by power sets. Combined with the marked set result, a counterexample must have twice its average size more than $0.224149$ above the binary logarithm of its cardinality. The [enumeration](../tensor/decision-trees/cube-distance/checked.txt) checks all 2,771,103 nonempty union-closed families on five labelled points. The proof awaits independent review.

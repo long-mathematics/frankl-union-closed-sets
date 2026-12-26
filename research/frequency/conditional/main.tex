@@ -1,0 +1,290 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}
+\title{The conditional entropy threshold for frequent elements\\in union-closed families}
+\author{Christopher D. Long}
+\date{23 December 2026}
+\hypersetup{pdftitle={The conditional entropy threshold for frequent elements in union-closed families},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+Let $c$ be the infimum of the maximum element frequency over finite
+union-closed families with nonempty union. For a uniform random member
+of a family of size $m$, reveal all coordinates of frequency at most $u$.
+We prove that the remaining conditional entropy is at least
+$(c-u)^2\log m$ for $0\le u<c$. At $u=c$ the proportion of entropy
+remaining can be arbitrarily small, even in separating families.
+The proof bounds the entropy of arbitrary probability laws on a
+union-closed family by marking absent elements. We also record the
+exact-size limit for growing ranks arising from Nistal's work on
+the question of Das and Wu.
+\end{abstract}
+
+\section{Revealing the less frequent points}
+Let $\F$ consist of $m\ge2$ distinct finite sets, closed under union.
+For a uniform member $X$, order the probabilities $\Pr(i\in X)$ on
+$V=\bigcup\F$ as $p_1\ge p_2\ge\cdots$. Put $c=\inf_{\F}p_1$.
+Gilmer \cite{gilmer} gives $c>0$ and power sets give $c\le1/2$.
+Frankl's conjecture says $c=1/2$. We allow the empty member and
+use natural logarithms unless a base is indicated.
+
+Following Ganz \cite{ganz}, put $J_u=\{i:\Pr(i\in X)>u\}$ and
+\[
+ H_u=H(X\cap J_u\mid X\setminus J_u).
+\]
+In a fibre of size $b$ of the projection onto $V\setminus J_u$, the
+unrevealed pattern has entropy $\ln b$. Thus $H_u$ is the average
+of these logarithms, weighted by the fibre probabilities. For $0\le u\le1$ let
+$R(u)=\inf_{\F} H_u/\ln m$. A family is separating if distinct points
+have distinct incidence columns.
+
+\begin{theorem}\label{entropy}
+For $0\le u\le c$,
+\begin{equation}\label{bounds}
+          (c-u)^2\le R(u)\le 1-u/c .
+\end{equation}
+For $c\le u\le1$ we have $R(u)=0$.
+The same conclusions hold if one restricts the infimum to separating families with $m\ge m_0$, for any prescribed $m_0$.
+\end{theorem}
+
+Ganz \cite[Theorems 1.2 and 6.1]{ganz} proved positivity at a threshold
+above $(3-\sqrt5)/2$ and a transfer from entropy bounds for equal
+marginals. Nistal \cite{trace} obtained a lower bound for the
+\emph{unconditional} entropy of $X\cap J_u$ at every $u<c$.
+Theorem~\ref{entropy} gives the exact range of positivity after
+conditioning, starting from the universal frequency constant alone.
+
+\newpage
+\section{Mixing subfamilies}
+The next lemma is a special case of Nistal's trace comparison
+\cite{trace}. We include a proof without selector coordinates, using
+the permutation products of \cite[Lemma 2]{equality}. See also
+\cite[Section 1]{weights}.
+\begin{lemma}\label{mix}
+Let $\A$ be a random nonempty union-closed subfamily of a union-closed
+family $\mathcal S$ of $N\ge2$ sets. Given $\A$, choose $Y$ uniformly
+from it. If $P=\max_i\Pr(i\in Y)$ and $M=\E\ln|\A|$, then
+\begin{equation}\label{mixineq}
+                   (1-P)M\le(1-c)\ln N .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The claim is immediate if $M=0$. Assume $M>0$ and first take rational probabilities. Pick a rational
+$0<r<M/\ln N$. With probability $r$ keep the draw, otherwise replace it
+by the one-row family containing the top of $\mathcal S$. Represent
+this new law by a uniform list $\A_1,\ldots,\A_t$. The mean log size is
+$rM$. For $s\ge2$ distinct random positions, the family of all unions
+of one row per position has mean log size at most $r^2\ln N$.
+Indeed one replacement forces the top and the chance that the first two
+positions both escaped replacement is
+$rt(rt-1)/(t(t-1))\le r^2$.
+
+Use one disjoint block for each permutation $\sigma$ of $[t]$.
+Let $B_j$ be the Cartesian product of $\A_{\sigma(j)}$ over these
+blocks, identifying a tuple with the union of its entries. For each
+nonempty $I\subseteq[t]$ form all unions of one member from each
+$B_j^{\times a}$ with $j\in I$. Take the union of these families over
+$I$. This is union-closed since repeated indices combine inside a factor.
+Each singleton index gives $D=\exp(a\,t!\,rM)$ rows. Every larger index
+set gives at most $\exp(a\,t!\,r^2\ln N)=o(D)$ by permutation averaging.
+Two singleton families intersect only inside their two-index family.
+Thus as $a\to\infty$ the maximum frequency tends to $1-r+rP$,
+by counting the singleton families with multiplicity in each block.
+Indeed the absolute counting error, for the total or any one point,
+is bounded by $(2^t+\binom t2)\exp(a\,t!\,r^2\ln N)$, uniformly in
+the choice of point. The family has at least $D$ members.
+Thus $1-r+rP\ge c$. Let $r$ increase to $M/\ln N$,
+then use continuity for arbitrary probabilities.
+\end{proof}
+
+\section{Arbitrary laws on a union-closed family}
+The projection $X\setminus J_u$ is generally nonuniform. We use the
+following special case of the author's random omission argument
+\cite{masks}. The law may be supported on any subset of the ambient family.
+\begin{lemma}\label{law}
+If $Y$ has any law on a union-closed family $\mathcal S$ of $N\ge2$
+sets and $P=\max_i\Pr(i\in Y)$, then
+$H(Y)\le [1-(c-P)_+^2]\ln N$, where $x_+=\max(x,0)$.
+\end{lemma}
+\begin{proof}
+Write $L=\ln N$, $q=1-c$. Let $D(z)$ minimize $1-H(Y)/L$
+over laws with all inclusion probabilities at most $1-z$.
+The feasible interval is closed and starts at zero. Mixing laws gives
+convexity, and $D$ is nonnegative and nondecreasing.
+The feasible laws form a compact set for each feasible $z$. Write $Y_i$ for the membership bit of $i$.
+
+\newpage
+Work at an interior differentiability point $z>q$. For nonnegative $t_i$, minimize
+\[
+ \ln Z+(1-z)\sum_i t_i,\qquad
+ Z=\sum_{A\in\mathcal S}\exp\bigl(-\sum_{i\in A}t_i\bigr).
+\]
+A law feasible at a slightly larger $z$ is strictly feasible here.
+It bounds this expression below by
+its entropy plus a positive multiple of $\sum_i t_i$, by the log-sum
+inequality. Thus a minimizer exists. Coordinate derivatives show
+that the law proportional to the displayed weights meets the caps,
+with equality whenever $t_i>0$. Its entropy equals the minimum by
+these equalities, and the log-sum inequality bounds every feasible
+entropy by that minimum. Keeping these weights at a different cap
+gives a supporting line to $D$, so $LD'(z)=\sum_i t_i$.
+
+Under this optimizing law, independently mark each absent $i$ with
+probability $1-e^{-t_i}$. Write $K$ for the marks. Given a row $A$ avoiding a fixed mark set $B$, the probability of
+$K=B$ is
+\[
+ \prod_{i\in B}(1-e^{-t_i})\prod_{i\notin A\cup B}e^{-t_i}.
+\]
+Multiplication by the probability of $A$ cancels all dependence on
+$A$. Conditional on $K$, the row is uniform on the union-closed subfamily avoiding $K$,
+with the original optimizing law recovered by averaging over $K$.
+Hence Lemma~\ref{mix} gives $zH(Y\mid K)\le qL$.
+
+Writing $K_i$ for the mark bits, conditional independence gives
+\[
+ I(Y;K)\le\sum_i I(Y_i;K_i)\le z\ln(1/z)\sum_i t_i .
+\]
+Here is an elementary verification of the last inequality. For $t_i>0$
+the omission probability equals $z$. With $h$ the binary entropy in
+nats, the information in the mark as a function of $t=t_i$ is
+$g(t)=h(z(1-e^{-t}))-z h(1-e^{-t})$. It vanishes at zero and
+\[
+ g'(t)=ze^{-t}\ln\bigl(1+e^t(1-z)/z\bigr)\le z\ln(1/z)
+\]
+by concavity of the logarithm. Zero weights transmit nothing.
+
+Combining the bounds gives
+\begin{equation}\label{ode}
+           D(z)+z\ln(1/z)D'(z)\ge 1-q/z .
+\end{equation}
+For $f(z)=(z-q)^2$ the left side of \eqref{ode} with $f$ in place of
+$D$ is at most $1-q/z$, since
+$z(z-q)+2z^2\ln(1/z)\le z^2(1-2\ln z)\le1$.
+The last expression increases to one on $(0,1]$.
+Thus $(D-f)/\ln(1/z)$ has nonnegative derivative almost everywhere.
+Convexity gives local absolute continuity of $D$, so $D\ge f$ above
+$q$ by nonnegativity at $q$. Monotonicity handles the last endpoint.
+If no feasible $z$ exceeds $q$, the ordinary entropy bound suffices.
+Take $z=1-P$.
+\end{proof}
+
+\section{The threshold and its endpoint}
+\begin{proof}[Proof of Theorem~\ref{entropy}]
+Apply Lemma~\ref{law} to $Y=X\setminus J_u$ on the projected
+family of at most $m$ rows. Its largest frequency is at most $u$.
+For a one-row projection its entropy is zero. In either case,
+$H_u=\ln m-H(Y)\ge(c-u)^2\ln m$.
+
+For $u>c$ take disjoint Cartesian powers of a separating family
+with $p_1<u$ and $p_1<1$. Equal columns can be identified without
+changing $p_1$ or the number of rows. No universal column occurs,
+so separation persists across factors.
+
+\newpage
+For $0<u\le c$, choose separating families with $N\to\infty$,
+containing the empty set, of maximum frequency $p\to c$. We may
+adjoin the empty set and take disjoint powers, since doing so never
+increases the maximum frequency and it remains at least $c$.
+Set $t=\lceil N(p/u-1)\rceil$. On $t$ new points take a chain
+$\varnothing=C_0\subset\cdots\subset C_t$ with $|C_j|=j$. Use
+the $t+1$ chain members and the $N-1$ old nonempty members each
+enlarged by $C_t$. The resulting $m=N+t$ sets are union-closed.
+The chain separates the new points from one another and from the old
+points. Every old frequency is at most $Np/m\le u$.
+Revealing all old points leaves ambiguity only at the empty old trace.
+Revealing further coordinates can only reduce entropy. Consequently
+\[
+   \frac{H_u}{\ln m}\le\frac{t+1}{m}\frac{\ln(t+1)}{\ln m}
+      \le\frac{t+1}{m}\longrightarrow 1-u/c .
+\]
+At $u=0$ every used point is retained, so $R(0)=1$.
+\end{proof}
+
+\section{Ranks and the question of Das and Wu}
+Nagel \cite[Question 2.1]{nagel} asked for the finite bound
+$1/(2^{k-1}+1)$, proved for $k\ge2$ by Das and Wu
+\cite[Theorem 1.4]{dw}. Their Theorem 1.5 gives logarithmically
+many points above each fixed threshold below $(3-\sqrt5)/2$.
+Following Ganz \cite[Section 1]{ganz}, we read \cite[Conjecture 4.2]{dw} as an asymptotic lower bound at fixed rank. A literal equality would fail for families of arbitrarily many sets all sharing a fixed $k$-set.
+Nistal \cite{prop,trace} proved its equivalence to Frankl and
+the finite estimate below. Ganz \cite[Section 8.1]{ganz} also
+obtained the half-frequency bound for $k=o(\ln m)$ under a
+sublogarithmic mean coheight hypothesis.
+
+\begin{corollary}\label{rank}
+For $1\le k\le |V|$ and $m>2^{k-1}$,
+\begin{equation}\label{finite}
+ p_k\ge c-\frac{(1-c)(k-1)}{\log_2 m-k+1}.
+\end{equation}
+For any positive integer sequence $k=k(m)=o(\ln m)$, the minimum
+of $p_k$ over families of size exactly $m$ tends to $c$, also when
+restricted to separating families.
+\end{corollary}
+\begin{proof}[Proof of Corollary~\ref{rank}]
+Let $T$ be the first $k-1$ points, breaking ties arbitrarily. Project off $T$, using as $\A$ the
+projected fibre of $X\cap T$ and as $\mathcal S$ the full projection.
+Each fibre is union-closed and the conditional row law is uniform in it.
+Thus $P=p_k$ and $M=\ln m-H(X\cap T)\ge\ln m-(k-1)\ln2$.
+Now \eqref{mixineq} gives \eqref{finite}. Here $N=|\mathcal S|\le m$ and $N\ge2$ because $m>2^{k-1}$.
+
+\newpage
+For the upper bound, fix a separating family of size $b\ge2$ with
+maximum frequency $p<1$ arbitrarily close to $c$. Fix $a\ge1$ and put
+$h=1+b^{-a}$. Start with $j=\lfloor\log_b m\rfloor$ disjoint copies
+in a product. Replace groups of $a$ copies by their product with one
+new top row containing a fresh point. Each replacement multiplies
+size by $h$ and leaves maximum frequency at most $p+b^{-a}$.
+For large $m$ there are enough groups for $\lceil\log_h b\rceil$
+replacements. Stop at size $s\le m<hs$. Append $m-s$ successive
+tops with fresh points. The maximum frequency is at most $p+2b^{-a}$.
+Separation persists since no factor has a universal point.
+There are at least $\log_2 m$ points and $p_k\le p_1$.
+First let $m\to\infty$, then $a\to\infty$ and finally $p\to c$.
+\end{proof}
+
+
+At any one fixed rank this gives the equivalence stated by Nistal.
+For logarithmic ranks, Das and Wu \cite[Example 4.3]{dw} take $r$
+disjoint factors, each consisting of the empty set and all subsets of a
+$(b+1)$-point ground containing a distinguished point. For fixed $b\ge1$
+this gives $m=(2^b+1)^r$ and $p_{r+1}=1/2-1/(2(2^b+1))$.
+Thus if Frankl holds the limit need not extend to ranks proportional
+to $\ln m$, even with an arbitrarily small positive proportionality constant.
+
+\paragraph{Provenance.}
+The proof uses Nistal's comparison \cite{trace} and the author's
+entropy argument \cite{masks}. Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted
+with the mathematics, verification and writing. The text is primarily
+AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{dw} S. Das and S. Wu,
+\href{https://arxiv.org/abs/2412.03862v3}{Frequent elements in union-closed set families},
+arXiv:2412.03862v3, 2025.
+\bibitem{ganz} D. Ganz,
+\href{https://hexagonmath.org/2612.04713v1}{Frequent elements in union-closed families after revealing the other coordinates},
+Hexagon 2612.04713v1, 2026.
+\bibitem{gilmer} J. Gilmer, \href{https://arxiv.org/abs/2211.09055}{A constant lower bound for the union-closed sets conjecture}, arXiv:2211.09055, 2022.
+\bibitem{equality} C. D. Long,
+\href{https://hexagonmath.org/2612.06645v1}{Frankl's conjecture and the equality case for union-closed families},
+Hexagon 2612.06645v1, 2026.
+\bibitem{weights} C. D. Long,
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/03cccab3ec91d6062d7c9b9083b7edc669d87945/tensor/amplification/descent/weights/README.md}{A common weighting for subfamilies and row laws at any frequency bound}, research notes, 2026.
+\bibitem{masks} C. D. Long,
+\href{https://github.com/long-mathematics/frankl-union-closed-sets/blob/03cccab3ec91d6062d7c9b9083b7edc669d87945/tensor/amplification/descent/weights/masks/README.md}{Entropy loss below the true frequency infimum}, research notes, 2026.
+\bibitem{nagel} N. Nagel, \href{https://arxiv.org/abs/2208.03803v2}{Notes on the union closed sets conjecture}, arXiv:2208.03803v2, 2023.
+\bibitem{prop} J. Nistal, \href{https://github.com/n1stal/conjecture-lab/blob/f32a4dda355a50058b248ccbaf62f439712e0584/research/frankl-frequency-propagation-evidence/PROOF.md}{Quantitative propagation of universal abundance bounds}, research notebook, 3 December 2026.
+\bibitem{trace} J. Nistal, \href{https://github.com/n1stal/conjecture-lab/blob/85b9e8101aff78687fbf3d9c3c8e11686a157d3e/research/frankl-trace-entropy-20261203/PROOF.md}{Trace-entropy constraint at a sharp universal threshold}, research notebook, 3 December 2026.
+\end{thebibliography}
+\end{document}

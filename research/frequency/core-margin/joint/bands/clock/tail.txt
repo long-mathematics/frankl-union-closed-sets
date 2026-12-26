@@ -1,0 +1,12 @@
+Joint cost checked in 1154 boxes.
+Joint cost checked in 5948 boxes.
+Gibbs bounds checked in 444 cells.
+Report bounds checked in 119 bands, 621 boxes, 12729 intervals.
+Joint cost checked in 3419 boxes.
+Joint cost checked in 1108 boxes.
+Joint cost checked in 3743 boxes.
+Gibbs bounds checked in 444 cells.
+Report bounds checked in 119 bands, 621 boxes, 12729 intervals.
+Moment bounds checked in 9 sectors, 637 bands, 130789 intervals.
+Refinement [('elementary', 3501), ('moment only', 3058), ('ordinary', 306839), ('refined bands', 439), ('signed', 1132), ('whole bands', 198)]
+Rate 903/20000000 delta 301/9260000 nu 889/1389 frequency 3742892/9259699

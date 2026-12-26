@@ -1,0 +1,384 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\G}{\mathcal G}
+\title{Tight union-closed families and odd counterexamples\\to Frankl's conjecture}
+\author{Christopher D. Long}
+\date{23 December 2026}
+\hypersetup{pdftitle={Tight union-closed families and odd counterexamples to Frankl's conjecture},pdfauthor={Christopher D. Long}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer the equivalence question of van der Hout and Roos by applying
+the equality theorem for Frankl's conjecture. We also prove the equivalence of the two unique-abundance conjectures of Poonen in the formulations of Kabela, Polák and Teska. We give a quantitative
+reduction. From any separating union-closed family of $m$ sets on $n$
+used points with all frequencies at most one half, other than a power set,
+we obtain a separating counterexample of odd size on
+$O(nm\log^2 m)$ points. We arrange fibres in randomly oriented
+two-by-two squares. A bound on the number of distinct traces of unions
+gives this bound. A compact description of the output can be constructed
+deterministically in quasipolynomial time.
+\end{abstract}
+
+\section{The equivalence question}
+We consider finite union-closed families $\F$ of distinct finite sets with
+nonempty union $V$. Let $p_i$ be the fraction of rows containing $i\in V$.
+A family is \emph{tight} if all $p_i\le 1/2$ and \emph{clean} if the
+ground is $V$ and the incidence columns are distinct (the separating
+condition). We count the empty
+set if present. Frankl's conjecture asserts that some $p_i\ge 1/2$.
+
+\begin{corollary}\label{equiv}
+The following universal assertions about clean tight families containing
+the empty set are each equivalent to Frankl's conjecture.
+\begin{enumerate}
+\item The family is $2^V$.
+\item The family is closed under complementation in $V$.
+\item All frequencies equal $1/2$.
+\item The number of rows is even.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+These are Conjectures 6.1--6.4 of van der Hout and Roos
+\cite[pp.~16--17]{vr}. They proved the forward chain and the equivalence
+of the fourth assertion with Frankl's conjecture. They asked after
+Proposition 6.2 whether the first three are also equivalent to it.
+Under Frankl's conjecture, the equality theorem \cite[Theorem~1]{eq}
+makes every separating family other than a power set have maximum
+frequency strictly above half. This gives the first assertion.
+\end{proof}
+
+The corollary is a direct application of the earlier theorem. The next four sections give an independent proof with a bound on the larger ground
+needed in the reverse construction. In particular, we do not assume
+Frankl's conjecture in that construction.
+
+\section{A finite bound}
+For integers $m\ge2$ put
+\begin{equation}\label{params}
+ R=2^{16}\lceil\log_2 m\rceil,\quad q=7(Rm+1),\quad
+ T=2q,\quad a=512\lceil\log_2 T\rceil,\quad B(m)=aT .
+\end{equation}
+Thus $B(m)=O(m\log^2 m)$. We use the estimates
+$T>10^6$ and $T/m\ge30000\ln T$. Indeed, with $r=\lceil\log_2 m\rceil$
+we have $T<2^{20}r2^r$ and $\ln T<16r$.
+
+\begin{theorem}\label{odd}
+Suppose a clean tight family on $n$ points has $m$ rows and is not a
+power set. There is a clean union-closed family containing the empty set
+with an odd number of rows, all frequencies strictly below half, at most
+$nB(m)$ points and at most $m^{B(m)}+1$ rows.
+\end{theorem}
+
+We prove a statement that also applies to families with abundant points.
+All probabilities and covariances for a given family use a uniform row.
+
+\begin{lemma}\label{drop}
+Suppose a family of $m$ rows has either a point of frequency in $(0,1/2)$
+or two points of frequency $1/2$ with negative covariance.
+On $B(m)$ disjoint copies of its ground there is a union-closed family
+in which every copy of each point $i$ has frequency at most
+$(1-1/T)p_i$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{odd} from Lemma~\ref{drop}]
+If either hypothesis holds, apply the lemma. Otherwise all frequencies
+are half and all pair covariances are nonnegative. For each $i$ the
+subfamily omitting $i$ is tight, since for $j\ne i$ its frequency is
+$1-2\Pr(i,j\text{ both present})\le 1/2$. Every such $j$ still occurs by
+cleanness and equality of the original degrees. If some covariance is
+positive, one such subfamily has a deficient point, so apply the lemma
+there.
+
+In the remaining case all distinct pairs are independent. Every subfamily
+omitting one point is clean on the other points. Indeed, two columns
+agreeing throughout that subfamily must disagree on every row containing
+the omitted point, since their disagreement probability is $1/2$.
+They agree on the top row. The subfamily cannot be a power set since
+doubling its size would give $2^n$ original rows. Recurse on it, with
+half as many rows. A tight family on one used point is a power set,
+so the procedure must reach the lemma.
+
+For an input of $m'$ rows the lemma's construction below gives at most
+$(T+1)M$ rows, where $M\le(m')^{a(T-14)}$ and the parameters are
+evaluated at $m'$. This is at most $(m')^{B(m')}\le m^{B(m)}$.
+Adjoin the empty set if necessary. If the count is even, remove a minimal
+nonempty row. This preserves closure, and strictness persists since each
+degree before removal is at most half the even count minus one.
+A strict counterexample containing the empty set has at least three
+nonempty rows. Finally identify equal columns and discard unused points.
+These operations preserve all surviving frequencies and distinguish all
+rows.
+\end{proof}
+
+\section{The array of fibres}
+
+Use the one or two points of Lemma~\ref{drop} as a trace. A symbol $y$
+denotes the family of rows with trace $y$. The additional symbol $E$
+denotes the family consisting only of the empty set, with zero trace.
+Each symbol represents a nonempty union-closed family. In the two-point
+case write the probabilities of $00,01,10,11$ as $v,w,w,v$. Then
+$0<v<1/4<w$, since the top row contains both points. In the one-point
+case write $p$ for the frequency.
+
+Build a $T$ by $T$ array, grouped into $q$ pairs of rows and $q$ pairs
+of columns. Index pairs by residues modulo $q$. The type of each square
+depends only on column index minus row index. Use seven residues for
+constant $E$ squares. For the others use the following rules.
+\begin{itemize}
+\item For one point, take $N=(T-14)p$ residues for squares alternating
+$0,1$ and the rest for constant zero squares.
+\item For two points, take $h=(T-14)v$ residues for squares alternating
+$00,11$ and the rest for squares alternating $01,10$. If $h\ge3q/7$,
+include among the former all residues congruent to $0,1,3$ modulo seven,
+choosing the seven $E$ residues outside them.
+\end{itemize}
+All counts are integers by \eqref{params}. In every alternating square
+choose independently and uniformly which symbol occupies the main
+diagonal, placing the other on the opposite diagonal.
+Each row and column now has 14 entries $E$ and otherwise the original
+trace proportions exactly. For a set of array rows take the bitwise
+union of their traces in each column.
+
+\begin{lemma}\label{array}
+Set $k=\lceil8\log_2 T\rceil$. Some choice of orientations has all the
+following applicable properties.
+\begin{enumerate}
+\item For one point any two distinct rows have union with at least
+$N+N/4$ ones.
+\item For two points the union of any two or more distinct rows has
+at most $W-T/32$ disagreements, where $W=(T-14)2w$ counts the entries
+$01$ and $10$ in one row.
+\item Put $z=q-N$ for one point and $z=7$ for two. In any union
+of at least $k$ rows, each bit is zero in at most $2(2z+k)$ columns.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For one point, rows in the same pair contribute $N$ extra ones.
+For different pairs, each of the second row's $N$ alternating squares
+contributes an extra one with probability at least half, independently
+over column pairs. The probability of fewer than $N/4$ extra ones is at
+most $\exp(-N/8)$ by Hoeffding's inequality \cite{hoeffding}.
+
+For two points consider first two rows from different pairs.
+In a column outside their $E$ squares the disagreement probability
+of their union is $1/2$ unless both squares alternate $00,11$, when it
+is zero. If $h\ge3q/7$, at least $q/7$ column pairs have both squares
+of this last type, since differences of $0,1,3$ cover all residues
+modulo seven. The expected disagreement fraction is at most $3/7+14/q$,
+whereas $W/T\ge1/2-7/q$. If $h<3q/7$ the expectation is at most
+$1/2+14/q$ and $W/T=(q-7-h)/q>4/7-7/q$.
+
+For three rows from distinct pairs count instead the columns missing
+at least one bit. The expected fraction is at most $2(1/2)^3+21/q$.
+This count bounds disagreements in every further union.
+Two rows in the same pair already cover both bits outside their seven
+$E$ squares. In each random test the mean is below $W/T$ by at least
+$1/16$. Averaging the $q$ independent fractions in $[0,1]$ from the
+column pairs, the probability of exceeding $W/T-1/32$ is at most
+$\exp(-q/512)$ by the same inequality.
+
+Finally put $L=2z+k$. If a bit is absent in more than $2L$ columns
+of a union of at least $k$ rows, select $k$ rows and $L$ such columns
+in distinct column pairs. Each selected row meets at least $L-z\ge L/2$
+alternating squares there. Two rows in one pair cannot both miss the bit
+in an alternating square. Otherwise the relevant orientations are
+independent. Thus the probability of any such witness, for either bit,
+is at most
+\[
+ 2T^{k+L}2^{-kL/2}\le 2T^{-2L}.
+\]
+If $L>q$ there is no witness. Adding the preceding failure bounds over
+at most $T^2$ pairs and $T^3$ triples gives a sum below one by
+\eqref{params}, using $N\ge(T-14)/m$ in the one-point case.
+\end{proof}
+
+\section{Counting distinct traces}
+
+\begin{proof}[Proof of Lemma~\ref{drop}]
+Fix an array as in Lemma~\ref{array}. For each row form the Cartesian
+product of its $T$ families and take the $a$-fold Cartesian power of this
+product. Call the resulting families $P_j$, all of the same size $M$.
+Their traces are distinct by the first two parts of the lemma, so they
+are disjoint. In their union each copy of $i$ has frequency
+$(1-14/T)p_i$ by column balance.
+
+Let $\HH$ be the union closure of all $P_j$. Each $P_j$ is itself
+union-closed, so an additional row is a union taken from two or more
+distinct indices. The union trace $y=(y_1,\ldots,y_T)$ is repeated in each of the $a$
+copies. Mark the positions where all selected entries are $E$. At every
+unmarked position the union belongs to the original fibre of the given
+trace, by union closure. At marked positions it is forced empty.
+There are at most 14 such positions, so the number of markings per trace is at most $T^{15}$.
+At a marked position there is just one choice, at most the size of
+the zero fibre. Write $D$ for the log of $M^{1/a}$ minus the log of
+the product of the $T$ original fibre sizes for $y$. The size bound
+per marked trace is $M\exp(-aD)$.
+
+For one point put $u=|\{j:y_j=1\}|$ and
+$\lambda=\ln((1-p)/p)$. Direct comparison gives
+\begin{equation}\label{loss}
+ D=(u-N)\lambda-14\ln(m(1-p))\ge (u-N)\lambda/2 .
+\end{equation}
+Indeed $u-N\ge N/4$ and $p\lambda\ge 1/(2m)$, using
+$\lambda\ge2(1-2p)$ for $p\ge1/4$ and $\lambda\ge\ln3$ otherwise.
+Thus $N\lambda/8\ge14\ln m$.
+
+First suppose $p<1/4$. Here $u-N\ge u/5$ and
+$\lambda\ge \frac13\ln(e/p)$, so $D\ge (u/30)\ln(e/p)$.
+Since $u\ge 5N/4\ge Tp$, there are at most
+$\binom Tu\le(e/p)^u$ traces of weight $u$. The total number of extra
+rows divided by $M$ is at most
+\[
+ T^{15}\sum_{u\ge 5N/4}^{T}(e/p)^{-(a/30-1)u}<T^{-2}.
+\]
+
+For $p\ge1/4$ set $\delta=1-2p\ge1/m$. Then \eqref{loss} gives
+$D\ge N\lambda/8\ge T\delta/32$.
+For two points set $\delta=1/m$. If the union trace has $b$
+disagreements, then
+\[
+ D=(W-b)\ln(w/v)-14\ln(mv)\ge T\delta/64,
+\]
+since $W-b\ge T/32$ and $\ln(w/v)\ge(w-v)/w\ge 1/m$
+by integrality of the fibre sizes.
+
+In these last two cases we count union traces using the final part of
+Lemma~\ref{array}. The unions of fewer than $k$ rows give at most
+$T^{k+1}$ traces. For the rest, each bit is specified by its at most
+$2L$ zero positions, where $L=2z+k$. Thus even with markings the count
+is at most
+\[
+ T^{15}\big(T^{k+1}+T^{4L+2}\big)\le T^{6T\delta}.
+\]
+Here $z\le 7+T\delta/2$, $k\le12\ln T$ and $T\delta\ge30000\ln T$.
+The fraction of $M$ contributed by additional rows is at most
+$T^{6T\delta}\exp(-aT\delta/64)<T^{-2}$.
+
+Consequently $|\HH|\le(T+1)M$ and each copied frequency is positive and at most
+$(1-14/T)p_i+T^{-3}\le(1-1/T)p_i$, since $p_i\ge1/m$.
+\end{proof}
+
+\newpage
+\section{Finding the array}
+
+\begin{corollary}\label{algorithm}
+Given the incidence matrix in Theorem~\ref{odd}, one can construct
+in $\exp(O(\log^2 m))$ bit operations a description of polynomial
+length in $m$ of a clean odd counterexample, using products, union
+closure, projection and deletion of one specified row.
+\end{corollary}
+\begin{proof}
+All rounded logarithms in the construction are computable by integer
+bit lengths, using $\lceil\log_2(T^8)\rceil$ for $k$.
+First construct an array by conditional expectations. Count the failed
+pair and triple tests in the proof of Lemma~\ref{array}. Also count,
+for each bit, the $k$-row subsets whose union misses that bit in more
+than $2L$ columns. The expected sum is below one. Indeed each bad subset
+for a bit contributes at least one witness to the last union bound in
+that proof. Checking subsets of exactly $k$ rows suffices by monotonicity.
+
+Fix any subset under test. Conditional on any previously fixed square
+orientations, the counts from distinct column pairs remain independent.
+Within one column pair enumerate at most $2^k$ assignments of the
+relevant free orientations to obtain a distribution on $\{0,1,2\}$.
+Convolution over the $q$ column pairs gives the exact conditional
+probability of failure. The dyadic denominators divide $2^{q^2}$.
+There are $T^{O(k)}$ tests. At each of at most $q^2$ steps choose the
+orientation giving the smaller conditional expected sum, breaking ties
+arbitrarily. The final integer sum must be zero. This takes
+$T^{O(k)}=\exp(O(\log^2 m))$ bit operations.
+
+We need no count of the expanded union closure. Identify equal
+columns in $\HH$ by testing them on the generators $\bigcup_j P_j$,
+since agreement persists under unions. Within one product, two columns
+in the same coordinate can be tested on the corresponding factor.
+For different coordinates equality requires both to be constant with
+the same value. Detect unused points in the same way. This takes
+polynomial time since the original clean family has $n\le m$ by the
+argument below. Adjoin the empty set to obtain a clean strict family
+$\G$.
+
+To force odd size, take its product with the power set of one fresh
+point and remove the singleton consisting of that point. This is a
+minimal nonempty row. If $s=|\G|$, the result has $2s-1$ rows, the new
+point has degree $s-1$ and each old degree doubles to at most $s-1$.
+The rows without the new point preserve cleanness. The description uses
+one extra point compared with the bound of Theorem~\ref{odd}.
+
+Finally, for each original point the union of the rows omitting it,
+using the empty set for an empty union, determines its entire omission
+column by containment. These unions are all distinct and exclude the top,
+so there are at most $m$ of them even if the empty set must be added.
+\end{proof}
+
+\newpage
+\section{A unique point above half}
+
+We use the formulations of Poonen's conjectures in
+Kabela, Polák and Teska \cite[Conjectures 2 and 3]{kpt}. Here the
+empty set is absent and the frequency inequality is strict.
+
+\begin{corollary}\label{star}
+The following statements, each quantified over all finite union-closed
+families of nonempty finite sets with precisely one point $x$ of
+frequency strictly greater than $1/2$, are equivalent.
+\begin{enumerate}
+\item Every member contains $x$.
+\item If the family is separating, its members are exactly the subsets
+of the used ground containing $x$.
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The second implies the first by \cite[Proposition 7]{kpt}. Indeed, one
+may identify equal incidence columns. The point $x$ has no twin, and
+neither the number of sets nor any surviving frequency changes.
+
+Conversely, assume the first assertion. By \cite[Proposition 7]{kpt}
+it implies their Conjecture 4 and hence Frankl's conjecture. In a
+separating instance erase $x$ from every member. Since $x$ is
+universal, the resulting rows are distinct. The remaining columns are
+still distinct and their frequencies are at most half. If there are no
+remaining points the family is $\{\varnothing\}$. Otherwise the
+equality theorem \cite[Theorem~1]{eq} makes it a power set.
+Restoring $x$ gives the second assertion.
+\end{proof}
+
+The argument uses Frankl's conjecture on all finite grounds. It does
+not establish the reverse of the bounded-ground implication of \cite[Proposition 10]{kpt}
+at a prescribed ground size. Neither uniqueness assertion is proved
+unconditionally.
+
+Frankl's conjecture remains open.
+
+\paragraph{Provenance.}
+The fibre construction is based on \cite{eq}. Christopher D. Long
+directed the research. OpenAI ChatGPT and Codex assisted with the
+mathematics, verification and writing. The text is primarily AI-generated.
+
+\begin{thebibliography}{9}\small\raggedright
+\bibitem{hoeffding} W. Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability
+inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{kpt} A. Kabela, M. Polák and J. Teska,
+\href{https://arxiv.org/abs/2212.09279v2}{The number of abundant elements in union-closed families without small sets}, arXiv:2212.09279v2, 2023.
+\bibitem{eq} C. D. Long,
+\href{https://hexagonmath.org/2612.06645v1}{Frankl's conjecture and the
+equality case for union-closed families}, Hexagon 2612.06645v1, 2026.
+\bibitem{vr} R. van der Hout and K. Roos,
+\href{https://doi.org/10.23952/jano.8.2026.1.02}{Some results and
+conjectures related to Frankl's union closed conjecture},
+J. Appl. Numer. Optim. \textbf{8} (2026), no.~1, 11--18.
+\end{thebibliography}
+\end{document}

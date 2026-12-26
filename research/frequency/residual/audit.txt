@@ -1,0 +1,12 @@
+Sage contact boxes 1311
+n 8 Sage comparison boxes 254
+n 9 Sage comparison boxes 211
+n 10 Sage comparison boxes 204
+n 11 Sage comparison boxes 199
+n 12 Sage comparison boxes 195
+n 13 Sage comparison boxes 194
+n 14 Sage comparison boxes 194
+n 15 Sage comparison boxes 190
+n 16 Sage comparison boxes 193
+n 17 Sage comparison boxes 187
+n 18 Sage comparison boxes 193

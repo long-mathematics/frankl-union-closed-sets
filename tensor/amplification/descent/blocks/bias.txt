@@ -1,0 +1,8 @@
+Exact-zero threshold in (.41982127, .41982128)
+P0 b d remaining margin x 10^9 floored
+.405 .45 .0008 107400
+.419 .499 .001 295359
+.425 .52 .0001 32371
+.425 .53 .002 4022631
+Two-level forecast tables 15625
+Sampling with replacement, formal entropy identities 16

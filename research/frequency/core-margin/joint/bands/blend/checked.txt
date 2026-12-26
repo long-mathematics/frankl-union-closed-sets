@@ -1,0 +1,28 @@
+M 77 strips checked.
+R1 31 strips checked.
+R2 30 strips checked.
+R3 30 strips checked.
+R4 35 strips checked.
+R5 27 strips checked.
+R6 31 strips checked.
+R7 27 strips checked.
+Table 0 range 3/25 29/50
+Table 1 range 29/50 7/10
+Table 2 range 29/50 7/10
+Table 3 range 29/50 7/10
+Table 4 range 29/50 7/10
+Table 5 range 29/50 7/10
+Table 6 range 29/50 7/10
+Table 7 range 29/50 7/10
+Other M rate x 10^11 floored 4938103
+M-b01c 3 4140 corners, rate x 10^11 floored 9716456
+M-b01d 0 4140 corners, rate x 10^11 floored 5204548
+M-b042 2 23544 corners, rate x 10^11 floored 5047999
+R1-b05 0 23112 corners, rate x 10^11 floored 3629294
+R1-b05 1 23112 corners, rate x 10^11 floored 3631760
+Late surplus x 10^11 floored -683421
+Early 2 endpoints x 10^11 floored [6319750, 6457777, 6550239, 6292045, 5432072, 3974549, 2517026, 1059503, -398019]
+Integral x 10^11 floored 4405510
+Early 4 endpoints x 10^11 floored [2097350, 2539705, 2230642, 1921579, 1612516, 1143292, 629522, 115751, -398019]
+Integral x 10^11 floored 1380334
+Mean surplus x 10^11 floored 31848

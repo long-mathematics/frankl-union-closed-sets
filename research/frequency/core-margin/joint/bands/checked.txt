@@ -1,0 +1,17 @@
+Clock mean 40853/1000000000
+Small end passed at 1/20000
+alpha 777/4551520 delta 1974703/79035478500 nu 101176957/158070957 bound 319461404097/790335037970
+Extension rate x 10^11 floored 4649020
+strip 0 group 0 mixed uses 1780 rate x 10^11 floored 5400706
+strip 0 group 1 mixed uses 96 rate x 10^11 floored 4099242
+strip 0 group 2 mixed uses 85 rate x 10^11 floored 8006841
+strip 0 group 3 mixed uses 49 rate x 10^11 floored 20980705
+strip 0 group 4 mixed uses 0 rate x 10^11 floored 29881135
+strip 1 group 0 mixed uses 1780 rate x 10^11 floored 7968052
+strip 1 group 1 mixed uses 96 rate x 10^11 floored 4581646
+strip 1 group 2 mixed uses 85 rate x 10^11 floored 8669988
+strip 1 group 3 mixed uses 49 rate x 10^11 floored 13355454
+strip 1 group 4 mixed uses 0 rate x 10^11 floored 21034859
+R1 31 strips checked.
+Remaining late rates x 10^11 minimum floored 3984055
+First late rate x 10^11 floored 3147024

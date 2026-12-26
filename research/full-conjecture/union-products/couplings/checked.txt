@@ -1,0 +1,12 @@
+Admissible laws on grid of denominator 18 232
+Ordered pairs 53824
+axis equal 522 strict 7362
+common equal 180 strict 30825
+constant equal 1460 strict 380
+crossed equal 12 strict 4116
+diagonal equal 1 strict 3698
+first, r<m equal 0 strict 14
+first, r>=m equal 0 strict 2984
+opposite chains equal 0 strict 1458
+second, l<beta equal 0 strict 428
+second, l>=beta equal 0 strict 384

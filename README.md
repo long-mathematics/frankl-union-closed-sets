@@ -10,13 +10,22 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 [Frequency paper on Hexagon](https://hexagonmath.org/2612.01607v1) · [PDF](research/frequency/resampling/mixture/ordered/manuscript/frankl-frequency.pdf) · [LaTeX](research/frequency/resampling/mixture/ordered/manuscript/main.tex) · [Certificate and replay instructions](research/frequency/resampling/mixture/ordered/README.md)
 
+## Equality at one half
+
+[Frankl’s conjecture and the equality case](research/equality/) answers [Bouchard’s converse question](https://gradmath.org/wp-content/uploads/2024/09/GJM2024-Bouchard.pdf#page=9). For separating families, each of the following statements is equivalent to Frankl’s open conjecture.
+
+- A family with maximum frequency exactly one half must be a power set.
+- Every family other than a power set has maximum frequency strictly above one half.
+
 ## Frankl-complete uniform families
+
+[Triple systems and sharp marked frequencies](research/triple-systems/) classifies the 17 minimal systems that force an abundant point on their support. Every nonempty system avoiding all 17 has components of seven possible types. The paper gives their exact frequency infima and proves Morris’s weight test for triple-generated families.
 
 [Sharp leading constants for Frankl-complete uniform families](research/fc-leading/fc-leading.pdf) gives a computer-assisted proof that for every fixed $k\ge4$,
 $
 \mathrm{FC}(k,n)=\tfrac12\binom{n}{k-2}+O_k(n^{k-2-\delta_k})
 $
-for an explicit $\delta_k>0$. In particular $\mathrm{FC}(5,n)=n^3/12+O(n^{59/20})$. Here $n$ counts ambient points. This addresses [Liu's limit question](https://hexagonmath.org/2612.04284v2). [Source, certificates and audit](research/fc-leading/README.md) · [Four-set estimates](research/four-sets/README.md)
+for an explicit $\delta_k>0$. In particular $\mathrm{FC}(5,n)=n^3/12+O(n^{59/20})$. Here $n$ counts ambient points. For fixed $k\ge5$ this answers [Liu's limit question](https://hexagonmath.org/pdf/2612.04284v2#page=22) with $1/(2(k-2)!)$ after division by $n^{k-2}$. [Source, certificates and audit](research/fc-leading/README.md) · [Four-set estimates](research/four-sets/README.md)
 
 ## Main results
 
@@ -25,7 +34,7 @@ Count the empty set if present. Let $n$ count distinct nonzero incidence columns
 | Scope | Result | Details |
 | --- | --- | --- |
 | All family sizes | Maximum frequency above **0.40168055558** (published) and **0.40177235379** (draft) | [Paper](https://hexagonmath.org/2612.01607v1) · [Replay log](research/frequency/resampling/mixture/ordered/verified.txt) · [Later draft](research/frequency/resampling/mixture/anchor/) |
-| Any ground size | At least **521 sets** in a counterexample (submitted) | [Proof and inputs](research/finite521/README.md) · [Replay log](research/finite521/replay.txt) |
+| Any ground size | At least **521 sets** in a counterexample | [Proof and inputs](research/finite521/README.md) · [Replay log](research/finite521/replay.txt) |
 | $n\ge25$ | At least **601 sets** in a counterexample (draft) | [Proof for larger grounds](research/finite511/columns/25/README.md) |
 | $n\le14$ | No counterexample at any size | [Fourteen-point theorem and audit](entropy/finite/fourteen/README.md) |
 | Cube density | Frankl holds for $\lvert\mathcal F\rvert\ge(17/48)2^n$ | [Manuscript](density/frankl_density.pdf) |
@@ -38,9 +47,11 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
-[Sharp leading constants for Frankl-complete uniform families](research/fc-leading/README.md) was submitted to Hexagon on 20 December 2026 UTC as **2612.04927**. The receipt confirms submission, with moderation pending.
+- Frankl's conjecture and the equality case for union-closed families · [2612.06645v1](https://hexagonmath.org/2612.06645v1)
+- Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](https://hexagonmath.org/2612.06648v1)
+- Sharp leading constants for Frankl-complete uniform families · [2612.04927v1](https://hexagonmath.org/2612.04927v1)
 
-The [521-set manuscript](research/finite521/manuscript/README.md) was submitted as a revision on 17 December 2026 UTC. The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
+The [521-set revision (2612.01184v8)](https://hexagonmath.org/2612.01184v8) excludes counterexamples through 520 sets. The [frequency paper (2612.01607v1)](https://hexagonmath.org/2612.01607v1) gives a bound for families of every size. The [401-set revision (2612.01184v6)](https://hexagonmath.org/2612.01184v6) proves the half-frequency conjecture through 400 sets.
 
 [Frequency source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/f6550b7562f88a82d82a75d2c95eeb7554722d34/research/frequency/resampling/mixture/ordered) · [401-set source and verifier](https://github.com/long-mathematics/frankl-union-closed-sets/tree/d5006ac89f40f9270c7c3c9791bfb92a69d748a6/research/finite401) · [Manuscripts and versions](RESULTS.md#hexagon-submissions) · [Submission records](research/hexagon-submissions.json)
 

@@ -1,6 +1,6 @@
 # A common weighting for subfamilies and row laws at any frequency bound
 
-[A bound for balanced separators](separators.md) · [Strict descent](../) · [Product rates](../../../../research/full-conjecture/union-products/product-rates.md) · [Overlaps](../../../../research/full-conjecture/union-products/upper/overlap.md) · [Arithmetic checks](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
+[Arbitrary row laws](masks/) · [A bound for balanced separators](separators.md) · [Strict descent](../) · [Product rates](../../../../research/full-conjecture/union-products/product-rates.md) · [Overlaps](../../../../research/full-conjecture/union-products/upper/overlap.md) · [Arithmetic checks](check.py) · [Output](checked.txt) · [Research log](../../../../research/ongoing.md)
 
 **Research draft for independent review, 13 December 2026.** Let $c$ denote the infimum of maximum frequencies over finite union-closed families of distinct sets with nonempty union. Let $0<d\le c$. In particular one can use $d=0.40168055558$ from the [ordered resampling calculation](../../../../research/frequency/resampling/mixture/ordered/), subject to review of that calculation. All logarithms are natural.
 

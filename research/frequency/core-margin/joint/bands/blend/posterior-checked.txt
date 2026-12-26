@@ -1,0 +1,10 @@
+Retained 0 0 rate x 10^11 floored 5400706
+Retained 0 2 rate x 10^11 floored 8006841
+Retained 0 3 rate x 10^11 floored 20980705
+Retained 0 4 rate x 10^11 floored 29881135
+Retained 1 0 rate x 10^11 floored 7968052
+Retained 1 2 rate x 10^11 floored 8669988
+Retained 1 3 rate x 10^11 floored 13355454
+Retained 1 4 rate x 10^11 floored 21034859
+Band 3/10 121/400 mixed uses 96 rate x 10^11 floored 6787590
+Band 121/400 61/200 mixed uses 91 rate x 10^11 floored 7791823

@@ -2,7 +2,7 @@
 
 Christopher D. Long · 16 December 2026 · CC BY 4.0
 
-[PDF](frankl521.pdf) · [LaTeX](main.tex) · [Verification package](../README.md) · [Previous version on Hexagon](https://hexagonmath.org/2612.01184v6)
+[PDF](frankl521.pdf) · [LaTeX](main.tex) · [Verification package](../README.md) · [Hexagon 2612.01184v8](https://hexagonmath.org/2612.01184v8) · [401-set version](https://hexagonmath.org/2612.01184v6)
 
 The paper excludes counterexamples through 520 distinct members, counting the empty set when present. Any counterexample has at least three distinct incidence columns of degree at least 260. The argument and computation await independent review. Size 521 and the general fifteen-point case remain open.
 

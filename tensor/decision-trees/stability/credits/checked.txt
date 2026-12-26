@@ -1,0 +1,5 @@
+delta > 0.02599662, rate < 0.827903, reciprocal > 1.207871
+0.2597558 < product coefficient < 0.2597559
+four-point families and orders 119016 positions 476064
+three-point labelled pairs 7381 negative product gaps 0
+PASS

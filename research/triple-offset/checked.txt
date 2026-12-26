@@ -1,0 +1,21 @@
+P1 W 9 t 4 base 1 C 1 odd 11 even 20
+P2 W 141 t 69 base 47 C 47 odd 79 even 126
+ extra row, at least 78 odd 99 even 146 candidates checked 5
+  minimum mask 27
+D2 W 110 t 54 base 66 C 66 odd 121 even 176
+P3 W 938 t 466 base 804 C 804 odd 425 even 582
+ extra row, at least 877 odd 449 even 606 candidates checked 60
+  minimum mask 15
+  minimum mask 120
+D3 W 559 t 278 base 429 C 429 odd 473 even 660
+ extra row, at least 488 odd 513 even 698 candidates checked 19
+  minimum mask 60
+P4 W 2189 t 1093 base 4204 C 4204 odd 3533 even 4262
+ extra row, at least 4474 odd 3713 even 4442 candidates checked 371
+  minimum mask 15
+  minimum mask 463
+  minimum mask 480
+  minimum mask 487
+D4 W 4345 t 2171 base 7352 C 7344 odd 6345 even 7794
+ extra row, at least 7777 odd 6633 even 8082 candidates checked 153
+  minimum mask 227
