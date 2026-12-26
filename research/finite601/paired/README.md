@@ -2,7 +2,7 @@
 
 Computer-assisted research draft for independent review, 25 December 2026.
 
-**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 681 members**. The [601-set lower bound](../README.md) then leaves 41 odd sizes. Four calculations reduce the ceiling from 929 to 839, 781, 729 and 681. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
+**Conditional result.** If a strict counterexample exists on at most fifteen points, minimize its size within that class and take the stable normalization. With the hypotheses of the [previous ceiling](../../finite551/residual/README.md) this minimum has **at most 633 members**. The [601-set lower bound](../README.md) then leaves 17 odd sizes. Five calculations reduce the ceiling from 929 to 839, 781, 729, 681 and 633. Each treats all six possible triple patterns together. It gives no ceiling for an unrestricted minimum.
 
 We retain the previous assumptions, including fifteen distinct nonzero columns, the empty member, no singleton or pair, at most three triples (disjoint if three), at most 68 four-sets, at least twelve coatoms, and the earlier stability, deficit and directional bounds. The new certificate starts at those reductions and does not check them. Take $l=601$, $h=929$ and $l\le m\le h$. The common constraints through the [six-point rank calculation](../../finite551/sixranks/README.md) use these endpoints. The two specialized systems for the final triple split are unnecessary here.
 
@@ -155,6 +155,32 @@ for any nonnegative integer $k$. For the first description the generator tests i
 
 The [integer replay](fourth/replay.txt) for 704,022 linear inequalities and 7,874 inherited Gram blocks gives $m<682.508$. The odd ceiling is therefore 681. Discovery used Gurobi 14 with nine threads.
 
+## Joint counts at the two ends of an edge
+
+The [fifth calculation](verify_joint.py) takes $601\le m\le681$. It adds 144 [directions](fifth/directions.json) for the three sections and 13,125 [linear inequalities](joint.py). It uses no further restriction on the triple pattern.
+
+For $3\le a,b\le14$, let $J_{abdt}$ count ordered pairs of members $(A,B)$ of ranks $a,b$ with $|D_A|=d$ and $|T_A|=t$. Its marginal in $d$ comes from Yentry and its marginal in $t$ from the predecessor counts, including the diagonal. At rank three, $t=0$. At all higher ranks we use the inherited local rank cap for $t$. If $N_{adt}$ counts possible first members with these statistics, then
+$$
+ 2N_{adt}+\sum_{b=3}^{14}J_{abdt}=mN_{adt}.
+$$
+The two other choices for $B$ are the empty member and the top. For $a\ge7$ the right side already occurs in the refined grouping of union outputs. At smaller ranks bound it between $601N_{adt}$ and $681N_{adt}$.
+
+Put $E_0(A)=D_A$, $E_1(A)=T_A$ and $E_X(A)=\bigcup_{i\in X}E_i(A)$ for nonempty $X\subseteq\{0,1\}$. The two sets in this union are disjoint. In the following sum take all ordered pairs of members of ranks $a,b$ and write $R_{pq}=\sum_c R_{p,q,c}$, with zero for an impossible rank. Then
+$$
+ \sum_{A,B}|E_X(A)\cap E_Y(B)|=\sum_{i\in X,\ j\in Y} R_{a-i,b-j}.
+$$
+For each common point, its presence in the two members specifies the unique pair $(i,j)$. Deleting that point wherever present gives two paired bases. Conversely, the bases, the marked point and $(i,j)$ recover both members.
+
+For each $1\le k\le15$ let $L_k$ count the same ordered pairs with $|E_X(A)|\ge k$ and let $H_k$ count those with $|E_Y(B)|\ge k$. These are linear sums of $J_{abdt}$ and $J_{badt}$, respectively. We have
+$$
+ \sum_{i\in X,\ j\in Y}R_{a-i,b-j}
+ \le\sum_{A,B}\min\{|E_X(A)|,|E_Y(B)|\}
+ \le\sum_{k=1}^{15}\min\{L_k,H_k\}.
+$$
+Indeed the number passing both tests is at most the smaller of their two counts. The checker uses auxiliary variables bounded by both counts when at least one selection is $\{0,1\}$. These variables and the joint counts are at most $m^2$ and are scaled by $10^6$. The [example test](joint_examples.py) substitutes the actual row count in the size comparison on six smaller families.
+
+The [integer replay](fifth/replay.txt) for 717,291 inequalities and 7,874 inherited Gram blocks gives $m<634$. This leaves the odd sizes 601 through 633. Discovery used Gurobi 14 with nine threads.
+
 ## Reproduction
 
 ~~~bash
@@ -164,6 +190,7 @@ python3 -IB direct.py | diff -u direct.txt -
 python3 -IB examples.py | diff -u examples.txt -
 python3 -IB status_examples.py | diff -u status_examples.txt -
 python3 -IB overlap_examples.py | diff -u overlap_examples.txt -
+python3 -IB joint_examples.py | diff -u joint_examples.txt -
 tmp=$(mktemp -d)
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/fibres6/profiles.cpp -o "$tmp/profiles"
 g++ -O3 -std=c++20 -Wall -Wextra ../../finite551/sixranks/rank6.cpp -o "$tmp/ranks"
@@ -173,4 +200,5 @@ python3 -IB verify.py "$tmp/p" "$tmp/r" | diff -u replay.txt -
 python3 -IB verify_sections.py "$tmp/p" "$tmp/r" | diff -u second/replay.txt -
 python3 -IB verify_status.py "$tmp/p" "$tmp/r" | diff -u third/replay.txt -
 python3 -IB verify_overlap.py "$tmp/p" "$tmp/r" | diff -u fourth/replay.txt -
+python3 -IB verify_joint.py "$tmp/p" "$tmp/r" | diff -u fifth/replay.txt -
 ~~~
