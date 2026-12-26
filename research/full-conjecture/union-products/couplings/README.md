@@ -1,6 +1,6 @@
 # Coupling two increasing laws on two points
 
-[Conditional block theorem](blocks.md) · [Optimized product rates](../rate-equivalence.md) · [Uniform family comparison](../) · [Exact checks](check.py) · [Output](checked.txt) · [Research log](../../../ongoing.md)
+[Different matchings](cycles.md) · [Conditional block theorem](blocks.md) · [Optimized product rates](../rate-equivalence.md) · [Uniform family comparison](../) · [Exact checks](check.py) · [Output](checked.txt) · [Research log](../../../ongoing.md)
 
 **Research draft, 26 December 2026 UTC.** A law is admissible if its support is union-closed and its probabilities are weakly increasing along inclusions within the support. We prove a two-law entropy bound on two points. Both input laws can be nonuniform, and the output is an actual union of the two inputs. The weights for each law are fixed before seeing the other law. This gives an asymptotic half-frequency result allowing dependence within pairs of columns.
 

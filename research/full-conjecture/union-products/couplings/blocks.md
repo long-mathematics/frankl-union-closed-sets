@@ -109,7 +109,7 @@ $$
 $$
 Indeed take the posterior component name given $X$ under $Q$, assuming finite divergence. The joint divergence from the mixture with its component name is unchanged since the posterior is the same. It bounds expected conditional block total correlation by the chain rule and the variational characterization of the product of the block marginals. The signal costs at most $\log_2 K$. A ratio tending to zero in (8) would contradict (1). As in the [bit version](../../../../tensor/amplification/descent/blocks/signals.md#4-a-necessary-condition-in-terms-of-mixtures), if needed take Cartesian powers to make log sizes grow while preserving the ratio. This argument does not give an explicit constant for pairs.
 
-The common partition is important. The proof does not compare arbitrary different matchings of the points in the two classes. Nor have we shown that the hypotheses of (1) hold for a sequence approaching a putative frequency infimum below half. The unconditional frequency bound is unchanged.
+The proof above needs a common partition. The [cycle argument](cycles.md) allows a different matching in each class. We have not shown that the hypotheses of (1) hold for a sequence approaching a putative frequency infimum below half. The unconditional frequency bound is unchanged.
 
 ## Verification
 

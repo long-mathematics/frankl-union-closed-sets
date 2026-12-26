@@ -225,10 +225,11 @@ def laws(n):
             yield tuple(Q(v, n) for v in w)
 
 
-assert 3**12 > 2**19
-xs = list(laws(18))
-counts = Counter(check(x, y) for x, y in product(xs, repeat=2))
-print("Admissible laws on grid of denominator 18", len(xs))
-print("Ordered pairs", sum(counts.values()))
-for key in sorted(set(k for k, _ in counts)):
-    print(key, "equal", counts[key, "equal"], "strict", counts[key, "strict"])
+if __name__ == "__main__":
+    assert 3**12 > 2**19
+    xs = list(laws(18))
+    counts = Counter(check(x, y) for x, y in product(xs, repeat=2))
+    print("Admissible laws on grid of denominator 18", len(xs))
+    print("Ordered pairs", sum(counts.values()))
+    for key in sorted(set(k for k, _ in counts)):
+        print(key, "equal", counts[key, "equal"], "strict", counts[key, "strict"])
