@@ -1,0 +1,445 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks,linkcolor=blue,urlcolor=blue,citecolor=blue]{hyperref}
+\usepackage{fancyhdr}
+\pagestyle{fancy}\fancyhf{}\lhead{\small Union-closed families}\rhead{\small Research note \quad 26 December 2026}\cfoot{\thepage}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathcal F}\newcommand{\G}{\mathcal G}
+\newcommand{\B}{\mathcal B}\newcommand{\A}{\mathcal A}
+\newcommand{\E}{\mathbb E}\newcommand{\Prob}{\mathbb P}
+
+\newcommand{\KL}{D_{\rm KL}}
+\setlength{\parskip}{3pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Stability of fibre contraction under additions}\\[5pt]
+{\large Cartesian powers of union-closed families}
+\end{center}
+\noindent
+A projection can have a positive logarithmic drop for every union order.
+How stable is the best such drop when a few rows are added? We determine
+the order of the worst remaining fraction for every fixed base family
+having even one point of frequency below half. If the relative budget
+is $e^{-a}$ and the power is $k$, this fraction has order $\min(1,a/k)$.
+In particular a vanishing fraction of added rows can destroy a uniform
+lower bound. The application to a family in which \emph{all} frequencies
+are below half is conditional on the existence of such a family.
+
+\section{The statistic and the stability theorem}
+Let $\F$ be a finite union-closed family of distinct sets on its nonempty
+union $V$, with $m=|\F|\ge2$. Write $p_i=\Prob(i\in X)$ for a uniform
+row $X$ and $p(\F)=\max_i p_i$. Use natural logarithms. For $S\subseteq V$
+let $Y=X\cap S$, $f_S(y)=|\{A\in\F:A\cap S=y\}|$, and
+\[
+ L_S=\E\log f_S(Y)=H(X\mid Y),\qquad
+ D_{s,S}=L_S-\E\log f_S(Y_1\cup\cdots\cup Y_s),
+\]
+where the traces are independent copies. Union closure ensures positivity
+of the sizes in these logarithms. Define
+\[
+ D_S=\inf_{s\ge2}D_{s,S},\qquad
+ \Gamma(\F)=\max_{S:L_S>0}D_S/L_S .
+\]
+The empty projection gives zero, and $\Gamma\le1$. For disjoint powers,
+a repeated projection multiplies $L_S$ and every $D_{s,S}$ by the power.
+The maximum in $\Gamma$ allows arbitrary different projections in the copies.
+
+\begin{theorem}\label{main}
+Suppose $0<p_i<1/2$ for at least one point. There are constants
+$a_0,C_1,C_2>0$ depending only on $\F$ such that for all sufficiently
+large $k$ and all real $a\ge a_0$,
+\[
+ C_1\min(1,a/k)\ \le\
+ \min_{\G}\Gamma(\G)\ \le\ C_2\min(1,a/k).
+\]
+The minimum is over union-closed extensions of $\A=\F^{\times k}$ on the
+same ground satisfying $|\G\setminus\A|\le e^{-a}m^k$. In the upper
+bound one may require the extension to be obtained by adjoining an up-set.
+\end{theorem}
+
+The proof allows an arbitrary arrangement of the added rows in the
+lower bound. In the upper bound the same up-set works for all
+projections. We also give control at large finite orders and a
+sufficient criterion involving only bounded orders.
+
+\newpage
+\section{A projection that survives arbitrary additions}
+\begin{proof}[Lower bound in Theorem~\ref{main}]
+Fix a point of frequency $p\in(0,1/2)$ and put $q=1-p$, $b=\log(q/p)$.
+Project onto this point in each of $j$ distinct copies, $1\le j\le k$.
+Write $P$ for the resulting product Bernoulli law on $\A$, $R$ for the
+trace law on $\G$, and $Q_s$ for the union of $s$ independent $R$-traces.
+If $t=|\G\setminus\A|/|\A|$, then
+\[
+ R(y)\le P(y)+t,\qquad
+ R(y)/P(y)\le1+t p^{-j}.
+\]
+Let $r_\ell$ be the $\ell$th marginal of $R$. We have
+$|r_\ell-p|\le t$. Since $\log f_S$ differs from $\log R$ by a constant,
+\begin{align*}
+ D_{s,S}(\G)
+ &=\KL(R\Vert P)+(\E_R-\E_{Q_s})\log P-\E_{Q_s}\log(R/P)\\
+ &\ge b\sum_{\ell=1}^j\{1-(1-r_\ell)^s-r_\ell\}
+           -\log(1+t p^{-j})\\
+ &\ge j b(pq-t)-\log(1+t p^{-j}).
+\end{align*}
+The middle term uses the linearity of $\log P$ in the trace size. The
+last inequality uses $s\ge2$ and the Lipschitz bound one for $x(1-x)$.
+Choose
+\[
+ j=\min\{k,\lfloor a/(2\log(1/p))\rfloor\}.
+\]
+For $a_0$ sufficiently large, $j\ge1$, $t\le pq/2$ and
+$\log(1+t p^{-j})\le e^{-a/2}\le bpq/4$. Hence $D_S\ge jbpq/4$
+and $L_S>0$. Now $L_S\le k\log m+\log2$, which proves the lower bound.
+\end{proof}
+
+\section{One enlargement controlling every projection}
+First suppose that no point is universal. Write $n=|V|$, $\ell=\log m$.
+There are numbers $0<r_i\le\log2$ with
+\begin{equation}\label{rates}
+ \sum_i r_i=\ell,\qquad
+ H(X_T)\ge\sum_{i\in T}r_i\quad(T\subseteq V),
+\end{equation}
+where $X_T=X\cap T$. Indeed, average the chain rule increments of each
+coordinate over all permutations. Restricting each order to $T$ can
+only increase its increments there. Each coordinate can come first, so
+$r_i\ge h(p_i)/n>0$, where $h$ is binary entropy in nats. The upper bound follows from the binary alphabet.\par
+\noindent
+If some points are universal, delete them first. Since $m\ge2$ this
+preserves the distinct rows. Restore them as constant ones after the
+construction. Adding or dropping a constant point in a projection has
+no effect on either statistic. The restored added up-set can require
+all these points, so it is still an up-set in the original cube.
+\newpage
+\subsection*{Choosing the up-set}
+Group the $k$ copies of each point $i$ in a block of length $k$. Let
+$r_*=\min_i r_i>0$. It suffices to treat $a\le r_*k/4$, since above
+that range the trivial upper bound one suffices, with a larger constant.
+Let $B(d,t)=\sum_{j=0}^{\min(t,d)}\binom dj$ for nonnegative integers.
+In block $i$ take the up-set $\B_i$ of words with at most $t_i$ zeros,
+where $t_i\in[0,k]$ is the largest integer satisfying
+\[
+ N_i=B(k,t_i)\le \exp(k r_i-a/n).
+\]
+Choose a fixed $0<\rho<1/2$ with $h(\rho)< r_*/2$.
+Then $t_i\ge\lfloor\rho k\rfloor$ by the binomial entropy bound
+$B(k,\lfloor\rho k\rfloor)\le e^{kh(\rho)}$, obtained by giving each
+such word mass at least $e^{-kh(\rho)}$ under independent zero
+probabilities $\rho$. Consecutive partial sums at this radius or above
+have ratio at most $1+1/\rho$, by comparing the next term to the last.
+Thus, with $C=\log(1+1/\rho)$,
+\[
+ k r_i-a/n-C\le\log N_i\le k r_i-a/n .
+\]
+Set $\B=\prod_i\B_i$ and $\G=\A\cup\B$. The up-set $\B$ contains every
+union involving one of its rows, and $|\B|\le m^k e^{-a}$.
+
+\subsection*{Counting completions}
+Fix any projection $S$, leaving $d_i$ positions hidden in block $i$,
+and $d=\sum_i d_i$. Put $T=\sum_i d_i r_i$. Applying \eqref{rates}
+separately in the original copies gives $L_S(\A)\le T$. Write
+$B_S=\log|\{A\in\B:S\subseteq A\}|$. Then
+\begin{equation}\label{completion}
+ B_S=\sum_i\log B(d_i,t_i)
+ \ \ge\ \sum_i(d_i/k)\log N_i\ \ge\ T-a-nC .
+\end{equation}
+Indeed the projection of $\B_i$ on the hidden positions is precisely
+the set of possible completions when all visible bits are one.
+Its size is independent of the positions. The average entropy on
+$d_i$ positions of a uniform word in $\B_i$ is at least
+$(d_i/k)\log N_i$ by the chain rule, since each position is kept
+with probability $d_i/k$. This is the uniform cover argument \cite{BT}.
+
+Split the uniform row of $\G$ by its membership in $\A$ or
+$\B\setminus\A$, with probability $\theta$ for the latter.
+The conditional entropy of this label is at most $\log2$. The second
+part has at most $e^{B_S}$ completions of \emph{any} trace, since turning
+all visible bits on preserves membership in $\B$. Consequently
+\begin{equation}\label{split}
+ L_S(\G)\le\log2+(1-\theta)T+\theta B_S
+ \le B_S+a+nC+\log2.
+\end{equation}
+This argument allows arbitrary overlap between the two families.
+
+\newpage
+\subsection*{The limiting order and small residual entropies}
+As $s$ increases, the union trace equals $S$ with probability tending
+to one. It follows that
+\[
+ D_S(\G)\le L_S(\G)-\log f_S^{\G}(S)\le L_S(\G)-B_S .
+\]
+If $d_i\le t_i$ throughout, $B_S=d\log2$ and $D_S\le0$.
+Otherwise some $d_i>t_i$, so $B_S\ge t_i\log2$ by freely choosing
+$t_i$ positions. In particular $B_S\ge b_0 k$ for large $k$, where
+$b_0=\rho\log2/2$. For any projection giving a positive drop we now
+have $L_S>B_S\ge b_0 k$. By \eqref{split},
+\[
+ \Gamma(\G)\le (a+nC+\log2)/(b_0 k).
+\]
+This finishes Theorem~\ref{main}. Small positive denominators cannot
+invalidate the estimate.
+
+\subsection*{Large finite orders}
+In fact for constants $C_0>0$, $0<\lambda<1$ depending only on $\F$,
+the same construction gives, for every $S$ with $L_S(\G)>0$,
+\begin{equation}\label{finite}
+ \frac{D_{s,S}(\G)}{L_S(\G)}\le C_0(a/k+\lambda^s),\qquad s\ge2.
+\end{equation}
+Take $\lambda=1-\min_i p_i/2$ on the nonconstant points. Each copied
+point occurs in at least fraction $p_i/2$ of $\G$. If the union trace
+has $Z_i$ zeros in block $i$, then $\E\sum_i Z_i\le nk\lambda^s$.
+The event $E$ that some $Z_i>t_i/2$ has probability at most
+$4n\lambda^s/\rho$ for large $k$. Off $E$, the log fibre size is at least
+\[
+ \sum_i\log B(d_i,t_i-Z_i)\ge B_S-C'\sum_i Z_i,
+ \qquad C'=\log(1+4/\rho),
+\]
+using the same adjacent-term bound. On $E$ it is nonnegative by closure.
+If $d_i\le t_i/2$ for all $i$, the log size off $E$ is exactly $d\log2$,
+and the ratio is at most $\Prob(E)$. Otherwise $B_S\ge b_0 k/2$,
+by choosing $\min(d_i,t_i)$ free positions in an offending block.
+Thus the expected log size is at least $(1-C''\lambda^s)B_S$ for
+a constant $C''$. With $L=L_S(\G)>0$ the ratio is at most
+\[
+ 1-(1-C''\lambda^s)_+ B_S/L
+ \le C''\lambda^s+(a+nC+\log2)/B_S ,
+\]
+by \eqref{split}. This proves \eqref{finite}.
+
+\section{Consequences for Frankl's conjecture}
+\begin{corollary}
+For any $0<b\le1/2$, if one family has $p(\F)<b$, there exist
+families $\G_k$ with $p(\G_k)<b$ and
+$\Gamma(\G_k)=\Theta(1/\log|\G_k|)$. One can instead require
+$p(\G_k)\to p(\F)$ and $\Gamma(\G_k)\to0$.
+\end{corollary}
+\newpage
+\begin{proof}
+Take fixed $a\ge a_0$ with $e^{-a}<b-p(\F)$. Each frequency changes
+by at most $e^{-a}$ and $\log|\G_k|=k\log m+O(1)$. For convergence
+take $a=\log k$ instead.
+\end{proof}
+
+Thus a positive uniform bound for $\Gamma$ on $p\le1/2-\delta$ for
+every $\delta>0$ is equivalent to Frankl's conjecture. A counterexample
+would violate the proposed bound even at a fixed gap from half.
+This does not supply a counterexample. A smallest counterexample is
+a separate question, since the enlarged families contain the original
+powers. The result concerns the size of the whole target fibre, which
+can exceed the number of unions actually produced by the input fibres.
+
+\section{What the actual unions retain}
+Let $J_{s,S}$ be $D_{s,S}$ with the last fibre replaced by the family
+of all unions obtained by taking one row from each of the $s$ input
+fibres. Then $J_{s,S}\ge D_{s,S}$. The following separation is unconditional.
+
+\begin{theorem}\label{strong}
+Fix $i$ with $0<p_i=p<1/2$ and put $S$ equal to its $k$ copies.
+In the construction with $a=\log k$ we have
+$\min_{2\le s\le\sqrt k}J_{s,S}(\G)\ge\Omega_{\F}(k)$.
+If $i$ implies a point $j$ in every base row and their columns are
+distinct and nonconstant, the rates can be chosen so that
+$\inf_{s\ge2}J_{s,S}(\G)\ge\Omega_{\F}(k)$.
+In both cases $\Gamma(\G)=O_{\F}((\log k)/k)$.
+\end{theorem}
+\begin{proof}
+Use $q=1-p$ and $l=\ell-h(p)$. Since $r_i\le h(p)<\log2$,
+every row in $\B$ has at least $k/2$ ones at the observed positions
+for large $k$. Couple each uniform sample from $\G$ to one from $\A$
+by replacing the latter independently with a uniform extra row with
+probability $\theta\le1/k$. The observed count in $\A$ is binomial
+$(k,p)$, with probability at most $(2\sqrt{pq})^k$ of reaching $k/2$
+by the exponential moment at $\log(q/p)$. Except with probability
+$s(1/k+(2\sqrt{pq})^k)$, every trace is unchanged and its entire
+input fibre is unchanged. At the base power the expected log target
+size is $kl-k(q-q^s)\log(q/p)$, by independence. The join there
+is contained in that target. Log sizes are at most $k\ell+\log2$ and
+$L_S(\G)\ge(1-\theta)kl$ by conditioning on the label. This gives
+the first bound with gain at least $kpq\log(q/p)-o(k)$.
+
+In the implication case choose rates from a chain starting with $i,j$,
+mixed with a small positive proportion of the permutation average.
+Then $r_i+r_j>h(p)$ since $H(X_j\mid X_i)>0$. Fix $\epsilon>0$ so small that
+\[
+ \ell+(1-\epsilon)\log p<l,\qquad
+ \ell-r_i-r_j+\epsilon\log2<l .
+\]
+Choose a fixed $T$ with $q^T<\epsilon$. With probability $1-o(1)$ the
+first $T$ inputs are unchanged low traces as above, and their union
+covers at least $(1-\epsilon)k$ observed positions by the binomial
+law. At those positions \emph{every} possible output for $s\ge T$
+contains the corresponding copies of both $i$ and $j$. Outputs in
+$\A$ number at most $m^k p^{(1-\epsilon)k}$. In $\B$ the $i$ block
+is fixed by the output trace, the $j$ block has at most $2^{\epsilon k}$
+choices and the rest have at most $\exp(k(\ell-r_i-r_j))$ choices.
+The sum has log at most $kl-\Omega(k)$. The exceptional event costs
+$o(k)$ uniformly in $s$. The first bound covers $s<T$.
+\end{proof}
+For example take the chain $\varnothing,\{j\},\{i,j\}$. Its maximum
+frequency is $2/3$. The argument shows why a bound for target fibres
+need not describe the actual joins even at arbitrarily large orders.
+\newpage
+\section{An explicit separation on 8192 points}
+Consider the chain from Theorem~\ref{strong}, with $k=4096=2^{12}$
+and $a=\log k$. Use the chain rule in the order $i,j$ alone. Both
+rates are positive and satisfy the proof directly:
+\[
+ r_i=h(1/3)=\log3-\tfrac23\log2,\qquad r_j=\tfrac23\log2.
+\]
+Use the same largest radii as in Section 3. The following comparisons
+involve only integers and are reproduced in the accompanying checker:
+\[
+ 512\le t_i,t_j<2048,\qquad
+ B(k,t_i)^3\,64^3\le 3^{3k}/2^{2k},\qquad
+ B(k,t_j)^3\,64^3\le 2^{2k}.
+\]
+The next radius in each block fails its upper bound.
+Thus both adjacent size ratios are at most nine. If a projection
+has positive drop its top fibre contains at least $2^{512}$ rows,
+so \eqref{split} and the completion estimate give, simultaneously,
+\[
+ \Gamma(\G)\le \frac{13+2\log_2 9}{512}<0.04.
+\]
+
+Now reveal just the $i$ block. For clarity measure entropy in bits
+in the rest of this example. We claim
+\[
+ \inf_{s\ge2}\frac{J_{s,S}(\G)}{L_S(\G)}>0.22 .
+\]
+Here $L_S(\G)\ge(1-1/k)2k/3$, since each zero of the observed
+word in the original power leaves one free bit. Also $L_S(\G)\le k$.
+For any single input, the probability of an extra row or a high
+original trace is at most
+\[
+ e_k=1/k+(8/9)^{k/2}.
+\]
+For $2\le s\le5$ the expected log size of the original target
+is $k(2/3)^s\le4k/9$, by counting zeros in the union.
+A failed coupling costs at most $k$ bits, since the entire $i$ block
+is fixed. This gives
+\[
+ J_{s,S}(\G)/k\ge(1-1/k)2/3-4/9-5e_k>0.22 .
+\]
+For all $s\ge6$ look just at the first six original traces. The
+fraction of zeros in their union has mean $(2/3)^6$ and variance
+at most $1/(4k)$. By Chebyshev's inequality and the union bound,
+the probability of any coupling failure in these six or more than
+a fifth zeros is at most
+\[
+ b_k=6e_k+\frac1{4k(1/5-(2/3)^6)^2}<0.007.
+\]
+On the good event at most a fifth of the $j$ block is free in
+any output. This alone bounds the log join size by $k/5$ bits.
+Thus $J_{s,S}(\G)/k\ge (1-1/k)2/3-1/5-b_k>0.22$,
+as claimed. This example has an abundant point, since the original
+$j$ frequency $2/3$ changes by at most $1/k$.
+\newpage
+\section{A bounded-order criterion}
+Here is one way to remove the limiting order from the proof target.
+Write $c=\inf p(\F)>0$ over all finite union-closed families with nonempty
+union. If $p(\F_j)\to c$, for each fixed integer $K\ge2$ we have
+\begin{equation}\label{bounded}
+ \limsup_j\max_S\min_{2\le s\le K}
+       \frac{D_{s,S}(\F_j)}{\log|\F_j|}
+ \le\frac{1/c-2}{K-1}.
+\end{equation}
+This is a consequence of the existing union-order comparison \cite{orders}.
+We include its argument to specify the quantifiers.
+
+Let $A$ be a random nonempty union-closed family on a fixed finite set,
+$P$ its largest mean point frequency, $M=\E\log|A|$, and
+$M_s=\E\log|A_1\vee\cdots\vee A_s|$ for independent draws. The join
+lists all unions of one member per family. For $P\le c$, we have
+$\sup_{s\ge2}(M_s-M)\ge0$. Otherwise mixing in a small probability of
+the empty-row singleton preserves the strict gap and lowers $P$ below
+$c$ if $P=c$. Indeed with retention $r$, the new mean is $rM$, and
+if $M_s\le M-g$ originally, the new $s$-fold mean is at most
+$M-r^2g$ by considering survival of the first two draws.
+A strict gap with $P<c$ contradicts the permutation construction
+\cite[Lemma 2]{Long}. To apply it, approximate the draw by a finite
+list in the original proportions and sample distinct positions.
+For bounded orders the means converge to independent sampling.
+For all large orders both procedures see every supported family with
+high probability, uniformly in sufficiently long lists, since each
+type occupies a fixed positive fraction. Repetitions have no effect
+on a join of union-closed families. Thus one list has a strict gap at
+every order through its length and maximum mean frequency below $c$.
+
+There is a single probability law $\alpha$ on orders $2,3,\ldots,\infty$
+with $\E_\alpha M_s\ge M$ for all these draws. Indeed $M_s$ extends
+continuously to the one-point compactification by the preceding
+coverage argument. For a finite collection of draws, the convex hull
+of the vectors of gaps $M_s-M$ must meet the nonnegative orthant.
+Otherwise strict separation gives nonnegative coefficients making
+their sum strictly negative at every order. Rational approximation
+and independent disjoint products realize integer multiples of this
+sum as one profile with $P\le c$, a contradiction. Compactness of
+probability measures on this space gives the common law.
+\newpage
+For $0<t<c$, mix a deterministic family of maximum frequency
+$p\to c$ with the top and empty singletons, with probabilities
+$r=(c-t)/p$, $t$, and $1-r-t$, respectively. These are nonnegative
+since $c\le1/2$. Normalize by the log size of the deterministic family.
+At least one genuine draw and no top singleton are required for positive
+log size, so $r\le\E_\alpha(1-t)^s$ with value zero at infinity.
+Pass to the limit $p\to c$, then let $t\downarrow0$ in
+$\E_\alpha[1-(1-t)^s]/t\le1/c$. Monotone convergence gives
+$\E_\alpha s\le1/c$, excluding mass at infinity.
+
+Now draw a fibre of $\F_j$ according to its trace probability.
+Its mean frequency at each point is the original frequency.
+Mix in the empty singleton with retention $r_j=c/p(\F_j)\to1$.
+For $N_j=\log|\F_j|$, the original $s$-fold mean is at most
+$L_S-D_{s,S}$, and the change on dilution is at most
+$(1-r_j^s)N_j$. All joins lie in $\F_j$ or consist only of the empty
+row. Hence
+\[
+ \E_\alpha D_{s,S}/N_j\le 1-r_j+\E_\alpha(1-r_j^s)=o(1)
+\]
+uniformly in $S$. Each normalized drop lies in the interval
+$[L_S/N_j-1,L_S/N_j]$ of length one. The minimum through $K$ therefore
+is at most its full average plus
+$\Prob_\alpha(s>K)\le(1/c-2)/(K-1)$, proving \eqref{bounded}.
+
+There is a useful strengthening. The law $\alpha$ is independent of $j$
+and $K$. Its finite mean implies $K\Prob_\alpha(s>K)\to0$, by
+bounding this product by $\E_\alpha[s\,{\bf1}_{s>K}]$. Thus the left
+side of \eqref{bounded} is $o(1/K)$ as $K\to\infty$. The order of
+limits matters. Adding rows as in \eqref{finite} also makes these
+finite-order minima small for large $K$.
+
+Since $c>2/5$ by \cite{freq}, it would suffice, for each fixed gap
+from half, to obtain a fixed $K$ and a projection with
+$(K-1)\min_{2\le s\le K}D_{s,S}\ge(\log m)/2$
+throughout that class. Alternatively any positive constant depending on the gap
+suffices for arbitrarily large fixed $K$, eventually in $m$ for each such $K$.
+The same implications hold using actual join sizes in place of full fibre
+sizes. These sufficient estimates remain open.
+
+\subsection*{Context and provenance}
+The completion argument uses the entropy chain rule and uniform covers.
+Ganz \cite{Ganz} uses Hamming balls for integer lifts in a different
+entropy problem. The earlier trace comparison and quantitative descent
+are in \cite{descent,orders}. This draft was developed and written by
+OpenAI ChatGPT at Christopher D. Long's direction. It has not received
+external peer review.
+
+\begin{thebibliography}{9}\small\setlength{\itemsep}{1pt}
+\bibitem{BT} B. Bollob\'as and A. Thomason, Projections of Bodies and
+Hereditary Properties of Hypergraphs, \emph{Bull. London Math. Soc.}
+27 (1995), \href{https://doi.org/10.1112/blms/27.5.417}{417--424}.
+\bibitem{Ganz} D. Ganz, The residual entropy curve of union-closed families,
+\href{https://hexagonmath.org/2612.07043v1}{Hexagon 2612.07043v1}.
+\bibitem{Long} C. D. Long, Frankl's conjecture and the equality case for union-closed families,
+\href{https://hexagonmath.org/2612.06645v1}{Hexagon 2612.06645v1}.
+\bibitem{freq} C. D. Long, Beyond two fifths in Frankl's union-closed sets conjecture via
+coupled resampling and ordered entropy projections,
+\href{https://hexagonmath.org/2612.01607v1}{Hexagon 2612.01607v1}.
+\bibitem{descent} Long Mathematics, \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/598c42b37a356ab93b8fc1a8c4e6d7469e6ec9c6/tensor/amplification/descent}{A strict decrease of maximum frequency and the exact half case}, 13 December 2026.
+\bibitem{orders} Long Mathematics, \href{https://github.com/long-mathematics/frankl-union-closed-sets/tree/598c42b37a356ab93b8fc1a8c4e6d7469e6ec9c6/tensor/amplification/descent/orders}{One distribution on union orders for every family}, 13 December 2026.
+\end{thebibliography}
+\end{document}

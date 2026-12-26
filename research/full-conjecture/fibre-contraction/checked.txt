@@ -1,0 +1,9 @@
+base families = 77
+extensions = 160
+extensions with nontrivial overlap = 25
+full top projections = 1703
+lower-bound comparisons = 768
+projections = 52060
+strict join inclusions = 1
+trace cells = 1268989
+All exact finite checks passed.
