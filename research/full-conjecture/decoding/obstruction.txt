@@ -1,0 +1,8 @@
+b=3 k=16 full>=2339 partial>=4095 cost=2208
+b=4 k=18 full>=6006 partial>=8191 cost=5040
+b=5 k=20 full>=13741 partial>=16383 cost=9800
+b=6 k=22 full>=29647 partial>=32767 cost=17160
+b=7 k=23 full>=30961 partial>=32767 cost=25599
+b=8 k=25 full>=63479 partial>=65535 cost=39600
+b=9 k=26 full>=64381 partial>=65535 cost=54288
+b=10 k=28 full>=129790 partial>=131071 cost=77840

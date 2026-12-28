@@ -2,6 +2,8 @@
 
 28 December 2026 · Research note for independent review · [Exact tests](check.py) · [Output](checked.txt)
 
+[Limitation of the sign test](obstruction.md) · For some separating examples every successful coordinate set has arbitrarily small relative size.
+
 **Frankl's conjecture remains open.** We give a class-by-class probability law for generators of intersection-closed families. Its density decreases under inclusion, while the set of decisions where both bits are possible increases. This gives an exact coordinate sign formula and a transfer inequality that counts simultaneous changes. We also get linear inequalities coupling the full class-size distributions in two sections. The example in Section 5 separates these inequalities from the two projection constraints alone.
 
 The starting points are [Aguilera's ordering](https://hexagonmath.org/2612.08211v1), [Long's transfer](https://hexagonmath.org/2612.08301v2), the [canonical representative construction](../normal-forms/) and [Huang's projections (P1) and (P2)](https://hexagonmath.org/2612.10095v1). Huang reports a sufficient density $127947/3200000$ with partition exceptions. We use the projection argument directly below and do not assume the numerical certificate. No change to that density threshold is claimed here.
