@@ -4,6 +4,7 @@ The unrestricted conjecture remains open in this work. The arguments use differe
 
 | Approach | What the argument proves | What prevents a general proof |
 | --- | --- | --- |
+| [Reading generators backwards](decoding/) | An exact sign formula counts changes in the number of free decisions. A family of inequalities couples generator counts in earlier and later sections. | The available payment from simultaneous changes may be too small for the sign test. |
 | [Attainable unions over two coordinates](attainable-minimum/) | For a pair selected by minimality the worst order is two or the limit. Every order retains at least one eighth of the limiting drop. | The explicit proportion uses minimum size among strict counterexamples. A power saving on the mixed product under caps approaching the infimum remains open. |
 | [Fibre contraction](fibre-contraction/) | The sharp loss under small additions to powers and a separation between full target fibres and actual unions. | The construction preserves a strict frequency cap only if the starting family already satisfies it. A bounded-order estimate for actual unions remains open. |
 | [Sampling rows](samples/) | On odd sizes Frankl is equivalent to a lower bound for the mean maximum degree among the points that vary in a logarithmic sample. The stronger pair bound holds through six points. | Recursive majority splits alone can require the full logarithmic sample. |

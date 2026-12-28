@@ -1,0 +1,8 @@
+Relaxation separation in units of 1/512: 4 < 9
+n=1, 3 families, 0 projection checks
+n=2, 13 families, 8 projection checks
+n=3, 121 families, 336 projection checks
+n=4, 4959 families, 43366 projection checks
+n=5, 200 sampled families with weight levels, 3249 projection checks
+n=6, 200 sampled families with weight levels, 4773 projection checks
+n=7, 200 sampled families with weight levels, 6887 projection checks
