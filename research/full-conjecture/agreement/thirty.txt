@@ -1,0 +1,9 @@
+(6, 6, 18) {'cases': 60, 'split': 0, 'leaves': 60}
+(6, 8, 16) {'cases': 236, 'split': 0, 'leaves': 236}
+(6, 10, 14) {'cases': 730, 'split': 0, 'leaves': 730}
+(6, 12, 12) {'cases': 872, 'split': 4, 'leaves': 876}
+(8, 8, 14) {'cases': 2600, 'split': 2, 'leaves': 2603}
+(8, 10, 12) {'cases': 4720, 'split': 0, 'leaves': 4720}
+(10, 10, 10) {'cases': 7922, 'split': 3, 'leaves': 7940}
+Totals {'cases': 17140, 'split': 9, 'leaves': 17165}
+Unresolved [((10, 10, 10), (1, 1, 1, 2, 4, 16, 170, 204, 240))]

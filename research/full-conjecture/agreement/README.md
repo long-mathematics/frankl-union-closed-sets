@@ -2,6 +2,8 @@
 
 29 December 2026 · Research note for independent review · [Previous deletion and product arguments](../projection/) · [Local checks](check.py)
 
+[Equality at thirty](thirty.md) · Equality forces ten unpaired rows in each direction and one specific multiset of defective traces.
+
 [Six unpaired rows](six.md) · With exactly three tight points, the sum of their unpaired nonempty row counts is at least 30.
 
 [Rounding projections](rounding.md) · Four unpaired nonempty rows in a direction force at least six other points of maximum degree.

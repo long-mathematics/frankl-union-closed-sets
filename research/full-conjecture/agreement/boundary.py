@@ -63,7 +63,7 @@ def supported(labels):
     return True
 
 
-def verify(labels, parity, R, new):
+def verify(labels, parity, R, new, equal=(), unequal=()):
     require(R in (1, 2, 4) and len(new) == len(labels))
     require(all(0 <= m < 1 << R for m in new))
     for bit in bits:
@@ -78,12 +78,16 @@ def verify(labels, parity, R, new):
         for i, j in combinations_with_replacement(possible, 2):
             if i == j and i != k and old[i] != 255:
                 continue
+            if (i, j, k) in unequal:
+                continue
             if join(old[i], old[j]) & ~target == 0:
                 require(join(repl[i], repl[j]) & ~new[k] == 0)
 
     # f is the signed sum on full nonempty bases only.
     sizes = [(x.bit_count(), y.bit_count()) for x, y in zip(labels, new)]
     for eps in product((-1, 1), repeat=len(labels)):
+        if any(max(eps[i], eps[j]) != eps[k] for i, j, k in equal):
+            continue
         old_sum = sum(s*x for s, (x, _) in zip(eps, sizes))
         new_sum = sum(s*y for s, (_, y) in zip(eps, sizes))
         f = (-2-old_sum)//8
@@ -92,29 +96,30 @@ def verify(labels, parity, R, new):
         require(R*f+new_sum <= 0)
 
 
-certs = {}
-with gzip.open(Path(__file__).with_name("boundary.jsonl.gz"), "rt") as source:
-    for line in source:
-        old, parity, R, new = json.loads(line)
-        key = tuple(sorted(old)), parity
-        require(key not in certs)
-        certs[key] = tuple(old), R, tuple(new)
+if __name__ == "__main__":
+    certs = {}
+    with gzip.open(Path(__file__).with_name("boundary.jsonl.gz"), "rt") as source:
+        for line in source:
+            old, parity, R, new = json.loads(line)
+            key = tuple(sorted(old)), parity
+            require(key not in certs)
+            certs[key] = tuple(old), R, tuple(new)
 
-totals = Counter()
-for d in combinations_with_replacement(range(6, 17, 2), 3):
-    if sum(d) > 28:
-        continue
-    masks = [m for m in costs if all(x != 6 or m.bit_count() == 1 or
-                                   any(t & j for t in rows(m)) for j, x in zip(bits, d))]
-    counts = Counter()
-    for ls in enumerate_profiles(tuple(x//2 for x in d for _ in range(2)), masks):
-        if not supported(ls):
+    totals = Counter()
+    for d in combinations_with_replacement(range(6, 17, 2), 3):
+        if sum(d) > 28:
             continue
-        for parity in (0, 1):
-            old, R, new = certs.pop((ls, parity))
-            verify(old, parity, R, new)
-            counts[R] += 1
-    print(d, *(counts[r] for r in (1, 2, 4)))
-    totals.update(counts)
-require(not certs)
-print("Verified", sum(totals.values()), "certificates")
+        masks = [m for m in costs if all(x != 6 or m.bit_count() == 1 or
+                                       any(t & j for t in rows(m)) for j, x in zip(bits, d))]
+        counts = Counter()
+        for ls in enumerate_profiles(tuple(x//2 for x in d for _ in range(2)), masks):
+            if not supported(ls):
+                continue
+            for parity in (0, 1):
+                old, R, new = certs.pop((ls, parity))
+                verify(old, parity, R, new)
+                counts[R] += 1
+        print(d, *(counts[r] for r in (1, 2, 4)))
+        totals.update(counts)
+    require(not certs)
+    print("Verified", sum(totals.values()), "certificates")
