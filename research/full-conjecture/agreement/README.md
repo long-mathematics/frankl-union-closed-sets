@@ -2,6 +2,8 @@
 
 29 December 2026 · Research note for independent review · [Previous deletion and product arguments](../projection/) · [Local checks](check.py)
 
+[Small full bases](ranks/) · In the sixteen-point equality case the shared family forces at least 23 four-sets in the original family.
+
 [Parity of the full bases](parity.md) · On 16 points equality forces at least two projections with a unique strict majority, or three for odd N.
 
 [Minimal full bases and repeated points](split_classes.md) · With two remaining points the three Y classes need at least five local incidence patterns.
