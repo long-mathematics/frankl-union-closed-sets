@@ -2,6 +2,8 @@
 
 29 December 2026 · Research note for independent review · [Previous deletion and product arguments](../projection/) · [Local checks](check.py)
 
+[Seven classes of points](partners.md) · The remaining profile forces at least seven points one occurrence below maximum frequency. On at most 16 points it gives a smaller unique-abundance problem.
+
 [Equality at thirty](thirty.md) · Equality forces ten unpaired rows in each direction and one specific multiset of defective traces.
 
 [Six unpaired rows](six.md) · With exactly three tight points, the sum of their unpaired nonempty row counts is at least 30.
