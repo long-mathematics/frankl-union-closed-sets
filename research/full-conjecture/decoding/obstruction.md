@@ -4,7 +4,7 @@
 
 The sign test (3) in the decoding note uses the best boundary-to-volume ratio $c_j$ on faces and pays the full surplus $R_i$ on edges with simultaneous changes. It still has the following limitation.
 
-**Proposition.** For every integer $b\ge3$, there are arbitrarily large separating union-closed families with smallest nonempty member of size $b$ in which **all** points have frequency strictly above half, but for **every** coordinate order the right side of (3) is strictly positive whenever $S$ includes any point other than the first of its block. In particular every successful test uses at most a $1/b$ fraction of the coordinates. One example uses 48 points in 16 triples.
+**Proposition.** For every integer $b\ge3$, there are arbitrarily large separating union-closed families with smallest nonempty member of size $b$ in which **all** points have frequency strictly above half, but for **every** coordinate order the right side of (3) is strictly positive whenever $S$ includes any point other than the first of its block. Conversely, every nonempty set of first points succeeds. Thus the largest successful test uses exactly a $1/b$ fraction of the coordinates. One example uses 48 points in 16 triples.
 
 ## Construction
 
@@ -37,8 +37,26 @@ $$
 \frac{a-1}{2^b}-(a+1)e.
 $$
 
-Both eventually exceed $n(n-2)$ for each fixed $b$, since $(b+1)/2^b-b/(2^b-1)>0$ and $e\to0$. For $b=3,k=16$ they exceed or equal 2,339 and 4,095 respectively, against a cost of 2,208. This proves the proposition.
+Both eventually exceed $n(n-2)$ for each fixed $b$, since $(b+1)/2^b-b/(2^b-1)>0$ and $e\to0$. For $b=3,k=16$ they exceed or equal 2,339 and 4,095 respectively, against a cost of 2,208. This proves the obstruction.
+
+## Exactly which tests succeed
+
+Let $j$ be first in its block $A$ in the coordinate order. We claim $F_j$ holds exactly when the generator word hits $A\setminus\{j\}$ and either hits it at least twice or hits the outside. In the first case the query already contains two other points of $A$. In the second case it contains a point of $A$ and a point outside, as above. When the outside is empty and just one other point of $A$ is hit, that singleton witnesses the test. With no other hit in $A$, the union of all the other blocks witnesses it.
+
+Thus $B_{jj}=0$. For a first point $i$ of a different block, an $i$-edge enters $F_j$ precisely when its lower end has one hit in $A\setminus\{j\}$, either value at $j$, and no outside hits. Each of these $2(b-1)$ upper ends has weight $2^{-b}2^{1-b}$, so
+
+$$
+B_{ij}=(b-1)2^{2-2b}.
+$$
+
+For $S$ consisting only of first points, drop the nonpositive terms $-c_jw_j$ from the exact expression under Construction. The right side of (3) in unnormalized units is at most
+
+$$
+|S|\left[-(bk-2)+(|S|-1)(b-1)2^{2-2b}\right]<0
+$$
+
+since $1\le |S|\le k$, $b\ge3$, and $k\ge2$. Hence choosing the representatives recovers a strict negative sign sum for every order.
 
 ## Scope
 
-The obstruction concerns the compression step at the exact face constants in (3), with all its simultaneous-entry payments retained. In particular, taking an arbitrary large subset cannot be justified solely by distinct columns, absence of small sets and a negative total dual sign. The example still permits testing block representatives. A successful universal choice would have to exploit more local information or retain more of the entry sums. Run `python3 -IBS obstruction.py | diff -u obstruction.txt -` to check the one-block weights and sample parameters. The proof handles arbitrary orders and unbounded block sizes.
+The obstruction concerns the compression step at the exact face constants in (3), with all its simultaneous-entry payments retained. In particular, taking an arbitrary large subset cannot be justified solely by distinct columns, absence of small sets and a negative total dual sign. Here exactly the nonempty subsets of the first representatives succeed. A successful universal choice would have to exploit more local information or retain more of the entry sums. Run `python3 -IBS obstruction.py | diff -u obstruction.txt -` to check the one-block weights and sample parameters. The proof handles arbitrary orders and unbounded block sizes.

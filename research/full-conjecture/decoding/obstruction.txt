@@ -6,3 +6,4 @@ b=7 k=23 full>=30961 partial>=32767 cost=25599
 b=8 k=25 full>=63479 partial>=65535 cost=39600
 b=9 k=26 full>=64381 partial>=65535 cost=54288
 b=10 k=28 full>=129790 partial>=131071 cost=77840
+Representative entry payments verified on interleaved block pairs, b=3..6.

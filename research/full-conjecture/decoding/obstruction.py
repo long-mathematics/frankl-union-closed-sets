@@ -37,6 +37,31 @@ def bounds(b, k):
     return joint, partial, n*(n-2)
 
 
+def first_entries(b):
+    # Interleave the two blocks. Test every word using the rows themselves.
+    ground = (1 << (2*b))-1
+    a = sum(1 << (2*i) for i in range(b))
+    rows = {0, a, ground ^ a, ground} | {1 << i for i in range(2*b)}
+    status, weight = [], []
+    for y in range(ground+1):
+        x = ground
+        for row in rows:
+            if row & y == y:
+                x &= row
+        mask = 0
+        for i in range(2*b):
+            bit = 1 << i
+            q = (x & (bit-1)) | (y & (-2*bit))
+            if not any(row & q == q and not row & bit for row in rows):
+                mask |= bit
+        status.append(mask & 1)
+        weight.append(Q(1, 1 << mask.bit_count()))
+    for bit in [1, 2]:
+        entry = sum(weight[y | bit] for y in range(ground+1)
+                    if not y & bit and not status[y] and status[y | bit])
+        require(entry == (0 if bit == 1 else Q(b-1, 1 << (2*b-2))))
+
+
 if __name__ == "__main__":
     for b in range(3, 11):
         block_entries(b)
@@ -44,3 +69,6 @@ if __name__ == "__main__":
         joint, partial, cost = bounds(b, k)
         print(f"b={b} k={k} full>={joint//1} partial>={partial//1} cost={cost}")
     require(min(bounds(3, 16)[:2]) > 48*46)
+    for b in range(3, 7):
+        first_entries(b)
+    print("Representative entry payments verified on interleaved block pairs, b=3..6.")
