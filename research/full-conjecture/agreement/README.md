@@ -2,6 +2,8 @@
 
 29 December 2026 · Research note for independent review · [Previous deletion and product arguments](../projection/) · [Local checks](check.py)
 
+[Overlapping pairs](budget.md) · Three agreement tests share a bound in terms of missing traces. The eleven remaining profiles at 32 missing traces give a short list of joint margins.
+
 Suppose a strict counterexample exists. Minimize its number of members, then its number of occurring points. We use the usual normalization with the empty set, odd size $m=2D+1$, and distinct columns. See the [normalization argument](../projection/five-edges.md#assumptions-and-notation). Every proper union-closed subfamily with nonempty union has an abundant point. This is the only minimality input below. In particular the same tests work in a minimum under a height cap. A **tight** point has degree $D$ in the original family.
 
 ## A rule for every starting pair
