@@ -19,6 +19,8 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 ## Frankl-complete uniform families
 
+[Four-step recurrences in uniformities five through nine](research/fc-five-nine/) proves that the residual after subtraction of $Q_k$ has least eventual period four. The stability theorem gives a unique first block even with a growing deficit. [Paper](research/fc-five-nine/main.pdf) · [Exact checks](research/fc-five-nine/anc/) · [Replay](research/fc-five-nine/replay.txt)
+
 [A twelve-step recurrence for ten-sets](research/fc-ten/) proves that the least positive step giving an eventual polynomial increment of $F_{10}$ is twelve. Three ordered four-point blocks permit exactly one extra ten-set in the extremal increment. [Paper](research/fc-ten/main.pdf) · [Exact checks](research/fc-ten/anc/) · [Replay](research/fc-ten/replay.txt)
 
 [Triple systems and sharp marked frequencies](research/triple-systems/) classifies the 17 minimal systems that force an abundant point on their support. Every nonempty system avoiding all 17 has components of seven possible types. The paper gives their exact frequency infima and proves Morris’s weight test for triple-generated families.
@@ -49,6 +51,7 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
+- Four-step recurrences for Frankl-complete thresholds in uniformities five through nine · [2701.01649v1](https://hexagonmath.org/abs/2701.01649)
 - A twelve-step recurrence for the Frankl-complete threshold for ten-sets · [2701.01644v1](https://hexagonmath.org/abs/2701.01644)
 - Frankl's conjecture and the equality case for union-closed families · [2612.06645v1](https://hexagonmath.org/2612.06645v1)
 - Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](https://hexagonmath.org/2612.06648v1)

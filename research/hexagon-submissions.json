@@ -324,6 +324,25 @@
       "replay": "research/fc-ten/replay.txt",
       "human_understanding": "All parts",
       "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
+    },
+    {
+      "title": "Four-step recurrences for Frankl-complete thresholds in uniformities five through nine",
+      "identifier": "2701.01649",
+      "version": "2701.01649v1",
+      "url": "https://hexagonmath.org/abs/2701.01649",
+      "status": "under_review",
+      "received_at_utc": "2027-01-02 12:15:34",
+      "source_tree_sha256": "5661d81569a44269d51814aa03bafbf42f2b026d9fcd408f56787bc351fbfb8f",
+      "uploaded_zip_sha256": "c0bbef557c8edea27e9906964630025271a2e724418dcb03d9848d22c89e6040",
+      "tex_sha256": "17a5b3bb350c5640e756c53db4c7a1dec90947cece9303dfb8cf7caa430f3ad6",
+      "source": "research/fc-five-nine/main.tex",
+      "manuscript": "research/fc-five-nine/main.pdf",
+      "source_zip": "research/fc-five-nine/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/c576ce882822f7e563a3e9bb00f5aa53916fdb1f/research/fc-five-nine",
+      "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/c576ce882822f7e563a3e9bb00f5aa53916fdb1f/research/fc-five-nine/anc",
+      "replay": "research/fc-five-nine/replay.txt",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
     }
   ]
 }
