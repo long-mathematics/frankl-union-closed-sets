@@ -9,7 +9,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \hypersetup{pdftitle={A twelve-step recurrence for the Frankl-complete threshold for ten-sets},pdfauthor={Christopher D. Long}}
-\title{A twelve-step recurrence for the Frankl-complete threshold for ten-sets}
+\title{A twelve-step recurrence for the\\ Frankl-complete threshold for ten-sets}
 \author{Christopher D. Long}
 \date{2 January 2027}
 \begin{document}
@@ -281,11 +281,7 @@ In each case the receiver $Y$ is actual or the union of the source with a patter
 
 \section{Accounting at shared receivers}\label{sec:5}
 
-Group the arrivals at $Y$ by equality of the collections of actual subrows of $Y$ through their centers. If two differences intersect, neither source contains the other center. Otherwise that source, as an actual subrow, would contain the other difference and hence a point of its own difference. Thus both differences contain both centers, and the collections coincide. Distinct groups therefore use disjoint unions of differences. In a group let $G$ be the centers, $b=|G|$, and $R$ the union of all differences. Each source omits every center in its group by equality of the collections. Indeed the source is itself an actual subrow missing its own center. All recorded pooled arrivals enter this argument even though their charge is counted once. Expanding the increment in the basis $\binom ti$ for $0\le i\le7$ gives coefficients
-\[
- (45,112,183,202,154,80,27,6).
-\]
-Consequently every difference contains $G$. A pattern edge in $Y$ through one center contains its difference, hence all centers and then every difference of the group. In particular this edge contains $R$.
+Group the arrivals at $Y$ by equality of the collections of actual subrows of $Y$ through their centers. If two differences intersect, neither source contains the other center. Otherwise that source, as an actual subrow, would contain the other difference and hence a point of its own difference. Thus both differences contain both centers, and the collections coincide. Distinct groups therefore use disjoint unions of differences. In a group let $G$ be the centers, $b=|G|$, and $R$ the union of all differences. Each source omits every center in its group by equality of the collections. Indeed the source is itself an actual subrow missing its own center. All recorded pooled arrivals enter this argument even though their charge is counted once. Consequently every difference contains $G$. A pattern edge in $Y$ through one center contains its difference, hence all centers and then every difference of the group. In particular this edge contains $R$.
 
 \subsection{Actual receivers}
 
@@ -329,11 +325,7 @@ Call a label bounded if its budget stays bounded on a large set of indices. Ther
 
 A finite pattern of bounded sets without covers cannot have a positive unrestricted allocation. Fix a common budget bound $K$ on its support $V$ and choose $q>(2^{k-1}-1)K$. For each edge select $q$ members extending it, avoiding the rest of $V$ and every bounded remainder label previously used across all selections. This is possible by absence of covers. An unbounded label can recur, and choices with no bounded remainder can repeat. Work at a common finite index where each selected unbounded label has budget above $(2^{k-1}-1)K$. Scale by $\lambda=\min_{i\in V}w_i/p_i$ and use a minimizing center $v$, splitting each scaled mass there equally among its chosen extensions and merging repetitions. The row total is $w_v\le K$. In a test $S$ the cost on $S\cap V$ is covered by its budget by \eqref{eq:3}. A selected unbounded label alone covers the full possible cost $(2^{k-1}-1)K$. Otherwise each extra selected label affects just one choice and adds at most $(2^{k-1}-1)K/q<1$, even after previous additions. This contradicts strictness at that index.
 
-Bounded singletons therefore have covers by the same splitting argument with zero internal cost. Bounded pairs have covers using unit mass at both ends of a pair. Expanding the increment in the basis $\binom ti$ for $0\le i\le7$ gives coefficients
-\[
- (45,112,183,202,154,80,27,6).
-\]
-Consequently every member through a bounded label contains a triple through it from a fixed finite list of bounded triples. A rich triple meeting a bounded label consists only of bounded labels, since otherwise its bounded part would be a singleton or pair without a cover.
+Bounded singletons therefore have covers by the same splitting argument with zero internal cost. Bounded pairs have covers using unit mass at both ends of a pair. Consequently every member through a bounded label contains a triple through it from a fixed finite list of bounded triples. A rich triple meeting a bounded label consists only of bounded labels, since otherwise its bounded part would be a singleton or pair without a cover.
 
 \section{Component calculation for the coarse lemma}\label{sec:7}
 
@@ -351,17 +343,13 @@ Now apply \eqref{eq:2}. For fixed $a$ and $t=N-a$,
 \[
  \Delta_a(N)=\frac a2\binom{t}{k-3}+\frac{a(a-3)}4\binom{t}{k-4}+O(N^{k-5}).
 \]
-A path on $a=2j+1$ labels, including the isolate $j=0$, has incidence at most $j\binom{N-3}{k-3}+O(N^{k-4})$ by the finite triple lists and the non-rich degree bound. This contradicts \eqref{eq:2}. Thus only double components remain. Each such core has no bounded cover by richness. By B and Section~\ref{sec:6} every non-core bounded triple has a cover. Expanding the increment in the basis $\binom ti$ for $0\le i\le7$ gives coefficients
-\[
- (45,112,183,202,154,80,27,6).
-\]
-Consequently every member through a fixed bounded point contains a core through it or a four-set through it from a fixed finite bounded list.
+A path on $a=2j+1$ labels, including the isolate $j=0$, has incidence at most $j\binom{N-3}{k-3}+O(N^{k-4})$ by the finite triple lists and the non-rich degree bound. This contradicts \eqref{eq:2}. Thus only double components remain. Each such core has no bounded cover by richness. By B and Section~\ref{sec:6} every non-core bounded triple has a cover. Consequently every member through a fixed bounded point contains a core through it or a four-set through it from a fixed finite bounded list.
 
 Fix $A=D_i$ of size $a=2i$. Take a fixed finite union $U$ of double components including $A$ and all labels in those four-set lists for its points. We can include any other specified component before counting. Write $u=|U|$ and $q_A$ for the number of rich fours in $U$ meeting $A$. Sorting by intersection size with $U$ gives
 \[
  d(A)\le i\binom{N-u}{k-3}+q_A\binom{N-u}{k-4}+O_U(N^{k-5}).
 \]
-An intersection of size three must be a core of $A$ by the choice of $U$. Non-rich fours and intersections of size at least five contribute only the error. Each crossing through $A$ uses two or more units of deficit incident to $A$, on disjoint pairs for distinct crossings. Counting directed fours, internal fours and crossings gives
+An intersection of size three must be a core of $A$ by the choice of $U$. Non-rich fours and intersections of size at least five contribute only the error. Each other component $B=D_j$ accounts for $2ij-z_{AB}$ directed fours incident to $A$, counting both directions. Each crossing through $A$ uses two or more units of deficit incident to $A$, on disjoint pairs for distinct crossings. Indeed it either meets just one other component and costs two units there or meets at least two others and costs one on each pair. Counting directed fours, internal fours and crossings gives
 \[
  q_A\le i(u-a)+u_a-\tfrac12\sum_{B\subseteq U,\,B\ne A}z_{AB},
 \]
@@ -369,9 +357,9 @@ where the sum runs over components. Subtracting the incidence bound from $\Delta
 \[
  \left(\frac{a(a-3)}4-u_a+\tfrac12\sum z_{AB}\right)\binom{t}{k-4}-O_U(N^{k-5}).
 \]
-The first two terms in parentheses give $0,5/2,9$ at $a=4,6,8$. The lower incidence estimate \eqref{eq:2} excludes a strictly positive coefficient here. Thus all components are $D_2$ and every pair has zero deficit, since any specified pair can be tested in a fixed finite union.
+Here the change of the upper index in the first binomial term contributes $i(u-a)\binom{t}{k-4}+O_U(N^{k-5})$, cancelling the directed count before deficits. The first two terms in parentheses give $0,5/2,9$ at $a=4,6,8$. The lower incidence estimate \eqref{eq:2} excludes a strictly positive coefficient here. Thus all components are $D_2$ and every pair has zero deficit, since any specified pair can be tested in a fixed finite union.
 
-The resulting tournament of full directions is acyclic. On a directed cycle give unit prices and at each point put $2/3$ on an incident internal core and $1/3$ on an incoming four. The links are disjoint, and each passes \eqref{eq:3} even unrestricted, a contradiction to Section~\ref{sec:5}. Each component has finite indegree, since the singleton cover of a fixed point in it must meet each incoming predecessor core by richness. A transitive tournament with finite indegrees has a source, obtained by taking the first among any component and its predecessors.
+For two four-point components there are eight possible arrows in each direction, so zero deficit forces all eight in one direction. The resulting tournament of full directions is acyclic. On a directed cycle give unit prices and at each point put $2/3$ on an incident internal core and $1/3$ on an incoming four. The links are disjoint, and each passes \eqref{eq:3} even unrestricted, a contradiction to Section~\ref{sec:5}. Each component has finite indegree, since the singleton cover of a fixed point in it must meet each incoming predecessor core. Otherwise the rich four formed by the point and that core extends to a member avoiding the cover. A transitive tournament with finite indegrees has a source, obtained by taking the first among any component and its predecessors.
 
 At the source, an exceptional member must contain a four from the fixed list avoiding both source cores. Such a four cannot be rich. It cannot be internal, a core-free crossing or an incoming directed four, and an outgoing four contains a source core. The finite list therefore contributes only $O(N^{k-5})$ exceptions by Section~\ref{sec:6}. This proves Lemma~\ref{lem:extract}.
 
