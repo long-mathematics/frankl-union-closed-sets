@@ -305,6 +305,25 @@
           "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated. The author reports having checked and understood all parts."
         }
       ]
+    },
+    {
+      "title": "A twelve-step recurrence for the Frankl-complete threshold for ten-sets",
+      "identifier": "2701.01644",
+      "version": "2701.01644v1",
+      "url": "https://hexagonmath.org/abs/2701.01644",
+      "status": "under_review",
+      "received_at_utc": "2027-01-02 12:03:06",
+      "source_tree_sha256": "809818175b7c668249aaa9fac80070b703dc0be566602b7e9fc0ff700420ebed",
+      "uploaded_zip_sha256": "3d70782245352abbf638e959bf45613159b23f89e646ec8e2e679ef4f0945417",
+      "tex_sha256": "785d2badc95c39e8682ae86fda4d86de95929e62b605b93e0150ff4431910d15",
+      "source": "research/fc-ten/main.tex",
+      "manuscript": "research/fc-ten/main.pdf",
+      "source_zip": "research/fc-ten/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten",
+      "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten/anc",
+      "replay": "research/fc-ten/replay.txt",
+      "human_understanding": "All parts",
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
     }
   ]
 }
