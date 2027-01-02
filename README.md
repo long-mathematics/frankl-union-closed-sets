@@ -19,6 +19,8 @@ A family $\mathcal F$ is union-closed if $A\cup B\in\mathcal F$ whenever $A,B\in
 
 ## Frankl-complete uniform families
 
+[The general twelve-step recurrence](research/fc-general/) extends the ten-set result to every fixed $k\ge10$. Three ordered blocks contribute their usual counts and a further $\binom{t}{k-10}$ completions of a ten-point trace. Twelve is the least eventual polynomial step. [Paper](research/fc-general/main.pdf) · [Exact checks](research/fc-general/anc/) · [Replay](research/fc-general/replay.txt)
+
 [Four-step recurrences in uniformities five through nine](research/fc-five-nine/) proves that the residual after subtraction of $Q_k$ has least eventual period four. The stability theorem gives a unique first block even with a growing deficit. [Paper](research/fc-five-nine/main.pdf) · [Exact checks](research/fc-five-nine/anc/) · [Replay](research/fc-five-nine/replay.txt)
 
 [A twelve-step recurrence for ten-sets](research/fc-ten/) proves that the least positive step giving an eventual polynomial increment of $F_{10}$ is twelve. Three ordered four-point blocks permit exactly one extra ten-set in the extremal increment. [Paper](research/fc-ten/main.pdf) · [Exact checks](research/fc-ten/anc/) · [Replay](research/fc-ten/replay.txt)
@@ -51,8 +53,9 @@ The finite bounds use the [fourteen-point theorem](entropy/finite/fourteen/READM
 
 ## Hexagon submissions
 
+- A twelve-step recurrence for Frankl-complete thresholds in uniformities ten and above · [2701.01644v2](https://hexagonmath.org/abs/2701.01644v2) · [Local copy](research/fc-general/main.pdf)
 - Four-step recurrences for Frankl-complete thresholds in uniformities five through nine · [2701.01649v1](https://hexagonmath.org/abs/2701.01649)
-- A twelve-step recurrence for the Frankl-complete threshold for ten-sets · [2701.01644v1](https://hexagonmath.org/abs/2701.01644)
+- A twelve-step recurrence for the Frankl-complete threshold for ten-sets · [2701.01644v1](https://hexagonmath.org/abs/2701.01644v1)
 - Frankl's conjecture and the equality case for union-closed families · [2612.06645v1](https://hexagonmath.org/2612.06645v1)
 - Frankl-complete triple systems and sharp marked frequencies · [2612.06648v1](https://hexagonmath.org/2612.06648v1)
 - Sharp leading constants for Frankl-complete uniform families · [2612.04927v1](https://hexagonmath.org/2612.04927v1)

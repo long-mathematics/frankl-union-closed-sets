@@ -2,7 +2,7 @@
 
 Christopher D. Long · 2 January 2027 · [Paper](main.pdf) · [TeX](main.tex) · [Submitted ZIP](source.zip) · [Exact checks](anc/) · [Replay](replay.txt)
 
-This is the general revision of [Hexagon 2701.01644](https://hexagonmath.org/abs/2701.01644). The [ten-set version](../fc-ten/) remains available as [v1](https://hexagonmath.org/pdf/2701.01644v1). The [companion paper](../fc-five-nine/) covers uniformities five through nine. The manuscript and verification files are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Hexagon received [2701.01644v2](https://hexagonmath.org/abs/2701.01644v2) on 2 January 2027 at 12:56:38 UTC. The submitted files are available here during and after review. The [ten-set version](../fc-ten/) remains available as [v1](https://hexagonmath.org/pdf/2701.01644v1). The [companion paper](../fc-five-nine/) covers uniformities five through nine. The manuscript and verification files are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
 ## What the revision proves
 

@@ -2,7 +2,7 @@
 
 Christopher D. Long · 2 January 2027 · [PDF](main.pdf) · [LaTeX](main.tex) · [Submitted ZIP](source.zip) · [Verification log](replay.txt)
 
-Hexagon received the submission on 2 January 2027 at 12:03:06 UTC and assigned [2701.01644](https://hexagonmath.org/abs/2701.01644). The record may be unavailable during review. The submission uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [submission register](../hexagon-submissions.json) for the source hashes and declarations.
+Hexagon received the submission on 2 January 2027 at 12:03:06 UTC and assigned [2701.01644v1](https://hexagonmath.org/abs/2701.01644v1). This directory preserves the published ten-set paper. The [general revision](../fc-general/) extends it to every fixed uniformity at least ten. The submission uses [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [submission register](../hexagon-submissions.json) for the source hashes and declarations.
 
 Write $F_{10}(n)$ for one more than the maximum number of distinct ten-sets on $n$ labels that admit a finite union-closed extension in which every label of their union has frequency strictly below half. Extra labels in the extension and unused ambient labels are allowed.
 

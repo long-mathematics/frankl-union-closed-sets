@@ -307,30 +307,52 @@
       ]
     },
     {
-      "title": "A twelve-step recurrence for the Frankl-complete threshold for ten-sets",
+      "title": "A twelve-step recurrence for Frankl-complete thresholds in uniformities ten and above",
       "identifier": "2701.01644",
-      "version": "2701.01644v1",
-      "url": "https://hexagonmath.org/abs/2701.01644",
+      "version": "2701.01644v2",
+      "url": "https://hexagonmath.org/abs/2701.01644v2",
       "status": "under_review",
-      "received_at_utc": "2027-01-02 12:03:06",
-      "source_tree_sha256": "809818175b7c668249aaa9fac80070b703dc0be566602b7e9fc0ff700420ebed",
-      "uploaded_zip_sha256": "3d70782245352abbf638e959bf45613159b23f89e646ec8e2e679ef4f0945417",
-      "tex_sha256": "785d2badc95c39e8682ae86fda4d86de95929e62b605b93e0150ff4431910d15",
-      "source": "research/fc-ten/main.tex",
-      "manuscript": "research/fc-ten/main.pdf",
-      "source_zip": "research/fc-ten/source.zip",
-      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten",
-      "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten/anc",
-      "replay": "research/fc-ten/replay.txt",
+      "received_at_utc": "2027-01-02 12:56:38",
+      "source_tree_sha256": "a12532e752aa8c46276bff60a8eff9ce698acf37b85734aab0c4f977b358775c",
+      "uploaded_zip_sha256": "ae23d764575296fb1d7c2ed0fb007ea05cfc60716925d629ccdace53f2cad5c9",
+      "tex_sha256": "ab5000fd0df3cde4c2d20778c10377dc4c37a2f2821ca57b118eba99ac016286",
+      "source": "research/fc-general/main.tex",
+      "manuscript": "research/fc-general/main.pdf",
+      "source_zip": "research/fc-general/source.zip",
+      "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f4d9623ddc9607d923dd694306a71c8989da6764/research/fc-general",
+      "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f4d9623ddc9607d923dd694306a71c8989da6764/research/fc-general/anc",
+      "replay": "research/fc-general/replay.txt",
       "human_understanding": "All parts",
-      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "previous_versions": [
+        {
+          "title": "A twelve-step recurrence for the Frankl-complete threshold for ten-sets",
+          "identifier": "2701.01644",
+          "version": "2701.01644v1",
+          "url": "https://hexagonmath.org/abs/2701.01644v1",
+          "status": "published",
+          "received_at_utc": "2027-01-02 12:03:06",
+          "source_tree_sha256": "809818175b7c668249aaa9fac80070b703dc0be566602b7e9fc0ff700420ebed",
+          "uploaded_zip_sha256": "3d70782245352abbf638e959bf45613159b23f89e646ec8e2e679ef4f0945417",
+          "tex_sha256": "785d2badc95c39e8682ae86fda4d86de95929e62b605b93e0150ff4431910d15",
+          "source": "research/fc-ten/main.tex",
+          "manuscript": "research/fc-ten/main.pdf",
+          "source_zip": "research/fc-ten/source.zip",
+          "archive": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten",
+          "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/f58f9d86a4a3745465e601fa249fa5067f457711/research/fc-ten/anc",
+          "replay": "research/fc-ten/replay.txt",
+          "human_understanding": "All parts",
+          "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+          "published_at_utc": "2027-01-02T12:23:08.956Z"
+        }
+      ]
     },
     {
       "title": "Four-step recurrences for Frankl-complete thresholds in uniformities five through nine",
       "identifier": "2701.01649",
       "version": "2701.01649v1",
-      "url": "https://hexagonmath.org/abs/2701.01649",
-      "status": "under_review",
+      "url": "https://hexagonmath.org/abs/2701.01649v1",
+      "status": "published",
       "received_at_utc": "2027-01-02 12:15:34",
       "source_tree_sha256": "5661d81569a44269d51814aa03bafbf42f2b026d9fcd408f56787bc351fbfb8f",
       "uploaded_zip_sha256": "c0bbef557c8edea27e9906964630025271a2e724418dcb03d9848d22c89e6040",
@@ -342,7 +364,8 @@
       "certificates": "https://github.com/long-mathematics/frankl-union-closed-sets/tree/c576ce882822f7e563a3e9bb00f5aa53916fdb1f/research/fc-five-nine/anc",
       "replay": "research/fc-five-nine/replay.txt",
       "human_understanding": "All parts",
-      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated."
+      "provenance": "Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.",
+      "published_at_utc": "2027-01-02T12:23:35.776Z"
     }
   ]
 }

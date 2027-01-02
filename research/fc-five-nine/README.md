@@ -2,7 +2,7 @@
 
 Christopher D. Long · 2 January 2027 · [PDF](main.pdf) · [TeX](main.tex) · [Submitted source](source.zip) · [Verification output](replay.txt)
 
-Hexagon received [2701.01649](https://hexagonmath.org/abs/2701.01649) on 2 January 2027 at 12:15:34 UTC. The public record may be unavailable during review. The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [submission register](../hexagon-submissions.json) for the hashes and declarations.
+Hexagon received [2701.01649](https://hexagonmath.org/abs/2701.01649) on 2 January 2027 at 12:15:34 UTC. The paper is published as [2701.01649v1](https://hexagonmath.org/pdf/2701.01649v1). See also the [general recurrence from uniformity ten onward](../fc-general/). The license is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). See the [submission register](../hexagon-submissions.json) for the hashes and declarations.
 
 ## Main results
 
