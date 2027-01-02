@@ -49,10 +49,10 @@ c=Counter()
 for file in sorted(parent.glob('*.json')):
     k=0
     for H,m in json.loads(file.read_text()):
-        mode=file.stem=='allocations' and all(x.bit_count()<=4 for x in H)
+        mode=file.stem=='allocations'
         k+=scan(H,m,mode)
         c['rows']+=1
     c['tests']+=k
     print(file.name,k)
-assert (c['rows'],c['tests'])==(10374,2565251)
+assert (c['rows'],c['tests'])==(10238,2429478)
 print('PASS',dict(c))

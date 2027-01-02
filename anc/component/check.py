@@ -15,7 +15,7 @@ def bits(n):
     return [1<<i for i in range(n.bit_length()) if n>>i&1]
 
 def verify(edges, masses, unrestricted):
-    assert len(set(edges))==len(edges) and all(3<=x.bit_count()<=5 for x in edges)
+    assert len(set(edges))==len(edges) and all(3<=x.bit_count()<=4 for x in edges)
     assert all(type(v) is int and v>=0 for v in masses)
     V=bits(reduce(or_,edges))
     L={i:[x for x in edges if x&i] for i in V}
@@ -73,8 +73,6 @@ def assemble(pieces):
         e|=s<<offset
         offset+=2*j
     return H+[e]
-def variants(x):
-    return (x.bit_count(),x)
 expected={}
 for length in (1,2,3):
     for sizes in product([2,3,4],repeat=length):
@@ -91,37 +89,18 @@ for length in (1,2,3):
                 pieces.sort(key=lambda p:(p[1].bit_count(),p))
                 expected[tuple(assemble(pieces))]='triple'
 
-# Extras meeting the first component. No restriction on the remaining traces.
-for size in (4,5):
-    for length in range(2,size+1):
-        for vertices in combinations(range(4*length),size):
-            x=sum(1<<i for i in vertices)
-            a=trace(x%16,2)
-            if not a or any(a&t==t for t in D[:2]):continue
-            rest=sorted([trace((x>>(4*j))%16,2) for j in range(1,length)],key=variants)
-            if 0 in rest:continue
-            H=assemble([(2,i) for i in [a]+rest])
-            e=H.pop()
-            for j,r in enumerate(rest,1):
-                for k in range(4):
-                    if r>>k&1 or (size==4 and a==13 and length==2):
-                        H.extend(t|(1<<(4*j+k)) for t in [7,11])
-            H.append(e)
-            if (a,*rest) in ((4,4,4,4,4),(3,4,4,4),(13,4,4)):
-                H.extend([(t<<4)|1024 for t in [7,11]])
-            expected[tuple(H)]='four' if size==4 else 'five'
 counts=Counter();checks=Counter()
 for H,m in load('allocations.json'):
     kind=expected.pop(tuple(H))
     counts[kind]+=1
-    checks[kind]+=verify(H,m,kind!='five')
+    checks[kind]+=verify(H,m,True)
 assert not expected
 print('Counts',counts)
 print('Nonempty tests',checks)
 
 
 # Four-set incidence calculation. All its forbidden templates are checked
-# for positive price at every point, needed by the two-stage payment proof.
+# for positive price at every point, needed by the rich-edge payment argument.
 from itertools import combinations_with_replacement
 def verified(name):
     table=set()

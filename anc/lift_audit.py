@@ -1,53 +1,49 @@
-"""Count the omitted rows by block products. No original proof code imported."""
+"""Count omitted rows by products, and check the increment series."""
+from math import comb,prod
 from fractions import Fraction as Q
-from math import prod,comb
-
-if not __debug__: raise RuntimeError('enable assertions')
-def audit():
-    core=[{0,1,2},{0,1,3}]
-    block=[{i for i in range(4) if m>>i&1} for m in range(16)]
-    early=[S for S in block if not any(C<=S for C in core)]
-    assert len(early)==13
-    # If a column is in block j, the missing rows have product form
-    # with one local factor, except for the restored 10-set.
-    total=[0]*12
-    for i,w in enumerate([69728,25257,12272,4524,2080,832]):
-        for v in [2*i,2*i+1]:
-            j,l=divmod(v,4)
-            local=[S for S in block if l in S and not any(l in C and C<=S for C in core)]
-            factors=[early]*j+[local]+[block]*(2-j)
-            num=prod(map(len,factors))
-            for u in range(12):
-                b,k=divmod(u,4)
-                incl=sum(k in S for S in factors[b])*(num//len(factors[b]))
-                bal=num-2*incl
-                if v<2:bal+=-1 if u in [2,3] else 1
-                total[u]+=w*bal
-    print('Balances by products',total)
-    assert total==[-1152]*12
-
-def q(n):
-    # Series division by 2 + 2z + z^2.
-    a=b=Q(0)
-    for i in range(9):
-        a,b=b,(comb(n,i)-int(i==0)-2*b-a)/2
-    return b
-
-def L(t):return 2*comb(t,7)+comb(t,6)
-def diff(row):return [v-u for u,v in zip(row,row[1:])]
-def polynomial():
-    # Degree <= 8. Equality at nine points suffices.
-    for n in range(9):
-        assert q(n+4)-q(n)==L(n)
-        assert q(n+12)-q(n)==sum(L(n+4*j) for j in range(3))
-    a=[1+q(t+12)-q(t) for t in range(9)]
-    coeff=[]
-    while a:
-        coeff.append(a[0])
-        a=diff(a)
-    print('Binomial coefficients of increment',list(map(int,coeff)))
-    assert all(v.denominator==1 for v in coeff)
-    assert coeff[-1]==0
-if __name__=='__main__':
-    audit(); polynomial()
-    print('PASS')
+if not __debug__:raise RuntimeError("assertions required")
+weights=(69728,25257,12272,4524,2080,832)
+total=[0]*12
+for i in range(12):
+    b=i//4;c=i%4
+    blocks=[]
+    for j in range(3):
+        allowed=[]
+        for x in range(16):
+            if j==b and not x>>c&1:continue
+            if j<=b and any(x&e==e and (j<b or e>>c&1) for e in (7,11)):continue
+            allowed.append(x)
+        blocks.append(allowed)
+    assert [len(x) for x in blocks]==[13]*b+[5+(c>=2)]+[16]*(2-b)
+    for v in range(12):
+        j,t=divmod(v,4)
+        balance=sum(1-2*((x>>t)&1) for x in blocks[j])*prod(len(blocks[u]) for u in range(3) if u!=j)
+        if i<2:balance+=1-2*(v in (2,3))
+        total[v]+=weights[i//2]*balance
+assert total==[-1152]*12
+print('product balances',total)
+def divide(nums,den,degree):
+    a=[]
+    for k in range(degree+1):
+        c=nums.get(k,0)-sum(x*a[k-i] for i,x in enumerate(den[1:],1) if i<=k)
+        a.append(Q(c,den[0]))
+    return a
+def C(n,r):return comb(n,r) if r>=0 else 0
+# Coefficient of binom(t,j) in the s-step increment is the coefficient
+# of z^(k-j) after removing the common (1+z)^t factor.
+N=88
+for s in range(1,73):
+    q=divide({i+2:comb(s,i) for i in range(1,s+1)},[2,2,1],N)
+    r=divide({i+9:comb(s,i) for i in range(1,s+1)},[comb(12,j) for j in range(1,13)],N)
+    assert q[:5]==[0,0,0,Q(s,2),Q(s*(s-3),4)] and r[:11]==[0]*10+[Q(s,12)]
+    if s==12:
+        assert all(q[t]==sum(2*C(b,t-3)+C(b,t-4) for b in [0,4,8])
+                   and r[t]==(t==10) for t in range(N+1))
+    assert all((x+y).denominator==1 for x,y in zip(q,r))==(s%12==0)
+    if s in (4,12):
+        for a in range(1,7):
+            rr=divide({i+9:comb(s*a,i) for i in range(1,s*a+1)},[comb(12,j) for j in range(1,13)],N)
+            for d in range(N+1):
+                assert rr[d]==sum(r[d-i]*comb(s*b,i) for b in range(a) for i in range(min(d,s*b)+1))
+print('increments through rank',N,'steps 1-72, repeated 4 and 12 steps')
+print('PASS')
