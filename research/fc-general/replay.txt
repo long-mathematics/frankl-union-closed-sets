@@ -1,0 +1,93 @@
+Running lift
+1 2817 [-1279, 769, 255, 255, 1, 1, 1, 1, 1, 1, 1, 1]
+2 2817 [769, -1279, 255, 255, 1, 1, 1, 1, 1, 1, 1, 1]
+3 2560 [512, 512, -1536, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+4 2560 [512, 512, 0, -1536, 0, 0, 0, 0, 0, 0, 0, 0]
+5 3056 [240, 240, 80, 80, -1040, 624, 208, 208, 0, 0, 0, 0]
+6 3056 [240, 240, 80, 80, 624, -1040, 208, 208, 0, 0, 0, 0]
+7 2848 [288, 288, 96, 96, 416, 416, -1248, 0, 0, 0, 0, 0]
+8 2848 [288, 288, 96, 96, 416, 416, 0, -1248, 0, 0, 0, 0]
+9 3251 [195, 195, 65, 65, 195, 195, 65, 65, -845, 507, 169, 169]
+10 3251 [195, 195, 65, 65, 195, 195, 65, 65, 507, -845, 169, 169]
+11 3082 [234, 234, 78, 78, 234, 234, 78, 78, 338, 338, -1014, 0]
+12 3082 [234, 234, 78, 78, 234, 234, 78, 78, 338, 338, 0, -1014]
+Mixed trace counts [(3, 6), (4, 27), (5, 80), (6, 154), (7, 202), (8, 183), (9, 112), (10, 45), (11, 10), (12, 1)]
+Pooled balances [-1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152]
+Running blocks
+localization a [5, 4, 3, 3] 2 8547/2873
+localization c [3, 3, 4, 2] 2 6216/2873
+localization ab [3, 3, 2, 2] 2 64218/21463
+localization ac [13, 11, 10, 8] 8 23310/2873
+localization cd [6, 6, 6, 6] 4 12432/2873
+localization acd [9, 8, 7, 7] 8 14595/1651
+raised 1 a first 88198/43095 second 24605/2873
+raised 1 c first 17314/8619 second 24087/2873
+raised 2 a first 87494/43095 second 24605/2873
+raised 2 c first 87494/43095 second 24087/2873
+initial [Fraction(3, 1), Fraction(3, 1), Fraction(7, 3), Fraction(2, 1)] through 8 ratio 17353/8619 next h 567088/6591
+initial [Fraction(3, 1), Fraction(3, 1), Fraction(2, 1), Fraction(2, 1)] through 7 ratio 64218/21463 next h 186208/2197
+initial [5, 4, 3, 3] through 8 ratio 8547/2873 next h 279312/2197
+repeated factor 18747760/2197 last eight 573685/2873 all twelve 974957/76895
+PASS
+Running repeat
+4096 subsets and all repeated fixed tests passed
+18 starting cases passed
+PASS
+Running pools
+2 points, domains 4 pairs 14 tight by price list [1]
+3 points, domains 10 pairs 86 tight by price list [1]
+4 points, domains 133 pairs 30865 tight by price list [3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3]
+PASS
+Running pool_again
+Slice size 2 patterns 14 price lists 1
+Slice size 3 patterns 86 price lists 1
+Slice size 4 patterns 30865 price lists 11
+PASS
+Running component/check
+Connected augmentations 114 6717
+Counts Counter({'triple': 734})
+Nonempty tests Counter({'triple': 125306})
+directions 3874 1012878
+light 4377 956079
+Core-free crossing types left 11
+overlap 1139 328498
+Identified pairs 1045
+PASS
+Running component/crosscheck
+allocations.json 125306
+connected.json 6717
+directions.json 1012878
+light.json 956079
+overlap.json 328498
+PASS {'rows': 10238, 'tests': 2429478}
+Running receiver_audit
+pooled 2 domains 4 nonempty pairs 14 vectors 2
+pooled 3 domains 10 nonempty pairs 86 vectors 3
+pooled 4 domains 133 nonempty pairs 30865 vectors 11
+single (0,) available 8547/2873
+single (2,) available 6216/2873
+single (0, 1) available 64218/21463
+single (0, 2) available 23310/2873
+single (2, 3) available 12432/2873
+single (0, 2, 3) available 14595/1651
+repeated group 18747760/2197 rho 974957/76895 all 4096 transitions
+36 labeled starts, least joining ratio 35443/17576
+negative controls 85470/169 vs 510, growth 778688/2197 vs 4096
+{'local': 8544, 'tail': 9396, 'early': 3275}
+PASS
+Running coverage_audit
+connected departures 114
+allocations labeled 3571 orbits 734 excluded 734
+directions 2 2 mixed after pair exclusions 1560
+directions 2 3 mixed after pair exclusions 24
+directions 2 4 mixed after pair exclusions 0
+directions 3 3 mixed after pair exclusions 0
+directions 3 4 mixed after pair exclusions 0
+directions 4 4 mixed after pair exclusions 0
+light labeled 44493 orbits 4388 excluded 4377
+arrows 94 two-crossing orbits 1045
+PASS
+Running lift_audit
+product balances [-1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152, -1152]
+increments through rank 88 steps 1-72, repeated 4 and 12 steps
+PASS

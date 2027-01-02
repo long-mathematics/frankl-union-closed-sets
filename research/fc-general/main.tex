@@ -1,0 +1,536 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{upquote,lmodern,amsmath,amssymb,amsthm,booktabs,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=blue!50!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\hypersetup{pdftitle={A twelve-step recurrence for Frankl-complete thresholds in uniformities ten and above},pdfauthor={Christopher D. Long}}
+\title{A twelve-step recurrence for Frankl-complete thresholds\\ in uniformities ten and above}
+\author{Christopher D. Long}
+\date{2 January 2027}
+\begin{document}
+\maketitle
+\begin{abstract}
+A family is Frankl-complete if every finite union-closed family containing it has a point of the prescribed union in at least half its members. Write $F_k(n)$ for the least number of distinct $k$-sets on $n$ points forcing this property. For every fixed $k\ge10$ and all sufficiently large $t$, we prove that $F_k(t+12)-F_k(t)$ equals $L_k(t)+L_k(t+4)+L_k(t+8)+\binom{t}{k-10}$, where $L_k(t)=2\binom{t}{k-3}+\binom{t}{k-4}$. After subtraction of an explicit polynomial the threshold has least eventual period twelve. The additional term counts the completions of one ten-point trace. For $k\ge11$ every sufficiently large maximum non-Frankl-complete family admits the corresponding twelve-point decomposition. The computer-assisted proof forces high-degree ten-sets on successive groups of twelve points and uses them to exclude every competing trace.
+\end{abstract}
+
+\section{The threshold and its period}
+A family is union-closed if the union of any two members belongs to it.
+A finite family is Frankl-complete (FC) if every finite union-closed family containing it has a point of the prescribed union in at least half its rows. Here a row is a member of the extension, and the prescribed union is the union of the given sets. We write $L+v=L\cup\{v\}$ and $L-v=L\setminus\{v\}$. Extra labels in the extension are allowed. We call an extension in which all prescribed points occur in strictly fewer than half the rows a witness. It may have frequent points outside the prescribed union.
+
+Write $F_k(n)$ for one plus the largest size of a non-FC family of distinct $k$-sets on $n$ ambient labels. We allow unused labels and count the empty family as non-FC. This convention agrees with the forcing threshold whenever the latter exists.
+Use a zero binomial coefficient for a negative lower argument. Put
+\[
+ L(t)=2\binom{t}{k-3}+\binom{t}{k-4},\qquad
+ Q(n)=[z^k]\frac{z^2((1+z)^n-1)}{2+2z+z^2},\qquad
+ R(n)=[z^k]\frac{z^{10}((1+z)^n-1)}{(1+z)^{12}-1}.
+\]
+Cancel a factor of $z$ in the last quotient. These are polynomials for fixed $k$, with $Q(t+4)-Q(t)=L(t)$ and $R(t+12)-R(t)=\binom{t}{k-10}$.
+
+\begin{theorem}[Computer-assisted]\label{th:main}
+For every fixed $k\ge10$ and all sufficiently large $t$ depending on $k$,
+\begin{equation}\label{eq:main}
+ F_k(t+12)-F_k(t)=L(t)+L(t+4)+L(t+8)+\binom{t}{k-10}.
+\end{equation}
+Consequently $F_k(n)=Q(n)+R(n)+c_{k,n\bmod12}$ eventually. The least eventual period of the residual after subtracting $Q+R$ is twelve. The positive integer steps giving eventual polynomial increments are exactly the multiples of twelve.
+\end{theorem}
+
+At $k=4$, Faviel's exact formula \cite[Theorem~2.1]{faviel} gives the four-step increment $2t+1$ for $t\ge5$. For $5\le k\le9$ the eventual four-step increment is $L(t)$ by \cite[Theorem~1]{small}. Hence \eqref{eq:main} holds throughout $4\le k\le9$ by telescoping. In that range $R=0$ and the least step is four. For $k=4$ minimality also follows from the two leading coefficients used in Section~\ref{sec:least}. At $k=10,11,12,13$ the extra term in \eqref{eq:main} is respectively $1,t,\binom t2,\binom t3$. In general for $k\ge10$,
+\[
+ F_k(n)-Q(n)=\frac{n^{k-9}}{12(k-9)!}+O_k(n^{k-10}).
+\]
+We do not determine an effective starting order or the residue constants.
+
+\paragraph{Earlier results.}
+Morris \cite[Conjecture~2]{morris} proposed the order $n^{k-2}$. Pulaj \cite[Corollary~12]{pulaj} determined the threshold for triples. Pulaj and Wood \cite[Theorems~2.2--2.7]{pw} obtained exact values at small orders and bounds at larger orders. Liu \cite[Theorem~1.1 and Corollary~B.5]{liu} proved the conjectured order and obtained the leading lower bound from ordered blocks. The matching estimate $F_k(n)=\tfrac12\binom{n}{k-2}+O_k(n^{k-3})$ for fixed $k\ge4$ is \cite[Theorem~1]{uniform}. Faviel \cite[Theorems~2.1 and~2.2]{faviel} also classified the extremal four-set families. The companion paper \cite[Theorems~1 and~2]{small} gives the recurrence and a stability theorem for ranks five through nine.
+
+\paragraph{What changes above ten.}
+The first version of this paper \cite[Theorem~1]{ten} proved the result at $k=10$. We retain its twelve-point construction, local tests and shared-receiver argument, giving the proofs here for arbitrary fixed $k$. At ten the exceptional trace is an entire member. At larger ranks a single member can meet many later blocks. Testing it alone bounds the number of alternatives but leaves an error that can grow with $n$.
+
+Section~\ref{sec:finite} gives a finite degree condition for using several traces simultaneously. Section~\ref{sec:force} uses the one-member bound to force the same ten-point trace to have high degree in consecutive groups of twelve. In Section~\ref{sec:repeat} each such group increases the available price for later points by more than $2^{12}$, enough to cover the cost of all choices within the group. This removes the error entirely. Section~\ref{sec:least} also gives the resulting structure of maximum families for $k\ge11$.
+
+Fix $k\ge10$ and write $r=k-10$, $m=F_k-1$, $\Delta_s(n)=Q(n)-Q(n-s)$ and $\nabla_s R(n)=R(n)-R(n-s)$. Constants may depend on $k$. In bounds involving $O(n^{r-1})$ the errors in the counting arguments are zero for $r=0$.
+
+\section{The twelve-point lift}\label{sec:1}
+
+Our negative certificates use stable tests as in the corrected form of Poonen \cite[Theorem~1, condition~2]{poonen} and the integer combination method of Mari\'c, Vu\v{c}kovi\'c and \v{Z}ivkovi\'c \cite[Theorem~2]{mvz} in the form of Liu \cite[Lemmas~2.2 and~2.4]{liu}. A test on a cube is a union-closed family stable under taking the union with each prescribed generator. A balance at a point is the number of rows containing it minus the number omitting it.
+
+In a four-block $(a,b,c,d)$ call $a,b$ the anchors and $c,d$ the tips. Its two designated triples are $abc,abd$, where juxtaposition denotes a set. At a center $v$ in an edge $e$ its link is $e-v$. The standard $k$-sets on a block followed by $t$ labels contain one of its designated triples. They number $L(t)=Q(t+4)-Q(t)$, since the constant terms cancel and
+\[
+ \frac{z^2((1+z)^4-1)}{2+2z+z^2}=2z^3+z^4.
+\]
+The count splits into two choices of an exact triple and one full block.
+
+Partition twelve new labels into three consecutive four-blocks, in natural order. Let $\mathcal B$ consist of every nonempty trace whose first occupied block contains a designated triple, together with the trace
+\[
+ E_* = \{1,2,5,6,7,8,9,10,11,12\}.
+\]
+For each new point $i$, take as test $T_i$ all rows omitting $i$ together with all supersets of members of $\mathcal B$ through $i$. This is union-closed and contains $\mathcal B$. Use multiplicities per point, in consecutive pairs,
+\[
+ (69728,25257,12272,4524,2080,832).
+\]
+Then the weighted sum of present-minus-absent balances is $-1152$ at every label. The program \texttt{lift.py} counts all 4,096 rows. For a hand check, the following are the balances of one test, with each ordinary entry applying to each point in the indicated pair. In the selected pair the entries are for the chosen point and its mate.
+
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+Selected pair & 1,2 & 3,4 & 5,6 & 7,8 & 9,10 & 11,12 \\
+\midrule
+$1,2$ & $-1279, 769$ & $255$ & $1$ & $1$ & $1$ & $1$ \\
+$3,4$ & $512$ & $-1536, 0$ & $0$ & $0$ & $0$ & $0$ \\
+$5,6$ & $240$ & $80$ & $-1040, 624$ & $208$ & $0$ & $0$ \\
+$7,8$ & $288$ & $96$ & $416$ & $-1248, 0$ & $0$ & $0$ \\
+$9,10$ & $195$ & $65$ & $195$ & $65$ & $-845, 507$ & $169$ \\
+$11,12$ & $234$ & $78$ & $234$ & $78$ & $338$ & $-1014, 0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+To derive the table before adding $E_*$, an omitted row must contain the selected point, avoid both designated triples in each previous block, and avoid every designated triple through the point in its own block. There are thirteen preceding-block choices and five or six local choices for an anchor or tip respectively. Later blocks are free. Adding $E_*$ restores just that one row to each first-anchor test.
+
+Start with a maximum old example on $t$ labels. If the example is empty, take the witness $\{\varnothing\}$. Slicing its witness by the outside labels gives union-closed tests on the old cube stable under adjoining the prescribed generators, with strictly negative pooled balances. Unused old labels can be absent everywhere. Keep the old members and add every $k$-set whose exact new trace belongs to $\mathcal B$. Lift each old test to the full old cube above the upward closure of $\mathcal B$, and to itself on remaining traces. The full-cube region is upward closed and every new generator sends every trace into that region. This preserves union closure and stability under all generators and multiplies old balances by a positive number since the empty trace remains. Add sufficiently many copies of the displayed pool times the full old cube. This makes all new balances negative without affecting old balances.
+
+To realize the pool as one witness, take the generated union closure including the empty set at empty marker trace, each test above its own singleton marker, and the full cube at each larger marker trace. Repeating the list with distinct markers dominates the empty-trace contribution. This proves, for every $t$,
+\[
+ m(t+12)\ge m(t)+\Delta_{12}(t+12)+\binom tr.
+\]
+Indeed the three standard counts, sorted by first occupied block, are $L(t+8),L(t+4),L(t)$. The exceptional trace supplies one further set for each choice of $r$ old labels.
+
+\section{Strict records and successive blocks}\label{sec:record}
+Let $D=m-Q-R$. If it is unbounded above, take maximum families along increasing orders $n$ where $D(n)>D(j)$ for all $0\le j<n$. Write $d(S)$ for the number of members meeting $S$. A witness still works for a subfamily. Hence for all nonempty $S$ of size $s$,
+\begin{equation}\label{eq:inc}
+ d(S)\ge m(n)-m(n-s)>\Delta_s(n)+\nabla_s R(n).
+\end{equation}
+For fixed $s$ we have $\nabla_s R(n)=\tfrac{s}{12}\binom{n-s}r+O(n^{r-1})$ by the defining series, exactly $s/12$ if $r=0$.
+
+\begin{lemma}[Coarse extraction]\label{lem:extract}
+Along a sequence of non-FC $k$-families of orders $N\to\infty$ suppose that uniformly
+\begin{equation}\label{eq:2}
+ d(S)\ge\Delta_{|S|}(N)-O(N^{k-5})\qquad (1\le|S|\le9).
+\end{equation}
+On a subsequence there is an ordered four-block at each order with only $O(N^{k-5})$ nonstandard members meeting the block.
+\end{lemma}
+
+Sections~\ref{sec:6} and~\ref{sec:7} prove this form of \cite[Lemma~2]{ten}. At the selected block the standard count is at most $\Delta_4(N)$, so the same bound holds for missing standard members. Iterate $4k+3$ times, obtaining $A_0,\ldots,A_{4k+2}$. Indeed after $j$ extractions the cost of the deleted blocks is at most $\Delta_{4j}(n)+O(n^{k-5})$. Combine their union with any further small set in \eqref{eq:inc} and subtract the cost. The resulting bound is \eqref{eq:2} at $N=n-4j$. Only finitely many extractions are required.
+
+A member starts at its first occupied block and is an exception if nonstandard there. With subscripts for the block labels, define
+\[
+ B_i=\{a_i,b_i\}\cup A_{i+1}\cup A_{i+2}.
+\]
+The goal is to exclude every exception at starts $0,1,2$ except those containing $B_0$ at start zero. The cost of these three blocks would then be at most $\Delta_{12}(n)+\binom{n-12}r$, contradicting \eqref{eq:inc}. We first force many $B_i$ of sufficiently high degree and then use them together. The passage from the sequence argument to finite degree conditions is given in Section~\ref{sec:finite}.
+
+\section{Payment rules}\label{sec:4}
+
+The fixed rule below adapts \cite[Lemma~4.1]{faviel}. We also allow a charge for an entire slice and a charge determined by the source of each arrival. A finite pattern consists of edges of sizes three through $k$. Fix a nonprincipal ultrafilter on the index set of the example sequence. A set of indices is large if it belongs to the ultrafilter. Thus every finite partition has one large cell, finite intersections of large sets are large and finite sets are never large. Points are sequences of labels modulo equality on a large set of indices. A rank-$k$ edge is rich if it is a member at almost all indices in this sense. At smaller ranks down to three richness means having infinitely many distinct rich one-point extensions. Thus one may always choose finitely many fresh extensions. Finite requirements transfer simultaneously to finite indices.
+
+\begin{lemma}[Payment]\label{lem:payment} A sequence of non-FC families cannot contain a finite pattern of rich edges with positive prices satisfying the following rules. For a pattern of actual members with fixed masses alone even a nonzero allocation with nonnegative prices is impossible.
+\end{lemma}
+
+At each center $v$ split its price $p_v$ among parts, each having a coordinate set $W$ omitting $v$. These sets are pairwise disjoint at that center. A part uses incident links $e-v$ contained in $W$, where $e$ is a pattern edge through $v$. Write $p(S)=\sum_{i\in S}p_i$. There are three kinds of part.
+
+\paragraph{Fixed masses.} Assign masses $a_{ve}\ge0$ summing to this part's contribution $u$. For $S\subseteq W$ require
+\begin{equation}\label{eq:3}
+ \sum_{e\ni v}(2^{|S\cap e|}-1)a_{ve}\le p(S).
+\end{equation}
+The restricted test omits $S$ containing a listed link as a proper subset. The unrestricted test used for localization includes all $S$. It suffices to take $W$ equal to the union of the listed links. Unused incident edges may also be listed with mass zero to impose the corresponding restrictions. Omitting such an edge only makes the test stronger.
+
+\paragraph{Pooled slices.} For every down-set $D\subseteq 2^W$ containing no listed link and every $X\subseteq D$ closed under unions that remain in $D$, do the following. For $y\notin D$ use all $x\in X$ such that $y$ is minimal outside $D$ above $x$. Skip $y$ if there are none. Write $R_y,C_y$ for the union and intersection of these differences $y\setminus x$. Require
+\begin{equation}\label{eq:4}
+ u|X|\le\sum_y\min\left\{p(R_y),\frac{p(R_y)+p_v}{1+|C_y|}\right\}.
+\end{equation}
+We use this rule on at most four coordinates.
+
+\paragraph{Source-dependent masses.} Use this rule only for an edge $E$ with $E\cap A_0=acd$ and $T=E\setminus A_0$. For each center in the first block take $W=(A_0-v)\cup T$. Let $q\subseteq A_0-v$, $\varnothing\ne S\subseteq q\cup T$, $H\subseteq S$. If $q$ contains a designated triple link through $v$, require $S$ to be contained in that link, imposing this for every such link. Only those choices need be tested. Let $a_{ve}(s)$ be the table in Section~\ref{sec:single} for source trace $s$, using zero for entries on traces containing a designated triple link through $v$. On every permitted source trace the masses sum to $p_v$. Require
+\begin{equation}\label{eq:5}
+ (1+|H|)\!
+ \sum_{\substack{\varnothing\ne d\subseteq S\\ H\subseteq d}}
+ \ \sum_{\substack{e\ni v\\ d\subseteq e-v}}
+ a_{ve}(q\setminus d)
+ \ \le\ p(S)+\mathbf1_{H\ne\varnothing}p_v.
+\end{equation}
+Here the three possible edges are the two internal triples and $E$. The set $d$ records a difference other than the center itself. There is no requirement that the source payments be constant on all rows. Section~\ref{sec:5} justifies why \eqref{eq:5} bounds their sum.
+
+\subsection{From lower endpoints to charges}
+
+Use a finite index at which the enlarged pattern described in Section~\ref{sec:5} is realized. Rows of the witness are called actual and include any outside labels. A lower endpoint at $v$ is an actual row $L$ omitting $v$ with $L+v$ absent. An upper endpoint is an actual row containing $v$ whose deletion of $v$ is absent. Cancellation shows strictly more lower than upper endpoints at all points of the original union, including all positive-price points since each pattern edge extends to a generator.
+
+A set through $v$ is supported at $v$ if it contains an actual subrow through $v$ or a pattern edge through $v$. Use all pattern edges, including the extension trees. If $L+v$ is already supported, it is a missing receiver, a union of $L$ with a pattern edge. Indeed an actual supporting subrow would violate closure. Give this receiver a single bill of $p_v$ from that endpoint, bypassing all parts.
+
+For the remaining, unsupported lower endpoints use each part separately. For masses, fixed or source-dependent, send the specified mass to one inclusion-minimal supported set at $v$ between $L+v$ and $L\cup e$, choosing once per source and edge. The source trace for \eqref{eq:5} is $L\cap A_0$. It contains no designated triple link through $v$ since $L+v$ is unsupported.
+
+For a pooled slice fix the trace $Z$ outside $W\cup\{v\}$. Put
+\[
+ D=\{x\subseteq W: Z\cup x\cup\{v\}\text{ is unsupported at }v\},\qquad
+ X=\{x\in D:Z\cup x\text{ is actual}\}.
+\]
+Support is upward closed. Thus $D$ is a down-set avoiding the links, and union closure gives exactly the required condition on $X$. Its rows are the unsupported lower endpoints in this slice. For every counted $y$ assign the summand of \eqref{eq:4} to $Y=Z\cup y\cup\{v\}$ and record every corresponding source $Z\cup x$ as an arrival. The contribution is charged \textbf{once per such receiver in this slice}, regardless of the number of sources. The inequality compares totals, so a separate routing of each source's individual share is unnecessary. Summing \eqref{eq:4} over fixed traces covers $u$ times the unsupported lower count.
+
+In each case the receiver $Y$ is actual or the union of the source with a pattern edge. Every actual subrow of $Y$ through $v$ and every pattern edge in $Y$ through $v$ contains the entire difference $Y\setminus L$. In fact adjoining it to $L$ gives a supported candidate, which equals $Y$ by minimality. In a slice the interval from $L+v$ to $Y$ varies only on $W$, so this minimality applies there too. The same difference property holds for direct bills.
+
+\section{Accounting at shared receivers}\label{sec:5}
+
+Group the arrivals at $Y$ by equality of the collections of actual subrows of $Y$ through their centers. If two differences intersect, neither source contains the other center. Otherwise that source, as an actual subrow, would contain the other difference and hence a point of its own difference. Thus both differences contain both centers, and the collections coincide. Distinct groups therefore use disjoint unions of differences. In a group let $G$ be the centers, $b=|G|$, and $R$ the union of all differences. Each source omits every center in its group by equality of the collections. Indeed the source is itself an actual subrow missing its own center. All recorded pooled arrivals enter this argument even though their charge is counted once. Consequently every difference contains $G$. A pattern edge in $Y$ through one center contains its difference, hence all centers and then every difference of the group. In particular this edge contains $R$.
+
+\subsection{Actual receivers}
+
+There are no direct bills here. For a given center and part put $S=(R-v)\cap W$. Contributions here and below refer to parts with recorded arrivals. If the part contributes then $S$ is nonempty, since an unsupported lower endpoint has difference larger than $\{v\}$. If $b>1$ then $G-v$ is contained in every contributing part's coordinates, so at most one part contributes at that center. We bound each contributing part by $p(S)$ when $b=1$ and by $p(R)/b$ otherwise.
+
+\begin{itemize}
+\item For fixed masses $S$ is admissible since a listed link contained in $S$ must contain all of $S$ by the pattern-edge property. For $b=1$, a fixed edge $e$ permits at most $2^{|S\cap e|}-1$ sources, omitting the singleton difference. This gives \eqref{eq:3}. For $b>1$ only edges containing $G$ can contribute. Each allows at most $2^{|S\cap e|-(b-1)}$ sources. Adding $u\le p_v$ to \eqref{eq:3} gives the bound $2^{1-b}(p(S)+p_v)\le p(R)/b$.
+\item For a pooled slice, $Y$ fixes the outside trace and $y$. Thus its charge is just one summand of \eqref{eq:4}, with $R_y\subseteq S$ and $G-v\subseteq C_y$. The two terms give the bounds claimed.
+\item For the source-dependent rule take $q=Y\cap(A_0-v)$ and $H=G-v$. Every internal link contained in $q$ must contain $S$. Each possible source has the form $Y\setminus(\{v\}\cup d)$ with $\varnothing\ne d\subseteq S$ and $H\subseteq d$. Its trace is exactly $q\setminus d$. For a given $d$ the source is unique, including its outside labels. It contributes at most one arrival per incident edge containing $d$. Summing their possible masses gives the sum on the left of \eqref{eq:5} before multiplication by $b$. Thus \eqref{eq:5} suffices even if some candidate sources do not actually occur. Even when another center contributes differences outside $W$, all of $H$ is in $S$ by the contributing arrival at $v$. The extra labels can only increase $p(R)$.
+\end{itemize}
+
+When $b=1$ sum over disjoint parts to obtain at most $p(R-v)$. Otherwise summing over the $b$ centers gives at most $p(R)$. All points of $R$ except possibly a sole center are upper endpoints there. Deleting such a point would leave an actual subrow through a center whose difference contains the deleted point, impossible. If the deleted point is one of several centers take a different center. Thus the bills fit distinct upper endpoint budgets. More explicitly, a group with $b>1$ can divide its bill arbitrarily among the upper endpoints of $R$ subject to their prices, since their total suffices. There is no second budget for a point that belongs to two incident edges. Different groups at $Y$ have disjoint $R$, and a different actual row has different endpoints.
+
+Also, if $M$ is any absent row expressible as an actual row union a pattern edge and $M+z$ is actual, the upper endpoint at $z$ there is free. Indeed $M$ is a union of an actual row and a pattern edge and is supported at each of its points. An arrival centered elsewhere with $z$ in its difference would have had $M$ as a smaller supported candidate. A group containing $z$ and another center would also force such an arrival. A sole center $z$ leaves its own endpoint free. This argument applies to forwarded rows even if they received no direct arrivals.
+
+\subsection{Missing receivers and extension trees}
+
+At a missing receiver $Y=L'\cup e$ with $L'$ actual, no actual subrow can contain any arriving center. Its union with the source would otherwise equal $Y$. Thus all arrivals form one group and all centers belong to $e$, hence $R\subseteq e$. There are at most $2^k$ distinct sources per center. Ordinary masses, source-dependent masses and direct bills together cost at most $2^k p(e)$, since each source contributes at most its center price through those rules. Each pooled part at $Y$ contributes at most the total original price $P_*$, since the outside trace is fixed and its coordinates are original. Write $K$ for $P_*$ times the number of original pooled parts.
+
+Here is the finite enlargement that pays every missing bill. Start with the original rich pattern. Until the end of this section $r$ denotes an edge rank. At rank $r<k$, in increasing order from three, let $P^{(r)}$ be the total price so far, including all original prices, and $C_{r-1}$ an upper bound on forwarded charges at any one row, initially zero. Let $\epsilon$ be the minimum positive current price divided by $2^{k-1}-1$. Choose branching $b_r$ so that
+\[
+ (2^k P^{(r)}+K+C_{r-1})/b_r\le\epsilon.
+\]
+Grow $b_r$ rich one-point children of each rank-$r$ edge with all new labels globally fresh. Give each new point mass $\epsilon$ on its newly formed edge only. Its fixed tests hold since the full cost is at most the previous price floor, and every nonzero cost uses a neighbor. No old prices change. The old tests remain sufficient since additional support imposes more restrictions, and \eqref{eq:4} allows every eligible down-set. We use this construction only with positive prices. For nonzero allocations on actual generators only, there are no missing receivers and no construction is needed.
+
+After this finite construction choose one representation of each missing receiver for its entire initial bill. Keep forwarded amounts separate with their own representations. At rank $r$ the original bill from all arrivals there is at most $2^k P^{(r)}+K$, since all points of its representing edge already have their final prices. Split each bill or forwarded charge equally among the children of its own representation. Explicitly, for a missing $M=L'\cup e$ and a child $e+z$, the destination is $M+z=L'\cup(e+z)$. This preserves an actual source $L'$ even when $z\in M$. At every stage the inductive bound $C_{r-1}$ is on the sum over all representations of that rank at the same row. It is not a separate allowance for each overlapping edge. At an actual successor the free endpoint pays, and deleting the fresh label identifies its predecessor. At a missing successor continue using that specific child representation, even if the row stayed the same. The rank of the representing edge always increases. In particular a forwarded amount reaching an actual row has added its child label, since its predecessor was missing. Deleting that label recovers the same predecessor for all amounts using this endpoint. Their total is bounded by the branching inequality, and different stages use different fresh labels. If $h_r$ fresh labels were chosen at this stage, a bound on the next forwarded amount per row is
+\[
+ C_r=2h_r(2^k P^{(r)}+K+C_{r-1})/b_r.
+\]
+For a fixed successor and fresh label the only predecessors are the row itself and the row minus that label. Each label belongs to just one child choice at that stage. These finite bounds determine the construction before the common support relation is used. At rank $k$ each successor is actual by union closure. All charges are paid. Writing $l_v$ and $u_v$ for the numbers of lower and upper endpoints, this yields $\sum_v p_v l_v\le\sum_v p_v u_v$, contrary to $l_v>u_v$ at each positively priced point. This proves Lemma~\ref{lem:payment}.
+
+\section{Localization for the coarse lemma}\label{sec:6}
+
+We prove Lemma~\ref{lem:extract} with all sequence assertions interpreted on large sets of indices. The resulting blocks can then be selected along an infinite subsequence. All orders tend to infinity.
+
+Non-rich $r$-sets for $3\le r<k$ have degree $O(N^{k-r-1})$ along the ultrafilter. At rank $k-1$ this follows since unbounded degree gives arbitrarily many distinct extension sequences. Descending, there are only finitely many rich successors, each of degree at most $N^{k-r-1}$. All remaining successors have degrees uniformly $O(N^{k-r-2})$ by the induction hypothesis applied to a sequence of maximizers off that finite list. Such a sequence is distinct from every listed successor on a large set and hence is non-rich. Sum over at most $N$ choices.
+
+At each finite order let $T_v(w)$ be the maximum total nonnegative mass at $v$ on actual generators subject to the unrestricted tests with right sides $w(S)$. The optimization at each center is separate and an isolated label has value zero. Singleton tests bound each variable. There is a strictly positive budget with $\min w_v=1$ and $T_v(w)<w_v$ everywhere. Indeed iterate $w^{j+1}=\mathbf1+T(w^j)$ from zero. This sequence increases by monotonicity. If unbounded, normalize current vectors and their optimizing rows by the maximum current coordinate along a divergent subsequence. The singleton bounds give compactness. The limiting rows satisfy the tests and have totals at least the limiting coordinates, by monotonicity of the iterates. Scaling down to equality gives a nonzero actual allocation, impossible by Section~\ref{sec:5}. In the bounded case the limit solves the fixed-point equation since the positive iterates eventually dominate any fixed fraction less than one of the limit and $T$ is homogeneous. Normalize the limit by its minimum.
+
+Call a label bounded if its budget stays bounded on a large set of indices. There is at least one such label. A finite set $D$ of bounded labels has a cover if finitely many bounded labels outside $D$ hit every member through $D$. This transfers to almost all finite orders, since otherwise selecting an escaping member at each bad index gives a counterexample sequence. A rich set of bounded labels has no cover, by successive fresh choices avoiding the proposed cover. The same argument works for the bounded part of any rich set, since the remaining points already avoid every bounded cover.
+
+A finite pattern of bounded sets without covers cannot have a positive unrestricted allocation. Here one may also use singletons and pairs as abstract edges in the unrestricted inequalities. Only the resulting allocation on actual $k$-sets would invoke Lemma~\ref{lem:payment}. Fix a common budget bound $K$ on its support $V$ and choose $q>(2^{k-1}-1)K$. For each edge select $q$ members extending it, avoiding the rest of $V$ and every bounded remainder label previously used across all selections. This is possible by absence of covers. An unbounded label can recur, and choices with no bounded remainder can repeat. Work at a common finite index where each selected unbounded label has budget above $(2^{k-1}-1)K$. Scale by $\lambda=\min_{i\in V}w_i/p_i$ and use a minimizing center $v$, splitting each scaled mass there equally among its chosen extensions and merging repetitions. The row total is $w_v\le K$. In a test $S$ the cost on $S\cap V$ is covered by its budget by \eqref{eq:3}. A selected unbounded label alone covers the full possible cost $(2^{k-1}-1)K$. Otherwise each extra selected label affects just one choice and adds at most $(2^{k-1}-1)K/q<1$, even after previous additions. This contradicts strictness at that index.
+
+Bounded singletons therefore have covers by the same splitting argument with zero internal cost. Bounded pairs have covers using unit mass at both ends of a pair. Consequently every member through a bounded label contains a triple through it from a fixed finite list of bounded triples. A rich triple meeting a bounded label consists only of bounded labels, since otherwise its bounded part would be a singleton or pair without a cover.
+
+\section{Component calculation for the coarse lemma}\label{sec:7}
+
+Use the rich triples on bounded labels, called cores. The reduction to triples and their common extensions follows the approach of \cite[Sections~2--4]{uniform}. We use the triple patterns of \cite[Theorem~1]{triples} and adapt the directed count of Faviel \cite[Lemma~K.2]{faviel}. We give the finite inputs explicitly. The tables and coverage checker are supplied in \texttt{anc/component/} from \cite{small}. They concern finite mixed patterns, and their exclusions apply by Section~\ref{sec:5} or Section~\ref{sec:6} as specified.
+
+\begin{itemize}
+\item \textbf{A.} The connected possibilities are isolates, $P_j$ consisting of the first $j$ triples of $123,345,567,789$ for $1\le j\le4$, and $D_j$ consisting of the first $j$ of $123,124,356,678$ for $2\le j\le4$. Each first departure by adding an intersecting triple has a restricted certificate. This also excludes infinite components by growing one edge at a time.
+\item \textbf{B.} An additional non-core triple on one to three double components $D_j$ has an unrestricted allocation together with their cores.
+\item \textbf{C--D.} For double components $A=D_i$, $B=D_j$, a directed four from $A$ to $B$ consists of a core in $A$ and one point of $B$. Put $z_{AB}=2ij$ minus the number of rich directed fours in both directions combined. Then $z_{AB}\ge0$, and $z_{AB}\ge2$ if both directions occur. Internally $A$ has at most $u_{2i}$ rich fours, where $(u_4,u_6,u_8)=(1,2,1)$. A rich four meeting several components and containing no core uses at least one deficit unit on every touched pair, and two if there are only two components. Distinct such crossings cannot share a pair. These exclusions use restricted allocations on the cores and the specified rich fours.
+\end{itemize}
+
+For clarity, check A enumerates connected triple extensions up to isomorphism. Check B enumerates the extra triple by independent swaps of the two initial and two terminal twins in each component and permutations of like components. Check C excludes excess internal core-containing fours and enumerates mixed directions of size $2ij-1$ after pruning forbidden pairs. For D, of 4,388 core-free four types meeting up to four components, only 11 survive alone and none is internal. For each touched ordered pair, both arrows from the two initial source cores to a chosen occupied target point are forbidden together, and each is forbidden separately for a two-component crossing. Together with C this proves the deficit assertions. Identifying any two or more common components of two survivors and varying the twin swaps gives 1,045 ordered overlap patterns, all excluded. To see the deficit count, in mixed directions C already gives two units. In one direction the missing arrows just described cost at least one unit, or two for a two-component crossing. With no arrows the full deficit is available. We use only these direct incompatibilities.
+
+Now apply \eqref{eq:2}. For fixed $a$ and $t=N-a$,
+\[
+ \Delta_a(N)=\frac a2\binom{t}{k-3}+\frac{a(a-3)}4\binom{t}{k-4}+O(N^{k-5}).
+\]
+A path on $a=2j+1$ labels, including the isolate $j=0$, has incidence at most $j\binom{N-3}{k-3}+O(N^{k-4})$ by the finite triple lists and the non-rich degree bound. This contradicts \eqref{eq:2}. Thus only double components remain. Each such core has no bounded cover by richness. By B and Section~\ref{sec:6} every non-core bounded triple has a cover. Consequently every member through a fixed bounded point contains a core through it or a four-set through it from a fixed finite bounded list.
+
+Fix $A=D_i$ of size $a=2i$. Take a fixed finite union $U$ of double components including $A$ and all labels in those four-set lists for its points. We can include any other specified component before counting. Write $u=|U|$ and $q_A$ for the number of rich fours in $U$ meeting $A$. Sorting by intersection size with $U$ gives
+\[
+ d(A)\le i\binom{N-u}{k-3}+q_A\binom{N-u}{k-4}+O_U(N^{k-5}).
+\]
+An intersection of size three must be a core of $A$ by the choice of $U$. Non-rich fours and intersections of size at least five contribute only the error. Each other component $B=D_j$ accounts for $2ij-z_{AB}$ directed fours incident to $A$, counting both directions. Each crossing through $A$ uses two or more units of deficit incident to $A$, on disjoint pairs for distinct crossings. Indeed it either meets just one other component and costs two units there or meets at least two others and costs one on each pair. Counting directed fours, internal fours and crossings gives
+\[
+ q_A\le i(u-a)+u_a-\tfrac12\sum_{B\subseteq U,\,B\ne A}z_{AB},
+\]
+where the sum runs over components. Subtracting the incidence bound from $\Delta_a$ leaves at least
+\[
+ \left(\frac{a(a-3)}4-u_a+\tfrac12\sum z_{AB}\right)\binom{t}{k-4}-O_U(N^{k-5}).
+\]
+Here the change of the upper index in the first binomial term contributes $i(u-a)\binom{t}{k-4}+O_U(N^{k-5})$, cancelling the directed count before deficits. The first two terms in parentheses give $0,5/2,9$ at $a=4,6,8$. The lower incidence estimate \eqref{eq:2} excludes a strictly positive coefficient here. Thus all components are $D_2$ and every pair has zero deficit, since any specified pair can be tested in a fixed finite union.
+
+For two four-point components there are eight possible arrows in each direction, so zero deficit forces all eight in one direction. The resulting tournament of full directions is acyclic. On a directed cycle give unit prices and at each point put $2/3$ on an incident internal core and $1/3$ on an incoming four. The links are disjoint, and each passes \eqref{eq:3} even unrestricted, a contradiction to Section~\ref{sec:5}. Each component has finite indegree, since the singleton cover of a fixed point in it must meet each incoming predecessor core. Otherwise the rich four formed by the point and that core extends to a member avoiding the cover. A transitive tournament with finite indegrees has a source, obtained by taking the first among any component and its predecessors.
+
+At the source, a member meeting the source but containing neither of its two cores must contain a four from the fixed list avoiding both source cores. Such a four cannot be rich. It cannot be internal, a core-free crossing or an incoming directed four, and an outgoing four contains a source core. The finite list therefore contributes only $O(N^{k-5})$ exceptions by Section~\ref{sec:6}. This proves Lemma~\ref{lem:extract}.
+
+\section{A finite degree criterion for simultaneous extensions}\label{sec:finite}
+The remaining proof works at individual orders after the coarse extraction. Write $d^+(e)$ for the number of original members containing $e$, as distinguished from the incidence $d(e)$ counting members meeting it.
+
+\begin{lemma}\label{lem:finite}
+Fix $k$ and a finite list of patterns with strictly positive prices as in Lemma~\ref{lem:payment} satisfying the payment tests. There is a common integer $J$ such that none of them occurs in a non-FC family at any order $n$ if every edge of size $s$ in the pattern satisfies
+\begin{equation}\label{eq:strong}
+ d^+(e)>\tau_s(n),\qquad
+ \tau_s(n)=
+ \begin{cases}
+ (k-s)J n^{k-s-1},&3\le s<k,\\
+ 0,&s=k.
+ \end{cases}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Plan the finite trees in Section~\ref{sec:5} using formal fresh vertices. Their sizes are fixed by the prices, parts and $k$, independently of the family and witness. Take $J$ at least the largest resulting total number of vertices, including the original pattern. Call an edge satisfying \eqref{eq:strong} strong. For any strong edge $e$ of size $s<k$, forbid any at most $J$ points outside $e$. If no permitted one-point extension is strong, then
+\[
+ d^+(e)\le Jn^{k-s-1}+n\tau_{s+1}(n)\le\tau_s(n).
+\]
+Indeed a member containing $e$ uses at least one more point. For a forbidden point use the trivial degree bound and for a permitted one use the assumed cutoff. The last inequality also holds for $s=k-1$. This is a contradiction.
+
+Realize the trees one vertex at a time, forbidding every original and already used point outside the parent. This includes all labels of the exceptional member, even where it meets many edges. Each child is strong, so at rank $k$ all leaves are actual generators. The finite accounting in Sections~\ref{sec:4} and~\ref{sec:5} now applies verbatim. In particular, one common enlarged pattern supplies the support relation for all parts.
+\end{proof}
+
+Apply the lemma to the tests of the next three sections. For clarity on quantifiers, fix $k$ first and include every allowed position of the tested member relative to the displayed blocks, up to renaming its at most $k$ additional points. Include both overlap distances, all block symmetries and all fixed choices of starting block. There are only finitely many such templates. All prices and parts will be specified independently of $n$. Equivalently, one can take $J$ large enough to plan the trees for every template before checking the inequalities. We use a single cutoff throughout and always measure degrees in the original family.
+
+Return to the blocks of Section~\ref{sec:record}. A designated triple at $i$ has at least
+$\binom{n-4i-3}{k-3}-O(n^{k-5})$ completions and with any specified later point at least $\binom{n-4i-4}{k-4}-O(n^{k-5})$. The same missing count bounds the loss for every choice of that point, including a label selected from a counterexample. These triples and fours are strong for all sufficiently large orders. No restriction on the budgets of the other labels is used here.
+
+\section{Localizing a single exception}\label{sec:single}
+\begin{lemma}\label{lem:single}
+For $0\le i\le3k+2$ every exception at $i$ contains $B_i$ or has at least eleven points in the blocks $A_i,\ldots,A_{i+k}$. In particular if $B_i$ is not strong there are only $O(n^{r-1})$ exceptions at $i$.
+\end{lemma}
+
+Suppose the first assertion fails and select an offending member $E$. Renumber the indicated window starting at zero. Use as pattern edges all designated triples there, their extensions by one later point of the window or of $E$ outside the window, and $E$. These are strong. We give prices contradicting Lemma~\ref{lem:finite}.
+
+\paragraph{Price propagation.}
+For a block of prices $P$ write $g(P)=(3P_a+3P_b+P_c+P_d)/13$. Let $h$ be the sum of $g$ over all earlier blocks. At each ordinary later block take $P=h(21,21,16,16)/2$, multiplying the running sum by $92/13$. Each outside point of $E$ gets the final sum. At each later center the pooled slice on each preceding block, with both designated triples as links, contributes its $g(P)$. This is checked with center price $g(P)$, a lower bound. An ordinary later anchor also uses the slice on its mate and both tips with the two mate-tip links. A tip uses the slice on the anchors with their pair as link. In units of $h/2$ the respective contributions are 19 and 14, which give the stated prices after adding the incoming $h$.
+
+\paragraph{First prices.}
+Write $x=E\cap A_0$, $T=E\setminus A_0$, omitting local subscripts on the letters. Use the first-block masses of \cite[Section~4.1]{ten}. For convenience a word of three digits gives masses in order $abc,abd,E$. Only incident edges are listed at a center.
+\begin{center}\small
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$x$ & $a$ & $b$ & $c$ & $d$ & $P$ & $M$\\
+\midrule
+$a$ & 212 & 220 & 300 & 030 & $(5,4,3,3)$ & 2\\
+$c$ & 210 & 210 & 202 & 020 & $(3,3,4,2)$ & 2\\
+$ab$ & 111 & 111 & 200 & 020 & $(3,3,2,2)$ & 2\\
+$ac$ & 454 & 650 & 703 & 080 & $(13,11,10,8)$ & 8\\
+$cd$ & 330 & 330 & 402 & 042 & $(6,6,6,6)$ & 4\\
+$acd$ & \multicolumn{4}{c}{source-dependent} & $(9,8,7,7)$ & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $acd$, use the source trace $s$ in the block, omitting the center and containing no designated link at it. At $a$, traces $\varnothing,b,c,d,cd$ use $621,270,603,063,801$ respectively. At $b$, traces $\varnothing,a$ use $440$, traces $c,cd$ use $800$ and trace $d$ uses $080$. At $c$ use $700$ if $b\in s$ and $502$ otherwise. At $d$ use $070$ if $b\in s$ and $052$ otherwise.
+
+\paragraph{The tail test.}
+For the coefficient $M$ in the last column it suffices that
+\begin{equation}\label{eq:tail}
+ p(U)\ge M(2^{|U|}-1)\qquad(\varnothing\ne U\subseteq T).
+\end{equation}
+For fixed masses, write a tested set as a local part $S$ and a tail part $U$. Its cost is the local cost $\sum_{e\ni v}(2^{|S\cap e|}-1)a_{ve}$ plus $a_{vE}2^{|S\cap x|}(2^{|U|}-1)$. For nonempty $U$ the local part cannot contain a designated link, by the restricted test. Checking the local costs and maximizing the coefficient over these local parts gives the first five rows.
+
+For the last row the local calculation of \cite[Section~5.1]{ten} is unaffected by the tail size. In detail, let $q$ be the local receiver trace minus $v$, $S\subseteq q$ the local part of the union of differences minus $v$ and $J\subseteq S$ the other local centers. Restrict to $S$ contained in every designated link present in $q$. Put $j=|J|$ and let
+\begin{align*}
+ A&=\sum_{J\subseteq d\subseteq S,\ d\ne\varnothing}
+     \sum_{e\ni v,\ d\subseteq e-v}a_{ve}(q\setminus d),&
+ Z&=\sum_{J\subseteq d\subseteq S,\ d\subseteq x}a_{vE}(q\setminus d),
+\end{align*}
+taking zero for forbidden sources and nonincident edges. The local tests give
+$(1+j)A\le p(S)+\mathbf1_{j>0}p_v$ and, when no designated link occurs in $q$,
+$(1+j)Z\le\min(8,p(S)+p_v)$. Otherwise the tail part is empty. If the tail part has size $t$ and contains no other center, the multiplied cost is $(1+j)(A+(2^t-1)Z)$. With $\ell>0$ other tail centers it is $(1+j+\ell)2^{t-\ell}Z\le2^t(1+j)Z$. Thus \eqref{eq:tail} suffices in both cases.
+
+\paragraph{Applying the test.}
+Every subset $U$ containing a point outside the window passes \eqref{eq:tail} since its price is at least $g(P)(92/13)^k>8(2^k-1)$, with $g(P)>1$ for every first row. For the remaining subsets only sizes through $10-|x|$ occur. The cheapest eight later prices come from the next two blocks. For $x=ab$ the whole of these eight is forbidden by $B_0\nsubseteq E$. Thus a lower bound for the cost of each size is the corresponding prefix sum in the list below, using positions in increasing price order. Positions after the first ten play no role since prices increase between blocks.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$x$ & Positions & Minimum prefix price divided by $2^{\text{length}}-1$\\
+\midrule
+$a$ & $1,\ldots,9$ & $8547/2873$\\
+$c$ & $1,\ldots,9$ & $6216/2873$\\
+$ab$ & $1,\ldots,7,9$ & $64218/21463$\\
+$ac$ & $1,\ldots,8$ & $23310/2873$\\
+$cd$ & $1,\ldots,8$ & $12432/2873$\\
+$acd$ & $1,\ldots,7$ & $14595/1651$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries exceed the required coefficients, proving the exclusion. There are only a bounded number of eleven-subsets of the window. Their total degree is $O(n^{k-11})$. More precisely the number of exceptions at $i$ avoiding containment of $B_i$ is at most
+\[
+ C(n)=\binom{4(k+1)}{11}\binom{n-11}{k-11}.
+\]
+If $B_i$ is not strong, all exceptions there number at most $C(n)+\tau_{10}(n)$. For $k=10$ both terms are zero. This proves Lemma~\ref{lem:single}.
+
+\section{Forcing consecutive groups}\label{sec:force}
+Use the running sum rule from Section~\ref{sec:single}. Write $h_i=\sum_{u<i}g(P_u)$ for the sum coming into a block, and use the following vectors, in anchor, anchor, tip, tip order,
+\[
+ P^0=(3,3,2,2),\quad W=(21/2,21/2,8,8),\quad
+ H_a=W+(1,0,0,0),\quad H_c=W+(0,0,1,0).
+\]
+An ordinary block has prices $h_iW$. A modified later block retains the pooled parts on all preceding blocks at every center. At a raised center replace the internal pooled part by a fixed part using the indicated local triples and a further edge starting there. All other centers in that block keep their ordinary internal parts, since neighbor prices only increase. Always recompute subsequent sums. As before, include the designated triples and all their extensions by one later label in the pattern.
+
+\begin{lemma}\label{lem:overlap}
+For each $i=0,3,\ldots,3k$, if $B_i$ is strong then neither $B_{i+1}$ nor $B_{i+2}$ is strong.
+\end{lemma}
+\begin{proof}
+Take five blocks starting at $i$ and number them locally from zero. Suppose $B_0,B_j$ are both strong for $j=1$ or $2$. Use both as edges. Give block zero prices $P^0$, using the $ab$ row in Section~\ref{sec:single} with $E=B_0$. Both anchors need tail coefficient 2. All following blocks are ordinary except block $j$ which has prices $h_jH_a$. At its anchor $a$ put masses
+\[
+ h_j(4,4,5/2)\quad\text{on}\quad abc,abd,B_j,
+\]
+where letters refer to block $j$. The sum is $(21/2)h_j$ in addition to the incoming $h_j$. The local fixed tests hold, and the tail coefficient is $5h_j$, since the second anchor is the only other local point of $B_j$.
+
+For a priced set $V$ let $\rho(V)=\min_{\varnothing\ne U\subseteq V}p(U)/(2^{|U|}-1)$. The next table gives the ratios for both tails by sorted partial sums. It includes the modification $H_c$ needed later. Put $V_i=A_{i+1}\cup A_{i+2}$.
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$j$ & Modification & $\rho(V_0)$ & $\rho(V_j)/h_j$\\
+\midrule
+1 & $H_a$ & $88198/43095$ & $24605/2873$\\
+1 & $H_c$ & $17314/8619$ & $24087/2873$\\
+2 & $H_a$ & $87494/43095$ & $24605/2873$\\
+2 & $H_c$ & $87494/43095$ & $24087/2873$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two columns exceed 2 and 6 respectively. Thus the fixed tests hold. Each incoming part uses only one preceding block, disjoint from the local and later coordinates of the fixed part. Even where $B_0$ and $B_j$ intersect, these parts are disjoint at every center. This contradicts Lemma~\ref{lem:finite}.
+\end{proof}
+
+\begin{lemma}\label{lem:force}
+At all sufficiently large orders in the record sequence, $B_{3q}$ is strong for every $0\le q\le k$.
+\end{lemma}
+\begin{proof}
+Suppose the claim holds for all groups before group $q$. Let $S_q$ be the union of the first $3q$ blocks. In each earlier group $u$, Lemmas~\ref{lem:single} and~\ref{lem:overlap} leave at most $3C(n)+2\tau_{10}(n)$ exceptions apart from exceptions starting at $3u$ and containing $B_{3u}$. This counts the first start by the window bound alone and each of the other two by the window and degree bounds. Exceptions in the remaining class avoid both tips there, since otherwise they are standard. They avoid every previous block, so there are at most $\binom{n-12(u+1)}r$ of them. Telescoping gives
+\[
+ d(S_q)\le\Delta_{12q}(n)+\nabla_{12q} R(n)+q\big(3C(n)+2\tau_{10}(n)\big),
+\]
+also valid with zero cost for $q=0$. Apply \eqref{eq:inc} to $S_q\cup A_{3q}$ and subtract this bound and the maximum standard count $\Delta_4(n-12q)$. Specifically, if $e_q$ counts exceptions starting at $3q$, the disjoint decomposition by first start gives
+\[
+ d(S_q\cup A_{3q})-d(S_q)\le \Delta_4(n-12q)+e_q.
+\]
+Thus $e_q$ is at least
+\[
+ \nabla_4 R(n-12q)-q\big(3C(n)+2\tau_{10}(n)\big)
+ =\tfrac13\binom{n-12q-4}r-O(n^{r-1}).
+\]
+For $r>0$ this exceeds $C(n)+\tau_{10}(n)$ simultaneously for all $q\le k$ when $n$ is sufficiently large. For $r=0$ the lower bound is $1/3$ and the competing bound is zero. Thus $B_{3q}$ is strong by Lemma~\ref{lem:single}. This uses a full order of magnitude in the extension count, so concentration of some extensions on an extra fixed point cannot invalidate the inference.
+\end{proof}
+
+\section{Payment over repeated groups}\label{sec:repeat}
+Suppose there is an exception $E$ starting at $j\in\{0,1,2\}$, excluding the allowed case $j=0$ with $B_0\subseteq E$. Use the first $3k+3$ blocks, followed by any points of $E$ outside them. Use the triple and four-set support of Section~\ref{sec:single}, the edge $E$, and the strong edges $B_{3q}$ for $1\le q\le k$. We also use $B_0$ in the cases specified below. The first group comprises blocks zero through two. Write $h_*=h_3$.
+
+\subsection{One group of twelve points}
+For each $i=3,6,\ldots,3k$ use the following rule, in units of $h_i$. The first block in this group has vector
+\[
+ X=(300,300,201,201).
+\]
+Keep the incoming unit at each center. Put masses $(101,101,97)$ at each anchor on $abc,abd,B_i$ respectively and 200 at each tip on its own triple. The remaining two blocks are ordinary with their own incoming sums. In these units the three vectors are $X,\alpha W,\alpha f W$. The ratio of outgoing to incoming sums is $G$, where
+\[
+ \alpha=1+g(X)=2215/13,\quad f=1+g(W)=92/13,
+ \qquad G=\alpha f^2=18747760/2197.
+\]
+The local fixed tests hold. At an anchor the tail coefficient is $2\cdot97=194$, and at a tip it is zero. In the same units direct partial sums give
+\[
+ \rho(A_{i+1}\cup A_{i+2})=573685/2873>194,
+ \qquad \rho(A_i\cup A_{i+1}\cup A_{i+2})=974957/76895>12.
+\]
+Thus this assignment pays for its own ten-set. The second bound is the one available for testing $E$ at an earlier center. It is a bound on point prices, with no second charge at the centers of this group.
+
+The key inequality is $G>2^{12}$. For a direct check of the units, a subset of $u$ points consumes a factor $2^u$ in the coefficient required on all subsequent points. The next group starts with $Gh_i\ge 2^u h_i$ even at $u=12$. This is also true at $u=0$, so gaps between occupied groups cause no difficulty. For any subset $U$ of the $k$ groups after the first, let $t_q$ be its size in group $q$, $1\le q\le k$. Since $\sum_{u<q}t_u\le12(q-1)$,
+\begin{equation}\label{eq:repeat}
+ p(U)\ge12h_*\sum_{q=1}^k G^{q-1}(2^{t_q}-1)
+ \ge12h_*\big(2^{|U|}-1\big).
+\end{equation}
+The last sum telescopes after replacing $G^{q-1}$ by $2^{\sum_{u<q}t_u}$. Every outside point of $E$ receives the final sum $G^kh_*$ through its incoming parts. Thus \eqref{eq:repeat} still holds for any subset of the later part of $E$ containing an outside point, since then $|U|\le k$ and $G^k>12(2^k-1)$.
+
+\subsection{Matching the first group to the later ones}
+Write $x=E\cap A_j$, using local letters. Call the part of $E$ in blocks $j+1$ through 2 the early tail. Let $m_0$ be an upper bound on its size and $M$ a sufficient coefficient in \eqref{eq:tail} for $E$. We check the early tail by itself and require
+\begin{equation}\label{eq:join}
+ 12h_*\ge 2^{m_0}M.
+\end{equation}
+Indeed for $s$ early and $t$ later points the joint bound follows from \eqref{eq:repeat} and
+$2^{s+t}-1=(2^s-1)+2^s(2^t-1)$. Swaps of anchors or tips are allowed in each block.
+
+\paragraph{Start zero.}
+Blocks 1 and 2 are ordinary. In all three cases $M=2$.
+\begin{itemize}
+\item For $x=a$ take the single-exception row for $a$ and omit $B_0$ from the pattern. Use $m_0=8$.
+\item For $x=ab$ take the single-exception row for $ab$, again omitting $B_0$. At least one of the next eight points is absent, so take $m_0=7$.
+\item Otherwise arrange that $c\in x$. Include $B_0$. At the anchors use masses $(1,1,1)$ on $abc,abd,B_0$. Give $d$ mass 2 on $abd$. At $c$ use $11/6$ on $abc$ and $1/2$ on $E$. The new vector is $(3,3,7/3,2)$. For each of $c,ac,cd,acd$ the local tests pass and the coefficient for $E$ is at most $4\cdot(1/2)=2$. Use $m_0=8$. The anchors also need coefficient 2 for $B_0$ on all eight points.
+\end{itemize}
+The minimum ratio on the next eight points through size $m_0$ and the resulting sum are
+\begin{center}\small
+\begin{tabular}{@{}cccc@{}}
+\toprule
+First vector & $m_0$ & Minimum ratio & $h_*$\\
+\midrule
+$(5,4,3,3)$ & 8 & $8547/2873$ & $279312/2197$\\
+$(3,3,2,2)$ & 7 & $64218/21463$ & $186208/2197$\\
+$(3,3,7/3,2)$ & 8 & $17353/8619$ & $567088/6591$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These bounds give the early tests and \eqref{eq:join}.
+
+\paragraph{Start one or two.}
+Use $P^0$ with $B_0$ as in Lemma~\ref{lem:overlap}. Within the first group use ordinary later blocks except at $j$. For $x=a,ab$ use $h_jH_a$ and the same anchor masses as in that lemma with $E$ in place of $B_j$, giving coefficient at most $5h_j$. Otherwise arrange $c\in x$, take $h_jH_c$ and at $c$ use $h_j(13/2,3/2)$ on $abc,E$ besides the incoming $h_j$. This covers all four traces containing $c$ and gives coefficient at most $6h_j$. Use $M=6h_j$ and $m_0=4(2-j)$.
+
+The table in Lemma~\ref{lem:overlap} gives the first-tail bound for $B_0$. For $j=1$ the early tail of $E$ is contained in block 2, so the same table's second ratio suffices by restriction to that block. The auxiliary ordinary block 3 in that calculation does not enter this restriction. For $j=2$ the early tail is empty. In both cases $h_*\ge f^{3-j}h_j$ since the modification increases one price. This proves \eqref{eq:join}.
+
+For example, no center in block $j>0$ pays a fixed mass on $B_0$ just because it lies in $B_0$. At the raised center the incoming parts contribute $h_j$ and the remaining fixed part contributes $p_v-h_j$. Only the listed edges need carry mass at any center. In particular $E$ may use points in many $B_i$. Each fixed part is on its own block minus its center and later coordinates, while incoming parts there use distinct earlier blocks. The pooled tests allow all eligible down-sets, including any further restrictions imposed by the other edges. Thus no overlapping support has been counted as two parts at a center. All these tests use the same positive price for each point. Its occurrence on several right sides is justified by the per-receiver bounds in Section~\ref{sec:5}, including for points in the tail of $E$ that are centers in later groups. Lemma~\ref{lem:finite} excludes every competing exception.
+
+\section{Conclusion and least step}\label{sec:least}
+At the record orders, sorting by first occupied block gives
+\[
+ d(A_0\cup A_1\cup A_2)\le\Delta_{12}(n)+\binom{n-12}r,
+\]
+contradicting \eqref{eq:inc}. Thus $D$ is bounded above. By the lift its twelve-step differences are nonnegative integers. There can be only finitely many positive increases on each residue class. This proves \eqref{eq:main} and the residual formula.
+
+Suppose a positive step $b$ gives an eventual polynomial difference. Subtract the same difference of $Q+R$. The remaining polynomial is eventually periodic of mean zero and hence vanishes. In the binomial basis the two leading coefficients of $(Q+R)(t+b)-(Q+R)(t)$ at indices $k-3,k-4$ are
+\[
+ \frac b2,\qquad \frac{b(b-3)}4.
+\]
+They follow by taking the first two terms in $z^2((1+z)^b-1)/(2+2z+z^2)$. Both must be integers by finite differences on consecutive sufficiently large inputs, followed by subtraction of the top term. Thus $4\mid b$. Now $Q(t+b)-Q(t)$ is integer valued by telescoping. The remaining increment $R(t+b)-R(t)$ has top binomial coefficient $b/12$ at index $r$, forcing $12\mid b$. Conversely all multiples of twelve work. Every eventual period of the residual would give a polynomial step. This finishes Theorem~\ref{th:main}.
+
+\begin{corollary}\label{cor:structure}
+Fix $k\ge11$. Every sufficiently large maximum non-FC $k$-family admits three ordered blocks such that the members meeting their union are precisely the sets standard at their start and the completions of $B_0$ by $k-10$ points outside the union. The family avoiding all three blocks is maximum on the remaining points.
+\end{corollary}
+
+\begin{proof}
+Otherwise take a sequence of counterexamples. Boundedness of $D$ on both sides gives \eqref{eq:inc} with a bounded loss in place of strictness. For $r\ge1$ that loss is $O(n^{r-1})$, so all extractions, the forcing induction and the exclusion still apply. The resulting upper count for the first twelve points must be attained, since the remainder has size at most $m(n-12)$ and the lift gives the matching lower bound. Thus every standard set at its start and every permitted completion of $B_0$ is present, with equality for the remainder.
+\end{proof}
+The bounded loss can be absorbed here because $k-11\ge0$. At ten the forcing argument uses strictness and gives no such structural conclusion for arbitrary maxima.
+
+\section{Verification and scope}
+From \texttt{anc/} run these commands with Python 3.10 or later and assertions enabled. Only the standard library is needed.
+\begin{verbatim}
+python3 -IB lift.py
+python3 -IB blocks.py
+python3 -IB repeat.py
+python3 -IB pools.py
+python3 -IB pool_again.py
+python3 -IB component/check.py
+python3 -IB component/crosscheck.py
+python3 -IB receiver_audit.py
+python3 -IB coverage_audit.py
+python3 -IB lift_audit.py
+\end{verbatim}
+The first program checks the mixed lift. The second checks local costs, including the source-dependent calculation (140 nonempty local cases and the empty cases), sorted price bounds, raised prices and multiplication across groups. The third tests the repeated group by all 4,096 subsets and checks the 18 starting cases by direct enumeration of local and early subsets. The fourth and fifth check pooled payments in two orders. Each tests 30,865 nonempty domain and source pairs per four-coordinate vector for eleven price lists up to scaling, plus 14 and 86 pairs for the smaller slices. The two component programs from \cite{small} check component coverage and 2,429,478 inequalities across 10,238 records.
+\paragraph{Audit checks.} The three additional audit programs use different enumerations. The first generates domains by maximal antichains and tests shared receivers even at fixed centers. It treats all twelve labeled nonstandard masks at each of the three starts. The second checks the coverage of the component lists from labeled sets, including overlaps. The third recomputes the lift by products and checks polynomial identities through rank 88 as a diagnostic. The general polynomial calculation is algebraic. The verification scripts and component tables are included in the source archive.
+
+For the receiver check, reconstruct all possible sources from the local receiver $q$. Use $A,Z,j$ as in Section~\ref{sec:single}, including for fixed parts with source-independent masses. This check uses only the listed internal links and can overestimate the bill. When the tail has $t$ points, write $w=2^t$. With no tail centers the bill multiplied by the group size is
+\[
+ (1+j)\big(A+(w-1)Z\big).
+\]
+Test this against the lower price bound at $w=1$ and compare slopes. When $\ell\ge1$ centers are in the tail, the corresponding expression is $(1+j+\ell)wZ/2^\ell$, maximized at $\ell=1$. Now check $w=2$ and the slopes with the extra center price. These affine tests cover all tail sizes. The cases where a local link is present require only $t=0$. The program counts 8,544 local checks and 9,396 affine tail checks, with repetitions across different starting cases.
+
+Two controls explain why the price changes matter. For $P^0$ followed by two ordinary blocks their total price is $85470/169<510$, below $2(2^8-1)$. At an anchor the local set consisting of its mate already has cost $1+1+1=3$, equal to the mate price. Adding all eight tail points therefore violates the fixed test. Three ordinary later blocks have growth factor $778688/2197<2^{12}$, so that price rule cannot propagate a fixed positive coefficient over arbitrarily many full groups.
+
+\paragraph{Provenance.}
+Christopher D. Long directed the research. OpenAI ChatGPT and Codex assisted with the mathematics, verification and writing. The text is primarily AI-generated.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{faviel} E. Faviel, The exact Frankl-complete threshold for four-sets and all extremal families, \href{https://hexagonmath.org/pdf/2701.00259v1}{Hexagon 2701.00259v1} (2027).
+\bibitem{liu} M. Liu, Frankl-complete configurations and Morris's asymptotic conjecture, \href{https://hexagonmath.org/pdf/2612.04284v2}{Hexagon 2612.04284v2} (2026).
+\bibitem{uniform} C. D. Long, Sharp leading constants for Frankl-complete uniform families, \href{https://hexagonmath.org/pdf/2612.04927v3}{Hexagon 2612.04927v3} (2026).
+\bibitem{triples} C. D. Long, Frankl-complete triple systems and sharp marked frequencies, \href{https://hexagonmath.org/pdf/2612.06648v2}{Hexagon 2612.06648v2} (2026).
+\bibitem{ten} C. D. Long, A twelve-step recurrence for the Frankl-complete threshold for ten-sets, \href{https://hexagonmath.org/pdf/2701.01644v1}{Hexagon 2701.01644v1} (2027). First version of this paper.
+\bibitem{small} C. D. Long, Four-step recurrences for Frankl-complete thresholds in uniformities five through nine, \href{https://hexagonmath.org/pdf/2701.01649v1}{Hexagon 2701.01649v1} (2027).
+\bibitem{mvz} F. Mari\'c, B. Vu\v{c}kovi\'c and M. \v{Z}ivkovi\'c, Fully automatic, verified classification of all Frankl-complete (FC(6)) set families, \href{https://arxiv.org/abs/1902.08765v1}{arXiv:1902.08765v1} (2019).
+\bibitem{morris} R. Morris, FC-families, and improved bounds for Frankl's conjecture, \href{https://arxiv.org/abs/math/0702348v1}{arXiv:math/0702348v1} (2007).
+\bibitem{poonen} B. Poonen, \href{https://doi.org/10.1016/0097-3165(92)90068-6}{Union-closed families}, \emph{J. Combin. Theory Ser. A} \textbf{59} (1992), 253--268. See the \href{https://math.mit.edu/~poonen/papers/errata.pdf}{correction to Theorem~1, condition~2}.
+\bibitem{pulaj} J. Pulaj, Characterizing 3-sets in union-closed families, \href{https://arxiv.org/abs/1903.02317v1}{arXiv:1903.02317v1} (2019).
+\bibitem{pw} J. Pulaj and K. Wood, Local configurations in union-closed families, \href{https://arxiv.org/abs/2301.01331v1}{arXiv:2301.01331v1} (2023).
+\end{thebibliography}
+\end{document}
